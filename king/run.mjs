@@ -137,7 +137,7 @@ function revealTwin(s) {
   if (s.twin) {
     s.offer = [s.twin]
     delete s.twin
-    s.lastProc = ['mirror']
+    s.lastProc = s.offer[0].naturalTwin ? [] : ['mirror']
   }
 }
 // Move the actual card, not a copy. Only the visible offer can be spent.

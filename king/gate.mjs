@@ -125,9 +125,15 @@ export function rollGate(s, mode) {
       proc.push('spark')
     }
   }
-  if (lucky('mirror', 8, 7817)) {
+  // Presentation only. A rare arrival can reopen the gate without rerolling.
+  if (g === 2 && rng(s.seed, s.draw, 9501)(100) < 25) a.reopen = true
+  const mirror = lucky('mirror', 8, 7817)
+  const pair = g < 2 && rng(s.seed, s.draw, 9502)(100) < 2
+  if (mirror || pair) {
+    a.pairDraw = s.draw
     s.twin = { ...a, id: -11, transfers: [...(a.transfers || [])] }
-    proc.push('mirror')
+    if (mirror) proc.push('mirror')
+    else s.twin.naturalTwin = true
   }
   if (proc.length) s.lastProc = proc
   s.found[g]++

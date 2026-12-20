@@ -38,7 +38,7 @@ window.addEventListener('resize', fit)
 fit()
 $$('[data-icon]').forEach((x) => (x.outerHTML = ico(x.dataset.icon, x.dataset.w)))
 const testing = typeof __KING_LAB__ !== 'undefined' && __KING_LAB__
-const key = testing ? 'king-dev-only' : 'demon-lord-094'
+const key = testing ? 'king-dev-only' : 'demon-lord-095'
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]
 let s,
   opt = { instant: true, music: 62, sfx: 78, speed: 1.5, fx: true, auto: false, sound: true },
@@ -685,9 +685,9 @@ function paint() {
   $('#studyDoor').hidden = !count || s.phase !== 'prep' || !!s.offer
   $('#studyDoor').innerHTML = '✦　특화 가능　' + count + '명　›'
   $('#hint').innerText = !s.army.length
-    ? '← 소환 카드를 눌러 첫 마왕군을 소환하세요'
+    ? '← 마계의 문을 눌러 첫 마왕군을 소환하세요'
     : s.offer
-      ? '왼쪽 카드를 집거나 아군을 클릭하세요'
+      ? '왼쪽 병사를 끌거나 아군을 클릭하세요'
       : s.r === 1 && R.free(s)
         ? s.level - s.army.length + '명 더 영입할 수 있습니다'
         : ''
@@ -713,7 +713,7 @@ function panels(n) {
           (u) =>
             `<button class="unit" ${identity(u)} data-act="unit:${u.id}">${face(u)}${named(u)}<small>${stars(u)}</small>${ico(signs[u.el], 20)}</button>`,
         )
-        .join('') || '<p>카드로 소환하세요.</p>'
+        .join('') || '<p>마계의 문을 여세요.</p>'
   if (panel === 1)
     body = s.enemy
       .map((u) =>
@@ -1170,7 +1170,7 @@ function grow(id) {
        ),
      ),
  )}
- ${row(btn('targetDraw:' + id, '카드 소환 · ' + drawCost(s) + ' MP', 'hot', s.mp < drawCost(s)))}`,
+ ${row(btn('targetDraw:' + id, '마계의 문 소환 · ' + drawCost(s) + ' MP', 'hot', s.mp < drawCost(s)))}`,
   )
   markSelection(id, 0, id)
 }
@@ -1202,7 +1202,7 @@ function summon(mode, repeatId) {
   if (s.mp < drawCost(s)) return toast('소환에는 ' + drawCost(s) + ' MP가 필요합니다.')
   if (s.gate === 3 && !mode) {
     $('#choices').animate([{ scale: 1 }, { scale: 1.04 }, { scale: 1 }], 280)
-    return toast('최대 공명 · 카드 아래에서 안정화 또는 심연을 선택하세요')
+    return toast('최대 공명 · 문 아래에서 안정화 또는 심연을 선택하세요')
   }
   if (!R.draw(s, mode)) return
   instantCard = s.offer?.[0] ?? null
@@ -1220,18 +1220,21 @@ function summon(mode, repeatId) {
   save()
   $('#mp').innerHTML = ico('gem') + s.mp + ' MP'
   const motion = opt.fx && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const duration = !motion ? 0 : g === 4 ? 1520 : g === 3 ? 960 : g >= 2 || item != null ? 780 : 540
+  const reopen = s.offer?.[0].reopen
+  const duration = !motion ? 0 : reopen ? 1080 : g === 4 ? 1520 : g === 3 ? 960 : g >= 2 || item != null ? 780 : 470
   const entrance = motion && g >= 3 ? summonEntrance(s.offer[0], duration) : null
   const backFace = $('.cardBack')
   if (motion) {
     sound(g === 4 ? 'mythicDraw' : g === 3 ? 'legendDraw' : duration === 780 ? 'charged' : 'charge')
     backFace.style.setProperty('--reveal', item != null ? '#ffe292' : gradeColors[g] || '#a5c1df')
     backFace.style.setProperty('--charge', duration + 'ms')
+    backFace.classList.toggle('reopen95', !!reopen)
+    if (reopen) setTimeout(() => sound('charged'), 565)
     backFace.classList.add('unsealing')
   }
   setTimeout(() => {
     entrance?.remove()
-    backFace.classList.remove('unsealing')
+    backFace.classList.remove('unsealing','reopen95')
     if (motion && g < 3) sound('unseal')
     rolling = false
     $('#screen').inert = false
@@ -1453,7 +1456,7 @@ function grab(i, e) {
   carrying = { i, x: e.clientX, y: e.clientY, down: true }
   const card = s.offer[i]
   arena.classList.add('carrying')
-  $('#hint').innerText = '우클릭 또는 Esc로 카드 다시 보기'
+  $('#hint').innerText = '우클릭 또는 Esc로 병사 다시 보기'
   if (R.free(s))
     for (const p of slots.filter((p) => !s.army.some((u) => u.pos === p))) {
       const el = document.createElement('i')
@@ -1752,12 +1755,15 @@ function compareCard(card) {
     .join('')}</div>`
   syncSelection()
 }
-// Atlas zero is the approved skeleton portrait. Each remaining sheet contains four quadrants.
-function portrait(u) {
-  const id = u.g === 4 ? 10 + myth.indexOf(u.origin) : u.origin + (u.g === 3 ? 5 : 0)
-  const sheet = Math.ceil(id / 4),
-    cell = (id - 1) % 4
-  return `<span class="art portrait sheet${sheet} cell${cell < 0 ? 0 : cell}" data-portrait="${id}"><span>${grade(u)}</span><em>${element(u)}</em></span>`
+function portalSoldier(u) {
+  const pair = s.twin && u.pairDraw === s.twin.pairDraw && u.id === -10
+  const tag = pair ? '쌍둥이 소환 · 1/2' : u.id === -11 ? '쌍둥이 소환 · 2/2' : u.reopen ? '다시 열린 문' : ''
+  return `<span class="portrait unit95">
+    <span class="portal95"></span>
+    <span class="rank95">${grade(u)}</span><em class="element95">${element(u)}</em>
+    <span class="walk95${pair ? ' pair95' : ''}">${sprite(u)}${pair ? sprite(s.twin) : ''}</span>
+    <span class="tag95">${tag || '끌어서 배치 · 강화'}</span>
+  </span>`
 }
 function offers(animate = false) {
   if (!s.offer) return
@@ -1774,7 +1780,7 @@ function offers(animate = false) {
   summons.innerHTML = `<div class="arrival tier${g}" style="--frame:${gradeColors[g]}">
  <div class="rays"><div class="halo"></div></div>
  <button class="card rank${g}" data-pick="0" aria-label="${u.title} 집기">
- ${portrait(u)}
+ ${portalSoldier(u)}
  <span class="bio"><b>${named(u)} ${stars(u)}</b><small>${type(u)}</small>
  <span class="abilities">${summary(u)
    .map((x) => '<span>' + x + '</span>')
@@ -1782,7 +1788,7 @@ function offers(animate = false) {
  ${stamp(u.mark, '각인 ' + markSlots(u).length + '/' + (u.g + 1), false, levelOf(u, u.mark))}
  <span class="manaGain">${gainLabel(u)}</span></button>
  ${get(s.quick) ? '<button class="fastHint" data-act="pickFeed:' + s.quick + ':' + u.id + '">빠른 강화 · ' + named(get(s.quick)) + '</button>' : ''}
- <div class="rosterActions">${free ? btn('join:0', '영입', 'hot') : btn('replace:0', '교체', 'hot', !s.army.some(R.fodder))}${btn('reserve', s.held ? '맞바꾸기' : '보관', 'reserveAction', false, s.held ? '보관한 ' + s.held.title + '와 교환' : '카드 한 장을 이번 원정 동안 보관')}${btn('pass', '귀환', 'tool')}</div>
+ <div class="rosterActions">${free ? btn('join:0', '영입', 'hot') : btn('replace:0', '교체', 'hot', !s.army.some(R.fodder))}${btn('reserve', s.held ? '맞바꾸기' : '보관', 'reserveAction', false, s.held ? '보관한 ' + s.held.title + '와 교환' : '병사 한 명을 이번 원정 동안 보관')}${btn('pass', '귀환', 'tool')}</div>
  </div>`
   summons.hidden = false
   go.disabled = true
@@ -2278,7 +2284,7 @@ function ledger() {
     .join('')
   modal(
     '유물 ' + s.artifacts.length + '개 · 이번 원정 내내 자동 적용',
-    `<div class="expLedger">${entries || '<p>카드 소환 또는 보스전에서 유물을 얻을 수 있습니다.</p>'}</div>`,
+    `<div class="expLedger">${entries || '<p>마계의 문 소환 또는 보스전에서 유물을 얻을 수 있습니다.</p>'}</div>`,
   )
 }
 function buffRows() {
@@ -2351,7 +2357,7 @@ function settings() {
    )
    .join('')}</div>
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
- <div class="notice">기본 소환 3 MP · 현재 ${drawCost(s)} MP. 병사 선택 후 즉시 강화는 각인을 유지합니다. 전수를 원하면 대상 선택 전에 각인 비교를 누르세요. 병사가 나오면 단계가 오릅니다. 유물은 중복 없이 즉시 적용됩니다.<br>최대 공명은 성공 여부와 관계없이 한 번만 시도합니다. 다음 라운드에 안정 상태로 돌아가며 남은 MP는 유지됩니다.<br>일반전 / 관문 / 보스 승리 보상은 누적 1~19웨이브에 12 / 18 / 24 MP, 20웨이브부터 3 / 6 / 9 MP입니다.<br>다음 지역 진입 +12 MP · 일반전 패배 3 MP · 마지막 보스 0 MP<br>1~2성 전투 EXP는 승리 시 일반 30 · 5의 배수 50 · 10의 배수 100, 패배 시 15입니다. 100마다 +1 LV, 레벨당 기본 체력과 공격력 +1%.<br>강화 시 기본은 각인 유지입니다. 전수 선택 시 고급 이상은 태생 각인을 남기고 가장 오래된 전수부터 교체합니다. 일반부터 신화까지 1~5칸. 같은 각인을 전수하면 기존 칸에서 Lv.3까지 상승합니다. 각인 레벨업 추천은 전수가 선택된 상태로 열립니다. 우클릭 취소.<br>유물 ${odds(s, 0)[1] / 100}% · 일반 유물 수집 완료 시 1 MP 환급. 3성부터 전투와 강화로 숙련 ×${M.practiceRate(s)} · ${M.milestones(s).join(' / ')} LV에서 특화와 각성을 선택합니다.</div>
+ <div class="notice">일반·고급은 2% 확률로 쌍둥이 등장 (쌍생의 인장과 동시 발동 시 한 쌍만 지급). 희귀 4회 중 평균 1회는 문이 다시 열리는 연출입니다. 추가 MP 소모 없음.<br>기본 소환 3 MP · 현재 ${drawCost(s)} MP. 병사 선택 후 즉시 강화는 각인을 유지합니다. 전수를 원하면 대상 선택 전에 각인 비교를 누르세요. 병사가 나오면 단계가 오릅니다. 유물은 중복 없이 즉시 적용됩니다.<br>최대 공명은 성공 여부와 관계없이 한 번만 시도합니다. 다음 라운드에 안정 상태로 돌아가며 남은 MP는 유지됩니다.<br>일반전 / 관문 / 보스 승리 보상은 누적 1~19웨이브에 12 / 18 / 24 MP, 20웨이브부터 3 / 6 / 9 MP입니다.<br>다음 지역 진입 +12 MP · 일반전 패배 3 MP · 마지막 보스 0 MP<br>1~2성 전투 EXP는 승리 시 일반 30 · 5의 배수 50 · 10의 배수 100, 패배 시 15입니다. 100마다 +1 LV, 레벨당 기본 체력과 공격력 +1%.<br>강화 시 기본은 각인 유지입니다. 전수 선택 시 고급 이상은 태생 각인을 남기고 가장 오래된 전수부터 교체합니다. 일반부터 신화까지 1~5칸. 같은 각인을 전수하면 기존 칸에서 Lv.3까지 상승합니다. 각인 레벨업 추천은 전수가 선택된 상태로 열립니다. 우클릭 취소.<br>유물 ${odds(s, 0)[1] / 100}% · 일반 유물 수집 완료 시 1 MP 환급. 3성부터 전투와 강화로 숙련 ×${M.practiceRate(s)} · ${M.milestones(s).join(' / ')} LV에서 특화와 각성을 선택합니다.</div>
 </details> <table class="odds"><tr><th>단계</th>${['실패', '유물', ...C.tiers].map((x) => '<th>' + x + '</th>').join('')}</tr>${[
       0, 1, 2, 3, 6, 4, 5,
     ]
@@ -2367,7 +2373,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.4 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.5 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2576,7 +2582,7 @@ function battle(afterIntro = false, defer = false) {
   if (s.phase !== 'prep') return
   resetTray()
   if (s.offer && !s.pending) return offers()
-  if (!s.army.length) return toast('왼쪽 카드에서 아군을 먼저 영입하세요.')
+  if (!s.army.length) return toast('왼쪽 마계의 문에서 아군을 먼저 영입하세요.')
   if (!testing && !afterIntro && !defer && studies().length) {
     const ready = studies()
     return modal('전투 전 특화 · ' + ready.length + '명',

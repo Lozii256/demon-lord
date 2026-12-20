@@ -5363,10 +5363,6 @@ footer #go {
 
 /* Source atlases are full-bleed. Slight overscan keeps seams outside the frame. */
 #summons .arrival .portrait{background-size:202% auto;background-repeat:no-repeat;background-position:var(--left,1%) var(--top,4%);position:relative}
-#summons .portrait.sheet0{background-image:url(art/summon-sentry.webp);background-size:cover;background-position:center 21%}
-.portrait.sheet1{background-image:url(art/summon-legion.webp)}
-.portrait.sheet2{background-image:url(art/summon-elite.webp)}
-.portrait.sheet3{background-image:url(art/summon-lords.webp)}
 .portrait:is(.cell1,.cell3){--left:99%}
 .portrait:is(.cell2,.cell3){--top:91%}
 #summons .arrival .portrait:before{display:none}
@@ -6381,3 +6377,50 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #threat em {color:#ffda8c;font:inherit;font-weight:bold}
 .actor .risk {display:grid;place-items:center;padding:0;position:absolute;top:3px;right:12px;background:#a12634;color:white;border:2px solid #ffe3ab;border-radius:50%;width:24px;height:24px;font:bold 18px/20px sans-serif;pointer-events:none;z-index:4}
 .playing .risk,.summary .risk,.talking .risk {display:none}
+/* The same portal frames the waiting gate and the draggable field unit. */
+.side .gate .gateArt,.side.drawn #summons:not([hidden]){background:radial-gradient(ellipse at 50% 47%,#6548a6,#222753 60%,#101b36 93%)!important}
+.portal95,.gate:hover .cardBack.portal95:not(.unsealing){
+  display:block;position:relative;aspect-ratio:128/122;width:94%;height:auto;max-height:82%;
+  background:center/contain no-repeat url(art/gate95.svg);border-radius:0;box-shadow:none;
+  filter:drop-shadow(0 8px 1px #0b112977);container-type:size;image-rendering:pixelated
+}
+.gate:hover .cardBack.portal95:not(.unsealing){filter:drop-shadow(0 0 12px #9a79e5)}
+.portal95 .doors95,.unit95 .portal95:before{
+  content:'';display:block;position:absolute;inset:24% 34.5% 16%;border-radius:50% 50% 0 0 / 23% 23% 0 0;
+  background:radial-gradient(ellipse at 50% 62%,white,var(--reveal,var(--frame,#b480ff)) 48%,#593d9e 75%,#1b1849);
+  overflow:hidden;animation:none
+}
+.doors95:before,.doors95:after{content:'';position:absolute;inset:0 50% 0 0;
+  background:linear-gradient(0deg,transparent 12%,#d4a467 12% 15%,transparent 15% 67%,#d4a467 67% 70%,transparent 70%),repeating-linear-gradient(90deg,#352052 0 6px,#522f72 6px 14px,#6b458f 14px 17px);
+  border-right:4px solid #ffe093;box-shadow:inset -4px 0 #98723b}
+.doors95:after{inset:0 0 0 50%;transform:scaleX(-1)}
+.portal95.unsealing{animation:none}
+.portal95.unsealing:before,.portal95.unsealing:after{display:none}
+.portal95.unsealing .doors95:before,.portal95.unsealing .doors95:after{animation:gateOpen95 var(--charge) both}
+.portal95.unsealing .doors95:after{--way:100%}
+.portal95.reopen95 .doors95:before,.portal95.reopen95 .doors95:after{animation-name:gateAgain95}
+@keyframes gateOpen95{0%,15%{translate:0}60%,100%{translate:var(--way,-100%)}}
+@keyframes gateAgain95{0%,43%,54%{translate:0}25%,73%,100%{translate:var(--way,-100%)}}
+.side.drawn #summons .arrival .card,.side.drawn #summons .appearing .card{
+  animation:none;transform:none;border:none;background:none;box-shadow:none;padding:0;overflow:visible
+}
+#summons .arrival .portrait.unit95{display:block;width:100%;isolation:isolate;overflow:hidden;border:none;box-shadow:none;background:none;border-radius:0}
+#summons .arrival .unit95>span,#summons .arrival .unit95>em{position:absolute;background:none;box-shadow:none;border:none;padding:0}
+#summons .arrival .unit95>.portal95{inset:0 auto auto 50%;translate:-50%;height:100%;max-height:none;width:auto;background:center/contain no-repeat url(art/gate95.svg)}
+#summons .arrival .unit95>.rank95{top:6px;left:8px;color:var(--frame);font-size:19px}
+#summons .arrival .unit95>.element95{top:6px;right:8px;color:white;font:18px sans-serif}
+#summons .arrival .unit95>.walk95{inset:10% 0 9%;display:flex;align-items:end;justify-content:center;pointer-events:none}
+#summons .unit95 .walk95 img.pixel{width:auto;height:86%;max-width:46%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 5px 1px #0e102b88)}
+#summons .unit95 .pair95 img.pixel{height:76%;margin:0 -4%}
+#summons .arrival .unit95>.tag95{inset:auto auto 0 50%;translate:-50%;white-space:nowrap;color:#ffdfa2;background:#0f1a36f2;border-radius:5px;padding:3px 10px;font:bold 16px sans-serif}
+#summons .appearing .walk95 img.pixel{animation:step95 .26s ease-out both}
+#summons .appearing .pair95 img.pixel+img.pixel{animation-delay:.19s}
+@keyframes step95{0%{scale:.38;translate:0 -20%;opacity:0}55%{translate:0 -10%}82%{translate:0 3%}100%{scale:1;translate:0}}
+@media(prefers-reduced-motion:reduce){#summons .appearing .walk95 img.pixel{animation:none}}
+#summons .arrival .unit95>.element95{display:flex;align-items:center;gap:6px}
+#summons .arrival .unit95>.rank95{padding:4px 10px;background:#111c37;border-bottom:3px solid var(--frame);border-radius:4px}
+#summons .arrival .unit95>.portal95{filter:drop-shadow(0 0 11px var(--frame))}
+#summons .arrival .unit95:after{display:none}
+#summons .arrival .bio>b{color:var(--frame);text-shadow:0 2px 2px #121425}
+#summons .arrival .unit95>.element95{width:max-content;white-space:nowrap}
+#summons .arrival .unit95>.element95 img.pixel{width:22px;height:22px;flex:none}

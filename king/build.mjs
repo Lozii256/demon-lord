@@ -5,11 +5,7 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const art = Object.fromEntries(
   [
     'meadow.webp',
-    'card-back.svg',
-    'summon-sentry.webp',
-    'summon-legion.webp',
-    'summon-elite.webp',
-    'summon-lords.webp',
+    'card-back.svg', 'gate95.svg',
   ].map((key) => [
     key,
     'data:image/' +

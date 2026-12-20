@@ -26,6 +26,12 @@ test('Single summon is paid once, persists and can only be spent once', () => {
     assert(R.setLock(s, 1))
     assert(!R.replace(s, 0, 1, 0))
     assert(R.replace(s, 0, 2, 0))
+    if (copy.twin) {
+      assert.deepEqual(s.offer,[copy.twin])
+      assert.equal(s.mp,12)
+      assert(!R.draw(s))
+      assert(R.dismissOffer(s))
+    }
     assert(!s.offer)
     assert.equal(s.army.length, 4)
     assert(R.feed(copy, 2, -10))
@@ -52,6 +58,7 @@ test('Each gate matches its absolute odds, peak always expires, overload cannot 
       else {
         assert.equal(s.offer[0].g >= 2, mode === 'deep')
         R.dismissOffer(s)
+        if (s.offer) {assert.equal(s.offer[0].id,-11);assert(R.dismissOffer(s))}
       }
       assert(!R.draw(s, 'deep'))
       s.gate = 5
@@ -1023,6 +1030,7 @@ test('Summon effects trigger only on recruits, preserve existing branch choice a
       assert.equal(R.get(t, 5).lv, 2)
     }
     R.dismissOffer(s)
+    if (s.offer) {assert.equal(s.offer[0].id,-11);assert(R.dismissOffer(s))}
     s.artifacts = s.artifacts.slice(0, 5)
   }
   assert(Math.abs(contract / rolls - 0.1) < 0.025)
@@ -1459,4 +1467,33 @@ test('One percent base health and attack per earned level, with integer rounding
     assert.equal(unit.max, Math.round(start.max * (1 + 0.01 * i)))
     assert.equal(unit.atk, Math.round(start.atk * (1 + 0.01 * i)))
   }
+})
+
+test('Natural twins cost once and rare gate reopens never add a roll',()=>{
+  let twins=0,reopen=0
+  for(let seed=1;seed<=1200;seed++){
+    const s=R.fresh(seed)
+    assert(R.draw(s))
+    const u=s.offer?.[0]
+    if(!u) continue
+    if(u.reopen){
+      reopen++
+      assert.equal(u.g,2)
+      assert(!s.twin)
+    }
+    if(!s.twin)continue
+    twins++
+    assert(u.g<2 && s.twin.naturalTwin)
+    const t=JSON.parse(JSON.stringify(s))
+    assert(R.reserve(t))
+    assert.deepEqual(t.held,u)
+    assert.equal(t.offer[0].id,-11)
+    assert(!R.draw(t))
+    assert(R.dismissOffer(t))
+    assert(!t.offer && !t.twin)
+    assert.equal(t.mp,12)
+    assert.equal(t.draw,1)
+    assert.equal(t.gate,1)
+  }
+  assert(twins && reopen)
 })
