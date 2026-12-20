@@ -1,0 +1,9 @@
+node_modules/
+king/play.html
+king/lab.html
+*.log
+.env
+.env.*
+.DS_Store
+coverage/
+test-results/

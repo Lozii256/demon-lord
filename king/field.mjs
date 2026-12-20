@@ -1,0 +1,224 @@
+import { rng } from '../game.mjs'
+import { sprite } from './pixels.mjs'
+import { tiers } from '../campaign.mjs'
+export const colors = ['#f5f6fa', '#3498ff', '#b44dff', '#ffad19', '#ff303d']
+// Project all world positions through the same lanes, including spell radii and deployment.
+export const lane = (y) => Math.min(83, Math.max(39, 40 + y * 10.6))
+export function road(canvas, region = 1) {
+  const w = (canvas.width = 576),
+    h = (canvas.height = 360),
+    ctx = canvas.getContext('2d'),
+    random = rng(157, 0, 28)
+  const top = (x) => Math.round(121 + 5 * Math.cos(x / 48) + 2 * Math.sin(x / 18))
+  const bottom = (x) => Math.round(296 + 6 * Math.cos(x / 60) + 4 * Math.sin(x / 19))
+  function block(x, y, l, h, c) {
+    ctx.fillStyle = c
+    ctx.fillRect(x, y, l, h)
+  }
+  for (let x = 0; x < w; x += 3) {
+    const a = top(x) + random(6),
+      b = bottom(x) - random(6)
+    block(x, a - 4, 3, b - a + 12, '#99aa3d')
+    block(x, a, 3, b - a + 4, '#bd923e')
+    block(x, a + 2, 3, b - a, '#d9a656')
+    block(x, a + 11, 3, b - a - 28, '#e3b664')
+    block(x, a + 19, 3, b - a - 47, '#eaca7c')
+  }
+  for (let i = 0; i < 3800; i++) {
+    const x = random(w),
+      y = top(x) + random(171)
+    block(
+      x,
+      y,
+      random(11) + 1,
+      random(2) + 1,
+      ['#af75411a', '#ffeca638', '#e0843330', '#ffecb742'][random(4)],
+    )
+  }
+  for (let i = 0; i < 140; i++) {
+    const x = random(w),
+      y = top(x) + random(162),
+      n = random(7) + 2
+    block(x, y, n, 2, '#bf824950')
+    block(x + 1, y - 1, n - 1, 1, '#ffdd94aa')
+  }
+  for (let i = 0; i < 630; i++) {
+    const x = random(w),
+      y = (random(2) ? top(x) : bottom(x)) + random(17) - 8
+    block(x, y, random(8) + 2, 2, '#99ae33')
+    block(x + 1, y - 1, 2, 3, '#71932a')
+    block(x + 4, y - 3, 2, 4, '#b6cd35')
+    if (!random(12)) block(x + 3, y - 4, 2, 2, '#fffbbb')
+  }
+  if (region < 2) return
+  const royal = region === 3
+  const sky = royal
+    ? ['#574581', '#815993', '#ba77a0', '#ef9c95', '#ffcc96']
+    : ['#6bbee3', '#86d4ef', '#9be2ee', '#ffedd1', '#ffe1aa']
+  const stone = royal
+    ? ['#443453', '#674675', '#936284', '#ce908c']
+    : ['#374763', '#586981', '#8e939d', '#b1bac2']
+  const roof = royal ? ['#9d4d37', '#ef963f', '#ffe288'] : ['#5d273e', '#bc3947', '#fc8058']
+  sky.forEach((c, i) => block(0, i * 22, w, 22, c))
+  for (let i = 0; i < 120; i++) block(random(w), random(84), random(39) + 4, 1 + random(3), '#fff2cf40')
+  for (let x = 0; x < w; x += 11) {
+    const y = 50 + random(32)
+    block(x, y, 12, 54, royal ? '#925574' : '#81a3b1')
+    if (!random(4)) block(x + 2, y - 6, 6, 9, stone[2])
+  }
+  function tower(x, y, d) {
+    block(x - d, y, 2 * d, 128 - y, stone[1])
+    block(x - d, y, d, 128 - y, stone[2])
+    block(x - d, y, 3, 128 - y, stone[3])
+    for (let i = -1; i <= 1; i++) {
+      block(x + i * 9 - 2, y + 9, 5, 12, stone[0])
+      block(x + i * 9 - 1, y + 11, 2, 9, '#ffdc86')
+    }
+    block(x - 1, y - d * 2 - 15, 2, 22, '#563e44')
+    for (let i = 0; i < 15; i++)
+      block(x + 1 + i, y - d * 2 - 15 + Math.round(Math.sin(i / 3) * 2), 1, 9 - (i % 3), roof[1])
+    if (royal) {
+      for (let j = 0; j <= d + 3; j++) {
+        block(x - j, y - 2 * d + j * 2, 2 * j + 1, 2, roof[0])
+        block(x - j, y - 2 * d + j * 2, j + 2, 2, roof[1])
+        block(x - j, y - 2 * d + j * 2, 3, 2, roof[2])
+      }
+    } else {
+      block(x - d - 3, y - 6, 2 * d + 6, 11, stone[0])
+      for (let j = -d - 3; j < d; j += 9) block(x + j, y - 11, 6, 13, stone[2])
+    }
+    block(x - d - 3, y + 4, 2 * d + 6, 3, stone[3])
+  }
+  for (const x of [39, 118, 191, 385, 458, 537])
+    tower(x, royal ? 48 + random(22) : 42 + random(30), 15 + random(5))
+  block(0, 86, w, 39, stone[0])
+  for (let y = 0; y < 4; y++)
+    for (let x = -20; x < w; x += 21) block(x + 10 * (y % 2), 87 + y * 9, 20, 8, stone[1 + random(2)])
+  for (let x = 0; x < w; x += 13) block(x, 79, 9, 8, stone[2])
+  block(0, 87, w, 3, stone[3])
+  for (const x of [28, 92, 161, 228, 348, 415, 484, 548]) {
+    block(x - 8, 87, 17, 26, roof[0])
+    block(x - 7, 87, 14, 25, roof[1])
+    for (let j = -5; j <= 5; j++) block(x + j, 98 + Math.abs(j), 1, 12 - 2 * Math.abs(j), roof[2])
+    block(x - 10, 86, 21, 2, roof[2])
+  }
+  for (let y = 0; y < 30; y++) {
+    const r = Math.floor(Math.sqrt(900 - y * y))
+    block(288 - r - 7, 112 - y, 2 * r + 14, 1, stone[3])
+    block(288 - r, 112 - y, 2 * r, 1, stone[0])
+  }
+  block(258, 112, 60, 15, stone[0])
+  for (let x = 265; x < 318; x += 8) block(x, 96, 2, 28, stone[1])
+  block(0, 124, w, 236, royal ? '#c49b99' : '#b3afb0')
+  for (let i = 0; i < 4800; i++)
+    block(random(w), 125 + random(235), 3 + random(15), 1 + random(3), random(2) ? '#fff3d52b' : '#47305019')
+  for (const y of [124, 301]) {
+    block(0, y, w, 4, stone[0])
+    block(0, y + 4, w, 2, royal ? roof[2] : stone[3])
+  }
+  block(0, 307, w, 53, stone[1])
+  for (let x = 0; x < w; x += 25) {
+    block(x, 315, 24, 45, stone[0])
+    block(x, 315, 24, 4, stone[3])
+    block(x + 3, 320, 18, 40, stone[1])
+  }
+  for (const x of [12, 564]) {
+    block(x - 6, 297, 12, 31, stone[0])
+    for (let j = 0; j < 46; j++) block(x + random(16) - 8, 278 + random(20), 4, 7, roof[1 + random(2)])
+  }
+}
+export function map(enemy) {
+  return (
+    '<div class="map">' +
+    enemy
+      .map(
+        (u) =>
+          '<button data-act="enemy:' +
+          u.id +
+          '" title="' +
+          u.title +
+          ' · ' +
+          tiers[u.g] +
+          '" style="left:' +
+          (((u.pos % 10) - 6) * 24 + 13) +
+          '%;top:' +
+          (Math.floor(u.pos / 10) * 19 + 12) +
+          '%;--tier:' +
+          colors[u.g] +
+          '">' +
+          sprite(u) +
+          '</button>',
+      )
+      .join('') +
+    '</div>'
+  )
+}
+export function report(b) {
+  if (!b) return '<p>첫 전투가 끝나면 기록됩니다.</p>'
+  const list = b.stats.filter((u) => !u.side).sort((a, b) => b.damage - a.damage)
+  return (
+    '<p>' +
+    b.r +
+    'R · ' +
+    (b.win ? '승리' : '패배') +
+    '</p>' +
+    list
+      .map(
+        (x) =>
+          '<div class="meter"><i style="width:' +
+          (100 * x.damage) / Math.max(1, list[0].damage) +
+          '%"></i><span>' +
+          x.label +
+          '</span><b>' +
+          x.damage.toLocaleString() +
+          '</b></div>',
+      )
+      .join('')
+  )
+}
+
+// Keep each sprite and HP bar readable even where the perspective road compresses rows.
+// Store offsets only on playback snapshots. Never move a combatant or change hit testing.
+export function project(frames, bosses, column, w, h) {
+  const bound = (n, min, max) => Math.max(min, Math.min(max, n))
+  let previous = new Map()
+  for (const { units } of frames) {
+    for (const u of units) {
+      const last = previous.get(u.id)
+      u.baseX = (column(u.x - 0.5) * w) / 100
+      u.baseY = (lane(u.y - 0.5) * h) / 100
+      u.px = u.baseX + (last ? (last.px - last.baseX) * 0.75 : 0)
+      u.py = u.baseY + (last ? (last.py - last.baseY) * 0.75 : 0)
+    }
+    for (let pass = 0; pass < 14; pass++) {
+      let move = false
+      for (let i = 0; i < units.length; i++) {
+        const a = units[i]
+        for (let j = 0; j < i; j++) {
+          const b = units[j]
+          const extra = bosses.has(a.id) || bosses.has(b.id) ? 27 : a.giant || b.giant ? 13 : 0
+          const dx = a.px - b.px,
+            dy = a.py - b.py
+          if (Math.abs(dx) >= 85 + extra || Math.abs(dy) >= 107 + extra) continue
+          const d = Math.hypot(dx / (85 + extra), dy / (107 + extra))
+          if (d >= 0.999) continue
+          const factor = d ? ((1 - d) * 0.5) / d : 0
+          const x = d ? dx * factor : 43,
+            y = d ? dy * factor : i % 2 ? 14 : -14
+          a.px += x
+          b.px -= x
+          a.py += y
+          b.py -= y
+          move = true
+        }
+      }
+      for (const u of units) {
+        const margin = bosses.has(u.id) ? 74 : 49
+        u.px = bound(u.px, margin, w - margin)
+        u.py = bound(u.py, 0.38 * h, 0.83 * h)
+      }
+      if (!move) break
+    }
+    previous = new Map(units.map((u) => [u.id, u]))
+  }
+}

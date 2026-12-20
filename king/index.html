@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demon Lord · v0.8.9</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="screen">
+      <header>
+        <h1 class="logo"><i data-icon="king" data-w="55"></i>Demon <b>Lord</b></h1>
+        <button class="tool" id="difficulty" data-act="difficulty" title="난이도 선택 · 새 원정"></button>
+        <span class="spacer"></span>
+        <div class="row lives" id="hearts"></div>
+        <button class="money tool" id="stoneBank" data-act="stoneGuide" title="마석과 노드 보기"></button>
+        <div class="money" id="mp"></div>
+        <button class="tool" id="automation" data-act="automation">빠른 강화</button><button class="tool" id="settings"><i data-icon="gear"></i>설정</button>
+      </header>
+      <main>
+        <section class="side">
+          <button class="gate panel" aria-label="카드 뒤집어 소환">
+            <div class="head">마왕군 소환</div>
+            <div class="gateArt"><span class="cardBack"><i></i></span><strong>클릭하여 소환　<kbd>M</kbd></strong></div>
+            <div id="gateCost"></div>
+          </button>
+          <div id="choices" hidden></div>
+          <div id="reserveShelf"></div>
+          <section id="tray"></section>
+          <div class="bag panel">
+            <div class="head"><i data-icon="bag"></i>유물</div>
+            <div class="bagGrid"></div>
+          </div>
+          <button class="panel library row"><i data-icon="book"></i>마왕군 도감</button>
+        </section>
+        <section id="field">
+          <canvas id="road" aria-hidden="true"></canvas>
+          <div class="round"><div></div></div>
+          <div id="bondGoal"></div>
+          <div id="boss" hidden></div>
+          <button id="spoils" hidden data-act="preview"></button>
+          <div id="line" role="dialog" aria-label="보스 대화" hidden></div>
+          <button id="go" aria-label="전투 시작"></button>
+          <div id="party" role="group" aria-label="참전 중인 마왕군"></div>
+          <button id="studyDoor" data-act="studyMenu" hidden></button>
+          <div id="hint"></div>
+          <section id="routes" hidden aria-label="소환 카드 활용"></section>
+          <section id="summons" aria-label="마왕군 소환" hidden></section>
+        </section>
+        <section id="right"></section>
+      </main>
+      <footer>
+        <div class="row pop"></div>
+        <div class="vr"></div>
+        <div class="buff"></div>
+        <button class="tool" data-act="buffInfo" id="buffList"></button> <span class="spacer"></span
+        ><button class="action" id="shop"><i data-icon="bag" data-w="36"></i>상점</button>
+      </footer>
+      <div id="veil"></div>
+      <div id="toast" role="status"></div>
+    </div>
+    <dialog id="nodePane" aria-label="군단 확장"></dialog>
+    <script type="module" src="ui.mjs"></script>
+  </body>
+</html>

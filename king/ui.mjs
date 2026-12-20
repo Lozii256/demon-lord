@@ -1,0 +1,3316 @@
+import { insignia } from './spectacle.mjs'
+import { comparePaths, branchInfo, samples } from './practice.mjs'
+import { combatView } from './combat-view.mjs'
+import { placements, connections, growthOptions, runeFor } from './opportunities.mjs'
+import * as M from './mastery.mjs'
+import { drawCost, odds } from './gate.mjs'
+import { priceFor, specials, royal } from './expedition.mjs'
+import { united } from './march.mjs'
+import { artifacts, fieldBuffs, affinityText } from './expedition.mjs'
+import { marks, slots as markSlots, planMarks, sockets, levelOf, effectText } from './imprint.mjs'
+import { sprite, pose, animateIdle, skin, pixel } from './pixels.mjs'
+import { lane, road, colors as gradeColors, map as enemyMap, report } from './field.mjs'
+import { limits, rates, states, kinship } from './gate.mjs'
+import { bosses } from './raids.mjs'
+import { soundtrack } from './music.mjs'
+animateIdle()
+import { timeline } from './motion.mjs'
+import { type, summary } from './tactics.mjs'
+import * as R from './run.mjs'
+import * as C from '../campaign.mjs'
+import { formation, spawn } from '../battle.mjs'
+import { ico } from './icons.mjs'
+import { branches, families, foeInfo, role, skillText, dress, myth, epithet, enemies } from './roster.mjs'
+const $ = (q) => document.querySelector(q),
+  $$ = (q) => [...document.querySelectorAll(q)]
+const arena = $('#field'),
+  rail = $('#party'),
+  go = $('#go'),
+  veil = $('#veil')
+road($('#road'))
+function fit() {
+  $('#screen').style.transform =
+    'translate(-50%,-50%) scale(' + Math.min(innerWidth / 1600, innerHeight / 900) + ')'
+}
+window.addEventListener('resize', fit)
+fit()
+$$('[data-icon]').forEach((x) => (x.outerHTML = ico(x.dataset.icon, x.dataset.w)))
+const testing = typeof __KING_LAB__ !== 'undefined' && __KING_LAB__
+const key = testing ? 'king-dev-only' : 'good-king-089'
+const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]
+let s,
+  opt = { music: 62, sfx: 78, speed: 1.5, fx: true, auto: false, sound: true },
+  saveFail = false
+try {
+  const data = !testing && JSON.parse(localStorage.getItem(key))
+  if (data?.s?.portal) {
+    s = data.s
+    opt = { ...opt, ...data.opt }
+  }
+} catch {}
+s ??= R.fresh(seed(), undefined, 0, 'easy')
+if (s.phase === 'battle') s.phase = 'prep'
+R.upgrade(s)
+function save() {
+  if (testing) return
+  try {
+    localStorage.setItem(key, JSON.stringify({ s, opt }))
+  } catch {
+    saveFail = true
+  }
+}
+const signs = ['fire', 'ice', 'poison', 'drop', 'dark']
+// Saturated edges over grass, lighter text in the same hues on navy.
+const inks = ['#f5f6fa', '#86cbff', '#dfaaff', '#ffd061', '#ff9191']
+const named = (u) => `<span class="unitName" style="color:${inks[u.g]}">${u.title}</span>`
+const identity = (u) => `data-soldier="${u.id}" style="--grade:${gradeColors[u.g]}"`
+const face = (u) => sprite(u)
+const stars = (u) => '<strong style="color:' + inks[u.g] + '">' + '★'.repeat(u.lv) + '</strong>'
+const element = (u) => ico(signs[u.el], 21) + ' ' + C.elements[u.el]
+const grade = (u) => '<b style="color:' + inks[u.g] + '">' + C.tiers[u.g] + '</b>'
+const level = (u) =>
+  u.lv === 3
+    ? M.rank(u) === 3
+      ? '최종 각성'
+      : '숙련 ' + points(u.practice) + ' / ' + M.target(s, u)
+    : 'LV ' + u.abs + ' / ' + R.goal(u)
+const points = (n) => Number((n || 0).toFixed(5))
+const exactLV = (u) => points(u.abs + (u.xp || 0) / 100)
+const leftLV = (u) => points(R.goal(u) - exactLV(u))
+function bonus(a, b) {
+  const q = R.trainingGain(s, b, a)
+  return q.match ? '동일 각인 보너스' : q.same ? '동족 보너스' : ''
+}
+function amount(a, next) {
+  if (!next) return '불가'
+  const diff =
+    a.lv === 3 ? points((next.practice || 0) - (a.practice || 0)) : points(exactLV(next) - exactLV(a))
+  return diff ? '+' + diff + (a.lv === 3 ? ' 숙련' : ' LV') : '전수만'
+}
+function swapCost(b, a) {
+  const { exp, lost } = R.transfer(s, b, a)
+  return '이전 ' + exp + ' EXP · 손실 ' + lost + ' EXP'
+}
+const promotionText = (u) =>
+  !R.ready(u) ? '' : u.g === 4 ? '성급 상승' : (u.abs >= limits[u.g][1] ? '3성' : '2성') + ' 진화 가능'
+
+const advance = (u, next) =>
+  M.ready(s, next) ? M.stepName(u) : '숙련 ' + points(u.practice) + ' → ' + points(next.practice)
+// The scale spans this star up to the next threshold. Partial battle EXP is retained.
+function progress(u, next = u) {
+  const study = u.lv === 3
+  if (study && !M.eligible(u)) return { study, full: true, pct: 100, extra: 0 }
+  const start = study ? M.milestones(s)[M.rank(u) - 1] || 0 : u.lv === 1 ? 1 : limits[u.g][0]
+  const goal = study ? M.target(s, u) : R.goal(u)
+  const value = (a) => (study ? a.practice || 0 : a.abs + (a.xp || 0) / 100)
+  const fill = (a) => Math.max(0, Math.min(100, ((value(a) - start) / (goal - start)) * 100))
+  const pct = fill(u),
+    extra = Math.max(0, fill(next) - pct)
+  return { study, start, goal, pct, extra, value }
+}
+function meter(u, next = u) {
+  const { study, start, goal, pct, extra, value, full } = progress(u, next)
+  if (full) return '<span class="xpFull">최종 각성 완료</span>'
+  const label = study
+    ? '숙련 ' + points(u.practice) + ' / ' + goal
+    : 'LV ' + u.abs + ' / ' + goal + '　·　' + (u.xp || 0) + ' / 100 EXP'
+  return `<span class="xpBlock"><span class="xpCaption">${label}${value(next) > value(u) ? '<b>+' + points(value(next) - value(u)) + (study ? ' 숙련' : ' LV') + '</b>' : ''}</span><span class="xpGauge" style="--slots:${Math.min(24, goal - start)}"><i style="width:${pct}%"></i><i class="forecast" style="width:${extra}%"></i></span></span>`
+}
+const lockLabel = (u) => (u.locked ? '보호 중' : '')
+const unitLabel = (u) => C.tiers[u.g] + ' ' + u.title + ' · ' + level(u) + (lockLabel(u) ? ' · 보호 중' : '')
+const btn = (action, label, style = '', disabled = false, title = '') =>
+  `<button class="${style}" data-act="${action}" ${disabled ? 'disabled' : ''} ${title ? 'title="' + title + '"' : ''}>${label}</button>`
+const row = (...a) => '<div class="opts">' + a.join('') + '</div>'
+const get = (id) => R.get(s, id)
+const sorted = () => s.army.slice().sort(R.order)
+let back,
+  selected = 0,
+  panel = -1,
+  toastTimer,
+  ac,
+  played = false,
+  paused = false,
+  clip,
+  frame,
+  drag
+function toast(text) {
+  clearTimeout(toastTimer)
+  $('#toast').innerText = text
+  toastTimer = setTimeout(() => ($('#toast').innerText = ''), 2100)
+}
+function close() {
+  $('#screen header').inert = $('main').inert = $('footer').inert = false
+  veil.className = ''
+  veil.innerHTML = ''
+  back = null
+}
+function modal(title, html, exit = close) {
+  resetCarry()
+  $('#toast').innerText = ''
+  clearUnit()
+  back = exit
+  $('#screen header').inert = $('main').inert = $('footer').inert = true
+  veil.innerHTML = `<div class="window" role="dialog" aria-label="게임 메뉴">${exit ? btn('back', '×', 'close', false, '닫기 · Esc') : ''}<h2>${title}</h2>${html}</div>`
+  veil.className = 'show'
+}
+const sign = (i) => marks[i]?.[0] || '없음'
+const tags = [
+  '⚔',
+  '⬟',
+  '⬟',
+  '➤',
+  '⚔',
+  '⬟',
+  '➤',
+  '✦',
+  '⚔',
+  '⚔',
+  '♥',
+  '⚔',
+  '✦',
+  '✦',
+  '✦',
+  '⬟',
+  '♥',
+  '⚔',
+  '♥',
+  '✦',
+  '➤',
+  '♥',
+  '⚔',
+  '⚔',
+  '⬟',
+  '✦',
+  '✦',
+]
+const markTag = (i) =>
+  '<span class="sigil s' +
+  ['⚔', '⬟', '♥', '✦', '➤'].indexOf(tags[i]) +
+  '">' +
+  tags[i] +
+  ' ' +
+  sign(i) +
+  '</span>'
+const rankText = (n) => 'Lv.' + n + (n === 3 ? ' MAX' : '')
+const markName = (id, n) => sign(id) + ' ' + rankText(n)
+const stamp = (id, kind, split = false, n = 1) => {
+  if (id == null) return ''
+  const line = effectText(id, n, s.nodes?.includes('ink'))
+    .split(' · ')
+    .map((x) => {
+      const loss = x.startsWith('받는 피해')
+        ? x.includes('+')
+        : (x.includes('−') && !x.includes('적 회복')) || x.startsWith('재사용')
+      return '<span class="' + (loss ? 'drawback' : 'benefit') + '">' + x + '</span>'
+    })
+    .join(split ? '<br>' : ' · ')
+  return `<span class="markLine lvl${n}"><b>${kind ? kind + ' · ' : ''}${markTag(id)} <em>${rankText(n)}</em></b> ${line}</span>`
+}
+const markNames = (u) =>
+  sockets(u)
+    .map(({ id, level }) => markName(id, level))
+    .join(' · ')
+function imprints(u) {
+  const list = sockets(u)
+  if (!list.length) return ''
+  const hint = !u.g
+    ? '교체 가능'
+    : list.length === u.g + 1
+      ? '다음 교체　' + sign(list[1].id)
+      : '각 칸 최대 Lv.3'
+  return `<div class="inscription"><small>각인 ${list.length}/${u.g + 1}　·　${hint}</small>
+ ${list.map(({ id, level }, i) => stamp(id, i ? '전수 ' + i : u.g ? '태생 고정' : '현재', false, level)).join('')}</div>`
+}
+function compareMarks(a, b, p, inherit) {
+  if (b.mark == null) return '<div class="markPair">전수할 각인 없음</div>'
+  const current = levelOf(a, b.mark)
+  const before = current
+    ? stamp(b.mark, '현재', true, current)
+    : p.removed != null
+      ? stamp(p.removed, a.g ? '교체될 전수' : '현재', true, p.removedLevel)
+      : '<span class="markLine"><b>빈 슬롯</b>기존 각인 모두 유지</span>'
+  const candidate = p.blocked
+    ? '<span class="markLine lvl3"><b>최고 레벨</b>각인을 유지하고 경험치만 획득</span>'
+    : stamp(b.mark, inherit ? '확정 시' : '전수 선택 시', true, p.count)
+  return `<div class="markPair ${inherit ? 'take' : 'keep'}">${before}${candidate}</div>`
+}
+function changeText(u, card) {
+  if (card.mark == null) return '전수할 각인 없음'
+  const p = planMarks(u, card.mark)
+  if (p.blocked) return markName(card.mark, 3) + ' · 전수 불가'
+  if (p.count > 1) return sign(card.mark) + ' Lv.' + (p.count - 1) + ' → ' + rankText(p.count)
+  return (p.removed == null ? '빈칸' : markName(p.removed, p.removedLevel)) + ' → ' + markName(card.mark, 1)
+}
+function preview(a, b) {
+  const p = planMarks(a, b.mark)
+  if (p.blocked) return '<small class="match">' + sign(b.mark) + ' Lv.3 MAX · 기존 각인 유지</small>'
+  return stamp(b.mark, p.count > 1 ? 'Lv.' + (p.count - 1) + ' →' : '전수 시', false, p.count)
+}
+function numbers(a) {
+  return (
+    '<div class="numbers">' +
+    [
+      ['체력', a.hp],
+      ['공격력', a.atk],
+      ['방어력', a.def],
+      ['사거리', a.range],
+      ['공격 간격', +a.interval.toFixed(2) + '초'],
+      ['이동 속도', a.speed],
+    ]
+      .map(([k, v]) => '<div><span>' + k + '</span><b>' + v + '</b></div>')
+      .join('') +
+    '</div>'
+  )
+}
+function stats(u, army = s.army) {
+  return (
+    formation({ ...s, army: army.map((x) => (x.id === u.id ? { ...u, pos: x.pos } : x)) }).find(
+      (x) => x.id === u.id,
+    ) || spawn(u, 0, s.r)
+  )
+}
+function delta(a, b, after = s.army) {
+  const x = stats(a, a.id < 0 ? after : s.army),
+    y = stats(b, after)
+  return (
+    [
+      ['체력', 'max'],
+      ['공격', 'atk'],
+      ['방어', 'def'],
+      ['사거리', 'range'],
+      ['간격', 'interval'],
+    ]
+      .filter(([, k]) => x[k] !== y[k])
+      .map(([n, k]) => n + ' ' + +x[k].toFixed(2) + ' → ' + +y[k].toFixed(2))
+      .join(' · ') || '기본 능력치 유지'
+  )
+}
+let audio,
+  scene = 'haven'
+function unlockMusic() {
+  if (!opt.sound || !window.AudioContext) return
+  ac ??= new AudioContext()
+  if (ac.state === 'suspended') ac.resume().catch(() => {})
+  if (!audio) {
+    audio = soundtrack(ac, opt)
+    audio.scene(scene)
+  }
+}
+function score(track) {
+  scene = track
+  audio?.scene(track)
+}
+function sound(g) {
+  audio?.play(g)
+}
+for (const input of ['pointerdown', 'keydown', 'click']) document.addEventListener(input, unlockMusic, true)
+document.addEventListener('visibilitychange', () => {
+  if (!ac) return
+  if (document.hidden) ac.suspend().catch(() => {})
+  else if (opt.sound) unlockMusic()
+})
+document.addEventListener('input', (e) => {
+  const channel = e.target.dataset.channel
+  if (!['music', 'sfx'].includes(channel)) return
+  opt[channel] = e.target.valueAsNumber
+  e.target.nextElementSibling.textContent = opt[channel] + '%'
+  audio?.sync()
+  save()
+})
+document.addEventListener('change', (e) => {
+  if (e.target.dataset.channel === 'sfx') sound('study')
+})
+const slots = Array.from({ length: 20 }, (_, i) => Math.floor(i / 4) * 10 + (i % 4))
+const column = (x) =>
+  x <= 3 ? 8 + 8.2 * x : x >= 6 ? 89.5 + 7.6 * (x - 9) : 32.6 + ((66.7 - 32.6) * (x - 3)) / 3
+const coords = (p) => [column(p % 10), lane(Math.floor(p / 10)) - (p % 10 < 4 ? 4 : 0)]
+function place(a, x, y) {
+  a.style.left = x + '%'
+  a.style.top = y + '%'
+}
+const actors = new Map(),
+  icons = new Map()
+function addActor(u) {
+  const a = document.createElement('button')
+  a.className = 'actor' + (u.side ? ' foe' : '') + (u.champion ? ' boss' : '')
+  if (s.quick === u.id) a.classList.add('quickTarget')
+  if (M.rank(u) === 3) a.classList.add('awakened')
+  a.style.setProperty('--tier', gradeColors[u.g] || gradeColors[0])
+  a.style.setProperty('--ink', inks[u.g] || inks[0])
+  a.dataset.rank = u.g
+  a.dataset.id = u.id
+  a.dataset.act = (u.side ? 'enemy:' : 'unit:') + u.id
+  if (!u.side) a.dataset.soldier = u.id
+  a.setAttribute('aria-label', u.side ? u.title : unitLabel(u))
+  a.innerHTML = `<i class="health" data-unit="${u.side ? u.title : C.tiers[u.g] + ' · ' + u.title}"><i></i></i>${sprite(u)}<small></small><b class='unitStars'>${u.champion ? '♛' : u.side ? '' : stars(u)}</b>${u.side ? '' : '<span class="pointer" aria-hidden="true"></span>'}`
+  if (M.rank(u) === 3) a.insertAdjacentHTML('beforeend', insignia(u))
+  actors.set(u.id, a)
+  arena.append(a)
+  if (!u.side) bindDrag(a, u)
+  return a
+}
+const nodePane = $('#nodePane')
+let utilityTab = false
+let resumeAfterNodes = false,
+  refreshOffer = false
+function updateBank() {
+  const ready = R.allNodes.some((n, i) => R.canLearn(s, i))
+  $('#stoneBank').innerHTML =
+    '<strong>군단 노드 ' +
+    (ready ? '↑' : '') +
+    '</strong><kbd>N</kbd>' +
+    ico('stone', 24) +
+    '마석 ' +
+    s.stones
+  $('#stoneBank').classList.toggle('ready', ready)
+}
+function nodeStatus(n) {
+  if (R.has(s, n.id)) return '해금 완료'
+  if (n.requires && !R.has(s, n.requires)) return n.cost + '개 · 잠김'
+  return s.stones >= n.cost ? n.cost + '개 · 해금' : n.cost + '개 · ' + (n.cost - s.stones) + '개 부족'
+}
+function nodeButtons(track, heading, summary) {
+  return (
+    '<section><h3>' +
+    heading +
+    '<b>' +
+    summary +
+    '</b></h3><div class="nodes">' +
+    track
+      .map((n) => {
+        const i = R.allNodes.indexOf(n)
+        return btn(
+          'learn:' + i,
+          `<span class="nodeName">${n.name}<small>${n.effect}</small></span><b>${nodeStatus(n)}</b>`,
+          'tool' + (R.has(s, n.id) ? ' learned' : ''),
+          !R.canLearn(s, i),
+        )
+      })
+      .join('') +
+    '</div></section>'
+  )
+}
+function stoneGuide() {
+  if (!nodePane.open) {
+    resumeAfterNodes = played && !paused
+    if (resumeAfterNodes) pause()
+    refreshOffer = false
+  }
+  const tabs = row(
+    btn('nodeTab:0', '확장 · 훈련', utilityTab ? 'tool' : 'hot'),
+    btn('nodeTab:1', '원정 특성', utilityTab ? 'hot' : 'tool'),
+  )
+  nodePane.innerHTML = `<h2>${ico('stone', 32)} 군단 노드 <b>마석 ${s.stones}개</b></h2>
+ <div class="nodeTabs">${tabs}</div>
+ ${
+   utilityTab
+     ? '<div class="nodePaths extra">' +
+       nodeButtons(R.utilityNodes.slice(0, 3), '소환과 각인', '') +
+       nodeButtons(R.utilityNodes.slice(3), '운영과 특화', '') +
+       '</div><p>특성은 각각 한 번 해금할 수 있습니다. 원정 종료 후 모든 노드를 무료로 초기화할 수 있습니다.</p>'
+     : `<div class="nodePaths">
+ ${nodeButtons(R.nodes, '출전 한도', s.army.length + ' / ' + s.level + '명')}
+ ${nodeButtons(R.trainingNodes, '소환 병사로 강화할 때', '현재 +' + R.trainingRate(s) + '%')}
+ </div>
+ <div class="trainingNote"><strong>훈련 적립 ${s.trainingCredit} / 100</strong> <span>기본 전달 LV × 훈련 비율을 적립해 100점마다 +1 LV<br>소환한 병사로 직접 강화할 때 적용 · 두 계열 모두 다음 원정에도 유지</span></div>`
+ }
+ <div class="stoneRewards"><span>일반전 <b>+1</b></span><span>중간 보스 <b>+5</b></span><span>지역 보스 <b>+15</b></span><span>최종 보스 <b>+30</b></span></div>
+ ${s.phase === 'end' && s.nodes.length ? btn('refundNodes', '전체 초기화', 'tool') : ''} ${btn('closeNodes', '돌아가기', 'tool')}`
+  if (!nodePane.open) nodePane.showModal()
+  nodePane.querySelector('[data-act=closeNodes]').focus()
+}
+nodePane.onclose = () => {
+  if (refreshOffer && !s.pending && !talk && !played && promptPractice()) {
+    refreshOffer = resumeAfterNodes = false
+    return
+  }
+  if (refreshOffer && s.phase === 'prep' && !s.pending && !played && !talk) {
+    resources()
+    if (veil.className && $('.expShop')) shop()
+  }
+  if (refreshOffer && s.offer && !s.pending) {
+    if (!veil.className) offers()
+    else {
+      const card = summons.querySelector('.manaGain')
+      if (card) card.innerHTML = gainLabel(s.offer[0])
+      if (tray.classList.contains('compare')) compareCard(s.offer[0])
+      const replaceButton = summons.querySelector('[data-act="replace:0"]')
+      if (R.free(s) && replaceButton) replaceButton.outerHTML = btn('join:0', '영입', 'hot')
+    }
+  }
+  if (resumeAfterNodes && played && paused) pause()
+  resumeAfterNodes = refreshOffer = false
+}
+function updatePopulation() {
+  $('.pop').innerHTML =
+    ico('helm', 42) + '군단 인원<span><b>' + s.army.length + '</b><small> / ' + s.level + '</small></span>'
+}
+function formationGoal() {
+  if (s.mode !== 'easy' || s.r !== 30) return ''
+  return united(C.counts(s))
+    ? '결속 활성 · 보스 공격력 −15%'
+    : '같은 속성 2명씩 두 쌍 또는 4명 → 보스 공격력 −15%'
+}
+function automation() {
+  if (!R.idle(s) || played || talk || rolling) return
+  const u = get(s.quick)
+  const toggle = (key, i, label, hint = '') =>
+    btn(
+      key + ':' + i,
+      ((s[key] || []).includes(i) ? '✓ ' : '') + label,
+      (s[key] || []).includes(i) ? 'hot' : 'tool',
+      false,
+      hint,
+    )
+  modal(
+    '빠른 강화 · ' + (u ? u.title : '대상 미지정'),
+    `<p>전장에서 병사를 선택해 빠른 강화 대상으로 지정하세요. 체크한 등급은 강화 확인창을 자동으로 엽니다. 확정 전에는 소모되지 않습니다.</p>
+  ${row(toggle('autoGrades', 0, '일반'), toggle('autoGrades', 1, '고급'), btn('chain', '연속 소환 ' + (opt.auto ? '켜짐' : '꺼짐'), 'tool'))}
+  <p>희귀 이상 · 진화나 특화 가능 · 유물 · 쌍둥이 소환 시 멈춥니다. 연속 소환 중 Esc로 중단합니다.</p>
+  <h3>이 각인이 나오거나 사라지면 멈추기</h3>
+  <div class="watchGrid">${marks.map(([name, desc], i) => toggle('watch', i, name, desc)).join('')}</div>${row(btn('back', '확인', 'hot'))}`,
+  )
+}
+function switchRule(key, i) {
+  const list = s[key] || []
+  s[key] = list.includes(i) ? list.filter((v) => v !== i) : [...list, i]
+  save()
+  resources()
+  automation()
+}
+function autoTrain(repeatId) {
+  const u = get(repeatId || s.quick),
+    card = s.offer?.[0]
+  if (!u || !card || (repeatId ? card.g > 1 : !s.autoGrades?.includes(card.g)) || s.stopChain) return false
+  const next = R.estimate(s, u.id, card.id)
+  const watch = s.watch || []
+  if (
+    !next ||
+    !M.eligible(u) ||
+    (repeatId && R.free(s)) ||
+    R.ready(card) ||
+    R.ready(next) ||
+    M.ready(s, next) ||
+    growthOptions(s, card).stack ||
+    s.army.some((a) => R.trainingGain(s, card, a).match) ||
+    watch.includes(card.mark) ||
+    watch.includes(planMarks(u, card.mark).removed)
+  ) {
+    s.stopChain = true
+    save()
+    return false
+  }
+  confirmFeed(u.id, card.id)
+  return true
+}
+function resources() {
+  $('#reserveShelf').innerHTML = R.idle(s) ? heldCard() : ''
+  $('#automation').disabled = !R.idle(s) || !!played || !!talk || rolling
+  $('#automation').textContent = get(s.quick) && s.autoGrades?.length ? '빠른 강화 ON' : '빠른 강화'
+  updateBank()
+  $('#mp').innerHTML = ico('gem') + s.mp + ' MP'
+  $('#hearts').innerHTML =
+    ico('heart', 34).repeat(s.life) +
+    '<span style="filter:grayscale(1);opacity:.35">' +
+    ico('heart', 34).repeat(3 - s.life) +
+    '</span>'
+  const boss = s.enemy.find((e) => e.champion)
+  $('#spoils').hidden = !boss || !R.idle(s)
+  if (!$('#spoils').hidden) $('#spoils').innerHTML = rewardLine() + '　상세 ›'
+  $('#bondGoal').textContent = boss ? boss.pattern + '　·　' + (formationGoal() || '패배 시 원정 종료') : ''
+  $('#difficulty').textContent = `난이도　${R.modeOf(s).name} ▾`
+  $('#difficulty').disabled = s.phase !== 'prep'
+  const region = R.stageNo(s)
+  if (arena.dataset.region !== String(region)) {
+    arena.dataset.region = region
+    road($('#road'), region)
+  }
+  const note = boss
+    ? (s.r % 10 ? '호위대 · ' : '영웅 · ') + boss.title
+    : ['', '마계 국경', '왕국 성채', '왕실 수도'][region] + ' · 관문까지 ' + (5 - (s.r % 5)) + '회'
+  $('.round>div').innerHTML =
+    `<b>${R.stageNo(s)}지역　WAVE ${R.waveNo(s)}<span> / ${R.modeOf(s).size}</span></b><small>${note}</small>`
+  updatePopulation()
+  const buffs = C.counts(s)
+    .map((n, i) =>
+      C.tier(n)
+        ? '<span class="tag">' +
+          ico(signs[i], 21) +
+          C.elements[i] +
+          ' ' +
+          ['', 'Ⅰ', 'Ⅱ', 'Ⅲ'][C.tier(n) / 2] +
+          '</span>'
+        : '',
+    )
+    .join('')
+  const bonds = families
+    .map((f, o) => {
+      const n = s.army.filter((x) => x.origin === o).length
+      return kinship(n) ? '<span class="tag">' + f + ' ' + n + '</span>' : ''
+    })
+    .join('')
+  $('.buff').innerHTML = '조합 ' + (buffs + bonds || '<span class="tiny">없음</span>')
+  $('#buffList').innerHTML = ico('helm', 24) + ' 전장 버프 ' + s.fieldBuffs.length
+  $('.bag .head').innerHTML =
+    ico('king', 23) + ' 유물 ' + s.artifacts.length + '　' + btn('ledger', '전체 보기 ›', 'allArtifacts')
+  const bag = s.artifacts
+    .slice(-8)
+    .map((id) =>
+      btn(
+        'ledger',
+        ico(artifacts[id][2], 31),
+        'empty owned ledger',
+        false,
+        artifacts[id][0] + ' · ' + artifacts[id][1],
+      ),
+    )
+  $('.bagGrid').innerHTML = bag.join('') + '<div class="empty">◇</div>'.repeat(8 - bag.length)
+  $('.gate').classList.toggle('poor', s.mp < drawCost(s) && !s.offer)
+  $('.gate').title = s.offer ? '선택 중인 후보 보기' : '소환 · ' + drawCost(s) + ' MP (M)'
+  const peak = s.gate === 3 && !s.offer && s.phase === 'prep' && s.mp >= drawCost(s)
+  $('.gate').dataset.phase = s.gate
+  $('#gateCost').innerHTML =
+    '<b>' +
+    states[s.gate] +
+    '</b> ' +
+    (s.offer
+      ? '소환 완료'
+      : peak
+        ? '소환 방식을 선택하세요'
+        : s.mp < drawCost(s)
+          ? '마력 부족 · 소환 ' + drawCost(s) + ' MP'
+          : '실패 ' +
+            odds(s, s.gate)[0] / 100 +
+            '% · 유물 ' +
+            odds(s, s.gate)[1] / 100 +
+            '% · ' +
+            drawCost(s) +
+            ' MP')
+  $('#choices').hidden = !peak
+  $('#choices').innerHTML =
+    btn(
+      'safe',
+      '안정화 · 3 MP<small>병사 90% · 유물 ' + odds(s, 3)[1] / 100 + '%</small>',
+      'tool',
+      s.mp < drawCost(s),
+    ) +
+    btn(
+      'deep',
+      '심연 · 3 MP<small>희귀 이상 30% · 유물 ' + odds(s, 6)[1] / 100 + '%</small>',
+      'tool',
+      s.mp < drawCost(s),
+    )
+  $('#settings').title = saveFail ? '저장 불가' : '설정'
+}
+function railMarks(u) {
+  const rows = sockets(u)
+  return Array.from({ length: u.g + 1 }, (_, i) => {
+    const n = rows[i]?.level
+    return `<span class="notch n${n || 0}">${n || '·'}</span>`
+  }).join('')
+}
+function railProgress(u, preview = u) {
+  const { pct, extra, study, full } = progress(u, preview)
+  const promotes = R.progressReady(s, preview)
+  const almost = !promotes && !study && R.goal(u) - u.abs <= 1
+  const title = full
+    ? '최종 각성'
+    : study
+      ? '숙련 ' + Math.floor(u.practice || 0)
+      : 'LV ' + u.abs + (promotes ? '' : '/' + R.goal(u))
+  return `<span class="railInfo ${promotes ? 'ready' : almost ? 'near' : ''}" aria-hidden="true">
+ <span class="railLevel">${title}${promotes ? ' ↑' : ''}</span>
+ <span class="railGauge"><span style="width:${pct}%"></span><span class="forecast" style="width:${extra}%"></span></span>
+ <span class="railMarks">${railMarks(u)}</span></span>`
+}
+function railLabel(u) {
+  return unitLabel(u) + ' · 각인 ' + markSlots(u).length + '/' + (u.g + 1) + ' · ' + markNames(u)
+}
+function refreshRail(card) {
+  for (const u of s.army) {
+    const next = card && R.estimate(s, u.id, card.id, false)
+    const node = icons.get(u.id)
+    if (!node) continue
+    node.querySelector('.railInfo').outerHTML = railProgress(u, next || u)
+    node.setAttribute(
+      'aria-label',
+      railLabel(u) + (next && R.progressReady(s, next) ? (u.lv < 3 ? ' · 진화 가능' : ' · 숙련 달성') : ''),
+    )
+  }
+}
+function paint() {
+  clearUnit()
+  resources()
+  actors.forEach((a) => a.remove())
+  actors.clear()
+  rail.replaceChildren()
+  icons.clear()
+  for (const u of formation(s).filter((u) => !u.side)) place(addActor(u), ...coords(u.pos))
+  for (const u of sorted()) {
+    const b = document.createElement('button')
+    b.setAttribute('aria-label', railLabel(u))
+    b.dataset.soldier = u.id
+    b.setAttribute('aria-pressed', 'false')
+    b.dataset.act = 'unit:' + u.id
+    b.style.setProperty('--grade', gradeColors[u.g])
+    b.innerHTML =
+      face(u) +
+      '<small>' +
+      stars(u) +
+      '</small>' +
+      railProgress(u) +
+      (lockLabel(u) ? '<i class="padlock" aria-label="보호 중"></i>' : '')
+    if (M.ready(s, u) && !s.offer) {
+      b.classList.add('canStudy')
+      b.setAttribute('aria-label', railLabel(u) + ' · ' + M.stepName(u) + ' 가능')
+    }
+    if (s.quick === u.id) b.classList.add('quickTarget')
+    rail.append(b)
+    icons.set(u.id, b)
+  }
+  rail.hidden = !s.army.length
+  const count = studies().length
+  $('#studyDoor').hidden = !count || s.phase !== 'prep' || !!s.offer
+  $('#studyDoor').innerHTML = '✦　특화 가능　' + count + '명　›'
+  $('#hint').innerText = !s.army.length
+    ? '← 소환 카드를 눌러 첫 마왕군을 소환하세요'
+    : s.offer
+      ? '왼쪽 카드를 집거나 아군을 클릭하세요'
+      : s.r === 1 && R.free(s)
+        ? s.level - s.army.length + '명 더 영입할 수 있습니다'
+        : ''
+  go.innerHTML = '<i>' + ico('duel', 68) + '</i><b>전투 시작</b>'
+  go.setAttribute('aria-label', '전투 시작')
+  go.disabled = !s.army.length || !!s.offer || s.phase !== 'prep'
+  if (s.offer && !s.pending) return offers()
+  resetTray()
+  panels()
+}
+function panels(n) {
+  if (n != null) {
+    panel = n === panel ? -1 : n
+    clearUnit()
+  }
+  const headers = ['아군 정보', '적군 정보', '조합 정보', '이전 전투 피해량', '적 배치도']
+  let body = ''
+  if (panel === 0)
+    body =
+      sorted()
+        .map(
+          (u) =>
+            `<button class="unit" ${identity(u)} data-act="unit:${u.id}">${face(u)}${named(u)}<small>${stars(u)}</small>${ico(signs[u.el], 20)}</button>`,
+        )
+        .join('') || '<p>카드로 소환하세요.</p>'
+  if (panel === 1)
+    body = s.enemy
+      .map((u) =>
+        btn(
+          'enemy:' + u.id,
+          sprite(u) + u.title + '<small>' + (u.pattern || foeInfo[u.k]) + '</small>',
+          'unit',
+        ),
+      )
+      .join('')
+  if (panel === 2)
+    body = C.counts(s)
+      .map((v, i) =>
+        btn(
+          'combo:' + i,
+          ico(signs[i], 25) +
+            C.elements[i] +
+            ' ' +
+            v +
+            '<div class="gauge">' +
+            Array.from(
+              { length: 6 },
+              (_, j) => '<i style="--c:' + C.hues[i] + '" class="' + (v > j ? 'on' : '') + '"></i>',
+            ).join('') +
+            '</div><small>' +
+            (C.tier(v) ? C.tier(v) / 2 + '단계' : '미활성') +
+            '</small>',
+          'syRow',
+        ),
+      )
+      .join('')
+  if (panel === 2) body += '<p>같은 병종 2 · 4 · 6명 → 해당 병종 체력·공격 +5 · 9 · 13%</p>'
+  if (panel === 3) body = report(s.history.at(-1))
+  if (panel === 4) body = enemyMap(s.enemy) + '<p>왼쪽이 전열입니다. 병사를 누르면 정보를 확인합니다.</p>'
+  $('#right').innerHTML =
+    headers
+      .map((text, i) =>
+        btn(
+          'panel:' + i,
+          ico(['helm', 'sword', 'spark', 'chart', 'map'][i], 32),
+          'icon ' + (panel === i ? 'active' : ''),
+          played,
+          text,
+        ),
+      )
+      .join('') +
+    (panel < 0
+      ? ''
+      : '<div class="panel">' + btn('panel:' + panel, headers[panel] + '<i></i>', 'head') + body + '</div>')
+  syncSelection()
+  $$('#right .icon').forEach((b, i) => b.setAttribute('aria-label', headers[i]))
+}
+function enemy(id) {
+  const u = s.enemy.find((x) => x.id === id)
+  if (!u || played) return
+  modal(
+    u.title,
+    '<div class="row foeinfo">' +
+      sprite(u) +
+      '<div><h3>' +
+      (u.pattern || foeInfo[u.k]) +
+      '</h3>' +
+      numbers(formation(s).find((a) => a.side && a.id === id)) +
+      '</div></div>',
+  )
+}
+function combo(i) {
+  modal(
+    ico(signs[i], 32) + C.elements[i] + ' 조합',
+    affinityText[i].map((b, j) => '<p class="notice">' + (j + 1) * 2 + '명　' + b + '</p>').join('') +
+      '<p>' +
+      C.exceptions[i] +
+      '</p>',
+  )
+}
+// One id across all live views. Pending actions are independent of inspection.
+let sheetFocus = 0,
+  returning = 0,
+  receiving = 0
+function syncSelection() {
+  const active = selected || sheetFocus
+  for (const node of $$('[data-soldier]')) {
+    const id = Number(node.dataset.soldier)
+    const chosen = !!active && id === active
+    node.classList.toggle('chosen', chosen)
+    node.classList.toggle('returning', !!returning && id === returning)
+    node.classList.toggle('receiving', !!receiving && id === receiving)
+    if (node.matches('button,.soldierSummary')) node.setAttribute('aria-pressed', String(chosen))
+  }
+}
+function markSelection(id, out = 0, gain = 0) {
+  sheetFocus = id
+  returning = out
+  receiving = gain
+  syncSelection()
+}
+function link(node) {
+  const id = node?.closest('[data-soldier]')?.dataset.soldier
+  for (const peer of $$('[data-soldier]'))
+    peer.classList.toggle('linked', !!id && peer.dataset.soldier === id)
+}
+for (const type of ['pointerover', 'pointerout', 'focusin', 'focusout']) {
+  document.addEventListener(type, (e) => {
+    if (carrying || !e.target.closest('[data-soldier]')) return
+    const target = type.endsWith('out') ? e.relatedTarget : e.target
+    link(target instanceof Element ? target : null)
+  })
+}
+function clearUnit() {
+  selected = 0
+  $('#quick')?.remove()
+  syncSelection()
+}
+function unit(id) {
+  // Changing the recipient resets consent to transfer a mark.
+  if (review) {
+    if (review.oldId) {
+      if ((id === review.oldId ? 0 : id) !== review.target) reviewSwap(id)
+    } else if (review.b.id < 0 && id !== review.a.id) confirmFeed(id, review.b.id)
+    return
+  }
+  if (swapping) return reviewSwap(id)
+  if (s.offer && tray.classList.contains('compare')) {
+    const v = R.estimate(s, id, s.offer[0].id)
+    if (!v) return toast('성장 완료 · 해당 각인 Lv.3 MAX')
+    return confirmFeed(id, s.offer[0].id)
+  }
+  if (played && !paused) pause()
+  if (!played && (s.phase === 'end' || s.phase === 'result')) return
+  // Field and rail can select a material or recipient, never confirm spending.
+  if (sideBack) {
+    const peer = tray.querySelector(`.choice[data-soldier="${id}"]:enabled`)
+    if (peer) return peer.click()
+    if (tray.querySelector('.choice[disabled][data-soldier="' + id + '"]'))
+      return toast(lockLabel(get(id)) || '강화할 수 없는 대상입니다.')
+  }
+  if (selected === id) return clearUnit()
+  clearUnit()
+  const u = played ? clip.initial.find((x) => x.id === id) : get(id),
+    a = actors.get(id)
+  if (!u || !a || a.hidden) return
+  selected = id
+  syncSelection()
+  const v = played ? u : stats(u)
+  const current = played ? frame.units.find((x) => x.id === id) : null
+  const box = document.createElement('div')
+  box.id = 'quick'
+  box.className = 'panel'
+  box.style.setProperty('--grade', gradeColors[u.g])
+  box.innerHTML = `<div class="head">${face(u)}${named(u)} ${stars(u)}${btn('clear', '×')}</div>
+ <div class="body"><div class="row">${element(u)} ${grade(u)} <span class="spacer"></span>${u.lv === 3 ? '3성' : '진화 ' + R.goal(u) + ' LV'}</div>
+ ${meter(u)}
+ ${numbers(current ? { ...v, hp: current.hp + ' / ' + current.max } : v)}
+ ${current?.shield ? '<div>보호막 +' + Math.round(current.shield) + '</div>' : ''}${imprints(u)}
+ ${u.lv === 3 ? '<div class="studyInfo">' + [...M.learned(u).map((x) => x[0]), M.stepName(u) + (M.eligible(u) ? ' ×' + M.practiceRate(s) : '')].join(' · ') + '</div>' : ''}
+ ${!played && !sideBack && !s.offer && M.ready(s, u) ? btn('studyMenu:' + id, '✦ ' + M.stepName(u) + ' 선택', 'fastBtn studyQuick') : ''}
+ ${played || sideBack ? '' : btn('quick:' + id, s.quick === id ? '빠른 강화 해제' : '↑ 빠른 강화 대상으로 지정', 'fastBtn')}
+ ${played || sideBack ? '' : row(btn('entry:' + id, '도감'), btn('lock:' + id, u.locked ? '보호 중' : '보호'), btn('grow:' + id, !M.eligible(u) ? '전수' : '성장', 'hot'))}</div>`
+  arena.append(box)
+  locate(box, a)
+}
+function locate(box, a) {
+  const w = box.offsetWidth,
+    h = box.offsetHeight
+  const avoid = [
+    a,
+    rail,
+    $('.round'),
+    go,
+    $('#boss'),
+    ...$$('#right .panel,#right .icon'),
+    ...$$('.actor:not([hidden])').filter((x) => x !== a),
+  ]
+  const f = arena.getBoundingClientRect(),
+    z = f.width / arena.offsetWidth
+  const rects = avoid.map((node) => {
+    const r = node.getBoundingClientRect()
+    return { x: (r.x - f.x) / z, y: (r.y - f.y) / z, w: r.width / z, h: r.height / z }
+  })
+  const u = rects[0]
+  let best
+  for (let y = 6; y + h <= arena.offsetHeight - 6; y += 4)
+    for (let x = 10; x + w <= arena.offsetWidth - 10; x += 6) {
+      let score = Math.hypot(x + w / 2 - u.x - u.w / 2, y + h / 2 - u.y - u.h / 2)
+      for (const [i, r] of rects.entries()) {
+        const dx = Math.min(r.x + r.w + 4, x + w) - Math.max(x, r.x - 4),
+          dy = Math.min(r.y + r.h + 4, y + h) - Math.max(y, r.y - 4)
+        if (dx > 0 && dy > 0) score += dx * dy * (i < 3 ? 1000 : 1)
+      }
+      if (!best || score < best.score) best = { x, y, score }
+    }
+  place(box, (best.x * 100) / arena.offsetWidth, (best.y * 100) / arena.offsetHeight)
+}
+function point(e) {
+  const r = arena.getBoundingClientRect()
+  return [((e.clientX - r.left) * 100) / r.width, ((e.clientY - r.top) * 100) / r.height]
+}
+function closest(x, y) {
+  let d = 10,
+    cell = -1
+  for (const p of slots) {
+    const [a, b] = coords(p),
+      dist = Math.hypot((a - x) * 1.8, b - y)
+    if (dist < d) {
+      d = dist
+      cell = p
+    }
+  }
+  return cell
+}
+function arrange() {
+  for (const u of s.army) place(actors.get(u.id), ...coords(u.pos))
+}
+function moveTo(id, p) {
+  if (R.move(s, id, p)) {
+    arrange()
+    clearUnit()
+    save()
+  }
+}
+function release() {
+  if (!drag) return
+  drag.b.classList.remove('moving')
+  drag = null
+  $$('.spot').forEach((m) => m.remove())
+  arrange()
+}
+function bindDrag(b, u) {
+  const i = u.id
+  b.ondragstart = () => false
+  b.onpointerdown = (e) => {
+    if (played || e.button !== 0 || drag || sideBack || !R.idle(s)) return
+    b.setPointerCapture(e.pointerId)
+    const [x, y] = point(e)
+    drag = { i, b, x, y, id: e.pointerId }
+  }
+  b.onpointermove = (e) => {
+    if (!drag || drag.id !== e.pointerId || drag.b !== b) return
+    const [x, y] = point(e)
+    if (!drag.active && Math.hypot(x - drag.x, y - drag.y) < 1) return
+    if (!drag.active) {
+      clearUnit()
+      drag.active = true
+      b.classList.add('moving')
+      for (const slot of slots) {
+        const m = document.createElement('i')
+        m.className = 'spot'
+        m.dataset.cell = slot
+        place(m, ...coords(slot))
+        arena.append(m)
+      }
+    }
+    const px = x - drag.x + coords(get(i).pos)[0],
+      py = y - drag.y + coords(get(i).pos)[1]
+    place(b, px, py)
+    drag.cell = closest(px, py)
+    $$('.spot').forEach((m) => m.classList.toggle('focus', +m.dataset.cell === drag.cell))
+  }
+  b.onpointerup = (e) => {
+    if (!drag || drag.id !== e.pointerId) return
+    if (drag.active) {
+      moveTo(i, drag.cell)
+      const block = (e) => {
+        e.stopImmediatePropagation()
+        e.preventDefault()
+      }
+      document.addEventListener('click', block, { capture: true, once: true })
+      setTimeout(() => document.removeEventListener('click', block, true), 80)
+    }
+    release()
+  }
+  b.onpointercancel = b.onlostpointercapture = release
+}
+arena.addEventListener('click', (e) => {
+  if (e.target !== arena) return
+  const i = selected
+  if (i > 0 && !played && !sideBack && !s.offer) moveTo(i, closest(...point(e)))
+  clearUnit()
+})
+function commit() {
+  parkStudy()
+  $('#screen').classList.remove('summary')
+  for (const e of $$('.gate,.library,#settings,#shop,.bagGrid button')) e.disabled = false
+  close()
+  save()
+  paint()
+}
+function promptPractice() {
+  if (s.phase !== 'prep' || s.pending) return false
+  const ready = s.army.find(R.ready)
+  if (!ready) return false
+  s.pending = ready.id
+  commit()
+  if (ready.lv < 3 && ready.g === 4) {
+    actions.evolve(0)
+    return true
+  }
+  evolution()
+  return true
+}
+
+function showGrowth(before, unit, kind) {
+  if (!unit || !before) return
+  const actor = actors.get(unit.id)
+  if (!actor) return
+  const study = kind === 'study'
+  const awakened = study && M.rank(unit) === 3
+  const promotion = kind === 'evolve' || study
+  const diff =
+    unit.lv === 3 ? (unit.practice || 0) - (before.practice || 0) : points(exactLV(unit) - exactLV(before))
+  const raised = !promotion && sockets(unit).find((r) => r.level > 1 && r.level > levelOf(before, r.id))
+  if (!promotion && diff <= 0 && !raised) return
+  const headline = raised
+    ? markName(raised.id, raised.level)
+    : study
+      ? M.learned(unit).at(-1)[0]
+      : promotion
+        ? unit.title
+        : unit.lv === 3
+          ? '숙련 +' + points(diff)
+          : 'LV ' + exactLV(before) + ' → ' + exactLV(unit)
+  const label = raised
+    ? '각인 레벨업'
+    : study
+      ? awakened
+        ? '최종 각성'
+        : '특화 습득'
+      : promotion
+        ? unit.lv + '성 진화'
+        : M.ready(s, unit)
+          ? '특화 가능'
+          : '강화 성공'
+  const details = raised
+    ? effectText(raised.id, raised.level, s.nodes?.includes('ink'))
+    : study
+      ? M.learned(unit).at(-1)[1]
+      : unit.lv === 3 && !promotion
+        ? M.ready(s, unit)
+          ? '하단에서 ' + M.stepName(unit) + ' 선택'
+          : '숙련 ' + points(unit.practice) + ' / ' + M.target(s, unit)
+        : delta(before, unit)
+  const banner = document.createElement('div')
+  banner.className =
+    'growthCall' +
+    (raised?.level === 3 ? ' goldSeal' : '') +
+    (awakened ? ' crown' : '') +
+    (promotion ? ' promotion' : '')
+  banner.innerHTML = `<div>${promotion && !study ? sprite(before) + '<i>›</i>' : ''}${sprite(unit)}</div><section><small>${label}</small><b>${headline}</b><span>${details}</span></section>`
+  arena.querySelector('.growthCall')?.remove()
+  arena.append(banner)
+  banner.onanimationend = (e) => {
+    if (e.target === banner) banner.remove()
+  }
+  const icon = icons.get(unit.id)
+  icon?.animate(
+    [
+      { filter: 'brightness(1.8)', translate: '0 -7px' },
+      { filter: 'brightness(1)', translate: '0 0' },
+    ],
+    560,
+  )
+  if (!promotion) {
+    sound(raised?.level === 3 ? 'study' : 'cast')
+    actor.animate(
+      [
+        { filter: 'brightness(1.9)', scale: 1.15 },
+        { filter: 'brightness(1)', scale: 1 },
+      ],
+      380,
+    )
+    const meter = icon?.querySelector('.railGauge span')
+    meter?.animate([{ width: progress(before).pct + '%' }, { width: progress(unit).pct + '%' }], 560)
+  }
+}
+function criticalEvents(b) {
+  if (!b.moments?.length) return ''
+  const available = b.stats === lastFight?.stats
+  return `<aside class="moments"><h3>${ico('duel', 29)} 전투 전환점</h3>${b.moments.map((m) => `<button data-act="replayBattle:${m.t}" ${available ? '' : 'disabled'}><time>${(m.t / 20).toFixed(1)}초</time><span><b>${m.name}</b><small>${m.detail}</small></span>${available ? '▶' : ''}</button>`).join('')}${available ? '<footer>선택한 장면 직전부터 다시보기</footer>' : ''}</aside>`
+}
+
+function afterPick(u, text, repeatId) {
+  if (!u) return
+  commit()
+  if (s.pending && get(s.pending).g === 4 && get(s.pending).lv < 3) return actions.evolve(0)
+  if (s.pending) return evolution()
+  if (repeatId && !s.offer) return summon(undefined, repeatId)
+  toast(text + ' · 각인 ' + markSlots(u).length + '/' + (u.g + 1))
+  if (
+    opt.auto &&
+    !s.stopChain &&
+    !s.offer &&
+    s.gate !== 3 &&
+    s.gate !== 5 &&
+    s.mp >= drawCost(s) &&
+    (R.free(s) || s.army.some((a) => M.canTrain(s, a)))
+  ) {
+    summon()
+  }
+}
+function choice(u, action, extra = '', disabled = false) {
+  return `<button class="choice" ${identity(u)} data-act="${action}" ${disabled ? 'disabled' : ''}>
+    ${face(u)}<span class="details"><span>${named(u)} ${stars(u)}</span>
+    <span>${grade(u)} · ${element(u)}　${level(u)}</span>
+    ${u.mark != null ? '<small>각인 ' + markSlots(u).length + '/' + (u.g + 1) + ' · ' + sign(u.mark) + '</small>' : ''}
+    </span><span class="accent">${extra}</span></button>`
+}
+const summaryRow = (u, label, detail = level(u)) =>
+  `<div class="soldierSummary" ${identity(u)}>${face(u)}<span>${named(u)} ${stars(u)}<small>${grade(u)} · ${detail}</small></span><b>${label}</b></div>`
+const grid = (rows) => '<div class="choices">' + rows.join('') + '</div>'
+function grow(id) {
+  if (s.offer && !s.pending) return offers()
+  const a = get(id)
+  if (!a || s.phase !== 'prep') return
+  sheet(
+    '마왕군 강화',
+    `${summaryRow(a, a.lv === 3 ? (M.canTrain(s, a) ? '전투 · 강화로 숙련' : '전수만') : '진화까지 ' + leftLV(a) + ' LV')}
+ <div class="notice">${a.g ? '태생 고정 · 가득 차면 가장 오래된 전수부터 교체' : '일반 · 각인 전수를 체크한 경우에만 교체'}</div>
+ ${grid(
+   sorted()
+     .filter((x) => x !== a)
+     .map((b) =>
+       choice(
+         b,
+         'confirm:' + id + ':' + b.id,
+         lockLabel(b) || amount(a, R.estimate(s, id, b.id)),
+         !R.estimate(s, id, b.id),
+       ),
+     ),
+ )}
+ ${row(btn('targetDraw:' + id, '카드 소환 · ' + drawCost(s) + ' MP', 'hot', s.mp < drawCost(s)))}`,
+  )
+  markSelection(id, 0, id)
+}
+let rolling = false
+function summon(mode, repeatId) {
+  if (rolling) return
+  if (s.offer && !s.pending) return offers()
+  if (s.pending) return evolution()
+  if (!R.idle(s)) return
+  if (s.mp < drawCost(s)) return toast('소환에는 ' + drawCost(s) + ' MP가 필요합니다.')
+  if (s.gate === 3 && !mode) {
+    $('#choices').animate([{ scale: 1 }, { scale: 1.04 }, { scale: 1 }], 280)
+    return toast('최대 공명 · 카드 아래에서 안정화 또는 심연을 선택하세요')
+  }
+  if (!R.draw(s, mode)) return
+  resetTray()
+  clearUnit()
+  panel = -1
+  panels()
+  save()
+  $('.dropReveal')?.remove()
+  const item = s.lastItem
+  const g = s.offer?.[0].g ?? -1
+  rolling = true
+  $('#screen').inert = true
+  s.stopChain = g >= 2 || item != null || !!s.twin
+  save()
+  $('#mp').innerHTML = ico('gem') + s.mp + ' MP'
+  const duration = opt.fx ? (g === 4 ? 990 : g >= 2 || item != null ? 780 : 540) : 0
+  const backFace = $('.cardBack')
+  if (opt.fx) {
+    sound(duration === 990 ? 'mythicDraw' : duration === 780 ? 'charged' : 'charge')
+    backFace.style.setProperty('--reveal', item != null ? '#ffe292' : gradeColors[g] || '#a5c1df')
+    backFace.style.setProperty('--charge', duration + 'ms')
+    backFace.classList.add('unsealing')
+  }
+  setTimeout(() => {
+    backFace.classList.remove('unsealing')
+    if (opt.fx) sound('unseal')
+    rolling = false
+    $('#screen').inert = false
+    resources()
+    if (item != null) {
+      showArtifact(item)
+      return
+    }
+    if (g < 0) {
+      if (opt.fx) {
+        sound('miss')
+        $('.gateArt').animate([{ filter: 'brightness(.53)' }, { filter: 'none' }], 200)
+      }
+      const hint = $('#hint')
+      hint.innerText =
+        s.refund === s.paid
+          ? '마력의 심장 · 실패 비용 전액 환급'
+          : (mode === 'deep' ? '심연' : '소환') + ' 실패　−' + (s.paid - s.refund) + ' MP'
+      if (opt.fx)
+        hint.animate(
+          [
+            { opacity: 0, translate: '0 10px' },
+            { opacity: 1, translate: '0 0' },
+          ],
+          145,
+        )
+      if (opt.auto && s.mp >= drawCost(s) && s.gate !== 3 && s.gate !== 5) {
+        const current = s,
+          draw = s.draw
+        setTimeout(() => {
+          if (
+            s === current &&
+            s.draw === draw &&
+            R.idle(s) &&
+            !nodePane.open &&
+            !veil.className &&
+            !sideBack &&
+            !selected &&
+            !played &&
+            !talk &&
+            opt.auto
+          )
+            summon()
+        }, 80)
+      }
+      return
+    }
+    offers(true)
+    if (opt.fx) {
+      const offer = s.offer
+      setTimeout(() => {
+        if (
+          s.offer === offer &&
+          tray.classList.contains('compare') &&
+          !nodePane.open &&
+          !carrying &&
+          !veil.className
+        )
+          autoTrain(repeatId)
+      }, 570)
+    } else autoTrain(repeatId)
+    if (s.refund === s.paid) toast('심연의 부름 · +' + s.refund + ' MP')
+  }, duration)
+}
+const panelCard = (u, body) =>
+  `<article class="card rank${u.g}" style="--frame:${gradeColors[u.g]}"><div class="art" data-skill="${skillText(u)[0]}">${sprite(u)}<span>${grade(u)}</span><em>${element(u)}</em></div><div class="info"><strong>${named(u)}</strong> ${stars(u)}${body}</div></article>`
+let swapping = null,
+  review = null
+const tray = $('#tray'),
+  summons = $('#summons')
+let carrying = null,
+  sideBack
+function resetCarry() {
+  carrying = null
+  $('#carry')?.remove()
+  arena.classList.remove('carrying')
+  $$('.landing').forEach((e) => e.classList.remove('landing'))
+  $$('.summonSpot').forEach((x) => x.remove())
+}
+function resetTray() {
+  $('#routes').hidden = true
+  $('#routes').replaceChildren()
+  review = null
+  if (swapping) restoreSwap()
+  resetCarry()
+  $('.side').classList.remove('drawn')
+  if (summons.parentNode !== arena) arena.append(summons)
+  clearUnit()
+  markSelection(0)
+  link(null)
+  tray.classList.remove('transferMode', 'compare')
+  sideBack = null
+  tray.replaceChildren()
+  $('.side').classList.remove('sheet')
+  summons.hidden = true
+  summons.replaceChildren()
+}
+function sheet(title, body, exit = () => (s.offer ? offers() : resetTray())) {
+  close()
+  resetTray()
+  $('.side').classList.add('sheet')
+  sideBack = exit
+  tray.innerHTML =
+    '<div class="row"><h3>' +
+    title +
+    '</h3><span class="spacer"></span>' +
+    (exit ? btn('cancelSheet', '돌아가기', 'tool') : '') +
+    '</div>' +
+    body
+  tray.scrollTop = 0
+}
+function dropInfo(e) {
+  const el = document.elementFromPoint(e.clientX, e.clientY)
+  const u = get(Number(el?.closest('.actor:not(.foe),#party button,.compareRow')?.dataset.act?.split(':')[1]))
+  if (swapping) return swapInfo(u)
+  const card = s.offer[carrying.i]
+  if (u) {
+    const next = R.estimate(s, u.id, card.id)
+    if (!next)
+      return {
+        label: u.title + ' · ' + changeText(u, card),
+        node: actors.get(u.id),
+      }
+    if (u.lv === 3 && M.canTrain(s, u))
+      return {
+        u,
+        node: actors.get(u.id),
+        label:
+          meter(u, next) +
+          '<b>' +
+          named(u) +
+          ' · ' +
+          M.stepName(u) +
+          '</b><span>' +
+          advance(u, next) +
+          ' / ' +
+          M.target(s, u) +
+          '</span>' +
+          preview(u, card),
+      }
+    if (u.lv === 3)
+      return {
+        u,
+        node: actors.get(u.id),
+        label: `<b>${named(u)} · MAX</b>전수 각인만 변경${preview(u, card)}`,
+      }
+    const rune = next.abs >= limits[u.g][1]
+    const promote = R.ready(next)
+    // Reveal only the choice that dropping this card would immediately unlock.
+    const path =
+      promote && u.g !== 4
+        ? branches(u)
+            .map((x) => '<strong>' + x.title + ' <small>· ' + role(x) + '</small></strong>')
+            .join('')
+        : ''
+    const outcome = promote
+      ? (u.g === 4 ? '성급 상승' : '전직 가능') + '　' + u.lv + '성 → ' + (rune ? 3 : 2) + '성'
+      : '전직까지 ' + leftLV(next) + ' LV'
+    return {
+      u,
+      node: actors.get(u.id),
+      label: `${meter(u, next)}<b>${named(u)}　LV ${exactLV(u)} → ${exactLV(next)}</b>
+        <span>${bonus(u, card)} ${amount(u, next)} · ${outcome}</span>
+        ${path}
+        ${preview(u, card)}
+        ${rune ? '<span>' + C.elements[card.el] + ' 룬 · ' + C.runes[card.el] + '</span>' : ''}`,
+    }
+  }
+  const [x, y] = point(e)
+  if (el === arena || el?.classList.contains('summonSpot')) {
+    if (!R.free(s)) return { label: '출전 한도 도달 · 아군 위에서 강화' }
+    if (x > 45 || y < 14 || y > 88) return { label: '전장 왼쪽 아군 진영에 배치' }
+    const cell = el.classList.contains('summonSpot')
+      ? Number(el.dataset.cell)
+      : slots
+          .filter((p) => !s.army.some((a) => a.pos === p))
+          .sort((a, b) => {
+            const d = (p) => Math.hypot((coords(p)[0] - x) * 1.6, coords(p)[1] - y - 5)
+            return d(a) - d(b)
+          })[0]
+    return { cell, label: card.title + ' · 여기에 배치', node: $('.summonSpot[data-cell="' + cell + '"]') }
+  }
+  return { label: R.free(s) ? '아군 진영의 빈 곳에 배치' : '강화할 아군을 선택하세요' }
+}
+function follow(e) {
+  const ghost = $('#carry'),
+    box = $('#screen').getBoundingClientRect(),
+    scale = box.width / 1600
+  const v = dropInfo(e)
+  const x = (e.clientX - box.left) / scale,
+    y = (e.clientY - box.top) / scale
+  ghost.style.left = x + 'px'
+  ghost.style.top = y + 'px'
+  const tip = ghost.lastElementChild
+  if (carrying.label !== v.label) {
+    tip.innerHTML = v.label
+    carrying.label = v.label
+  }
+  tip.style.left = (x + tip.offsetWidth + 76 > 1600 ? -tip.offsetWidth - 24 : 66) + 'px'
+  tip.style.top = Math.max(12 - y, Math.min(-12, 882 - y - tip.offsetHeight)) + 'px'
+  ghost.classList.toggle('edge', x > 1535)
+  ghost.classList.toggle('targeting', !!v.u)
+  if (carrying.node !== v.node) {
+    $$('.landing').forEach((n) => n.classList.remove('landing'))
+    if (v.u) {
+      icons.get(v.u.id)?.classList.add('landing')
+      tray.querySelector(`[data-soldier="${v.u.id}"]`)?.classList.add('landing')
+    }
+    v.node?.classList.add('landing')
+    carrying.node = v.node
+  }
+  return v
+}
+function grab(i, e) {
+  resetCarry()
+  clearUnit()
+  if (!s.offer?.[i]) return
+  carrying = { i, x: e.clientX, y: e.clientY, down: true }
+  const card = s.offer[i]
+  arena.classList.add('carrying')
+  $('#hint').innerText = '우클릭 또는 Esc로 카드 다시 보기'
+  if (R.free(s))
+    for (const p of slots.filter((p) => !s.army.some((u) => u.pos === p))) {
+      const el = document.createElement('i')
+      el.className = 'spot summonSpot'
+      el.dataset.cell = p
+      place(el, ...coords(p))
+      arena.append(el)
+    }
+  $('#screen').insertAdjacentHTML('beforeend', '<div id="carry">' + sprite(card) + '<div></div></div>')
+  follow(e)
+}
+function cancelPick() {
+  if (swapping || review) {
+    offersOrExit()
+    return
+  }
+  if (!carrying) return
+  resetCarry()
+  if (s.offer) offers()
+}
+function drop(e) {
+  const { i } = carrying
+  const { u, cell } = follow(e)
+  // Keep holding on invalid targets. Only a valid drop resolves the paid choice.
+  if (!u && cell == null) return
+  resetCarry()
+  if (swapping) return reviewSwap(u.id)
+  if (u) return confirmFeed(u.id, s.offer[i].id)
+  const a = R.recruit(s, i)
+  if (a) {
+    R.move(s, a.id, cell)
+    afterPick(a, a.title + ' 배치')
+  }
+}
+document.addEventListener(
+  'pointerdown',
+  (e) => {
+    if (e.button !== 0) {
+      if (e.button === 2 && (carrying || review || swapping)) {
+        e.preventDefault()
+        cancelPick()
+      }
+      return
+    }
+    if (carrying && e.target.closest('#nodePane')) return
+    const src = e.target.closest('[data-pick]')
+    if (src) {
+      e.preventDefault()
+      grab(+src.dataset.pick, e)
+    } else if (carrying) {
+      if (swapping && e.target.closest('#tray button')) return
+      if (!arena.contains(e.target) && !e.target.closest('.compareRow')) {
+        cancelPick()
+        return
+      }
+      e.stopImmediatePropagation()
+      e.preventDefault()
+      carrying.down = true
+      carrying.placing = true
+    }
+  },
+  true,
+)
+document.addEventListener('contextmenu', (e) => {
+  if (s.offer && e.target.closest('[data-pick]')) {
+    e.preventDefault()
+    return
+  }
+  if (review || swapping) {
+    e.preventDefault()
+    offersOrExit()
+    return
+  }
+  if (carrying || !summons.hidden || s.offer) {
+    e.preventDefault()
+    cancelPick()
+  }
+})
+document.addEventListener('pointermove', (e) => {
+  lastPointer = { clientX: e.clientX, clientY: e.clientY }
+  if (carrying) follow(e)
+})
+document.addEventListener('pointerup', (e) => {
+  if (!carrying?.down || e.button !== 0) return
+  carrying.down = false
+  // The first release after a short click picks up the unit; the next places it.
+  if (carrying.placing || Math.hypot(e.clientX - carrying.x, e.clientY - carrying.y) > 9) drop(e)
+})
+// A drop can replace the underlying actor before the compatibility click fires.
+arena.addEventListener(
+  'click',
+  (e) => {
+    if (carrying || e.target.closest('[data-pick]')) {
+      e.stopImmediatePropagation()
+      if (!carrying && e.detail === 0) {
+        const card = e.target.closest('[data-pick]'),
+          rect = card.getBoundingClientRect()
+        grab(+card.dataset.pick, { clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 })
+        carrying.down = false
+      }
+    }
+  },
+  true,
+)
+summons.addEventListener('click', (e) => {
+  const card = e.target.closest('[data-pick]')
+  if (!card) return
+  e.stopPropagation()
+  if (e.detail === 0 && !carrying) {
+    const rect = card.getBoundingClientRect()
+    grab(0, { clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 })
+    carrying.down = false
+  }
+})
+document.addEventListener('pointercancel', () => {
+  if (carrying) cancelPick()
+})
+window.addEventListener('blur', () => {
+  if (carrying) cancelPick()
+})
+// Show gains and losses while the candidate is still in hand. The same soldier IDs drive all views.
+function changeList(changes) {
+  return changes.map((c) => c.name + ' ' + c.before + '→' + c.after + '명').join(' · ')
+}
+function linksAfter(card, removed) {
+  return changeList(connections(s.army, card, removed))
+}
+function runeLine(u, next, material) {
+  const el = runeFor(u, next, material)
+  return el == null
+    ? ''
+    : `<div class="runeGift">${ico(signs[el], 21)} 3성 룬 · ${C.elements[el]}　${C.runes[el]}</div>`
+}
+function heldCard() {
+  const u = s.held
+  if (!u) return ''
+  const slot = R.nodes[R.slotLimit(s) - 4]
+  const reminder = s.offer
+    ? ''
+    : R.free(s)
+      ? '빈자리 있음'
+      : !slot
+        ? ''
+        : s.stones >= slot.cost
+          ? '확장 가능 · N'
+          : '확장까지 마석 ' + (slot.cost - s.stones)
+  return btn(
+    'openHeld',
+    face(u) +
+      '<span><small>보관 중　' +
+      grade(u) +
+      ' · ' +
+      element(u) +
+      '</small><b>' +
+      named(u) +
+      ' · ' +
+      sign(u.mark) +
+      '</b></span><strong>' +
+      (s.offer ? '맞바꾸기' : '꺼내기') +
+      ' ›' +
+      (reminder ? '<small>' + reminder + '</small>' : '') +
+      '</strong>',
+    'heldCard',
+    false,
+    '이번 원정에서만 보관 · MP 소모 없음 · ' + unitLabel(u),
+  )
+}
+function option(action, u, label, info, body, cls) {
+  return `<button data-act="${action}" class="route ${cls}" ${u.id > 0 ? identity(u) : ''}>${face(u)}<span><small>${label}</small><b>${info}</b><span>${body}</span></span><i>›</i></button>`
+}
+function routes(card) {
+  const options = placements(s, card)
+  // Prefer a new bond. Show the cost if no lossless option exists.
+  const p = options.find((x) => x.gains) || options[0]
+  const { grow, stack } = growthOptions(s, card)
+  const buttons = []
+  if (p) {
+    const { out, changes, next } = p
+    const gain = changes.find((c) => c.up)
+    const text = changes
+      .map(
+        (c) =>
+          `<em class="${c.up ? 'gainLink' : 'lossLink'}">${c.up ? '+' : '−'} ${c.name} ${c.before}→${c.after}</em>`,
+      )
+      .join('　')
+    const effect = gain
+      ? gain.bond
+        ? '동일 병종 체력·공격 +' + gain.bond + '%'
+        : affinityText[gain.value][gain.level / 2 - 1]
+      : ''
+    const title = out
+      ? named(out) + ' → LV ' + exactLV(next) + ' · 손실 ' + R.transfer(s, out, card).lost + ' EXP'
+      : '빈자리 영입 · ' + named(card)
+    buttons.push(
+      option(
+        out ? 'directSwap:' + out.id : 'routeJoin',
+        out || card,
+        (out ? '교체 미리보기' : '바로 영입') + (effect ? '　· ' + gain.name + ' ' + effect : ''),
+        title,
+        [promotionText(next), text || '조합 단계 유지'].filter(Boolean).join(' · '),
+        'deploy',
+      ),
+    )
+  }
+  if (grow) {
+    const { u, next, ready } = grow
+    const el = runeFor(u, next, card)
+    const label = ready
+      ? (u.lv === 3 ? M.stepName(u) : el != null ? '3성 진화' : '2성 진화') + ' 가능'
+      : bonus(u, card) || '균등 강화'
+    const info =
+      named(u) +
+      '　' +
+      (u.lv === 3
+        ? '숙련 ' + points(u.practice) + ' → ' + points(next.practice)
+        : 'LV ' + exactLV(u) + ' → ' + exactLV(next))
+    const detail =
+      el != null
+        ? C.elements[el] + ' 룬 · ' + C.runes[el]
+        : ready
+          ? '강화 후 ' + (u.lv === 3 ? '특화 선택' : u.g === 4 ? '성급 상승' : '직업 선택')
+          : u.lv === 3
+            ? M.stepName(u) + '까지 숙련 ' + points(M.target(s, u) - next.practice)
+            : '진화까지 ' + leftLV(next) + ' LV'
+    buttons.push(option('confirm:' + u.id + ':' + card.id, u, label, info, detail, 'raise'))
+  }
+  if (stack) {
+    const { u, mark } = stack
+    buttons.push(
+      option(
+        'inheritMatch:' + u.id + ':' + card.id,
+        u,
+        '각인 레벨업 · 전수 미리보기',
+        named(u) + '　' + changeText(u, card),
+        [bonus(u, card), amount(u, R.estimate(s, u.id, card.id)), '다른 각인 유지']
+          .filter(Boolean)
+          .join(' · '),
+        'stack',
+      ),
+    )
+  }
+  const area = $('#routes')
+  area.innerHTML = `<div class="routeHead">${ico('flag', 24)} 편성 선택 <small>다른 아군도 직접 선택 가능</small></div>${buttons.join('')}${heldCard()}`
+  area.hidden = !buttons.length && !s.held
+}
+function gainLabel(card) {
+  const { total, extra, credit } = R.trainingGain(s, card)
+  return (
+    ico('gem', 20) +
+    ' 타종족 +' +
+    total +
+    ' LV　·　<span>' +
+    (R.trainingRate(s) ? '훈련 ' + (extra ? '포함 · ' : '') + credit + '/100' : '동족 ×1.5 · 둘 다 ×2') +
+    '</span>'
+  )
+}
+function compareCard(card) {
+  routes(card)
+  refreshRail(card)
+  tray.classList.add('compare')
+  tray.innerHTML = `<div class="compareHead">강화할 아군 선택 <small>드래그 또는 클릭</small></div><div class="miniParty">${sorted()
+    .map((u) => {
+      const next = R.estimate(s, u.id, card.id)
+      const label = amount(u, next)
+      const reason = next && M.canTrain(s, u) ? bonus(u, card) : ''
+      const detail = [unitLabel(u), label, reason, changeText(u, card)].filter(Boolean).join(' · ')
+      const tag =
+        reason ||
+        (next && R.progressReady(s, next) ? (u.lv === 3 ? '특화 가능' : '진화 가능') : 'LV ' + u.abs)
+      return `<button class="compareRow ${reason ? 'bonusRow' : ''}" ${identity(u)} data-act="unit:${u.id}" title="${detail}" aria-label="${detail}">${face(u)}<b>${label}</b><small>${tag}</small></button>`
+    })
+    .join('')}</div>`
+  syncSelection()
+}
+// Atlas zero is the approved skeleton portrait. Each remaining sheet contains four quadrants.
+function portrait(u) {
+  const id = u.g === 4 ? 10 + myth.indexOf(u.origin) : u.origin + (u.g === 3 ? 5 : 0)
+  const sheet = Math.ceil(id / 4),
+    cell = (id - 1) % 4
+  return `<span class="art portrait sheet${sheet} cell${cell < 0 ? 0 : cell}" data-portrait="${id}"><span>${grade(u)}</span><em>${element(u)}</em></span>`
+}
+function offers(animate = false) {
+  if (!s.offer) return
+  close()
+  resetTray()
+  panel = -1
+  panels()
+  const u = s.offer[0],
+    free = R.free(s),
+    g = u.g
+  $('.side').classList.add('drawn')
+  tray.before(summons)
+  compareCard(u)
+  summons.innerHTML = `<div class="arrival tier${g}" style="--frame:${gradeColors[g]}">
+ <div class="rays"><div class="halo"></div></div>
+ <button class="card rank${g}" data-pick="0" aria-label="${u.title} 집기">
+ ${portrait(u)}
+ <span class="bio"><b>${named(u)} ${stars(u)}</b><small>${type(u)}</small>
+ <span class="abilities">${summary(u)
+   .map((x) => '<span>' + x + '</span>')
+   .join('')}</span></span>
+ ${stamp(u.mark, '각인 ' + markSlots(u).length + '/' + (u.g + 1), false, levelOf(u, u.mark))}
+ <span class="manaGain">${gainLabel(u)}</span></button>
+ ${get(s.quick) ? '<button class="fastHint" data-act="confirm:' + s.quick + ':' + u.id + '">빠른 강화 · ' + named(get(s.quick)) + '</button>' : ''}
+ <div class="rosterActions">${free ? btn('join:0', '영입', 'hot') : btn('replace:0', '교체', 'hot', !s.army.some(R.fodder))}${btn('reserve', s.held ? '맞바꾸기' : '보관', 'reserveAction', false, s.held ? '보관한 ' + s.held.title + '와 교환' : '카드 한 장을 이번 원정 동안 보관')}${btn('pass', '귀환', 'tool')}</div>
+ </div>`
+  summons.hidden = false
+  go.disabled = true
+  $('#hint').innerText = (s.lastProc || [])
+    .map(
+      (id) =>
+        artifacts[id][0] +
+        ' · ' +
+        {
+          mirror: s.twin ? '병사 1명 추가' : '추가 병사',
+          contract: '등급 상승',
+          crown: '2성 진화 가능',
+          spark: '강화 +1',
+          purse: '+1 MP',
+          script: u.transfers?.length ? sign(u.transfers[0]) : markName(u.mark, levelOf(u, u.mark)),
+        }[id],
+    )
+    .join('　')
+  if (!animate || !opt.fx) return
+  const el = summons.firstChild
+  el.classList.add('appearing')
+  sound(g)
+  if (g >= 2) {
+    const burst = document.createElement('i')
+    burst.className = 'portalBurst'
+    burst.style.setProperty('--flare', gradeColors[g])
+    $('.side').append(burst)
+    burst.animate(
+      [
+        { opacity: 0, scale: 0.18 },
+        { opacity: g === 4 ? 0.85 : 0.55, scale: 1, offset: 0.3 },
+        { opacity: 0, scale: 1.4 },
+      ],
+      { duration: 240 + 100 * g, easing: 'ease-out' },
+    ).onfinish = () => burst.remove()
+    const n = [0, 0, 10, 18, 28][g]
+    for (let i = 0; i < n; i++) {
+      const spark = document.createElement('i'),
+        angle = (i * 6.283) / n
+      spark.className = 'summonSpark'
+      el.append(spark)
+      const length = 165 + g * 25 + (i % 4) * 40
+      spark.animate(
+        [
+          { opacity: 0, transform: 'scale(0)' },
+          { opacity: 1, offset: 0.17 },
+          {
+            opacity: 0,
+            transform:
+              'translate(' +
+              length * Math.cos(angle) +
+              'px,' +
+              length * Math.sin(angle) +
+              'px) rotate(270deg)',
+          },
+        ],
+        { duration: 400 + g * 125, easing: 'ease-out' },
+      ).onfinish = () => spark.remove()
+    }
+    $('.side').animate(
+      [0, -2, 2, -1, 1, 0].map((x) => ({ translate: x * (g - 1) + 'px' })),
+      100 + g * 45,
+    )
+  }
+}
+function offersOrExit() {
+  if (s.offer) offers()
+  else sideBack?.()
+}
+function confirmFeed(id, donor, inherit = false) {
+  const a = get(id),
+    b = R.material(s, donor)
+  if (!R.estimate(s, id, donor)) return toast('강화할 수 없는 대상입니다.')
+  sheet('강화 확인', '', () => (s.offer ? offers() : grow(id)))
+  review = { a, b }
+  markSelection(id, donor, id)
+  setReview(inherit)
+}
+// All mutation is deferred until the last button. Even reloading a preview
+// restores the paid offer with the original army still intact.
+// Repeat buys exactly one card. Stop at promotions and risk choices.
+function canRepeat(b, next) {
+  return (
+    !opt.auto &&
+    b.id < 0 &&
+    b.g < 2 &&
+    !s.twin &&
+    !R.free(s) &&
+    next &&
+    !R.progressReady(s, next) &&
+    M.eligible(next) &&
+    s.gate < 3 &&
+    s.mp >= drawCost(s)
+  )
+}
+function setReview(inherit) {
+  if (!review) return
+  const { a, b, oldId, target, i } = review
+  const p = planMarks(a, b.mark)
+  review.inherit = inherit && p.changed
+  const next = oldId
+    ? R.swapPreview(s, i, oldId, target, review.inherit)
+    : R.estimate(s, a.id, b.id, review.inherit)
+  const label = oldId
+    ? '교체 · 강화 확정'
+    : review.inherit
+      ? p.count > 1
+        ? 'Lv.' + p.count + ' 전수 확정'
+        : '각인 전수 확정'
+      : '강화 확정'
+  const job = oldId ? 'swap:' + i + ':' + oldId + ':' + target : 'train:' + a.id + ':' + b.id
+  const gain = next || a
+  const active = markNames(gain)
+  const note = oldId
+    ? linksAfter(s.offer[i], b) || '조합 단계 유지'
+    : b.id > 0
+      ? '출전 ' + s.army.length + ' → ' + (s.army.length - 1) + '명'
+      : ''
+  const warning = b.lv === 3 ? '숙련 ' + points(b.practice) + ' · 특화 초기화' : ''
+  const change = oldId ? swapCost(b, a) : M.canTrain(s, a) ? bonus(a, b) : ''
+  const join =
+    oldId && target
+      ? [
+          s.offer[i].title + ' 영입 LV ' + exactLV(s.offer[i]),
+          markNames(s.offer[i]),
+          promotionText(s.offer[i]),
+        ]
+          .filter(Boolean)
+          .join(' · ')
+      : ''
+  // A returning ally no longer contributes family, affinity or relic bonuses.
+  const after = s.army.filter((u) => u.id !== b.id)
+  if (oldId) after.push({ ...s.offer[i], pos: b.pos })
+  const panel = tray.querySelector('.reviewBody') || document.createElement('section')
+  panel.className = 'reviewBody'
+  panel.innerHTML = `
+ ${meter(a, gain)}
+ ${summaryRow(b, '귀환', 'LV ' + exactLV(b) + (b.mark == null ? '' : ' · ' + sign(b.mark) + ' Lv.' + levelOf(b, b.mark)))}
+ ${summaryRow(a, oldId && !target ? '신규 영입' : '강화 대상', a.lv === 3 ? (M.eligible(a) ? '숙련 ' + points(a.practice) + ' → ' + points(gain.practice) : '최종 각성') : 'LV ' + exactLV(a) + ' → ' + exactLV(gain))}
+ <div class="upgradeNote">${!next ? '경험치 상승 불가 · 각인 전수만 가능' : R.progressReady(s, gain) ? (a.lv === 3 ? M.stepName(a) + ' 가능' : promotionText(gain)) : a.lv === 3 ? amount(a, gain) : '진화까지 ' + leftLV(gain) + ' LV'}${change ? '<small>' + change + '</small>' : ''}<small>${delta(a, gain, after)}</small></div>
+ <label class="inheritOption"><input id="inherit" type="checkbox" ${review.inherit ? 'checked' : ''} ${!p.changed ? 'disabled' : ''}> 각인 전수 <b>${review.inherit ? (p.count > 1 ? '각인 레벨업' : '전수함') : '기존 각인 유지'}</b></label>
+ ${compareMarks(a, b, p, review.inherit)}
+ ${runeLine(a, next, b)}
+ <p class="markPlan">${p.blocked ? sign(b.mark) + ' Lv.3 MAX · 전수 불가' : '강화 후　' + active}</p>
+ ${note || warning || join ? '<small>' + [join, note, warning].filter(Boolean).join(' · ') + '</small>' : ''}
+ <div class="reviewActions">
+ ${!oldId && canRepeat(b, next) ? btn('trainNext:' + a.id + ':' + b.id, '강화 확정 + 한 장 소환　' + ico('gem', 19) + ' ' + drawCost(s) + ' MP', 'nextDraw', false, '일반 · 고급은 같은 병사에게 미리보기 · 다음 강화는 직접 확정') : ''}
+ ${row(btn('cancelSheet', '취소', 'tool'), btn(job, label, 'hot', !next))}</div>`
+  tray.append(panel)
+  syncSelection()
+  $('#inherit').onchange = (e) => {
+    setReview(e.target.checked)
+    $('#inherit').focus({ preventScroll: true })
+  }
+}
+function swapLabel(card, a) {
+  const next = R.swapPreview(s, 0, a.id, 0)
+  const list = connections(s.army, card, a)
+  const rows = [true, false]
+    .map((up) => {
+      const names = list.filter((c) => c.up === up).map((c) => (up ? '+' : '−') + c.name)
+      return names.length ? `<i class="${up ? 'gainLink' : 'lossLink'}">${names.join(' ')}</i>` : ''
+    })
+    .join('')
+  return `<span class="swapLinks">LV ${exactLV(next)}${R.ready(next) ? '↑' : ''} · ${R.transfer(s, a, card).lost}${rows || '<span>조합 유지</span>'}</span>`
+}
+function swap(i) {
+  refreshRail()
+  const u = s.offer[i]
+  sheet(
+    named(u) + ' · 교체',
+    '<p>나갈 아군 선택 · 영입 LV · 손실 EXP</p>' +
+      grid(
+        sorted().map((a) =>
+          choice(a, 'transfer:' + i + ':' + a.id, lockLabel(a) || swapLabel(u, a), !R.fodder(a)),
+        ),
+      ),
+    () => offers(),
+  )
+  tray.querySelector('.choices').classList.add('swapChoices')
+}
+function restoreSwap() {
+  const { nodes } = swapping
+  for (const [node, original] of nodes) {
+    node.innerHTML = original.html
+    node.style.cssText = original.style
+    if (original.rank != null) node.dataset.rank = original.rank
+    node.classList.toggle('awakened', original.awake)
+    node.classList.toggle('quickTarget', original.quick)
+    node.setAttribute('aria-label', original.label)
+    node.classList.remove('swapPreview')
+  }
+  swapping = null
+}
+function transfer(i, id) {
+  const b = get(id),
+    card = s.offer?.[i]
+  if (!R.fodder(b) || !card || R.free(s)) return
+  sheet(
+    '교체 미리보기',
+    `${summaryRow(card, '영입 예정')}${summaryRow(b, '마력 전달')}
+ <div class="notice">${swapCost(b, card)}<br>LV ${exactLV(card)} → ${exactLV(R.swapPreview(s, i, b.id, 0))} ${promotionText(R.swapPreview(s, i, b.id, 0))} · ${changeText(card, b)}<br>${linksAfter(card, b) || '조합 단계 유지'}</div>
+ <p class="notice">마우스에 든 병사의 마력을 받을 아군을 클릭하세요. 새로 배치한 병사도 선택할 수 있습니다.<br>우클릭 또는 Esc로 교체를 취소합니다.</p>
+ ${btn('swapTarget:' + id, '새 병사에게 전달', 'hot')}`,
+    () => offers(),
+  )
+  const nodes = new Map()
+  for (const node of [actors.get(id), icons.get(id)]) {
+    nodes.set(node, {
+      html: node.innerHTML,
+      style: node.style.cssText,
+      rank: node.dataset.rank,
+      awake: node.classList.contains('awakened'),
+      quick: node.classList.contains('quickTarget'),
+      label: node.getAttribute('aria-label'),
+    })
+    node.classList.add('swapPreview')
+    node.classList.remove('awakened', 'quickTarget')
+    if (node.dataset.rank != null) node.dataset.rank = card.g
+    node.style.setProperty('--tier', gradeColors[card.g])
+    node.style.setProperty('--ink', inks[card.g])
+    node.style.setProperty('--grade', gradeColors[card.g])
+    node.querySelector('img.pixel').outerHTML = face(card)
+    node.querySelector('.unitStars,small').innerHTML = stars(card)
+    node.querySelector('.health')?.setAttribute('data-unit', unitLabel(card))
+    const info = node.querySelector('.railInfo')
+    if (info) info.outerHTML = railProgress(card)
+    node.setAttribute('aria-label', info ? railLabel(card) : unitLabel(card))
+  }
+  swapping = { i, b, card, nodes }
+  markSelection(id)
+  carrying = { i, down: false }
+  arena.classList.add('carrying')
+  $('#screen').insertAdjacentHTML('beforeend', '<div id="carry">' + face(b) + '<div></div></div>')
+  const rect = actors.get(id).getBoundingClientRect()
+  follow(lastPointer || { clientX: rect.x, clientY: rect.y })
+}
+let lastPointer
+function swapInfo(u) {
+  const { i, b, card } = swapping
+  if (!u) return { label: b.title + ' · 전달할 아군 선택　/　우클릭 취소' }
+  const a = u === b ? card : u
+  const next = R.swapPreview(s, i, b.id, u === b ? 0 : u.id, false)
+  if (!next) return { label: '최종 각성 완료 · 다른 병사를 선택하세요' }
+  return {
+    u,
+    node: actors.get(u.id),
+    label:
+      meter(a, next) +
+      '<b>' +
+      named(a) +
+      '</b>' +
+      (a.lv === 3 ? advance(a, next) : 'LV ' + exactLV(a) + ' → ' + exactLV(next)) +
+      '<span>' +
+      swapCost(b, a) +
+      '</span><span>' +
+      promotionText(next) +
+      ' · ' +
+      changeText(a, b) +
+      '</span>',
+  }
+}
+function reviewSwap(id) {
+  if (!swapping) return
+  const { i, b, card } = swapping
+  const target = b.id === id ? 0 : id
+  if (!R.swapPreview(s, i, b.id, target, false)) return toast('강화 가능한 아군을 선택하세요.')
+  resetCarry()
+  const a = target ? get(target) : card
+  tray.innerHTML = '<h3>교체 · 강화 확인</h3>'
+  review = { a, b, oldId: b.id, target, i }
+  markSelection(id, target ? b.id : 0, id)
+  setReview(false)
+}
+
+function parkStudy() {
+  if (s.pending && get(s.pending)?.lv === 3) {
+    delete s.pending
+    if (s.queuedEvolution) {
+      s.pending = s.queuedEvolution
+      delete s.queuedEvolution
+    }
+  }
+}
+let studyId = 0,
+  sampleIndex = 0
+const studies = () => sorted().filter((u) => M.ready(s, u))
+function studyMenu(id = 0) {
+  if (played || talk || carrying || sideBack || review || s.offer || s.phase !== 'prep') return
+  const ready = studies()
+  const a = ready.find((x) => x.id === id) || ready[0]
+  if (!a) return
+  studyId = a.id
+  const known = M.learned(a).map((x) => x[0])
+  const tabs = ready
+    .map((u) =>
+      btn(
+        'studyMenu:' + u.id,
+        face(u) +
+          '<span>' +
+          named(u) +
+          '<small>' +
+          M.stepName(u) +
+          ' · ' +
+          (Math.floor(u.pos / 10) + 1) +
+          '행 ' +
+          ((u.pos % 10) + 1) +
+          '열</small></span>',
+        u === a ? 'current' : '',
+      ),
+    )
+    .join('')
+  const options = M.choices(a)
+    .map(([title, desc], i) => {
+      const info = branchInfo(s.army, a, i)
+      return `<div class="talentCard">
+    <small>${info.role}　·　${info.count ? '같은 특화 ' + info.count + '명' : '군단 첫 습득'}</small>
+    <b>${title}</b><span>${desc}</span>
+    <div class="testResults"></div>
+    ${btn('evolve:' + i, title + ' 선택', 'hot')}
+   </div>`
+    })
+    .join('')
+  const tests = samples(s)
+  const controls = tests
+    .map((v, i) =>
+      btn(
+        'trialPaths' + (i ? ':' + i : ''),
+        (v.r % 10 === 0 ? '보스전' : v.r % 5 === 0 ? '관문' : '일반전') + ' · ' + v.r + 'R',
+        'tool',
+      ),
+    )
+    .join('')
+  modal(
+    '군단 특화　' + ready.length + '명',
+    `
+ <div class="schoolPanel">
+ <nav>${tabs}<p>원하는 순서로 선택하세요. 미뤄도 숙련은 유지됩니다.</p></nav>
+ <section>
+ <div class="pathHead">${sprite(a)}<div>${named(a)}　${M.stepName(a)} <small>${known.join('　›　') || '첫 특화'}　·　숙련 ${points(a.practice)} / ${M.target(s, a)}</small></div></div>
+ <div class="sparring">${tests.length ? '무료 모의전　' + controls : '다음 전투 후 모의전 가능'}</div>
+ <div class="talentGrid">${options}</div>
+ <div class="practiceHint">현재 편성으로 이전 상대와 비교 · 실제 전투와 결과가 달라질 수 있습니다.</div>
+ </section></div>`,
+    () => {
+      parkStudy()
+      studyId = 0
+      close()
+      save()
+      paint()
+    },
+  )
+  if (tests.length) trialPaths(Math.min(sampleIndex, tests.length - 1))
+}
+function trialPaths(index = 0) {
+  const a = get(studyId)
+  if (!a || !M.ready(s, a)) return
+  const trials = comparePaths(s, a, index)
+  if (trials.length !== 2) return
+  sampleIndex = index
+  $$('.sparring button').forEach((node, i) => node.classList.toggle('picked', i === index))
+  const cards = $$('.talentCard')
+  for (const [i, x] of trials.entries()) {
+    cards[i].querySelector('.testResults').innerHTML = `
+   <div class="trialSkill"><em class="${x.win ? 'won' : 'lost'}">${x.win ? '승리' : '패배'}</em> ${x.time}초　·　${x.uses == null ? '지속 효과' : '발동 ' + x.uses + '회'}</div>
+   <div class="gift">${x.impact}</div>
+   <div>본인　피해 ${x.damage.toLocaleString()} · 회복 ${x.heal.toLocaleString()}</div>
+   <div>군단　받은 피해 ${x.taken.toLocaleString()} · 전사 ${x.fallen}명</div>`
+  }
+}
+
+function evolution() {
+  const a = get(s.pending)
+  if (a.lv === 3) return studyMenu(a.id)
+  const cards = branches(a)
+    .map((u, j) =>
+      panelCard(
+        u,
+        '<p>' +
+          role(u) +
+          '<br><b>' +
+          skillText(u)
+            .filter((x, i) => !i || !skillText(a).includes(x))
+            .join(' · ') +
+          '</b>' +
+          '</p><div class="gain">' +
+          delta(a, u) +
+          '</div>' +
+          row(btn('evolve:' + j, u.g === 4 ? '성급 상승' : '이 방향으로 진화', 'hot')),
+      ),
+    )
+    .join('')
+  modal(
+    '진화　' + a.title + ' · ' + level(a),
+    (a.lv === 2 && a.lastElement != null
+      ? '<div class="runeGift">3성 룬 · ' +
+        C.elements[a.lastElement] +
+        '　' +
+        C.runes[a.lastElement] +
+        '</div>'
+      : '') +
+      imprints(a) +
+      '<div class="cards evolve">' +
+      cards +
+      '</div>',
+    null,
+  )
+  $$('.evolve .card').forEach((card, i) => {
+    card.onclick = (e) => {
+      if (!e.target.closest('button')) actions.evolve(i)
+    }
+  })
+  sound('approach')
+}
+function library() {
+  modal(
+    ico('book', 32) + '마왕군 도감',
+    '<p>병종을 선택해 능력치와 스킬을 확인하세요.　발견한 형태 ' +
+      s.seen.length +
+      '종</p><div class="gallery">' +
+      [0, 1, 4, 2, 3]
+        .map((o) => {
+          const u = dress(C.undead(0, o, 0, 0))
+          return btn(
+            'codex:' + o,
+            sprite(u) + '<strong>' + families[o] + '</strong><span class="tiny">' + u.title + '</span>',
+          )
+        })
+        .join('') +
+      '</div>' +
+      row(
+        ...myth.map((o, i) =>
+          btn('codex:' + o + ':4', epithet[i] + ' · ' + dress(C.undead(0, o, 4, 0)).title),
+        ),
+      ),
+  )
+}
+function codex(o, g = 0, id = 0) {
+  const u = id ? get(id) : dress(C.undead(0, o, g, 0))
+  const a = id ? stats(u) : spawn(u, 0, s.r)
+
+  modal(
+    ico('book', 32) + '마왕군 도감',
+    `<div class="bestiary" style="--frame:${gradeColors[u.g]}">
+ <div>${sprite(u, 'big')}${row(...C.tiers.slice(0, myth.includes(o) ? 5 : 4).map((n, k) => btn('codex:' + o + ':' + k, n, u.g === k ? 'hot' : '')))}</div>
+ <div><div class="row"><h3>${named(u)} ${stars(u)}</h3><span class="spacer"></span>${grade(u)} · LV ${u.abs}</div>
+ <p>${id ? element(u) + ' · 출전 능력치' : '기본 능력치'}${u.rune != null ? ' · ' + C.elements[u.rune] + ' 룬 · ' + C.runes[u.rune] : ''}</p>${numbers(a)}${imprints(u)}
+ ${
+   M.rank(u)
+     ? '<div class="techs">' +
+       M.learned(u)
+         .map(([name, description]) => '<div><b>' + name + '</b> · ' + description + '</div>')
+         .join('') +
+       '</div>'
+     : ''
+ }
+ <b class="accent">스킬</b><p>${(u.lv === 1 ? summary(u) : skillText(u)).join('　·　')}</p>
+
+ <p class="caption">전투 효과와 수치는 테스트용입니다.</p></div></div>
+ <div id="picker">${[0, 1, 4, 2, 3].map((k) => btn('codex:' + k + ':' + (g === 4 && !myth.includes(k) ? 0 : g), face({ origin: k }) + families[k])).join('')}${btn('library', '목록으로')}</div>`,
+  )
+}
+function ledger() {
+  const entries = s.artifacts
+    .slice()
+    .reverse()
+    .map((id) => {
+      const [name, desc, icon] = artifacts[id]
+      return `<div>${ico(icon, 34)}<b>${name}</b><span>${desc}</span></div>`
+    })
+    .join('')
+  modal(
+    '유물 ' + s.artifacts.length + '개 · 이번 원정 내내 자동 적용',
+    `<div class="expLedger">${entries || '<p>카드 소환 또는 보스전에서 유물을 얻을 수 있습니다.</p>'}</div>`,
+  )
+}
+function buffRows() {
+  return (
+    s.fieldBuffs
+      .map((id) => {
+        const [name, , desc, icon] = fieldBuffs[id]
+        return `<div>${ico(icon, 30)}<b>${name}</b><span>${desc}</span></div>`
+      })
+      .join('') || '<p>상점에서 구매하면 모든 전투에 자동으로 적용됩니다.</p>'
+  )
+}
+function buffInfo() {
+  const resume = played && !paused
+  if (resume) pause()
+  modal(
+    '전장 버프 ' + s.fieldBuffs.length + '개 · 매 전투 발동 횟수 초기화',
+    '<div class="expLedger">' + buffRows() + '</div>',
+    () => {
+      close()
+      if (resume && paused) pause()
+    },
+  )
+}
+function shop() {
+  const stock = s.shop
+    .map((id, i) => {
+      const [name, , desc, icon] = fieldBuffs[id],
+        price = priceFor(s, id),
+        owned = s.fieldBuffs.includes(id)
+      return (
+        '<div class="relic ' +
+        (owned ? 'purchased' : '') +
+        '">' +
+        ico(icon, 52) +
+        '<strong>' +
+        (specials.includes(id) ? '★ ' : '') +
+        name +
+        '</strong><span>' +
+        desc +
+        '</span>' +
+        btn(
+          'equip:' + i,
+          owned ? '적용 중' : (s.sale === id ? '할인 ' : '') + price + ' MP　구매',
+          'tool',
+          owned || s.mp < price + (s.army.length ? 0 : drawCost(s)),
+        ) +
+        '</div>'
+      )
+    })
+    .join('')
+  modal(
+    ico('gem', 34) + ' 마왕군 상점　' + s.mp + ' MP',
+    `<div class="expShop"><h3>전장 버프　<small>구매 즉시 원정 내내 적용 · ★ 관문 한정 상품 · 할인 시 2 MP 절약</small></h3>
+ ${stock ? '<div class="expCards">' + stock + '</div>' : '<p>모든 전장 버프를 구매했습니다.</p>'}
+ <h3>적용 중　${s.fieldBuffs.length}개</h3><div class="expLedger purchasedBuffs">${buffRows()}</div></div>${row(btn('back', '돌아가기', 'hot'))}`,
+  )
+}
+function settings() {
+  modal(
+    '설정 · 마계 방어전',
+    ` ${row(btn('sound', '소리 ' + (opt.sound ? '켜짐' : '꺼짐')), btn('speed', '전투 ×' + opt.speed), btn('effects', '소환 연출 ' + (opt.fx ? '켜짐' : '꺼짐')), btn('toggleAuto', '연속 소환 ' + (opt.auto ? '켜짐' : '꺼짐')))}
+ <div class="soundLevels">${[
+   ['music', '배경 음악'],
+   ['sfx', '효과음'],
+ ]
+   .map(
+     ([key, name]) =>
+       `<label>${name}<input type="range" min="0" max="100" step="1" value="${opt[key]}" data-channel="${key}" ${opt.sound ? '' : 'disabled'}><output>${opt[key]}%</output></label>`,
+   )
+   .join('')}</div>
+<details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
+ <div class="notice">기본 소환 3 MP · 현재 ${drawCost(s)} MP. 병사 선택 후 빠른 강화 대상을 지정하고 카드 아래의 빠른 강화를 누르세요. 병사가 나오면 단계가 오릅니다. 유물은 중복 없이 즉시 적용됩니다.<br>최대 공명은 성공 여부와 관계없이 한 번만 시도합니다. 다음 라운드에 안정 상태로 돌아가며 남은 MP는 유지됩니다.<br>일반전 / 관문 / 보스 승리 보상은 누적 1~19웨이브에 12 / 18 / 24 MP, 20웨이브부터 3 / 6 / 9 MP입니다.<br>다음 지역 진입 +12 MP · 일반전 패배 3 MP · 마지막 보스 0 MP<br>1~2성 전투 EXP는 승리 시 일반 30 · 5의 배수 50 · 10의 배수 100, 패배 시 15입니다. 100마다 +1 LV, 레벨당 기본 체력과 공격력 +1%.<br>강화 시 기본은 각인 유지입니다. 전수 선택 시 고급 이상은 태생 각인을 남기고 가장 오래된 전수부터 교체합니다. 일반부터 신화까지 1~5칸. 같은 각인을 전수하면 기존 칸에서 Lv.3까지 상승합니다. 각인 레벨업 추천은 전수가 선택된 상태로 열립니다. 우클릭 취소.<br>유물 ${odds(s, 0)[1] / 100}% · 일반 유물 수집 완료 시 1 MP 환급. 3성부터 전투와 강화로 숙련 ×${M.practiceRate(s)} · ${M.milestones(s).join(' / ')} LV에서 특화와 각성을 선택합니다.</div>
+</details> <table class="odds"><tr><th>단계</th>${['실패', '유물', ...C.tiers].map((x) => '<th>' + x + '</th>').join('')}</tr>${[
+      0, 1, 2, 3, 6, 4, 5,
+    ]
+      .map(
+        (i) =>
+          '<tr><td>' +
+          (i === 3 ? '최대 · 안정화' : i === 6 ? '최대 · 심연' : states[i]) +
+          '</td>' +
+          odds(s, i)
+            .map((x) => '<td>' + x / 100 + '%</td>')
+            .join('') +
+          '</tr>',
+      )
+      .join('')}</table>
+ <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.8.9 · 군단의 서곡</p>
+ ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
+  )
+}
+function restart() {
+  modal(
+    '새 게임',
+    '<p>현재 진행을 종료하고 1라운드부터 시작합니다. 노드와 마석, 도감만 유지됩니다.</p>' +
+      row(btn('fresh:0', '새 원정 시작', 'hot')),
+    s.phase === 'end' ? restartEnd : close,
+  )
+}
+let clock = 0,
+  tick = 0,
+  anim = 0
+function speed() {
+  opt.speed = { 1: 1.5, 1.5: 2, 2: 3, 3: 1 }[opt.speed] || 1
+  save()
+  if (played) $('[data-act=speed]').innerText = '×' + opt.speed
+  else settings()
+}
+export function runTrial(state) {
+  if (played) endBattle()
+  s = state
+  opt.speed = 1
+  commit()
+  battle()
+}
+let entry = 0
+function updateBoss(b) {
+  const bar = $('#boss')
+  bar.hidden = !b
+  if (!b) return
+  const pct = Math.max(0, Math.min(100, (100 * b.hp) / b.max))
+  bar.innerHTML =
+    '<b>♛　' +
+    b.title +
+    '</b><div><i style="width:' +
+    pct +
+    '%"></i><span>' +
+    Math.max(0, b.hp).toLocaleString() +
+    ' / ' +
+    b.max.toLocaleString() +
+    (b.shield ? '　◆ ' + Math.round(b.shield) : '') +
+    '</span></div>'
+}
+let talk
+function intro(boss) {
+  const [, name, , threat, reply] = bosses[boss.champion]
+  const troop = s.army[0]
+  const answer = {
+    5: '곡식 창고 앞은 저희가 지키겠습니다!',
+    10: '사냥꾼의 그물 조심해! 다들 간격을 벌려!',
+    15: '주민들이 빠져나갔다! 이제 저 불을 끄자!',
+    20: '마왕님, 마지막 한 사람까지 지키겠습니다!',
+  }
+  const line = $('#line')
+  talk = {
+    boss,
+    index: 0,
+    lines: [
+      [name, face(boss), threat],
+      ['마왕', ico('king', 86), reply],
+      [troop.title, face(troop), answer[boss.champion] || '이웃들이 기다리고 있습니다. 함께 돌아갑시다!'],
+    ],
+  }
+  $('#screen').classList.add('talking')
+  $('#spoils').hidden = true
+  updateBoss(boss)
+  for (const e of formation(s).filter((a) => a.side)) {
+    const el = addActor(e)
+    place(el, ...coords(e.pos))
+    el.animate([{ translate: '500px 0' }, { translate: '0px 0' }], 550)
+  }
+  for (const el of $$('header > :not(#stoneBank),footer,.side,#right,#field > :not(#line)')) el.inert = true
+  line.hidden = false
+  score('crown')
+  sound('boss')
+  speak()
+}
+function speak() {
+  const [name, icon, text] = talk.lines[talk.index]
+  const line = $('#line')
+  line.innerHTML =
+    btn(
+      'talkNext',
+      `<i>${icon}</i><span><b>${name}</b><span class="speech"></span></span><small>${talk.index + 1} / 3　${talk.index === 2 ? '전투 시작' : '다음'} ▸</small>`,
+      'dialogue',
+    ) + btn('skipTalk', '대화 건너뛰기 ▸▸', 'tool')
+  line.querySelector('.speech').textContent = text
+}
+function talkNext() {
+  if (!talk) return
+  if (++talk.index === talk.lines.length) return finishTalk()
+  speak()
+}
+function finishTalk() {
+  if (!talk) return
+  opt.seen = [...new Set([...(opt.seen || []), talk.boss.champion])]
+  talk = null
+  $('#line').hidden = true
+  $('#line').replaceChildren()
+  $('#screen').classList.remove('talking')
+  for (const el of $$('header > :not(#stoneBank),footer,.side,#right,#field > :not(#line)')) el.inert = false
+  paint()
+  battle(true)
+}
+function rewardText(kind) {
+  return (
+    {
+      chance: '유물 ' + R.dropRate(s) + '%',
+      guaranteed: R.stageEnd(s) ? '고유 유물 선택' : '유물 선택',
+      complete: '유물 수집 완료',
+    }[kind] || ''
+  )
+}
+function rewardLine() {
+  const { mp, stones, kind } = R.rewards(s)
+  return (
+    '승리 보상　' +
+    (mp ? ico('gem', 22) + ' ' + mp + ' MP　' : '') +
+    ico('stone', 22) +
+    ' 마석 ' +
+    stones +
+    '　<b>' +
+    rewardText(kind) +
+    '</b>'
+  )
+}
+function bossPreview() {
+  const boss = s.enemy.find((x) => x.champion)
+  if (!boss || !R.idle(s)) return
+  const kind = R.loot(s)
+  modal(
+    boss.title + ' · 보상 미리보기',
+    `<div class="previewBox"><p>${boss.pattern} · 패배 시 남은 생명과 관계없이 원정 종료</p><div>${rewardLine()}</div>
+ <p>마석은 승리 즉시 지급됩니다. ${{ chance: '추가로 ' + R.dropRate(s) + '% 확률로 유물 1개를 획득합니다.', guaranteed: '남은 유물 중 최대 세 가지를 제시합니다. 하나를 선택하세요.', complete: '모든 유물을 보유하고 있습니다.' }[kind]}</p>
+ <p>${formationGoal()}</p><p>유물은 이번 원정 동안 자동 적용되며 마석은 다음 원정에도 남습니다.</p>
+ ${btn('back', '준비 계속', 'hot')}</div>`,
+  )
+}
+function prize(id) {
+  const [name, desc, icon] =
+    id === 'complete' ? ['1 MP 환급', '일반 유물을 모아 마력 1을 돌려받았습니다.', 'gem'] : artifacts[id]
+  return `<div class="prize"><i>${ico(icon, 56)}</i><div><b>${id === 'complete' ? '수집 완료' : '유물 획득'}　${name}</b><span>${desc}</span></div></div>`
+}
+function showArtifact(id) {
+  sound(id === 'complete' ? 'voucher' : 'relic')
+  modal(
+    '마왕군 소환',
+    `<div class="treasure relicDraw">${prize(id)}<p>${id === 'complete' ? '' : '이번 원정에 적용됐습니다. 왼쪽 유물 목록에서 확인하세요.'}</p>${btn('claimArtifact', '확인', 'hot')}</div>`,
+    null,
+  )
+}
+function collect() {
+  const icon = $('.prize img')
+  const target = $$('.bagGrid .ledger').at(-1)
+  if (!icon || !target || !opt.fx) return
+  const a = icon.getBoundingClientRect(),
+    b = target.getBoundingClientRect()
+  const copy = icon.cloneNode()
+  copy.style.cssText =
+    'position:fixed;pointer-events:none;z-index:2000;left:' +
+    a.left +
+    'px;top:' +
+    a.top +
+    'px;width:' +
+    a.width +
+    'px;height:' +
+    a.height +
+    'px'
+  document.body.append(copy)
+  copy.animate(
+    [
+      { transform: 'none' },
+      {
+        transform:
+          'translate(' +
+          (b.left + b.width / 2 - a.left - a.width / 2) +
+          'px,' +
+          (b.top + b.height / 2 - a.top - a.height / 2) +
+          'px) scale(.45)',
+      },
+    ],
+    { duration: 440, easing: 'ease-in' },
+  ).onfinish = () => {
+    copy.remove()
+    $$('.bagGrid .ledger')
+      .at(-1)
+      ?.animate([{ background: '#ffe89a' }, { background: '#3e3660' }], 500)
+  }
+}
+// Replay keeps a single resolved event stream in memory, never settles it twice.
+let lastFight
+function replayBattle(moment = 0) {
+  if (played || !lastFight || lastFight.stats !== s.history.at(-1)?.stats) return
+  $('#screen').classList.remove('summary')
+  summons.hidden = true
+  summons.replaceChildren()
+  go.disabled = false
+  $('#spoils').hidden = true
+  playClip(lastFight, false, true, Math.max(0, moment - 40))
+}
+function battle(afterIntro = false) {
+  if (talk) return
+  if (played) return pause()
+  if (s.phase !== 'prep') return
+  resetTray()
+  if (s.offer && !s.pending) return offers()
+  if (!s.army.length) return toast('왼쪽 카드에서 아군을 먼저 영입하세요.')
+  release()
+  clearUnit()
+  panel = -1
+  save()
+  const speaker = formation(s).find((a) => a.champion)
+  if (speaker && !afterIntro && !testing) return intro(speaker)
+  $('#spoils').hidden = true
+  lastFight = { initial: formation(s), ...R.start(s) }
+  playClip(lastFight, afterIntro, false)
+}
+function playClip(record, afterIntro, replay, seek = 0) {
+  arena.querySelector('.growthCall')?.remove()
+  clip = {
+    replay,
+    streak: 0,
+    lastKill: -100,
+    stop: 0,
+    solo: false,
+    ...record,
+    running: new Map(),
+    announced: -Infinity,
+  }
+  $('#gateCost').textContent = (replay ? '다시보기' : '전투 중') + ' · 병사를 누르면 일시 정지'
+  if (!clip.frames) return
+  played = true
+  paused = true
+  tick = 0
+  frame = null
+  panels()
+  $('#screen').classList.add('playing')
+  tray.innerHTML =
+    '<div class="head combatHead">마왕군 <small>피해</small><small>회복</small><small>보호막 흡수</small></div>' +
+    sorted()
+      .map(
+        (u) =>
+          `<button class="unit" data-cast="${u.id}" data-act="unit:${u.id}" ${identity(u)}>${face(u)}<span class="castName">${named(u)} ${stars(u)}</span><span class="contrib"><i class="damage">0</i><i class="heal">0</i><i class="shield">0</i></span><b>대기</b></button>`,
+      )
+      .join('')
+  syncSelection()
+  for (const btn of $$('.gate,.library,header .tool:not(#stoneBank),#shop,.bagGrid button'))
+    btn.disabled = true
+  icons.forEach((b) => b.classList.add('fighting'))
+  $('#hint').innerText = ''
+  $('.round small').innerText = replay
+    ? '전투 다시보기'
+    : s.r % 10 === 0
+      ? '영웅 결투'
+      : s.r % 5 === 0
+        ? '호위대 격파'
+        : '전투 중'
+  const boss = clip.initial.find((a) => a.champion)
+  score(boss ? 'crown' : 'march')
+  updateBoss(boss)
+  if (boss && !afterIntro) sound('boss')
+  $('#shop').after(go)
+  go.setAttribute('aria-label', '일시 정지')
+
+  $('#shop').insertAdjacentHTML(
+    'afterend',
+    '<div class="row" id="playback"><small id="playTime"></small>' +
+      btn('speed', '×' + opt.speed, 'tool') +
+      btn('skipBattle', replay ? '결과로 돌아가기' : '전투 스킵 ▸▸', 'tool') +
+      '</div>',
+  )
+  $('#shop').hidden = true
+  clip.readout = combatView(clip, arena, tray, sound)
+  clip.visual = timeline(clip, arena, actors, column, sound, seek)
+  tick = seek
+  drawFrame(seek)
+  if (seek) {
+    clip.readout(0, seek, opt.speed, new Map())
+    clip.slow = 480
+    clip.solo = clip.frames[seek].units.filter((u) => icons.has(u.id)).length <= 1
+    clip.firstFall = clip.events.some((e) => e.t <= seek && e.kind === '사망' && icons.has(e.b))
+    clip.visual(seek, seek, opt.speed)
+  }
+  entry = afterIntro || seek ? 0 : boss ? 880 : 610
+  if (!afterIntro && !seek)
+    for (const e of clip.initial.filter((u) => u.side)) {
+      const el = actors.get(e.id)
+      el.animate([{ translate: arena.offsetWidth - el.offsetLeft + 90 + 'px 0' }, { translate: '0px 0' }], {
+        duration: boss ? 880 : 570,
+        easing: 'cubic-bezier(.2,.56,.32,1)',
+      })
+    }
+  pause()
+}
+// Use only events reached during playback. A paused fight never reveals its future.
+function showPlay(e) {
+  const u = get(e.a)
+  if (!u) return
+  if (e.mastery && M.learned(u)[2]?.[0] === e.kind && e.t >= (clip.lastAwake ?? -Infinity) + 14 * opt.speed) {
+    clip.lastAwake = clip.announced = e.t
+    $('#gateCost').innerHTML = named(u) + '<b>✦ ' + e.kind + '</b>'
+    return
+  }
+  const damage = e.kind === '피해'
+  const label = damage ? e.source : e.kind === '흡수' ? '흡혈' : e.kind === '회복' ? '회복' : null
+  if (!label || ['직격', '평타'].includes(label)) return
+  const key = u.id + '/' + label
+  const total = (clip.running.get(key) || 0) + e.value
+  clip.running.set(key, total)
+  if (e.t - clip.announced < 20 * opt.speed && !e.critical) return
+  clip.announced = e.t
+  $('#gateCost').innerHTML =
+    named(u) +
+    `<b>${e.critical && e.kind === '회복' ? '긴급 치유 +' + e.value : label + ' 누적 ' + total}</b>`
+}
+function drawFrame(n) {
+  if (played) $('#playTime').textContent = (n / 20).toFixed(1) + '초'
+  const prev = frame
+  frame = clip.frames[n]
+  for (const a of frame.units)
+    if (!actors.has(a.id)) {
+      const extra = addActor(
+        clip.initial.find((u) => u.id === a.id) || { ...a, title: a.side ? '지원병' : '잔영' },
+      )
+      if (a.title === '그림자 분신') {
+        const owner = clip.initial.find((x) => x.id === a.owner)
+        if (owner) {
+          const img = extra.querySelector('img')
+          img.dataset.skin = skin(owner)
+          img.src = pixel(skin(owner))
+          extra.classList.add('shadeCopy')
+        }
+      }
+      extra.style.pointerEvents = 'none'
+    }
+  const live = new Map(frame.units.map((x) => [x.id, x]))
+  for (const [id, el] of actors) {
+    const u = live.get(id)
+    el.hidden = !u
+    const icon = icons.get(id)
+    if (icon) {
+      icon.classList.toggle('out', !u)
+      icon.style.setProperty('--hp', u ? (100 * u.hp) / u.max + '%' : '0%')
+      if (icon.disabled !== !u) {
+        icon.disabled = !u
+        const member = tray.querySelector('[data-cast="' + id + '"]')
+        member.disabled = !u
+        member.classList.toggle('out', !u)
+        member.lastElementChild.textContent = u ? '대기' : '전투 불능'
+      }
+    }
+    if (!u) continue
+    place(el, (u.px / arena.clientWidth) * 100, (u.py / arena.clientHeight) * 100)
+    el.style.setProperty('--shield', Math.min(100, (100 * u.shield) / u.max) + '%')
+    el.style.zIndex = u.py > arena.clientHeight * 0.63 ? '2' : '1'
+    el.style.setProperty('--hp', (100 * u.hp) / u.max + '%')
+    el.querySelector('small').textContent = u.curse
+      ? '☠'
+      : u.frozen
+        ? '❄'
+        : u.stun
+          ? '✦'
+          : u.root
+            ? '⛓'
+            : u.poison
+              ? '☠'
+              : u.shield
+                ? '◆'
+                : u.burning
+                  ? '♨'
+                  : ''
+    el.classList.toggle('giant', !!u.giant)
+  }
+  const boss = clip.initial.find((x) => x.champion)
+  if (boss) updateBoss(live.get(boss.id) || { ...boss, hp: 0 })
+  if (!prev) return
+  clip.visual(prev.t, n, opt.speed)
+  clip.readout(prev.t, n, opt.speed, actors)
+  for (let t = prev.t + 1; t <= n; t++)
+    for (const e of clip.log[t]) {
+      showPlay(e)
+      if (e.kind === '사망' && icons.has(e.b) && !clip.firstFall) {
+        clip.firstFall = true
+        clip.slow = 400
+        const fallen = clip.log[t].filter((x) => x.kind === '사망' && icons.has(x.b))
+        const lost = document.createElement('div')
+        lost.className = 'vfx fallen'
+        lost.textContent =
+          '첫 전사　' +
+          fallen
+            .map((x) => get(x.b).title)
+            .slice(0, 2)
+            .join(' · ') +
+          (fallen.length > 2 ? ' 외 ' + (fallen.length - 2) + '명' : '')
+        arena.append(lost)
+        lost.onanimationend = () => lost.remove()
+        sound('fall')
+      }
+      if (e.kind === '사망' && clip.initial.some((u) => u.id === e.b && u.side)) {
+        clip.streak = t - clip.lastKill <= 36 ? clip.streak + 1 : 1
+        clip.lastKill = t
+        if (e.b === boss?.id) {
+          impact('보스 격파', true)
+          clip.stop = Math.max(clip.stop, 115)
+          clip.slow = 480
+          arena.animate(
+            [{ translate: '0' }, { translate: '5px -3px' }, { translate: '-4px 1px' }, { translate: '0' }],
+            185,
+          )
+        } else if (clip.streak >= 2)
+          impact(['', '', 'DOUBLE KILL', 'TRIPLE KILL'][clip.streak] || clip.streak + ' 연속 처치')
+      }
+      if (e.kind === '범위' && e.targets?.length >= 3) clip.stop = Math.max(clip.stop, 32)
+      if (
+        e.kind === '사망' &&
+        !clip.solo &&
+        icons.has(e.b) &&
+        frame.units.filter((u) => icons.has(u.id)).length === 1
+      ) {
+        clip.solo = true
+        impact('최후의 생존자')
+      }
+      if (icons.has(e.a) && e.kind !== '피해') {
+        const caster = clip.initial.find((x) => x.id === e.a)
+        if (live.has(e.a) && (caster?.kit?.includes(e.kind) || e.mastery)) {
+          const row = tray.querySelector('[data-cast="' + e.a + '"] b')
+          if (row.dataset.until > t && !e.mastery) continue
+          if (e.mastery) row.dataset.until = t + 8 * opt.speed
+          row.textContent = (e.mastery ? '✦ ' : '') + e.kind
+          row.animate([{ color: '#fff' }, { color: '#ffd066' }], { duration: 400 })
+        }
+      }
+    }
+}
+function impact(text, boss = false) {
+  const fx = document.createElement('span')
+  fx.className = 'vfx impact' + (boss ? ' finish' : '')
+  fx.textContent = text
+  arena.querySelector('.impact')?.remove()
+  arena.append(fx)
+  fx.onanimationend = () => fx.remove()
+  if (boss) sound('finish')
+}
+function loop(now) {
+  if (!played || paused) return
+  const dt = clock ? Math.min(now - clock, 180) : 0
+  clock = now
+  if (entry > 0) {
+    entry -= dt
+    for (const u of clip.initial)
+      if (u.side)
+        pose(
+          actors.get(u.id).querySelector('img'),
+          entry > 525 || !u.champion ? 2 + (Math.floor(entry / 95) & 1) : 0,
+        )
+    anim = requestAnimationFrame(loop)
+    return
+  }
+  if (clip.stop > 0) {
+    clip.stop -= dt
+    anim = requestAnimationFrame(loop)
+    return
+  }
+  const slowed = clip.slow > 0
+  if (slowed) clip.slow -= dt
+  // Give the opening volley time to read at the default speed. Higher speeds
+  // stay available for repeat runs. Combat ticks and cooldowns stay unchanged.
+  const pace = opt.speed === 1.5 && tick < 40 ? 1 : opt.speed
+  tick += (dt * (slowed ? 0.65 : pace)) / 50
+  const n = Math.min(Math.floor(tick), clip.frames.length - 1)
+  if (frame !== clip.frames[n]) drawFrame(n)
+  if (n === clip.frames.length - 1 && clip.stop <= 0) {
+    if (tick - n > 8) return endBattle()
+    clip.visual(n, Math.floor(tick), opt.speed)
+  }
+  anim = requestAnimationFrame(loop)
+}
+function pause() {
+  paused = !paused
+  audio?.pause(paused)
+  go.setAttribute('aria-label', paused ? '전투 재개' : '일시 정지')
+  go.innerHTML = paused ? '▶　전투 재개' : 'Ⅱ　일시 정지'
+  clock = 0
+  cancelAnimationFrame(anim)
+  for (const fx of arena.getAnimations({ subtree: true })) paused ? fx.pause() : fx.play()
+  if (!paused) {
+    clearUnit()
+    anim = requestAnimationFrame(loop)
+  }
+}
+function endBattle() {
+  if (!played) return
+  cancelAnimationFrame(anim)
+  $$('.vfx,.float,.bolt').forEach((x) => x.remove())
+  if (!clip.replay) {
+    R.settle(s, clip)
+    save()
+  }
+  played = false
+  paused = false
+  $('#screen').classList.remove('playing')
+  $('#playback').remove()
+  $('#boss').hidden = $('#line').hidden = true
+  arena.append(go)
+  audio?.pause(false)
+  score('haven')
+  sound(clip.win ? 'win' : 'loss')
+  $('#shop').hidden = false
+  for (const b of $$('.gate,.library,header .tool:not(#stoneBank),#shop')) b.disabled = false
+  paint()
+  results(0)
+  if (!clip.replay && s.history.at(-1).artifact) sound('prize')
+}
+function resultName(u) {
+  return (
+    '<span class="resultName">' +
+    named(u) +
+    '<small>' +
+    markNames(u) +
+    '　' +
+    (Math.floor(u.pos / 10) + 1) +
+    '행 ' +
+    ((u.pos % 10) + 1) +
+    '열</small></span>'
+  )
+}
+function recap() {
+  const b = s.history.at(-1)
+  const allies = b.stats.filter((x) => !x.side)
+  const first = allies.filter((x) => x.down != null).sort((a, b) => a.down - b.down)[0]
+  const tally = (table, lookup = {}) =>
+    Object.entries(table || {})
+      .map(([k, n]) => (lookup[k]?.[0] || k) + ' ×' + n)
+      .join('　') || '—'
+  const leader = (key) => allies.reduce((a, x) => (x[key] > a[key] ? x : a))
+  const honors = [
+    ['damage', '공격'],
+    ['absorbed', '보호막 흡수'],
+    ['shared', '대신 받음'],
+    ['heal', '회복'],
+  ]
+    .map(([key, name]) => {
+      const x = leader(key)
+      return x[key] ? '<span>' + name + '　' + named(get(x.id)) + '</span>' : ''
+    })
+    .join('')
+  const rows = allies
+    .map(
+      (
+        x,
+      ) => `<tr><th>${named(get(x.id))}</th>${['damage', 'taken', 'stopped', 'absorbed', 'shared', 'heal'].map((k) => '<td>' + (x[k] ?? '—') + '</td>').join('')}</tr>
+ <tr><td colspan="7">기술　${tally(x.skills)}　 ·　각인　${tally(x.marks)}</td></tr>`,
+    )
+    .join('')
+  modal(
+    '전투 상세　·　' + b.r + ' 웨이브',
+    `<div class="recap"><div class="honors">${honors}</div><p>${first ? '첫 전사　' + named(get(first.id)) + ' · ' + first.down + '초' : '전사자 없음'}　 |　 유물　${tally(b.relics, artifacts)}</p>
+ <table><thead><tr><th>병사</th><th>피해</th><th>받음</th><th>경감</th><th>보호막</th><th>대신 받음</th><th>회복</th></tr></thead><tbody>${rows}</tbody></table>
+ <small>경감은 방어와 무효화로 막은 추정량입니다. 보호막은 흡수량, 회복은 실제 회복량입니다. 각인은 조건부 발동만 집계합니다.</small></div>`,
+  )
+}
+function results(tab) {
+  $('#screen').classList.add('summary')
+  for (const e of $$('.gate,.library,#settings,#shop,.bagGrid button')) e.disabled = true
+  const b = s.history.at(-1)
+  const key = ['damage', 'taken', 'heal'][tab] || 'damage'
+  const winners = b.stats
+    .filter((x) => !x.side)
+    .sort((a, b) => b[key] - a[key])
+    .slice(0, 3)
+  summons.hidden = false
+  const h = b.highlights
+  const mvp = b.stats
+    .filter((x) => !x.side)
+    .flatMap((x) =>
+      [
+        ['공격', x.damage],
+        ['수호', 1.4 * ((x.stopped || 0) + (x.absorbed || 0) + (x.shared || 0) + x.taken * 0.3)],
+        ['치유', x.heal * 2.5],
+      ].map(([role, score]) => ({ role, score, id: x.id })),
+    )
+    .sort((a, b) => b.score - a.score)[0]
+  const detail = tab === 3 && h
+  const note = mvp ? `<div class="heroLine">${mvp.role} MVP　${named(get(mvp.id))}</div>` : ''
+  // Each EXP award is at most 100. A remainder below the award crossed a level.
+  const leveled = s.army.filter((u) => u.lv < 3 && u.xp < b.xp)
+  const wave =
+    R.modeOf(s).name + '　' + R.stageNo(s) + '지역 ' + R.waveNo(s) + ' / ' + R.modeOf(s).size + ' 웨이브'
+  const rewards = [
+    `<span>${ico('gem', 23)} +${b.mp} MP</span>`,
+    `<span class="stoneGain">${ico('stone', 22)} 마석 +${b.stones ?? 0}</span>`,
+    b.xp ? `<span>1~2성 +${b.xp} EXP</span>` : '',
+    b.experience ? `<span>3성 숙련 +${b.experience}</span>` : '',
+  ].join('')
+  const remaining = h?.remaining
+  const breakdown = detail
+    ? h.rows
+        .map((x) => {
+          const u = get(x.id)
+          return `<div class="contribution">${face(u)}<div>${named(u)} ${stars(u)}<small class="featMarks">${markNames(u)}</small><small>${x.feats.join(' · ')}</small>${x.synergies.length ? '<small>' + x.synergies.join(' · ') + '</small>' : ''}</div></div>`
+        })
+        .join('')
+    : ''
+  summons.innerHTML = `<div id="results" class="${b.win ? 'victory' : 'defeat'}">
+ <div class="resultHeading"><h2>${b.win ? (R.stageEnd(s) ? R.stageNo(s) + '지역 돌파' : '승리') : '패배'}</h2>${lastFight?.stats === b.stats ? btn('replayBattle', '↻ 다시보기', 'tool') : ''}<strong>${wave}</strong></div>
+ ${leveled.length ? `<div class="levelGains" aria-label="전투 레벨 상승">LV ↑ ${leveled.map((u) => `<span title="${unitLabel(u)}">${face(u)}${u.abs}${R.ready(u) ? ' 진화' : ''}</span>`).join('')}</div>` : ''}
+ <div class="rewardStrip">${rewards}</div>
+ ${b.artifact ? prize(b.artifact) : b.loot === 'chance' ? '<p class="lootNote">이번 전투에서는 유물이 나오지 않았습니다.</p>' : b.loot === 'complete' ? '<p class="lootNote">모든 유물 수집 완료</p>' : ''}
+ ${remaining && !b.win ? `<p class="remaining">${remaining.title} 잔여 체력 ${remaining.hp} / ${remaining.max}</p>` : ''}
+ ${!detail ? note : ''}
+ ${row(...['가한 피해', '받은 피해', '회복량', ...(h ? ['활약상'] : [])].map((x, i) => btn('results:' + i, x, i === tab ? 'hot' : '')), btn('recap', '전투 상세', 'tool'))}
+ ${detail ? '<div class="breakdown">' + breakdown + '</div>' : winners.map((x, i) => '<div class="unit">' + (i + 1) + face(get(x.id)) + resultName(get(x.id)) + '<b>' + x[key].toLocaleString() + '</b></div>').join('')}
+ ${btn('next', b.draft ? '유물 선택　›' : b.story ? '마계 소식　›' : s.phase === 'end' ? '원정 결과' : R.stageEnd(s) ? '다음 지역으로　›' : '다음 라운드　›', 'action go')}</div>${criticalEvents(b)}`
+}
+function decision(b) {
+  if (b.draft)
+    return modal(
+      '승리 보상 · 유물 하나 선택',
+      `<p>마석은 이미 지급됐습니다. ${s.phase === 'end' ? '마지막 유물은 원정 기록에 남고 다음 원정에는 이월되지 않습니다.' : '선택한 유물은 이번 원정에 즉시 적용됩니다.'}</p><div class="expCards">${b.draft
+        .map((id, i) => {
+          const [name, desc, icon] = artifacts[id]
+          return `<button class="boon" data-act="relicPick:${i}">${ico(icon, 64)}<strong>${name}</strong><span>${desc}</span><b>${royal.includes(id) ? '고유 유물' : '유물'} 선택</b></button>`
+        })
+        .join('')}</div>`,
+    )
+  const [title, text, ...opts] = R.describeStory(s)
+  modal(
+    title,
+    `<p>“${text}”</p><div class="expCards storyChoice">${[0, 1].map((i) => `<button class="boon" data-act="response:${i}">${ico(i ? 'helm' : 'heart', 50)}<strong>${opts[i * 2]}</strong><span>${opts[i * 2 + 1]}</span></button>`).join('')}</div>`,
+  )
+}
+function next() {
+  const result = s.history.at(-1)
+  if (result?.draft || result?.story) return decision(result)
+  if (s.phase === 'end') return restartEnd()
+  if (s.history.at(-1)?.artifact) collect()
+  if (R.next(s)) {
+    panel = -1
+    commit()
+    if (promptPractice()) return
+    if (R.waveNo(s) === 1) toast(R.stageNo(s) + '지역 진입 · 군단과 유물, 전장 버프, 마력을 이어갑니다')
+    else if (R.free(s)) toast('출전 가능 인원 ' + s.level + '명 · 새 아군을 영입하세요')
+  }
+}
+function restartEnd() {
+  if (s.history.at(-1)?.draft) return results(0)
+  const clear = s.r === R.limit(s) && s.history.at(-1).win
+  sheet(
+    clear ? R.modeOf(s).name + ' ' + R.limit(s) + '웨이브 클리어' : '원정 종료',
+    `<p>${clear ? '인간 왕국의 대장군을 물리치고 마계를 지켰습니다.' : s.r + '라운드 · ' + (s.r % 5 === 0 ? '생존 관문에서 패배했습니다.' : '남은 생명이 없습니다.')}</p>
+ <h3 class="stoneGain">${ico('stone', 26)} 마석 ${s.stones}개 · 이번 원정 +${s.history.reduce((n, h) => n + (h.stones || 0), 0)}</h3>
+ <p>출전 한도 ${s.level}명 · 군단 훈련 ${R.trainingRank(s)}단계</p>
+ ${btn('stoneGuide', '군단 확장 · 훈련 노드 열기', 'tool')}
+ ${row(btn('fresh:0', '다시 시작', 'hot'), btn('difficulty', '난이도 선택'))}`,
+    null,
+  )
+}
+const modeKeys = Object.keys(R.modes)
+function difficulty() {
+  if (played || rolling || s.phase === 'result') return
+  modal(
+    '난이도 선택',
+    `<p>세 스테이지를 한 군단으로 돌파하세요. 지역을 넘어가도 생명, 마력, 성장과 전장 버프가 유지됩니다.</p><p>쉬움은 10웨이브까지 입문, 20웨이브는 성장, 30웨이브는 조합에 집중하세요. 보통은 10웨이브부터 더 강한 적이 등장합니다.</p>
+    <div class="march">${modeKeys
+      .map((key, i) => {
+        const { name, size } = R.modes[key]
+        return btn(
+          'chooseMode:' + i,
+          `<b>${name}</b><span>${size}웨이브 × 3지역</span><strong>총 ${size * 3}웨이브</strong>`,
+          key === s.mode ? 'hot' : 'tool',
+        )
+      })
+      .join('')}</div>
+    <p>현재 원정　${R.modeOf(s).name} · ${s.r} / ${R.limit(s)} 웨이브</p>
+    <small>새 원정을 시작하면 노드와 마석, 도감만 남습니다.</small>`,
+  )
+}
+function chooseMode(i) {
+  const { name, size } = R.modes[modeKeys[i]]
+  modal(
+    name + ' · ' + size * 3 + '웨이브',
+    `<p>지금 원정을 종료하고 1지역부터 시작할까요?</p>
+    <p>군단과 각인, 전장 버프, 유물, 마력이 초기화됩니다. 노드와 마석, 도감은 유지됩니다.</p>
+    ${row(btn('difficulty', '돌아가기'), btn('fresh:0:' + i, '새 원정 시작', 'hot'))}`,
+    difficulty,
+  )
+}
+const actions = {
+  automation,
+  chain() {
+    opt.auto = !opt.auto
+    save()
+    automation()
+  },
+  autoGrades(i) {
+    switchRule('autoGrades', i)
+  },
+  watch(i) {
+    switchRule('watch', i)
+  },
+  relicPick(i) {
+    if (R.chooseRelic(s, i)) {
+      save()
+      close()
+      resources()
+      results(0)
+      sound(royal.includes(s.history.at(-1).artifact) ? 'royal' : 'relic')
+    }
+  },
+  response(i) {
+    if (R.answer(s, i)) {
+      save()
+      close()
+      next()
+    }
+  },
+  difficulty,
+  chooseMode,
+  back: () => back?.(),
+  clear: clearUnit,
+  unit,
+  enemy,
+  combo,
+  panel: panels,
+  grow,
+  codex,
+  library,
+  entry: (id) => codex(get(id).origin, get(id).g, id),
+  lock(id) {
+    if (R.setLock(s, id)) {
+      paint()
+      save()
+      unit(id)
+    }
+  },
+
+  safe: () => summon('safe'),
+  deep: () => summon('deep'),
+  join(i) {
+    const a = R.recruit(s, i)
+    if (a) afterPick(a, a.title + ' 영입')
+  },
+  targetDraw() {
+    resetTray()
+    summon()
+  },
+  openHeld() {
+    actions.reserve()
+  },
+  reserve() {
+    if (rolling || played || talk || carrying || sideBack || s.pending) return
+    const previous = s.held
+    const active = s.offer?.[0]
+    if (!R.reserve(s)) return
+    commit()
+    if (opt.fx) sound('charge')
+    if (active && !previous) toast(active.title + ' 보관 · 이번 원정 중 무료로 꺼내기')
+  },
+  routeJoin() {
+    actions.join(0)
+  },
+  directSwap(id) {
+    if (!s.offer || !R.fodder(get(id)) || R.free(s) || swapping) return
+    transfer(0, id)
+    reviewSwap(id)
+  },
+  pass() {
+    sheet(
+      '후보 귀환',
+      '<p>소환한 병사가 마계로 돌아갑니다. 사용한 마력은 돌려받지 못합니다.</p>' +
+        row(btn('cancelSheet', '취소'), btn('discard', '귀환', 'hot')),
+      () => offers(),
+    )
+  },
+  discard() {
+    R.dismissOffer(s)
+    commit()
+  },
+  replace: swap,
+  swapTarget: reviewSwap,
+  transfer,
+  cancelSheet: () => sideBack?.(),
+  confirm: confirmFeed,
+  inheritMatch(id, donor) {
+    const u = get(id),
+      card = s.offer?.[0]
+    if (!u || card?.id !== donor) return
+    const p = planMarks(u, card.mark)
+    if (p.changed && p.count > 1) confirmFeed(id, donor, true)
+  },
+  swap(i, id, target) {
+    if (review?.oldId !== id || review.target !== target) return
+    const inherit = review.inherit
+    restoreSwap()
+    afterPick(R.replace(s, i, id, target, inherit), '교체 및 마력 전달 완료')
+  },
+
+  trainNext(id, b) {
+    if (review && !review.oldId && canRepeat(review.b, R.estimate(s, id, b, review.inherit)))
+      actions.train(id, b, id)
+  },
+  train(id, b, repeatId) {
+    if (!review || review.oldId || review.a.id !== id || review.b.id !== b) return
+    const old = { ...get(id) }
+    const a = R.feed(s, id, b, review.inherit)
+    if (a) {
+      afterPick(a, a.title + ' · ' + level(a) + '　마력 전달 완료', repeatId)
+      if (!s.pending && !rolling) showGrowth(old, a, 'train')
+    }
+  },
+  evolve(i) {
+    s.stopChain = true
+    if (studyId && $('.schoolPanel') && M.ready(s, get(studyId))) s.pending = studyId
+    const isStudy = get(s.pending)?.lv === 3
+    const previous = { ...get(s.pending) }
+    studyId = 0
+    const before = skin(get(s.pending)),
+      a = R.evolve(s, i)
+    if (!a) return
+    commit()
+    const actor = actors.get(a.id),
+      img = actor.querySelector('img'),
+      final = a.lv === 3
+    sound('rise')
+    actor.classList.add('rise', 'changing')
+    img.src = pixel(before)
+    $('#screen').inert = true
+    actor.insertAdjacentHTML('beforeend', '<i class="ascend"></i>')
+    img.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(4)' }, { filter: 'brightness(1)' }], 550)
+    for (let i = 0; i < (final ? 16 : 9); i++) {
+      const mote = document.createElement('i'),
+        ang = i * 2.4
+      mote.className = 'mote'
+      actor.append(mote)
+      mote.animate(
+        [
+          { transform: 'translate(' + Math.cos(ang) * 86 + 'px,' + Math.sin(ang) * 86 + 'px)' },
+          { transform: 'none' },
+        ],
+        300,
+      ).onfinish = () => mote.remove()
+    }
+    setTimeout(() => {
+      actor.classList.remove('changing')
+      img.src = pixel(skin(a))
+      showGrowth(previous, a, isStudy ? 'study' : 'evolve')
+      sound(
+        isStudy && M.rank(a) === 3
+          ? 'crown-' + M.school(a)
+          : isStudy
+            ? 'study'
+            : final
+              ? 'evolve3'
+              : 'evolve2',
+      )
+      actor.insertAdjacentHTML(
+        'beforeend',
+        '<i class="shock"></i><b class="newJob">' +
+          (isStudy
+            ? (M.rank(a) === 3 ? '각성 · ' : '특화 · ') + M.learned(a).at(-1)[0]
+            : a.title + ' ' + stars(a)) +
+          '</b>',
+      )
+      actor.querySelector('.shock').animate(
+        [
+          { scale: '.3', opacity: 1 },
+          { scale: final ? '3' : '1.9', opacity: 0 },
+        ],
+        440,
+      )
+      setTimeout(() => actor.querySelectorAll('.ascend,.newJob,.shock').forEach((e) => e.remove()), 1600)
+    }, 305)
+    setTimeout(() => {
+      $('#screen').inert = false
+      if (promptPractice()) return
+      if (s.pending) afterPick(a, a.title + ' ' + a.lv + '성 진화')
+    }, 795)
+  },
+  buffInfo,
+  ledger,
+  preview: bossPreview,
+  talkNext,
+  skipTalk: finishTalk,
+
+  claimArtifact() {
+    if (s.lastItem !== 'complete') collect()
+    close()
+  },
+  equip(i) {
+    if (R.equip(s, i)) {
+      resources()
+      save()
+      sound(1)
+      shop()
+      toast(fieldBuffs[s.shop[i]][0] + ' 등록 · 이번 원정 끝까지')
+    }
+  },
+  toggleAuto() {
+    opt.auto = !opt.auto
+    save()
+    settings()
+  },
+  sound() {
+    opt.sound = !opt.sound
+    unlockMusic()
+    audio?.sync()
+    save()
+    sound(1)
+    settings()
+  },
+  speed,
+  effects() {
+    opt.fx = !opt.fx
+    save()
+    settings()
+  },
+  restart,
+  stoneGuide,
+  nodeTab(i) {
+    utilityTab = !!i
+    stoneGuide()
+  },
+  refundNodes() {
+    if (s.phase !== 'end') return
+    const n = R.allNodes.filter((n) => R.has(s, n.id)).reduce((sum, n) => sum + n.cost, 0)
+    nodePane.innerHTML =
+      '<h2>노드를 모두 초기화할까요?</h2><p>마석 ' +
+      n +
+      '개를 돌려받습니다. 다음 원정은 출전 4칸으로 시작합니다.</p>' +
+      row(btn('stoneGuide', '취소', 'tool'), btn('resetNodes', '초기화 확정', 'hot'))
+  },
+  resetNodes() {
+    if (R.resetNodes(s)) {
+      save()
+      updateBank()
+      restartEnd()
+      stoneGuide()
+    }
+  },
+  quick(id) {
+    if (!R.idle(s)) return
+    if (s.quick === id) delete s.quick
+    else s.quick = id
+    commit()
+    toast(s.quick ? '지정 완료 · 빠른 강화 버튼 사용' : '빠른 강화 해제')
+  },
+  closeNodes() {
+    nodePane.close()
+  },
+  learn(i) {
+    if (!R.learn(s, i)) return
+    updateBank()
+    updatePopulation()
+    save()
+    sound(1)
+    if (nodePane.open) {
+      refreshOffer = true
+      stoneGuide()
+      if (s.phase === 'end') restartEnd()
+    } else restartEnd()
+  },
+  fresh(trait, i) {
+    s = R.fresh(seed(), s, trait, modeKeys[i])
+    panel = -1
+    commit()
+  },
+  studyMenu,
+  trialPaths,
+  replayBattle,
+  skipBattle: endBattle,
+  recap,
+  results,
+  next,
+}
+document.addEventListener('click', (e) => {
+  if (carrying && e.target.closest('.compareRow')) return
+  if (e.target === veil) return back?.()
+  const b = e.target.closest('button[data-act]')
+  if (!b || b.disabled || !b.isConnected || (veil.className && !veil.contains(b) && !nodePane.contains(b)))
+    return
+  const [k, ...args] = b.dataset.act.split(':')
+  if (
+    k === 'unit' &&
+    b.classList.contains('canStudy') &&
+    !played &&
+    !talk &&
+    !sideBack &&
+    !review &&
+    !s.offer &&
+    R.idle(s)
+  )
+    return studyMenu(+args[0])
+  actions[k](...args.map(Number))
+})
+$('.gate').onclick = () => {
+  summon()
+}
+$('#shop').onclick = () => (s.offer ? toast('먼저 소환 후보를 선택하세요') : shop())
+$('#settings').onclick = settings
+$('.library').onclick = library
+go.onclick = () => battle()
+document.addEventListener('keydown', (e) => {
+  if (
+    e.key === 'Escape' &&
+    opt.auto &&
+    (rolling || (!s.offer && R.idle(s) && !veil.className && !selected && !sideBack && !talk && !played))
+  ) {
+    opt.auto = false
+    s.stopChain = true
+    save()
+    toast('연속 소환 중지')
+    return
+  }
+  if (nodePane.open) return
+  if (!e.repeat && e.code === 'KeyN' && !rolling && !$('#screen').inert && !drag && !carrying) {
+    stoneGuide()
+    return
+  }
+
+  if (talk) return
+  if (e.repeat || rolling || $('#screen').inert || e.target.tagName === 'SELECT') return
+  if (e.key === 'Escape') {
+    if (carrying) cancelPick()
+    else if (veil.className) back?.()
+    else if (sideBack) sideBack()
+    else if (selected) clearUnit()
+    else if (panel >= 0) panels(panel)
+    else if (played) pause()
+    return
+  }
+  if (veil.className || drag || carrying) return
+  if (!played && (s.phase === 'result' || s.phase === 'end')) {
+    if (e.code === 'KeyF' && $('#results')) next()
+    return
+  }
+  if (played) {
+    if (e.code === 'Space') {
+      e.preventDefault()
+      pause()
+    }
+    return
+  }
+  if (e.code === 'KeyM') $('.gate').click()
+  if (e.code === 'KeyS') $('#shop').click()
+  if (e.code === 'KeyB') library()
+  if (e.code === 'KeyF') go.click()
+})
+paint()
+if (s.refundedMP) toast('이전 소모품 환불 · +' + s.refundedMP + ' MP')
+delete s.refundedMP
+save()
+if (s.phase === 'end' || s.phase === 'result') results(0)
+else if (!s.pending) promptPractice()
+else if (s.pending) get(s.pending).g === 4 && get(s.pending).lv < 3 ? actions.evolve(0) : evolution()

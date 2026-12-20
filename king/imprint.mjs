@@ -1,0 +1,155 @@
+// Born marks are independent of grade, element, and the third-star elemental rune.
+import { rng } from '../game.mjs'
+export const marks = [
+  ['광기', '공격 +16% · 받는 피해 +14%', 16, 0, 14, 0],
+  ['철갑', '받는 피해 −14% · 공격 −9%', -9, 0, -14, 0],
+  ['거인', '체력 +18% · 공격 속도 −10%', 0, 18, 0, -10],
+  ['질풍', '공격 속도 +15% · 체력 −12%', 0, -12, 0, 15],
+  ['정밀', '공격 +13% · 체력 −10%', 13, -10, 0, 0],
+  ['가시', '직격 피해 20% 반사 · 공격 −6%', -6, 0, 0, 0, 20],
+  ['광전사', '체력 절반 이하 공속 +24%'],
+  ['불굴', '치명상 후 0.65초간 생존'],
+  ['처형', '체력 30% 이하에 직격 +28%'],
+  ['연쇄', '3타마다 주변 적 추가 타격'],
+  ['흡혈', '직격 피해 9% 회복'],
+  ['폭주', '처치마다 공격 +8% · 최대 3회'],
+  ['과충전', '기술 피해 +24% · 평타 −10%'],
+  ['분신', '시작 시 6초간 분신 소환'],
+  ['자폭', '사망 시 주변에 공격 140% 피해'],
+  ['수호', '인근 아군 직격 피해 14% 대신 받기'],
+  ['재생', '3초마다 체력 4% 회복'],
+  ['고통의 축복', '피격마다 공격 +3% · 최대 5회'],
+  ['피의 광란', '잃은 체력에 비례해 직격 흡혈 최대 18%'],
+  ['마력 역류', '보호막 소진 시 주변에 공격 85% 피해 · 2초 간격'],
+  ['복수', '아군 전사마다 공속 +9% · 최대 3회'],
+  ['과잉 치유', '초과 회복의 40%를 보호막으로 · 체력 20% 한도'],
+  ['정조준', '멈춘 시간 1초당 직격 +5% · 최대 4초'],
+  ['사신', '처치 후 다음 기본 공격 +65%'],
+  ['희생', '방어력 +18 · 인근 아군 직격 피해 10% 대신 받기'],
+  ['불안정한 마력', '기술 피해 +35% · 재사용에 1타 추가'],
+  ['상흔', '직격 시 3초간 적 회복량 −35%'],
+]
+export const rollMark = (seed, i) => rng(seed, i, 781)(marks.length)
+
+// Transfer order belongs to the socket, not to individual levels. The oldest
+// inherited socket stays oldest when its level increases.
+export const imprintOf = (u) => u?.mark
+export const capacityOf = (u) => u.g + 1
+export const MAX_LEVEL = 3
+export function sockets(u) {
+  const queue = u.transfers ?? (u.inherited == null ? [] : [u.inherited])
+  const list = u.g === 0 ? [queue.at(-1) ?? u.mark] : [u.mark, ...queue]
+  const rows = []
+  for (const id of list) {
+    if (!Number.isInteger(id) || !marks[id]) continue
+    const row = rows.find((r) => r.id === id)
+    if (row) row.level = Math.min(MAX_LEVEL, row.level + 1)
+    else if (rows.length < capacityOf(u)) {
+      const saved = u.markLevels?.[id]
+      rows.push({ id, level: Number.isInteger(saved) ? Math.max(1, Math.min(MAX_LEVEL, saved)) : 1 })
+    }
+  }
+  return rows
+}
+export const slots = (u) => sockets(u).map((r) => r.id)
+export const levelOf = (u, id) => sockets(u).find((r) => r.id === id)?.level || 0
+function fields(rows) {
+  const [mark, ...transfers] = rows.map((r) => r.id)
+  const markLevels = Object.fromEntries(rows.filter((r) => r.level > 1).map((r) => [r.id, r.level]))
+  return { mark, transfers, markLevels }
+}
+export function normalizeMarks(u) {
+  const rows = sockets(u)
+  delete u.inherited
+  if (
+    rows.length &&
+    (u.transfers?.length !== rows.length - 1 ||
+      u.transfers?.some((m, i) => m !== rows[i + 1]?.id) ||
+      u.mark !== rows[0].id)
+  )
+    Object.assign(u, fields(rows))
+}
+export function planMarks(u, m) {
+  const rows = sockets(u)
+  const same = rows.find((r) => r.id === m)
+  const unchanged = { changed: false, blocked: false, fields: {}, count: same?.level || 0 }
+  if (!Number.isInteger(m) || !marks[m]) return unchanged
+  if (same?.level === MAX_LEVEL) return { ...unchanged, blocked: true }
+  let removed
+  if (same) same.level++
+  else {
+    if (rows.length === capacityOf(u)) removed = rows.splice(u.g ? 1 : 0, 1)[0]
+    rows.push({ id: m, level: 1 })
+  }
+  const count = same?.level || 1
+  return {
+    changed: true,
+    blocked: false,
+    count,
+    removed: removed?.id,
+    removedLevel: removed?.level,
+    fields: fields(rows),
+  }
+}
+export function applyMarks(a, boost = false) {
+  let atk = 0,
+    hp = 0,
+    damage = 0,
+    speed = 0,
+    reflect = 0
+  a.traits = {}
+  for (const { id: i, level } of sockets(a)) {
+    const m = marks[i]
+    if (!m) continue
+    a.traits[m[0]] = level
+    if (m.length === 2) continue
+    const benefit = (x) => level * (boost && x > 0 ? x * 1.1 : x)
+    atk += benefit(m[2])
+    hp += benefit(m[3])
+    damage -= benefit(-m[4])
+    speed += benefit(m[5])
+    reflect += benefit(m[6] || 0)
+  }
+  a.def += 18 * (a.traits.희생 || 0)
+  a.hp = a.max = Math.round(a.max * (1 + hp / 100))
+  a.atk = Math.round(a.atk * (1 + atk / 100))
+  a.interval /= 1 + speed / 100
+  a.incoming = 1 + damage / 100
+  a.thorns = reflect / 100
+}
+
+// Use the combat coefficients for both sides of a transfer preview. Only the
+// beneficial base stats receive the ink node multiplier. Durations and caps
+// stay fixed unless combat actually scales them.
+export function effectText(id, n = 1, ink = false) {
+  const value = (x) => Number((n * x * (ink ? 1.1 : 1)).toFixed(2))
+  return [
+    `공격 +${value(16)}% · 받는 피해 +${14 * n}%`,
+    `받는 피해 −${value(14)}% · 공격 −${9 * n}%`,
+    `체력 +${value(18)}% · 공속 −${10 * n}%`,
+    `공속 +${value(15)}% · 체력 −${12 * n}%`,
+    `공격 +${value(13)}% · 체력 −${10 * n}%`,
+    `직격 ${value(20)}% 반사 · 공격 −${6 * n}%`,
+    `체력 절반 이하 공속 +${24 * n}%`,
+    `치명상 후 ${(65 * n) / 100}초 생존`,
+    `체력 30% 이하 적에게 직격 +${28 * n}%`,
+    `3타마다 주변 적 1명에 공격 ${62 * n}%`,
+    `직격 피해 ${9 * n}% 회복`,
+    `처치마다 공격 +${8 * n}% · 최대 3회`,
+    `기술 피해 +${24 * n}% · 평타 −${10 * n}%`,
+    `시작 시 분신 ${n}명 · 6초 유지`,
+    `사망 시 주변에 공격 ${140 * n}% 피해`,
+    `인근 아군 직격 피해 ${14 * n}% 대신 받기`,
+    `3초마다 체력 ${4 * n}% 회복`,
+    `피격마다 공격 +${3 * n}% · 최대 5회`,
+    `잃은 체력에 비례해 직격 흡혈 최대 ${18 * n}%`,
+    `보호막 소진 시 주변에 공격 ${85 * n}% · 2초 간격`,
+    `아군 전사마다 공속 +${9 * n}% · 최대 3회`,
+    `초과 회복 ${40 * n}% 보호막 전환 · 체력 20% 한도`,
+    `정지 1초당 직격 +${5 * n}% · 최대 4초`,
+    `처치 후 다음 평타 +${65 * n}%`,
+    `방어 +${18 * n} · 아군 직격 피해 ${10 * n}% 대신 받기`,
+    `기술 피해 +${35 * n}% · 재사용 +${n}타`,
+    `직격 시 3초간 적 회복 −${Math.min(100, 35 * n)}%`,
+  ][id]
+}

@@ -1,0 +1,1603 @@
+import { surround } from './king/contact.mjs'
+import { schedule, every } from './king/cadence.mjs'
+import { focus, singles } from './king/aim.mjs'
+import { empower, cast } from './king/mastery.mjs'
+const countUse = (u, k, group = 'marks') => {
+  const table = (u.log[group] ??= {})
+  table[k] = (table[k] || 0) + 1
+}
+import { united } from './king/march.mjs'
+import { applyMarks } from './king/imprint.mjs'
+import { kinship, limits } from './king/gate.mjs'
+import { pattern } from './king/raids.mjs'
+import { prepare, orders, frontline } from './king/tactics.mjs'
+import { technique } from './king/skills.mjs'
+import { counts, tier, paths, innate, thresholds } from './campaign.mjs'
+import { scale } from './legion.mjs'
+import { rng, field, stats, front, name } from './game.mjs'
+const artifactAttacks = [
+  ['wave', 6, 0.55, 1.85, 0.5, '레온의 검집'],
+  ['flame', 5, 0.8, 1.65, 0, '셀린의 화로'],
+]
+const D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
+const nearby = (list, p, r) => list.filter((x) => D(x, p) <= r + 0.001)
+const closest = (a, list, weight = 0) => {
+  let score = Infinity,
+    best
+  for (const b of list) {
+    const v = D(a, b) + weight * Math.abs(a.y - b.y)
+    if (v < score || (v === score && b.id < best.id)) {
+      score = v
+      best = b
+    }
+  }
+  return best
+}
+const clip = (x, n) => Math.max(0.28, Math.min(n - 0.28, x))
+// The 1-star multipliers are fixed. The promotion bonuses are balance parameters.
+export const finalStar = [2.12, 1.86, 1.69, 1.62, 1.56]
+const cone = (a, b, c, cos = 0.866) =>
+  (c.x - a.x) * (b.x - a.x) + (c.y - a.y) * (b.y - a.y) >= cos * D(a, b) * D(a, c)
+const line = (a, b, c, r = 0.65) =>
+  cone(a, b, c, 0) && Math.abs((c.x - a.x) * (b.y - a.y) - (c.y - a.y) * (b.x - a.x)) <= r * D(a, b)
+export function spawn(u, side, r, ink = false) {
+  const [h, a, armor, delay, reach, speed, block] = stats[u.k]
+  const player = u.origin != null
+  const ratio = player
+    ? (u.king ? [1, 1.17, 1.38, 1.61, 1.86][u.g] : scale[u.g]) *
+      [
+        0,
+        1,
+        u.king
+          ? 1.58 +
+            ([0.29, 0.21, 0.14, 0.1, 0.05][u.g] *
+              Math.min(limits[u.g][1] - limits[u.g][0], Math.max(0, u.abs - limits[u.g][0]))) /
+              (limits[u.g][1] - limits[u.g][0])
+          : 1.39,
+        u.king ? [1.88, 1.8, 1.73, 1.69, 1.64][u.g] : finalStar[u.g],
+      ][u.lv] *
+      (1 + (u.king ? 0.01 : 0.006) * (Math.min(u.abs, (u.king ? limits : thresholds)[u.g][1]) - 1))
+    : 1
+  const elite = 1 + [0, 0.1, 0.2, 0.5, 0.65, 0][u.g]
+  const [life, damage] =
+    u.power ?? (u.revived ? [2.1, 1.75] : side ? u.pressure.map((x) => (x * elite) / 100) : [ratio, ratio])
+  const hp = Math.round(h * life * (u.line === 12 ? 1.18 : 1)),
+    atk = Math.round(a * damage)
+  const range = reach + (u.line === 4 ? u.lv - 1 : 0)
+  const log = {
+    inherit: u.gift >= 12,
+    form: u.form,
+    id: u.id,
+    label: name(u),
+    side,
+    stopped: 0,
+    absorbed: 0,
+    shared: 0,
+    damage: 0,
+    taken: 0,
+    heal: 0,
+    kills: 0,
+    casts: 0,
+    mark: 0,
+    markHeal: 0,
+    markN: 0,
+    gift: 0,
+    giftN: 0,
+    rune: u.rune,
+    essence: u.essence,
+    lv: u.lv,
+    line: u.line,
+    el: u.el,
+  }
+  const actor = {
+    ...u,
+    side,
+    hp,
+    max: hp,
+    atk,
+    def: armor + (u.line === 0 ? 25 : 0),
+    range,
+    speed,
+    interval:
+      delay *
+      (u.king && u.origin === 4 && [1, 3].includes(u.job) ? (u.job === 3 ? 0.68 : 0.85) : 1) *
+      (u.line === 4 && u.lv === 3 ? 1.32 : 1),
+    block: block + Number(u.line === 0),
+    dodge: (u.origin === 3 && u.g === 1 ? 0.18 : 0) + (u.line === 10 ? (u.lv === 3 ? 0.3 : 0.2) : 0),
+    x: (u.pos % 10) + 0.5,
+    y: Math.floor(u.pos / 10) + 0.5,
+    guard: front.includes(u.k) && (side ? u.pos % 10 >= 8 : u.pos % 10 < 2),
+    log,
+    skill: player || u.lord ? Infinity : ([, , 3, , , , , , , 3, 5, 0, 3, 2, 3][u.k] ?? Infinity) * 20,
+    hits: 0,
+    stun: 0,
+    root: 0,
+    immune: 0,
+    retreat: 0,
+    flee: 0,
+    poison: 0,
+    shield: 0,
+    boost: 1,
+    affinity: 0,
+    chain: 0,
+    eaten: 0,
+  }
+  if (u.champion) {
+    actor.cycle = 0
+    actor.skill = u.champion === 20 ? 48 : 24
+  }
+  if (u.king) {
+    prepare(actor)
+    applyMarks(actor, ink)
+    empower(actor)
+  }
+  return actor
+}
+export function formation(s) {
+  const freq = counts(s),
+    own = field(s).map((u) => spawn(u, 0, s.r, s.nodes?.includes('ink')))
+  const morale = own.some((u) => u.origin === 0 && u.g === 4) ? 1.08 : 1
+  for (const u of own) {
+    if (!u.king && s.buffs?.includes(4)) u.def += 15
+    const bond = s.portal ? kinship(own.filter((v) => v.origin === u.origin).length) : 0
+    if (bond) u.hp = u.max = Math.round(u.hp * (1 + bond / 100))
+    u.affinity = tier(freq[u.el])
+    u.atk = Math.round(
+      u.atk *
+        (1 + bond / 100) *
+        (!u.king && s.buffs?.includes(3) ? 1.15 : 1) *
+        morale *
+        (u.el === 0 && u.affinity >= 2 ? 1.1 : 1),
+    )
+    if (u.king) {
+      const perks = s.artifacts || []
+      const scale =
+        (perks.includes('common') && u.g < 2 ? 1.09 : 1) *
+        (perks.includes('elite') && own.length <= 5 ? 1.13 : 1)
+      u.hp = u.max = Math.round(u.hp * scale)
+      u.atk = Math.round(u.atk * scale)
+      if (perks.includes('twins') && bond) u.shield += 45
+      if (perks.includes('haste')) u.interval *= 0.93
+      if (perks.includes('revenge')) u.thorns += u.thorns ? 0.16 : 0.08
+    }
+  }
+  if (s.portal && own.length) {
+    const leader = own.reduce((a, b) => (a.atk >= b.atk ? a : b))
+    leader.artifactBearer = true
+    const low = own.filter((u) => u.g < 2).length
+    for (const u of own) {
+      if (s.artifacts?.includes('standard') && u.g < 2) {
+        const k = 1 + Math.min(6, low) * 0.04
+        u.hp = u.max = Math.round(u.max * k)
+        u.atk = Math.round(u.atk * k)
+      }
+      if (s.artifacts?.includes('chaos')) u.interval *= 1 - 0.04 * new Set(own.map((x) => x.el)).size
+      if (s.artifacts?.includes('resolve') && s.life === 1) u.shield += Math.round(u.max * 0.35)
+      if (s.fieldBuffs?.includes('drum')) u.hits = 1
+    }
+    if (s.escort && s.r % 5 === 0) for (const u of own) u.shield += 40
+    if (s.artifacts?.includes('banner')) own.reduce((a, b) => (a.max >= b.max ? a : b)).shield += 70
+  }
+  const foes = s.enemy.map((u) => spawn(u, 1, s.r))
+  if (s.portal && s.mode === 'easy' && s.r === 30 && united(freq)) {
+    for (const enemy of foes) if (enemy.champion) enemy.atk = Math.round(enemy.atk * 0.85)
+  }
+  if (s.portal) for (const actor of [...own, ...foes]) schedule(actor)
+  return [...own, ...foes]
+}
+export function fight(s, record = false) {
+  const initial = formation(s),
+    roll = rng(s.seed, s.r, 51)
+  let live = initial.slice(),
+    serial = 10000,
+    t = 0,
+    first,
+    win = false,
+    echo = false
+  const charges = new Set(s.fieldBuffs || []),
+    perks = new Set(s.artifacts || [])
+  let immortal = perks.has('return'),
+    heart = perks.has('heart'),
+    fury = 0
+  let phantom = perks.has('specter')
+  const relics = {}
+  function trigger(id) {
+    relics[id] = (relics[id] || 0) + 1
+  }
+  for (const id of ['haste', 'banner', 'revenge', 'shade']) if (perks.has(id)) trigger(id)
+  if (perks.has('elite') && s.army.length <= 5) trigger('elite')
+  if (perks.has('common') && s.army.some((u) => u.g < 2)) trigger('common')
+  if (perks.has('twins') && s.army.some((u) => s.army.some((v) => v !== u && v.origin === u.origin)))
+    trigger('twins')
+  if (perks.has('standard') && s.army.some((u) => u.g < 2)) trigger('standard')
+  if (perks.has('chaos')) trigger('chaos')
+  if (perks.has('resolve') && s.life === 1) trigger('resolve')
+  const frames = [],
+    kills = [],
+    events = [],
+    zones = [],
+    pending = [],
+    opening = {}
+  const emit = (kind, a, b, value = 0, detail) => {
+    if (record) events.push({ t, kind, a: a.id, b: b.id, value, ...detail })
+  }
+  const proc = (a, b, kind, mastery = false) => {
+    a.log.casts++
+    countUse(a, kind, 'skills')
+    emit(kind, a, b, 0, record && mastery ? { mastery: true } : undefined)
+  }
+  // Attribute shield consumption in grant order without changing total protection.
+  function grant(a, b, n, source) {
+    if (record && n > 0) {
+      b.wards ??= []
+      b.wards.push({ a: { id: a.id }, source, amount: n, before: b.shield })
+      emit('특화 보호', a, b, n, { source })
+    }
+    b.shield += n
+  }
+  function affect(a, b, source) {
+    if (record) emit('특화 적용', a, b, 1, { source })
+  }
+  function summon(a, kind, n) {
+    const shadow = kind === '그림자 분신'
+    const spider = kind === '새끼 거미',
+      clone = kind === '분신',
+      shade = kind === '군주의 잔영'
+    const limit = shadow ? n : shade || clone ? 1 : a.lord ? 3 : 2
+    let slots = limit - live.filter((x) => x.owner === a.id && x.title === kind && x.hp > 0).length
+    while (n-- > 0 && slots-- > 0) {
+      const k = spider ? 5 : clone ? 3 : 0
+      const z = spawn({ id: serial++, k, g: 0, pos: a.pos, lv: 1, pressure: [100, 100] }, a.side, s.r)
+      const hp = Math.round(
+        shadow
+          ? a.max * 0.18
+          : shade
+            ? 325
+            : clone
+              ? a.max * 0.34
+              : spider
+                ? 85
+                : a.lord
+                  ? 225
+                  : a.max * 0.52,
+      )
+      Object.assign(z, {
+        owner: a.id,
+        title: kind,
+        origin: spider ? undefined : clone ? 3 : 0,
+        log: a.log,
+        skill: Infinity,
+        guard: false,
+        range: shadow ? a.range : 1,
+        block: clone ? 5 : 1,
+        x: clip(a.x + (a.side ? -0.6 : clone ? 0 : 1.5), 10),
+        y: clip(a.y + (clone ? 0 : n % 2 ? 0.95 : -0.95), 5),
+        hp,
+        max: hp,
+        atk: Math.round(shadow ? a.atk * 0.26 : shade ? 68 : clone ? 0 : spider ? 15 : a.atk * 0.44),
+        vanish: shadow ? t + 120 : shade ? t + 100 : clone ? t + 55 : Infinity,
+      })
+      live.push(z)
+      emit(kind, a, a)
+    }
+  }
+  function snapshot() {
+    if (record)
+      frames.push({
+        t,
+        units: live.map((a) => ({
+          id: a.id,
+          title: a.title,
+          el: a.el,
+          lord: a.lord,
+          form: a.form,
+          rune: a.rune,
+          burning: !!a.burner,
+          frozen: a.frozen > t,
+          giant: a.giant,
+          job: a.job,
+          curse: a.curse > t,
+          ward: a.ward > t,
+          origin: a.origin,
+          line: a.line,
+          k: a.k,
+          g: a.g,
+          side: a.side,
+          x: a.x,
+          y: a.y,
+          hp: a.hp,
+          max: a.max,
+          shield: a.shield,
+          stun: a.stun > t,
+          poison: a.poison || a.toxin > t,
+          root: a.root > t,
+          lv: a.lv,
+          owner: a.owner,
+          target: a.target?.id,
+        })),
+      })
+  }
+  for (const u of initial)
+    if (u.king) {
+      const copies =
+        (u.traits.분신 || 0) +
+        Number(u.el === 4 && u.affinity === 6) +
+        Number(!!u.artifactBearer && perks.has('shade'))
+      if (u.traits.분신) countUse(u, '분신')
+      if (copies) summon(u, '그림자 분신', copies)
+      if (charges.has('boots')) u.speed *= 1.4
+    }
+  if (record)
+    for (const a of initial)
+      if (a.openingWard) {
+        a.wards = [{ a: { id: a.id }, source: '철벽', ...a.openingWard }]
+        emit('특화 보호', a, a, a.openingWard.amount, { source: '철벽' })
+      }
+  snapshot()
+  for (t = 1; t <= 1200; t++) {
+    for (const u of live) if (u.vanish === t) u.hp = 0
+    live = live.filter((u) => u.hp > 0)
+    const groups = [live.filter((x) => !x.side), live.filter((x) => x.side)]
+    if (!groups[0].length || !groups[1].length) {
+      win = !!groups[0].length
+      break
+    }
+    if (charges.has('lastStand')) {
+      const survivors = groups[0].filter((u) => u.king)
+      if (survivors.length === 1) {
+        const u = survivors[0]
+        charges.delete('lastStand')
+        u.endure = Math.max(u.endure || 0, t + 40)
+        proc(u, u, '마왕의 깃발')
+      }
+    }
+    const mult = 1 + Math.max(0, t - 900) / 200,
+      queue = [],
+      moves = [],
+      locks = new Map(),
+      seats = new Map()
+    let study = false
+    function hit(a, b, p = 1, stun = 0, kind = '직격', passive = false, leech = 0) {
+      if (!b) return
+      queue.push({ a, b, p, stun, kind, passive, leech, study })
+      if (record && a.side && !a.owner) {
+        const o = (opening[a.id] ??= { t, kind, targets: [], x: a.x, y: a.y })
+        if (o.t === t && !o.targets.includes(b.id)) o.targets.push(b.id)
+      }
+    }
+    const heal = (a, b, n, drain = false, mark = false, source) => {
+      if (b.side && s.portal && n > 0) {
+        if (b.scarUntil > t) n *= Math.max(0, 1 - b.scar)
+        if (b.hp < b.max && charges.delete('silence')) {
+          n *= 0.1
+          emit('침묵의 부적', b, b)
+        }
+      }
+      if (n > 0) (b.heals ??= []).push([a, Math.round(n), drain, mark, source, study])
+    }
+    const zone = (a, b, r, kind) => {
+      const victims = nearby(groups[1 - a.side], b, r)
+      if (record && s.version === 72)
+        emit('범위', a, b, r, { x: b.x, y: b.y, source: kind, targets: victims.map((u) => u.id) })
+      return victims
+    }
+    const area = (a, b, r, p, stun = 0, kind = '광역', passive = false) => {
+      for (const x of zone(a, b, r, kind)) hit(a, x, p, stun, kind, passive)
+    }
+    function poison(a, b, n = 1, transfer = false) {
+      if (b.k >= 12 && b.poison >= 5 && a.affinity === 6 && !transfer) {
+        b.ticks = (b.ticks || []).filter((x) => x > t - 20)
+        if (b.ticks.length < 2) {
+          hit(a, b, 0.4, 0, '독 폭발', true)
+          b.ticks.push(t)
+          proc(a, b, '독 폭발')
+        }
+      }
+      if (!transfer) b.infected = false
+      b.poison = Math.min(a.el === 2 && a.affinity < 4 ? 1 : 5, b.poison + n)
+      b.venom = a
+      b.expire = t + 80
+      b.tick ??= t + 20
+    }
+    function affinities(a, b, h) {
+      const level = a.affinity,
+        boss = b.k >= 12
+      if (a.el === 0 && level >= (a.king ? 2 : 4)) {
+        b.burner = a
+        if (a.king && level >= 4) {
+          for (const x of nearby(groups[1], b, 2.2)
+            .filter((x) => x !== b)
+            .slice(0, 2)) {
+            if (!x.burner) emit('화염 확산', a, x)
+            x.burner = a
+            x.burnEnd = t + 60
+            x.burnTick ??= t + 20
+          }
+        }
+        b.burnEnd = t + 60
+        b.burnTick ??= t + 20
+        if (boss && level === 6) {
+          b.burnCount = (b.burnCount || 0) + 1
+          if (b.burnCount === 5) {
+            hit(a, b, 1.2, 0, '연소 폭발', true)
+            b.burnCount = 0
+            proc(a, b, '연소 폭발')
+          }
+        }
+      }
+      if (a.king) {
+        if (a.el === 3 && level === 6 && h % 5 === 0) {
+          for (const x of zone(a, b, 1.9, '혈기 폭발')) hit(a, x, 0.7, 0, '혈기 폭발', false, 0.25)
+        }
+        if (a.el === 4 && level >= 4 && h % 4 === 0) hit(a, b, 0.55, 0, '그림자 추격', true)
+        if (a.traits.연쇄 && h % 3 === 0) {
+          const x = closest(
+            b,
+            groups[1].filter((x) => x !== b),
+          )
+          if (x) countUse(a, '연쇄')
+          if (x) hit(a, x, 0.62 * a.traits.연쇄, 0, '연쇄 번개', true)
+        }
+      }
+      if (a.el === 1 && level >= 2) b.slow = t + 40
+      if (a.el === 2 && level >= 2) poison(a, b)
+      const ice = a.el === 1 && level >= 4 && h % 5 === 0,
+        frost = a.rune === 1 && h % 5 === 0
+      if (ice || frost) {
+        if (frost) a.log.markN++
+        if (ice && level === 6) b.ice = a
+        if (boss) b.chilled = t + 40
+        else {
+          b.frozen = Math.max(b.frozen || 0, t + (ice ? 16 : 12))
+          b.stun = Math.max(b.stun, b.frozen)
+        }
+        proc(a, b, boss ? '방어 ↓' : '빙결')
+      }
+      if (a.rune === 0 && h % 4 === 0) {
+        area(a, b, 1.5, 0.6, 0, '각인', true)
+        proc(a, b, '각인 폭발')
+        a.log.markN++
+      }
+      if (a.rune === 2) {
+        b.toxins ??= new Map()
+        b.toxins.set(a, { end: t + 60, tick: b.toxins.get(a)?.tick ?? t + 20 })
+        b.toxin = t + 60
+        a.log.markN++
+      }
+      if (a.artifactBearer) {
+        if (h % 5 === 0 && perks.has('net')) {
+          trigger('net')
+          for (const x of nearby(groups[1], b, 1.5)) x.root = Math.max(x.root, t + 40)
+          proc(a, b, '로웬의 그물')
+        }
+        for (const [id, step, arc, ratio, stun, label] of artifactAttacks) {
+          if (h % step || !perks.has(id)) continue
+          trigger(id)
+          for (const x of groups[1])
+            if (D(a, x) <= Math.max(a.range + 1, 3) && cone(a, b, x, arc)) hit(a, x, ratio, stun, label)
+          proc(a, b, label)
+        }
+      }
+      if (a.gift >= 12 && h % (a.gift === 12 ? 6 : 5) === 0) {
+        a.log.giftN++
+        if (a.gift === 13) {
+          for (const x of nearby(groups[1], b, 1.5)) x.root = t + 40
+          proc(a, b, '계승 · 거미줄')
+        } else {
+          for (const x of groups[1])
+            if (D(a, x) <= Math.max(a.range + 1, 3) && cone(a, b, x, a.gift === 12 ? 0.55 : 0.8))
+              hit(a, x, a.gift === 12 ? 1.85 : 1.65, a.gift === 12 ? 0.5 : 0, '계승')
+          proc(a, b, a.gift === 12 ? '계승 · 충격파' : '계승 · 브레스')
+        }
+      }
+    }
+    function strike(a, b, h, foes, prepared) {
+      const final = a.lv === 3,
+        rank = a.g,
+        path = a.line,
+        kin = groups[0],
+        pulse = h % (final ? 2 : 3) === 0
+      const pierce = (p, fan = false) => {
+        const theta = Math.atan2(b.y - a.y, b.x - a.x)
+        const rays = (fan ? [-0.46, 0, 0.46] : [0]).map((v) => ({
+          x: a.x + Math.cos(theta + v),
+          y: a.y + Math.sin(theta + v),
+        }))
+        for (const x of foes) if (rays.some((ray) => line(a, ray, x))) hit(a, x, p, 0, '관통')
+      }
+      const ability = innate[a.origin][rank].replace(/^[23]타 /, '').split(' · ')[0]
+      if (a.king)
+        return technique(a, b, h, {
+          prepared,
+          kin,
+          foes,
+          hit,
+          heal,
+          area,
+          zone,
+          proc,
+          nearby,
+          pierce,
+          poison,
+          t,
+          pending,
+        })
+      if (a.form === 13 && h % 3 === 0) {
+        b.root = t + 35
+        hit(a, b, 1, 0, '포식', false, 0.8)
+        proc(a, b, '속박 포식')
+      }
+      if (a.origin === 0) {
+        if (rank === 1 && h % 2 === 0) {
+          hit(a, b, 0.6)
+          proc(a, b, ability)
+        }
+        if (rank >= 2 && h % 3 === 0) {
+          if (rank === 2) {
+            hit(a, b, 0.75, 0.75)
+            if (a.form === 12) b.broken = t + 60
+          }
+          if (rank === 3) area(a, a, 1.75, 1)
+          if (rank === 4) pierce(1.65)
+          proc(a, b, a.form === 12 ? '방어 파괴' : ability)
+        }
+      }
+      if (a.origin === 1) {
+        if (rank === 1 && h % 2 === 0) {
+          hit(a, b, 0.65)
+          proc(a, b, ability)
+        }
+        if (rank >= 2 && h % 3 === 0) {
+          if (rank === 2 && path === 5) {
+            if (!pulse) pierce(0.92, final)
+          } else if (rank === 2) pierce(0.74)
+          else
+            for (const x of foes
+              .slice()
+              .sort((x, y) => D(x, b) - D(y, b))
+              .slice(0, rank === 3 ? 4 : foes.length))
+              hit(a, x, rank === 3 ? 0.78 : 0.72)
+          proc(a, b, ability)
+        }
+      }
+      if (a.origin === 2 && rank && h % 3 === 0) {
+        if (rank === 3) {
+          for (const x of foes
+            .slice()
+            .sort((x, y) => D(x, b) - D(y, b))
+            .slice(0, 4)) {
+            hit(a, x, 0.73)
+            x.curse = t + 60
+          }
+        } else area(a, b, [0, 1.1, 1.5, 0, 2][rank], rank === 1 ? 0.55 : 0.84)
+        if (rank === 4) summon(a, '수호 해골', 1)
+        if (a.form === 14) zones.push({ a, x: b.x, y: b.y, start: t, end: t + 60 })
+        proc(a, b, a.form === 14 ? '화염 지대' : ability)
+      }
+      if (a.origin === 4) {
+        if (rank === 2 && h % 3 === 0) {
+          area(a, b, 1.35, 0.68, 0.35)
+          proc(a, b, '강타')
+        }
+        if (rank === 3 && (h === 1 || h % 4 === 0)) {
+          const x = foes.slice().sort((x, y) => D(a, y) - D(a, x))[0]
+          if (x.k < 12) {
+            x.x = clip(a.x + 0.65, 10)
+            x.y = a.y
+            hit(a, x, 0.45, 0.45)
+            proc(a, x, '사슬 견인')
+          }
+        }
+        if (rank === 4 && h % 3 === 0) {
+          hit(a, b, 1.5, 0.4, '탐식', false, 0.45)
+          proc(a, b, '탐식')
+        }
+      }
+      if (path == null || !pulse) return
+      switch (path) {
+        case 0:
+          if (!final) return
+          for (const x of nearby(kin, a, 2.4)) x.shield = Math.max(x.shield, Math.round(x.max * 0.13))
+          break
+        case 1:
+          hit(a, b, 0.7)
+          if (final) pierce(0.84)
+          break
+        case 3:
+          for (let j = 1; j <= (final ? 3 : 2); j++)
+            pending.push({ a, b, t: t + 3 * j, kind: '연발', follow: final })
+          break
+        case 5:
+          pierce(rank === 2 ? 0.96 : 0.72, final)
+          break
+        case 6:
+          area(a, b, 1.32, 0.85)
+          if (final)
+            for (const j of [-1, 1])
+              pending.push({ a, b: { x: b.x, y: b.y + j * 0.85 }, t: t + (j + 2) * 4, kind: '폭격' })
+          break
+        case 7:
+          summon(a, '수호 해골', final ? 2 : 1)
+          break
+        case 8:
+          for (const x of final ? nearby(foes, b, 1.85) : [b]) {
+            x.curse = t + 75
+            hit(a, x, 0.5)
+          }
+          break
+        case 9:
+          hit(a, b, 0.86)
+          break
+        case 13:
+          area(a, b, 0.83 + (final ? a.eaten * 0.46 : 0), 0.86)
+          break
+        case 14:
+          area(a, b, 1.22, 0.62, 0.45)
+          break
+        default:
+          return
+      }
+      proc(a, b, paths[path][final ? 1 : 0])
+    }
+    for (let i = pending.length - 1; i >= 0; i--) {
+      const e = pending[i]
+      if (e.t > t) continue
+      pending.splice(i, 1)
+      const b = e.b.hp > 0 ? e.b : closest(e.b, groups[1])
+      if (e.kind === '휠윈드' || e.kind === '연속 베기') {
+        if (e.a.hp <= 0) continue
+        if (e.kind === '휠윈드') area(e.a, e.a, 2.1, 0.56, 0, e.kind)
+        else if (e.b.hp > 0 && D(e.a, e.b) <= e.a.range + 0.25) hit(e.a, e.b, 0.56, 0, e.kind)
+        else continue
+        emit(e.kind, e.a, b)
+      } else if (e.kind === '연발') {
+        if (e.b.hp > 0 || e.follow) {
+          hit(e.a, b, 0.47, 0, '연발')
+          emit('공격', e.a, b)
+        }
+      } else {
+        area(e.a, e.b, 1.5, e.kind === '폭격' ? 0.49 : 1.35, 0, e.kind, true)
+        proc(e.a, b, e.kind)
+      }
+    }
+    if (t === 160 && perks.has('moss')) trigger('moss')
+    if (t === 160 && perks.has('moss'))
+      for (const u of groups[0]) if (u.king) heal(u, u, 25, false, false, '생명의 이끼')
+    if (t === 100 && charges.delete('lantern')) {
+      const u = groups[0].filter((x) => x.king).sort((a, b) => a.hp / a.max - b.hp / b.max)[0]
+      if (u) {
+        u.shield += 55
+        emit('파수 등불', u, u, 55)
+      }
+    }
+    if (t % 100 === 0) {
+      const mage = groups[0].find((x) => x.king && x.el === 1 && x.affinity === 6)
+      if (mage) {
+        for (const x of groups[1]) {
+          hit(mage, x, 0.82, 0.55, '눈보라')
+          x.slow = t + 45
+        }
+        emit('눈보라', mage, mage)
+      }
+    }
+    for (const z of zones)
+      if (t <= z.end && (t - z.start) % 20 === 0) area(z.a, z, 1.55, 0.46, 0, '화염 지대', true)
+    for (const u of groups[0].concat(groups[1])) {
+      if (u.king) {
+        if (t === 41 && charges.has('boots')) u.speed /= 1.4
+        if (t % 60 === 0 && u.traits.재생 && u.hp < u.max) countUse(u, '재생')
+        if (t % 80 === 0 && perks.has('pure') && u.affinity >= 4) trigger('pure')
+        if (t % 60 === 0 && u.traits.재생 && u.hp < u.max)
+          heal(u, u, u.max * 0.04 * u.traits.재생, false, false, '재생')
+        if (t % 80 === 0 && perks.has('pure') && u.affinity >= 4) heal(u, u, 28, false, false, '순혈의 서약')
+      }
+      if (u.bleed && t <= u.bleedEnd && t % 20 === 0) hit(u.bleed, u, 0.22, 0, '출혈', false, 0.22)
+      if (u.burner && u.burnTick === t) {
+        hit(u.burner, u, 0.25, 0, '화상', true)
+        u.burnTick += 20
+        if (t >= u.burnEnd) {
+          u.burner = null
+          u.burnTick = null
+        }
+      }
+      if (u.ice && (u.frozen === t || u.chilled === t)) {
+        area(u.ice, u, 1.7, 1.25, 0, '해빙', true)
+        proc(u.ice, u, '해빙 폭발')
+        u.ice = null
+      }
+      if (u.toxins)
+        for (const [a, v] of u.toxins)
+          if (t === v.tick) {
+            hit(a, u, 0.1, 0, '각인', true)
+            v.tick += 20
+            if (t >= v.end) u.toxins.delete(a)
+          }
+      if (u.poison && t === u.tick) {
+        hit(u.venom, u, 0.2 * u.poison, 0, '중독', true)
+        u.tick += 20
+      }
+      if (u.poison && t >= u.expire) {
+        u.poison = 0
+        u.tick = null
+      }
+      if (t % 20 === 0) {
+        if (u.king && u.origin === 2 && u.job === 6 && u.g === 3)
+          for (const x of groups[0]) heal(u, x, u.atk * 0.35)
+        if (u.line === 12 && u.hp < u.max * 0.7) heal(u, u, u.lv === 3 ? (u.max - u.hp) * 0.12 : u.max * 0.03)
+        if ((u.origin === 4 && u.g === 3) || (u.k === 8 && u.side)) heal(u, u, u.max * 0.02)
+      }
+      if ((u.line === 0 || (u.king && u.origin === 0 && u.job === 1)) && t % 45 === 1)
+        for (const x of nearby(groups[1], u, 2.4)) {
+          x.taunt = u
+          x.until = t + (u.king && u.job === 1 ? 18 : 40)
+        }
+      if (u.returnAt === t) {
+        Object.assign(u, u.home)
+        u.target = null
+        u.lock = null
+        emit('귀환', u, u)
+      }
+      if (
+        !u.king &&
+        (u.leap || (t === 2 && (u.line === 9 || (u.origin === 3 && u.g >= 2) || u.line === 14)))
+      ) {
+        const charge = u.line === 14
+        const b = charge || u.leap ? closest(u, groups[1]) : groups[1].slice().sort((a, b) => b.x - a.x)[0]
+        if (charge && u.lv === 3)
+          for (const x of groups[1])
+            if (x.k < 12 && D(u, x) < D(u, b) + 1.6 && line(u, b, x, 1.12)) {
+              x.x = b.x
+              x.y = b.y
+              x.root = t + 16
+            }
+        if (!charge && u.line === 9 && u.lv === 3 && !u.leap) {
+          u.home = { x: u.x, y: u.y }
+          u.returnAt = t + 14
+        }
+        u.x = clip(b.x - 0.45, 10)
+        u.y = b.y
+        u.target = b
+        u.lock = null
+        if (u.leap) u.cooldown = t + 1
+        u.leap = false
+        hit(u, b, charge ? 0.86 : u.line === 9 ? 1.55 : 0.72, charge ? 0.7 : 0)
+        proc(u, b, charge ? '돌진' : '그림자 도약')
+      }
+      if (u.lord) {
+        if (!u.enraged && u.hp <= u.max * 0.55) {
+          u.enraged = true
+          u.boost = 1.45
+          summon(u, '망자 군단', 3)
+          proc(u, u, '군주 · 2단계')
+        }
+        if (t % 160 === 45) summon(u, '망자 군단', u.enraged ? 3 : 2)
+        if (t % 160 === 115) {
+          for (const x of groups[0]) hit(u, x, u.enraged ? 0.89 : 0.68, 0, '영혼 흡수', false, 0.2)
+          proc(u, u, '영혼 흡수')
+        }
+      }
+    }
+    if (groups[0].some((x) => x.king)) orders(groups[0], groups[1], t)
+    // Allocate existing contacts before new ones. A guard can intercept a leap.
+    for (const a of live)
+      if (a.range < 2) {
+        const can = (b) => b.block > (locks.get(b) || 0) && D(a, b) <= (b.guard && t <= 100 ? 2.5 : 1.1)
+        const b = a.lock?.hp > 0 && can(a.lock) ? a.lock : closest(a, groups[1 - a.side].filter(can))
+        a.lock = b
+        if (b) locks.set(b, (locks.get(b) || 0) + 1)
+      }
+    for (const a of live) {
+      if (a.stun > t) continue
+      const foes = groups[1 - a.side],
+        ranged = a.range >= 2
+      const near = closest(a, foes)
+      if (!near) continue
+      if (ranged && D(a, near) < (a.king ? 1.65 : 0.8) && a.flee <= t) {
+        a.retreat = t + 12
+        a.flee = t + 80
+      }
+      if (a.retreat > t) {
+        if (a.root <= t) moves.push([a, near, -1 / 12])
+        continue
+      }
+      const free = (b) => (seats.get(b) || 0) < (b.k >= 12 ? 8 : 4)
+      let b = a.target
+      if (a.lock) b = a.lock
+      else if (ranged) b = near
+      else if (a.guard && t <= 100) b = closest(a, nearby(foes, a, 2.5).filter(free))
+      else if (!b || b.hp <= 0 || !free(b) || D(a, b) > a.range + 2 || a.stuck >= 20)
+        b = closest(a, foes.filter(free), 1.5)
+      if (ranged && [4, 6, 8].includes(a.line)) {
+        const reach = nearby(foes, a, a.range)
+        if (reach.length) {
+          if (a.line === 4) b = reach.sort((x, y) => D(y, a) - D(x, a))[0]
+          if (a.line === 6)
+            b = reach.sort((x, y) => nearby(foes, y, 1.32).length - nearby(foes, x, 1.32).length)[0]
+          if (a.line === 8) b = reach.sort((x, y) => y.atk - x.atk)[0]
+        }
+      }
+      if (a.king) {
+        if (ranged) b = a.focus || near
+        else if (!frontline(a) && a.anchor && a.anchor !== a) {
+          const guard = a.anchor
+          // Close the gap to the line, then fight from its flank. No back-line jumps.
+          const nearGuard = closest(guard, foes)
+          b = D(a, near) <= a.range ? near : nearGuard
+          // Once in contact, pursue until the target dies. Only close ranks on approach.
+          if (a.chasing?.hp > 0) b = D(a, near) <= a.range ? near : a.chasing
+          else if (D(a, b) <= a.range || D(guard, b) <= 1.85 || (a.waited || 0) >= 30) {
+            a.chasing = b
+            a.waited = 0
+          } else if (D(a, guard) > 1.6 || a.hold) {
+            a.waited = (a.waited || 0) + 1
+            if (a.root <= t && D(a, guard) > 0.72)
+              moves.push([a, guard, Math.min(D(a, guard) - 0.72, a.speed / 20)])
+            a.target = null
+            continue
+          }
+        }
+      }
+      // A last survivor can still be attacked when all four preferred melee positions are taken.
+      if (s.portal && !b && !ranged && !(a.guard && t <= 100)) b = near
+      if (a.until > t && a.taunt.hp > 0) b = a.taunt
+      a.target = b
+      if (!b) continue
+      if (!ranged) seats.set(b, (seats.get(b) || 0) + 1)
+      const dist = D(a, b)
+      if (dist > a.range + 0.001) {
+        if (a.root <= t)
+          moves.push([
+            a,
+            b,
+            Math.min(dist - a.range, (a.speed * (a.pursuing ? 2 : 1) * (a.slow > t ? 0.9 : 1)) / 20),
+          ])
+        a.stuck = a.lastDist <= dist + 0.00001 ? (a.stuck || 0) + 1 : 0
+      } else a.stuck = 0
+      a.lastDist = dist
+    }
+    if (s.portal) surround(groups[0], groups[1], t)
+    for (const [a, b, v] of moves) {
+      if (v > 0 && b.ring?.has(a) && D(a, b) <= 2.35) continue
+      const d = D(a, b) || 1
+      if (Math.abs(v) > 0.001) a.moved = t
+      a.x = clip(a.x + ((b.x - a.x) * v) / d, 10)
+      a.y = clip(a.y + ((b.y - a.y) * v) / d, 5)
+    }
+    for (let i = 0; i < live.length; i++)
+      for (let j = 0; j < i; j++) {
+        const a = live[i],
+          b = live[j]
+        const pair = a.target?.ring
+        const converge = pair && pair === b.target?.ring && pair.has(a) && pair.has(b)
+        const gap = converge ? 0.55 : s.portal ? (a.champion || b.champion ? 0.87 : 0.69) : 0.56
+        if (Math.abs(a.x - b.x) > gap || Math.abs(a.y - b.y) > gap) continue
+        const d = D(a, b)
+        if (d >= gap) continue
+        const dx = ((d ? (a.x - b.x) / d : 0) * (gap - d)) / 2,
+          dy = ((d ? (a.y - b.y) / d : 1) * (gap - d)) / 2
+        a.x = clip(a.x + dx, 10)
+        a.y = clip(a.y + dy, 5)
+        b.x = clip(b.x - dx, 10)
+        b.y = clip(b.y - dy, 5)
+      }
+    for (const a of groups[0].concat(groups[1])) {
+      if (a.stun > t || a.retreat > t || !a.atk) continue
+      const foes = groups[1 - a.side],
+        b = a.target,
+        k = a.owner ? -1 : a.k
+      if (a.king && a.precast != null && t >= a.prepareAt) {
+        strike(a, b || foes[0], a.hits + 1, foes, a.precast)
+        delete a.precast
+        a.opened = true
+      }
+      if (a.medic && a.lastCast?.[0] == null && groups[0].some((u) => u.hp <= 0.8 * u.max)) {
+        strike(a, b || foes[0], a.hits + 1, foes, 0)
+        a.opened = true
+      }
+      if (a.order && t >= a.orderAt && (a.order !== 'priest' || groups[1].some((u) => u.hp <= 0.8 * u.max))) {
+        a.orderAt = t + 84
+        const near = groups[1].reduce((p, q) => (p.hp / p.max < q.hp / q.max ? p : q))
+        if (a.order === 'priest') {
+          heal(a, near, Math.round(a.atk * 1.55), false, false, '성채 기도')
+          proc(a, near, '성채 기도')
+        }
+        if (a.order === 'wall') {
+          a.ward = t + 44
+          near.shield += 34
+          proc(a, near, '방패 대형')
+        }
+        if (a.order === 'knight' && b) {
+          hit(a, b, 1.18, 0.35, '기사 돌격')
+          proc(a, b, '기사 돌격')
+        }
+        if (a.order === 'court') {
+          const cluster = foes.reduce((p, q) =>
+            nearby(foes, p, 1.6).length >= nearby(foes, q, 1.6).length ? p : q,
+          )
+          area(a, cluster, 1.6, 0.96, 0, '궁정 마법')
+          proc(a, cluster, '궁정 마법')
+        }
+      }
+      if (a.command && t >= a.commandAt) {
+        a.commandAt = t + 100
+        const kin = groups[1],
+          patient = kin.reduce((x, y) => (x.hp / x.max < y.hp / y.max ? x : y))
+        if (a.command === 2) {
+          patient.shield += 20
+          proc(a, patient, '성벽 엄호')
+        } else {
+          heal(a, patient, 24)
+          patient.banner = t + 36
+          proc(a, patient, '왕실 지휘')
+        }
+      }
+      if (a.champion === 20 && !a.cycle && t >= a.skill && !nearby(foes, a, 2.45).length) a.skill = t + 1
+      if (a.champion && t >= a.skill) pattern(a, foes, groups[1], t, { area, hit, proc, zones, line, heal })
+      else if (t >= a.skill) {
+        if (k === 2 && a.root <= t) {
+          const dest = foes
+            .slice()
+            .sort((x, y) => (y.range >= 2) - (x.range >= 2) || Math.abs(x.y - a.y) - Math.abs(y.y - a.y))[0]
+          a.x = clip(dest.x + 0.55, 10)
+          a.y = dest.y
+          a.lock = null
+          a.target = dest
+          hit(a, dest, 1.5, 0, '도약')
+          proc(a, dest, '도약')
+          a.skill = Infinity
+          continue
+        }
+        if (k === 9) {
+          const patient = nearby(groups[a.side], a, 4)
+            .filter((x) => x.hp < x.max && (!s.portal || x.hp <= x.max * 0.8))
+            .sort((x, y) => x.hp / x.max - y.hp / y.max)[0]
+          if (patient) {
+            heal(a, patient, a.atk * 2.2)
+            a.skill = t + 60
+            proc(a, patient, '치료')
+          }
+        }
+        if (k === 10 && b && D(a, b) <= 4) {
+          area(a, b, 1.5, 1.65, 0, '화염')
+          proc(a, b, '화염')
+          a.skill = t + 100
+        }
+        if ((k === 11 || k === 12) && nearby(foes, a, 2).length >= (k === 11 ? 2 : 1)) {
+          area(a, a, 2, k === 11 ? 1.2 : 1.75, 1, '지면 강타')
+          proc(a, a, '지면 강타')
+          a.skill = t + 100
+        }
+        if (k === 13 && b && D(a, b) <= a.range + 0.01) {
+          for (const x of nearby(foes, b, 1.5)) x.root = t + 40
+          summon(a, '새끼 거미', 2)
+          proc(a, b, '거미줄')
+          a.skill = t + 100
+        }
+        if (k === 14 && b && D(a, b) <= 4) {
+          for (const x of nearby(foes, a, 4)) if (cone(a, b, x)) hit(a, x, 2.2, 0, '브레스')
+          proc(a, b, '브레스')
+          a.skill = t + 110
+        }
+      }
+      // Crowding may push a melee attacker a few pixels back after each step.
+      // Count repeated blocked approaches only. Root and stun never grant reach.
+      if (s.portal && b && a.range < 2) {
+        a.crowded =
+          a.contact === b && a.root <= t && D(a, b) > a.range + 0.001 && D(a, b) <= a.range + 0.12
+            ? (a.crowded || 0) + 1
+            : 0
+        a.contact = b
+      }
+      if (!b || (D(a, b) > a.range + 0.001 && !(a.crowded >= 6))) continue
+      if (a.cooldown == null) {
+        a.cooldown = t + (a.wind ?? Math.round(a.interval * 10))
+        if (a.line === 4 && (!a.king || a.cooldown - t < 8)) emit('조준', a, b)
+      }
+      if (t < a.cooldown) {
+        if (a.line === 4 && a.cooldown - t === 8) emit('조준', a, b)
+        continue
+      }
+      const rage = a.traits?.광전사 && a.hp <= a.max / 2 ? a.traits.광전사 : 0
+      if (rage && !a.raging) countUse(a, '광전사')
+      if (rage && !a.raging) emit('광전사', a, a)
+      a.raging = rage
+      a.cooldown = t + Math.round((a.interval * 20) / a.boost / (1 + rage * 0.24))
+      const h = ++a.hits
+      const sniper = a.line === 4
+      hit(
+        a,
+        b,
+        (sniper ? (a.lv === 3 ? (a.king ? 1.95 : 2.35) : 1.45) : 1) *
+          (a.harvest ? 1.8 : 1) *
+          (a.reap ? 1 + 0.65 * a.reap : 1),
+        0,
+        sniper ? '저격' : '평타',
+        false,
+        k === 3 && a.side ? 0.35 : a.king && a.origin === 3 ? (a.g === 3 ? 0.24 : 0.12) : 0,
+      )
+      if (a.reap) {
+        countUse(a, '사신')
+        a.reap = 0
+      }
+      a.pursuing = false
+      a.harvest = false
+      emit('공격', a, b)
+      if (sniper) proc(a, b, '저격')
+      if (a.el != null) affinities(a, b, h)
+      if (a.origin != null && !a.owner) {
+        if (!a.opened) strike(a, b, h, foes)
+        a.opened = false
+        if (a.king && perks.has('duet') && h % 4 === 0) {
+          const partner = groups[0].find(
+            (x) => x !== a && x.king && x.origin === a.origin && x.title === a.title,
+          )
+          if (partner) {
+            const original = partner.lastCast
+            partner.lastCast = []
+            strike(partner, b, partner.hits, foes)
+            partner.lastCast = original
+            trigger('duet')
+            proc(partner, b, '쌍둥이의 운명')
+          }
+        }
+        if (a.talents) {
+          study = true
+          cast(
+            a,
+            b,
+            h,
+            t,
+            groups[0].filter((x) => x.king),
+            foes,
+            { proc: (a, b, name) => proc(a, b, name, true), area, hit, heal, line, grant, affect },
+          )
+          study = false
+        }
+        continue
+      }
+      if (k === 0 && every(h, 3, s.portal && 2)) {
+        queue.at(-1).stun = 0.6
+        proc(a, b, '기절')
+      }
+      if (k === 1 && every(h, 4, s.portal && 1)) {
+        for (const x of foes) if (x !== b && line(a, b, x) && D(a, x) > D(a, b)) hit(a, x)
+        proc(a, b, '관통')
+      }
+      if (k === 5) {
+        poison(a, b)
+        if (b.poison === 5) {
+          b.poison = 0
+          b.tick = null
+          hit(a, b, 1.8)
+          proc(a, b, '맹독')
+        }
+      }
+      if (k === 7 && every(h, 3, s.portal && 2)) {
+        area(a, b, 1.35, 0.8, 0, '폭탄')
+        proc(a, b, '폭탄')
+      }
+    }
+    // Resolve all attacks on the same tick before applying deaths.
+    for (const blow of queue) {
+      const { a, stun, kind, passive, leech } = blow
+      let { b, p } = blow
+      if (a.king && !a.side && b.side && !passive && singles.has(kind)) {
+        const royal = kind === '왕의 종말'
+        if (royal || b.hp <= 0) {
+          const next = focus(a, b, groups[1], kind)
+          if (!next) {
+            if (record) emit('대상 소멸', a, b, 0, { source: kind })
+            continue
+          }
+          if (next !== b && record) emit('재조준', a, next, 0, { from: b.id, source: kind })
+          b = next
+          if (royal) {
+            p = b.champion ? 3 : 1.5
+            proc(a, b, kind, true)
+          }
+          if (kind === '심판' && blow.study) p = b.hp / b.max < 0.45 ? 3.4 : 1.8
+          if (kind === '일식') b.curse = t + 40
+        }
+      }
+      if (b.dodge && !passive && roll(100) < Math.round(b.dodge * 100)) {
+        emit('회피', b, b)
+        if (b.line === 10) {
+          hit(b, a, 0.9, 0, '반격', true)
+          if (b.lv === 3) {
+            summon(b, '분신', 1)
+            const copy = live.find((x) => x.owner === b.id && x.title === '분신')
+            if (copy) {
+              a.taunt = copy
+              a.until = t + 50
+            }
+          }
+        }
+        continue
+      }
+      if (b.king && b.hp > 0 && !passive && charges.delete('bell')) {
+        b.log.stopped += Math.round((a.atk * p * mult * 100) / (100 + b.def))
+        emit('새벽종', b, b)
+        continue
+      }
+      if (b.king && stun && b.hp > 0 && t >= b.immune && charges.delete('charm')) emit('해방의 부적', b, b)
+      else if (stun && t >= b.immune) {
+        b.stun = Math.max(b.stun, t + Math.round(stun * (b.k >= 12 ? 10 : 20)))
+        b.immune = b.stun + 40
+        if (record && s.version === 72 && ['빙하 파동', '빙결진'].includes(kind))
+          emit('냉기 기절', a, b, 0, { source: kind })
+      }
+      const defense =
+        b.def *
+        (a.talents?.has('갑옷 관통') && !passive ? 0.55 : 1) *
+        (b.chilled > t ? 0.9 : 1) *
+        (b.broken > t ? 0.45 : 1)
+      let n =
+        a.atk *
+        p *
+        (a.banner > t ? 1.1 : 1) *
+        (b.curse > t ? 1.2 : 1) *
+        mult *
+        (passive && kind !== '반격' ? 1 : 100 / (100 + defense))
+      let critical = false
+      if (a.king && !passive) {
+        if (a.traits['불안정한 마력'] && !['평타', '직격'].includes(kind)) {
+          n *= 1 + 0.35 * a.traits['불안정한 마력']
+          countUse(a, '불안정한 마력')
+        }
+        if (a.traits.정조준 && t - (a.moved || 0) >= 20) {
+          n *= 1 + 0.05 * a.traits.정조준 * Math.min(4, Math.floor((t - (a.moved || 0)) / 20))
+          countUse(a, '정조준')
+        }
+        if (a.traits.상흔) {
+          b.scarUntil = t + 60
+          b.scar = 0.35 * a.traits.상흔
+          countUse(a, '상흔')
+        }
+        if (a.traits.과충전 && kind !== '평타') countUse(a, '과충전')
+        if (a.traits.처형 && b.hp <= b.max * 0.3) countUse(a, '처형')
+        if (perks.has('prism') && a.affinity >= 4 && !['직격', '평타'].includes(kind)) {
+          n *= 1.12
+          trigger('prism')
+        }
+        if (a.traits.과충전) n *= 1 + (kind === '평타' ? -0.1 : 0.24) * a.traits.과충전
+        if (a.traits.처형 && b.hp <= b.max * 0.3) n *= 1 + 0.28 * a.traits.처형
+      }
+      if (!passive && a.el === 4 && a.affinity >= 2) {
+        if (roll(100) < 10) {
+          n *= a.affinity >= 4 ? 2 : 1.5
+          critical = true
+          if (a.talents?.has('재장전') && a.cooldown > t + 5) {
+            a.cooldown = t + 5
+            proc(a, a, '재장전', true)
+          }
+          if (a.king && b.hp > 0 && charges.delete('stone'))
+            hit(a, b, 65 / (a.atk * mult), 0, '메아리 돌', true)
+          emit('치명타', a, b)
+        }
+        if (a.affinity === 6 && b.hp > 0 && b.hp <= b.max * 0.15) {
+          if (b.k < 12) {
+            n = b.hp + b.shield
+            emit('처형', a, b)
+          } else if (!(b.dark > t)) {
+            n += Math.min(b.max * 0.005, a.atk * 1.5)
+            b.dark = t + 20
+            emit('암흑 절단', a, b)
+          }
+        }
+      }
+      if (!passive && a.rune === 4 && b.hp > 0 && b.hp <= b.max * 0.3) {
+        a.log.markN++
+        n *= 1.2
+      }
+      if (!passive && b.line === 2 && a.x >= b.x && !(b.counter > t)) {
+        b.counter = t + 16
+        hit(b, a, 0.75, 0, '반격', true)
+        proc(b, a, '반격')
+        if (b.lv === 3) {
+          for (const x of nearby(groups[0], b, 2.6)) x.banner = t + 45
+          emit('전투 깃발', b, b)
+        }
+      }
+      if (b.counterEnd > t && !passive) hit(b, a, 0.27, 0, '방벽 반격', true)
+      const raw = n
+      if (b.incoming) n *= b.incoming
+      if (kind === '가시 반사') n = a.atk * p * mult
+      if (b.ward > t) n *= 0.82
+      if (b.king && b.origin === 4 && b.g === 3 && b.job === 5) {
+        n *= 0.8
+        if (!passive) hit(b, a, 0.35, 0, '반사', true)
+      }
+      if (b.king && !passive && b.hp > 0)
+        b.log.stopped += Math.max(0, Math.round(raw * (1 + defense / 100)) - Math.round(n))
+      n = Math.max(1, Math.round(n))
+      if (!b.side && !passive && n > 1) {
+        const guard = groups[0].find(
+          (x) => x !== b && x.king && x.origin === 4 && x.g < 3 && x.job === 6 && x.hp > 0 && D(x, b) < 2.5,
+        )
+        if (guard) {
+          const split = Math.floor(n * 0.2)
+          n -= split
+          if (split) hit(a, guard, split / (a.atk * mult), 0, '분산', true)
+        }
+      }
+      if (b.king && b.hp > 0 && !passive && n > 1) {
+        const guardian = groups[0].find((x) => x !== b && x.traits?.수호 && x.hp > 0 && D(x, b) <= 2.5)
+        if (guardian) {
+          const share = Math.floor(n * 0.14 * guardian.traits.수호)
+          if (share) {
+            countUse(guardian, '수호')
+            n -= share
+            hit(a, guardian, share / (a.atk * mult), 0, '수호', true)
+          }
+        }
+      }
+      if (b.king && b.hp > 0 && !passive && n > 1) {
+        const guard = groups[0].find((x) => x !== b && x.traits?.희생 && x.hp > 0 && D(x, b) <= 2.5)
+        const amount = guard ? Math.floor(n * 0.1 * guard.traits.희생) : 0
+        if (amount) {
+          n -= amount
+          hit(a, guard, amount / (a.atk * mult), 0, '희생', true)
+          countUse(guard, '희생')
+        }
+      }
+      const absorbed = Math.min(n, b.shield)
+      if (record && absorbed && s.version === 72) emit('보호막 흡수', b, b, absorbed)
+      if (record && absorbed && b.wards) {
+        for (const layer of b.wards) {
+          const used = Math.min(layer.amount, Math.max(0, absorbed - layer.before))
+          layer.before = Math.max(0, layer.before - absorbed)
+          layer.amount -= used
+          if (used) emit('특화 방어', layer.a, b, used, { source: layer.source })
+        }
+        b.wards = b.wards.filter((w) => w.amount)
+      }
+      b.log.absorbed += absorbed
+      b.shield -= absorbed
+      if (absorbed && b.hp > 0 && !b.shield && b.traits?.['마력 역류'] && !(b.reverse > t)) {
+        b.reverse = t + 40
+        countUse(b, '마력 역류')
+        area(b, b, 2.35, 0.85 * b.traits['마력 역류'], 0, '마력 역류', true)
+      }
+      n -= absorbed
+      if (b.king && b.hp > 0 && n >= b.hp) {
+        if (b.traits.불굴 && !b.endure) {
+          countUse(b, '불굴')
+          b.endure = t + 13 * b.traits.불굴
+          emit('불굴', b, b)
+        }
+        if (!(t < b.endure) && !b.survived && b.talents?.has('불사 방벽')) {
+          b.survived = true
+          b.wallUntil = b.endure = t + 60
+          proc(b, b, '불사 방벽', true)
+        }
+        if (!(t < b.endure) && heart) {
+          heart = false
+          b.endure = t + 60
+          trigger('heart')
+          proc(b, b, '불사의 심장')
+        }
+        if (t < b.endure) {
+          if (record && t < b.wallUntil) emit('불사 유지', b, b, 1)
+          n = b.hp - 1
+        }
+      }
+      const actual = Math.min(Math.max(0, b.hp), n)
+      // Lethal overkill cannot become hidden debt against a simultaneous heal.
+      if (kind === '분산' || kind === '수호' || kind === '희생') b.log.shared += actual
+      b.hp -= s.portal ? actual : n
+      if (b.king && actual) {
+        if (b.hp > 0 && b.hp <= b.max * 0.5 && charges.delete('candle')) {
+          b.shield += 55
+          emit('수호의 촛불', b, b)
+        }
+        if (b.hp > 0 && !passive && b.traits['고통의 축복'] && !(b.pain >= 5)) {
+          b.pain = (b.pain || 0) + 1
+          b.painBase ??= b.atk
+          b.atk += Math.max(1, Math.round(b.painBase * 0.03 * b.traits['고통의 축복']))
+          countUse(b, '고통의 축복')
+        }
+        if (!passive && D(a, b) <= 1.8 && charges.delete('needle'))
+          hit(b, a, 55 / (b.atk * mult), 0, '반격 바늘', true)
+        if (b.hp > 0 && b.hp <= b.max * 0.35 && charges.delete('salve'))
+          heal(b, b, 60, false, false, '구급 가방')
+        if (b.hp === 0) {
+          if (b.origin === 4 && b.g === 4 && !b.returned) {
+            b.returned = true
+            b.hp = Math.round(b.max * (0.15 + 0.1 * b.lv))
+            emit('부활', b, b)
+          } else if (b.talents?.has('불사의 밤') && !b.survived) {
+            b.survived = true
+            b.hp = Math.round(b.max * 0.4)
+            proc(b, b, '불사의 밤', true)
+          } else if (immortal) {
+            trigger('return')
+            immortal = false
+            b.hp = Math.round(b.max * 0.25)
+            emit('불멸의 군단', b, b, b.hp)
+          } else if (charges.delete('feather')) {
+            b.hp = Math.min(35, b.max)
+            emit('귀환 깃털', b, b, b.hp)
+          } else if (b.traits.자폭) {
+            countUse(b, '자폭')
+            area(b, b, 2.5, 1.4 * b.traits.자폭, 0, '자폭', true)
+          }
+        }
+      }
+      if (actual && b.side && !b.hp && !b.owner && charges.delete('wick')) {
+        for (const ally of groups[0])
+          if (ally.king && ally.hp < ally.max) heal(ally, ally, 20, false, false, '도깨비 심지')
+      }
+      if (b.thorns && actual && !passive && a.hp > 0) {
+        if (b.traits?.가시) countUse(b, '가시')
+        hit(b, a, (actual * b.thorns) / (b.atk * mult), 0, '가시 반사', true)
+        if (perks.has('scale') && b.king) {
+          for (const x of nearby(groups[1], a, 2))
+            if (x !== a) {
+              hit(b, x, (actual * b.thorns * 0.5) / (b.atk * mult), 0, '역린', true)
+              trigger('scale')
+            }
+        }
+      }
+      a.log.damage += actual
+      b.log.taken += actual
+      if (kind === '각인') a.log.mark += actual
+      if (!passive && a.rune === 4 && b.hp + n <= b.max * 0.3)
+        a.log.mark += Math.min(actual, Math.round(n / 6))
+      if (kind === '계승') a.log.gift += actual
+      if (actual) {
+        emit(
+          '피해',
+          a,
+          b,
+          actual,
+          record && s.version === 72
+            ? { source: kind, critical, drain: !!leech, ...(blow.study ? { study: true } : {}) }
+            : undefined,
+        )
+        b.killer = a
+        b.cause = kind
+      }
+      if (!passive) {
+        if (a.king && actual) {
+          if (a.traits['피의 광란'] && a.hp < a.max) {
+            countUse(a, '피의 광란')
+            heal(a, a, actual * 0.18 * a.traits['피의 광란'] * (1 - a.hp / a.max), true, false, '피의 광란')
+          }
+          if (a.traits.흡혈) countUse(a, '흡혈')
+          if (perks.has('blood')) trigger('blood')
+          if (a.traits.흡혈) heal(a, a, actual * 0.09 * a.traits.흡혈, true, false, '흡혈')
+          if (perks.has('blood')) heal(a, a, actual * 0.05, true, false, '피의 계약')
+        }
+        if (a.el === 3 && a.affinity >= 2) heal(a, a, actual * (a.affinity >= 4 ? 0.15 : 0.05), true)
+        if (a.rune === 3 && actual) {
+          heal(a, a, actual * 0.05, true, true)
+          a.log.markN++
+        }
+        if (leech) heal(a, a, actual * leech, true)
+        if (actual && a.talents?.has('핏빛 추격') && leech && !(a.chase > t)) {
+          a.chase = t + 20
+          hit(a, b, 0.45, 0, '핏빛 추격', true)
+          proc(a, b, '핏빛 추격', true)
+        }
+      }
+    }
+    for (const u of groups[0].concat(groups[1])) {
+      for (const [a, n, drain, mark, source, trained] of u.heals || []) {
+        if (s.portal && u.hp <= 0) continue
+        const value = Math.min(n, u.max - u.hp)
+        a.log.heal += value
+        if (record && s.version === 72 && value > 0)
+          emit(drain ? '흡수' : '회복', a, u, value, {
+            source,
+            ...(trained ? { study: true } : {}),
+            critical: a.id !== u.id && u.hp <= u.max * 0.25 && u.hp + value > u.max * 0.25,
+          })
+        u.hp += value
+        // A healer's mark must also work on allies. Preserve recipient-only
+        // triggers and resolve the same heal once when both wear the mark.
+        const owner = a.king && a.traits?.['과잉 치유'] ? a : u
+        if (u.king && n > value && owner.traits['과잉 치유']) {
+          const extra = Math.min(
+            Math.round(u.max * 0.2) - u.shield,
+            Math.round((n - value) * 0.4 * owner.traits['과잉 치유']),
+          )
+          if (extra > 0) {
+            u.shield += extra
+            countUse(owner, '과잉 치유')
+          }
+        }
+        if (drain && u.king) {
+          if (perks.has('communion')) {
+            const target = groups[0]
+              .filter((x) => x.king && x !== u && x.hp > 0 && x.hp < x.max)
+              .sort((a, b) => a.hp / a.max - b.hp / b.max)[0]
+            const v = target ? Math.min(target.max - target.hp, Math.round(n * 0.35)) : 0
+            if (v) {
+              target.hp += v
+              u.log.heal += v
+              trigger('communion')
+              emit('회복', u, target, v, { source: '피의 성배' })
+            }
+          }
+          if (n > value && (perks.has('chalice') || u.talents?.has('혈의 장막'))) {
+            const shield = Math.max(
+              u.shield,
+              Math.min(
+                Math.round(u.max * 0.2),
+                u.shield + Math.round((n - value) * (u.talents?.has('혈의 장막') ? 1 : 0.5)),
+              ),
+            )
+            if (shield > u.shield && perks.has('chalice') && !u.talents?.has('혈의 장막')) trigger('chalice')
+            if (u.talents?.has('혈의 장막')) grant(u, u, shield - u.shield, '혈의 장막')
+            else u.shield = shield
+          }
+          if (u.talents?.has('헌혈')) {
+            const ally = groups[0]
+              .filter((x) => x.king && x !== u && x.hp > 0 && x.hp < x.max)
+              .sort((x, y) => x.hp / x.max - y.hp / y.max)[0]
+            if (ally) {
+              const amount = Math.min(ally.max - ally.hp, Math.round(n * 0.4))
+              ally.hp += amount
+              u.log.heal += amount
+              emit('회복', u, ally, amount, { source: '헌혈' })
+              proc(u, ally, '헌혈', true)
+            }
+          }
+        }
+        if (mark) a.log.markHeal += value
+        if (drain && u.king && u.origin === 3 && u.job === 6 && u.g === 3 && n > value)
+          for (const x of groups[0])
+            x.shield = Math.max(x.shield, Math.min(Math.round(x.max * 0.2), x.shield + n - value))
+        if (drain && u.el === 3 && u.affinity >= (u.king ? 4 : 6))
+          u.shield = Math.max(u.shield, Math.min(Math.floor(u.max * 0.2), u.shield + n - value))
+      }
+      u.heals = null
+      if (u.k === 6 && u.boost === 1 && u.hp < u.max * 0.5) {
+        u.boost = 1.5
+        proc(u, u, '광폭')
+      }
+    }
+    for (const u of groups[0].concat(groups[1]))
+      if (u.hp <= 0) {
+        if (u.king) {
+          u.log.down = t / 20
+          for (const ally of groups[0])
+            if (ally.traits?.복수 && ally.hp > 0 && !(ally.vows >= 3)) {
+              ally.vows = (ally.vows || 0) + 1
+              ally.boost += 0.09 * ally.traits.복수
+              countUse(ally, '복수')
+            }
+          if (phantom) {
+            phantom = false
+            const prev = serial
+            summon(
+              u,
+              '그림자 분신',
+              1 + live.filter((x) => x.title === '그림자 분신' && x.owner === u.id && x.hp > 0).length,
+            )
+            const ghost = live.find((x) => x.id === prev)
+            if (ghost) {
+              ghost.vanish = t + 140
+              ghost.atk = Math.round(u.atk * 0.65)
+              trigger('specter')
+              emit('불멸의 왕관', u, ghost)
+            }
+          }
+          if (perks.has('echo')) trigger('echo')
+          if (perks.has('fury') && fury < 3) {
+            fury++
+            trigger('fury')
+            for (const x of groups[0]) if (x.king && x.hp > 0) x.boost += 0.06
+          }
+        }
+        if (u.king && perks.has('echo'))
+          for (const ally of groups[0])
+            if (ally.king && ally.hp > 0) {
+              ally.shield += 45
+              emit('죽음의 메아리', u, ally, 45)
+            }
+        for (const x of groups[0])
+          if (x.king && x.g === 4 && x.origin === 4 && x.hp > 0 && x.eaten < 3) {
+            x.eaten++
+            x.giant = true
+            x.max += Math.round(x.max * 0.12)
+            x.atk = Math.round(x.atk * 1.1)
+          }
+        const a = u.killer
+        if (a.king && charges.has('pursuit')) a.pursuing = true
+        if (a.traits?.사신) a.reap = a.traits.사신
+        a.log.kills++
+        if (a.traits?.폭주 && a.log.kills <= 3) {
+          countUse(a, '폭주')
+          a.basePower ??= a.atk
+          a.atk += Math.round(a.basePower * 0.08 * a.traits.폭주)
+          emit('폭주', a, a, a.log.kills)
+        }
+        if (u.burner?.affinity === 6 && u.cause !== '연소 폭발')
+          pending.push({ a: u.burner, b: u, t: t + 1, kind: '연소 폭발' })
+        if (u.poison && u.venom.affinity === 6 && !u.infected && u.cause !== '연소 폭발')
+          for (const x of nearby(groups[1], u, 2))
+            if (x.hp > 0) {
+              poison(u.venom, x, u.poison, true)
+              x.infected = true
+              emit('전염', u.venom, x)
+            }
+        if (a.origin != null && !a.owner && a.hp > 0) {
+          if (a.king && a.g === 4 && a.origin === 2 && u.cause !== '연쇄 폭발' && a.chain < 3) {
+            a.chain++
+            pending.push({ a, b: u, t: t + 1, kind: '연쇄 폭발' })
+          }
+          if (a.king && a.g === 3 && a.origin === 1 && a.job === 3) a.harvest = true
+          if (a.origin === 3 && a.g === 3 && a.line !== 11 && !a.king) a.leap = true
+          if (a.origin === 3 && a.g === 4) a.atk = Math.round(a.atk * 1.2)
+          if (a.line === 11) {
+            a.harvest = true
+            emit('영혼 수확', a, a)
+            if (a.lv === 3) {
+              if (a.chain < 3) {
+                a.chain++
+                a.leap = true
+              } else a.chain = 0
+            }
+          }
+          if (!a.king && a.origin === 4 && (a.g === 4 || a.line === 13) && a.eaten < 3) {
+            a.eaten++
+            a.giant = true
+            a.max += Math.round(a.max * 0.12)
+            emit('거대화', a, a)
+          }
+          if (!a.king && a.origin === 4 && (a.g === 1 || a.g === 4 || a.line === 13)) {
+            const v = Math.min(a.max - a.hp, Math.round(a.max * 0.3))
+            a.hp += v
+            a.log.heal += v
+          }
+        }
+        emit('사망', a, u)
+        if (!u.owner) {
+          if (u.side) kills.push(u.id)
+          else {
+            first ??= {
+              id: u.id,
+              by: a.id,
+              label: name(u),
+              killer: name(a),
+              cause: u.cause,
+              time: t / 20,
+              pos: u.pos,
+            }
+            if (s.trait === 40 && !echo) {
+              summon(u, '군주의 잔영', 1)
+              echo = true
+            }
+          }
+          if (u.k === 4 && !s.portal) {
+            summon(u, '분열체', 2)
+            proc(u, u, '분열')
+          }
+        }
+      }
+    live = live.filter((x) => x.hp > 0)
+    snapshot()
+    if (initial.some((x) => x.lord && x.hp <= 0)) {
+      win = true
+      break
+    }
+    if (!live.some((x) => !x.side)) break
+    if (!live.some((x) => x.side)) {
+      win = true
+      break
+    }
+  }
+  return {
+    r: s.r,
+    time: Math.min(t, 1200) / 20,
+    win,
+    first,
+    kills,
+    frames,
+    events,
+    opening,
+    relics,
+    stats: initial.map((u) => u.log),
+  }
+}
