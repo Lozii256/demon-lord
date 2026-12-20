@@ -1,6 +1,6 @@
 # Demon Lord (Working Title)
 
-**v0.9.8 테스트 빌드 · PC 브라우저용 판타지 오토배틀러**
+**v0.9.9-dev 개발 빌드 · PC 브라우저용 판타지 오토배틀러**
 
 [기존 공개판 v0.8.9](https://lozii256.github.io/last-shelter-play/soulbound/v0.8.9/) · [v0.8.8과 비교](https://lozii256.github.io/last-shelter-play/soulbound/v0.8.8/)
 
@@ -15,6 +15,8 @@
 일반·고급 소환에서 아군을 클릭하면 조건에 따라 즉시 강화한다. 기존 각인은 유지한다. 21웨이브부터 기존 각인을 올릴 수 있는 후보를 먼저 보여준다. **각인 즉시 레벨업 · 강화**를 선택하면 한 번에 전수한다. 그 외에 전수하려면 먼저 **각인 비교 · 전수**를 선택한다. 전투 전에 미사용 특화를 확인할 수 있다. [이전 판의 보상과 성장 규칙](docs/PACING91.md)은 유지하며 저장은 버전별로 분리했다.
 
 ## 로컬 실행
+
+별도 저장 슬롯으로 테스트하려면 의존성 설치 후 `npm run build:preview`로 `king/play-preview.html`을 만들고 브라우저에서 연다. `npm run test:preview`는 이 빌드에서 보통 20·41·42 전투를 확인한다.
 
 Node.js 24와 npm을 설치하고 저장소 루트에서 실행한다.
 

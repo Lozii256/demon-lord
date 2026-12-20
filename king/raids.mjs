@@ -267,7 +267,7 @@ export function pattern(a, foes, kin, t, { area, hit, proc, zones, line, heal })
       proc(a, a, '지면 강타')
     }
   }
-  a.skill = t + { 5: 90, 10: h % 2 ? 23 : 61, 15: 81, 20: a.enraged ? 48 : 72 }[a.champion]
+  a.skill = t + { 5: 90, 10: h % 2 ? 23 : 61, 15: 81, 20: a.enraged ? (a.rageDelay ?? 48) : 72 }[a.champion]
 }
 
 // A marked soldier can fall before the cast. Never infer damage from the preview.

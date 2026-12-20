@@ -1,4 +1,4 @@
-import { exposed, escort, secondSalvo } from './king/counters.mjs'
+import { exposed, escort, secondSalvo, royalFront } from './king/counters.mjs'
 import { surround } from './king/contact.mjs'
 import { schedule, every } from './king/cadence.mjs'
 import { focus, singles } from './king/aim.mjs'
@@ -184,6 +184,10 @@ export function formation(s) {
     if (s.artifacts?.includes('banner')) own.reduce((a, b) => (a.max >= b.max ? a : b)).shield += 70
   }
   const foes = s.enemy.map((u) => spawn(u, 1, s.r))
+  if (s.portal && s.mode === 'normal' && s.r === 20)
+    for (const u of foes) if (u.champion === 20) u.rageDelay = 60
+  const frontIds = royalFront(s,own).map(u=>u.id)
+  if (frontIds.length) foes.find(u=>u.command===3).frontIds = frontIds
   const rule = s.portal && sealRule(s)
   if (rule) {
     const boss=foes.find(u=>u.champion)
@@ -954,6 +958,13 @@ export function fight(s, record = false) {
           area(a, cluster, 1.6, 0.96, 0, '궁정 마법')
           proc(a, cluster, '궁정 마법')
         }
+      }
+      if (a.frontIds && t >= 60) {
+        for (const u of foes) if (a.frontIds.includes(u.id) && u.hp > 0) {
+          hit(a,u,5,0,'왕실 포격')
+          proc(a,u,'왕실 포격')
+        }
+        delete a.frontIds
       }
       if (a.command && t >= a.commandAt) {
         a.commandAt = t + 100

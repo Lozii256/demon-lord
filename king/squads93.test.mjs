@@ -111,3 +111,34 @@ test('Late salvos repeat only against packed formations in normal region three',
     }
   }
 })
+
+import {royalFront} from './counters.mjs'
+import {formation} from '../battle.mjs'
+test('Royal cannon locks only the deployed front and cannot stack with a salvo or a boss',()=>{
+  const s=R.fresh(7)
+  s.r=41;s.phase='result';assert(R.next(s))
+  s.enemy.forEach(x=>delete x.squad)
+  s.army.forEach((u,i)=>{u.pos=[23,13,32,0][i]})
+  const ids=()=>royalFront(s,s.army).map(u=>u.id)
+  assert.deepEqual(ids(),[1,2])
+  R.move(s,2,12)
+  assert.deepEqual(ids(),[1])
+  for(const squad of ['ambush','volley','siege']){
+    s.enemy[0].squad=squad
+    assert.deepEqual(ids(),[])
+  }
+  delete s.enemy[0].squad
+  for (const mode of ['hard','easy']) assert.deepEqual(royalFront({...s,mode},s.army),[])
+  for (const r of [20,39,40,45,50,55,60]) assert.deepEqual(royalFront({...s,r},s.army),[])
+  s.enemy.forEach(e=>e.pressure[1]*=.08)
+  const b=R.start(structuredClone(s),true)
+  assert.deepEqual(b.events.filter(e=>e.kind==='왕실 포격').map(e=>[e.t,e.b]),[[60,1]])
+  assert.deepEqual(R.start(s,false).stats,b.stats)
+})
+test('Only normal first-region Leon has a longer enraged skill interval',()=>{
+  for(const mode of ['easy','normal','hard']){
+    const s=R.fresh(17,null,0,mode)
+    s.r=19;s.phase='result';assert(R.next(s))
+    assert.equal(formation(s).find(u=>u.champion).rageDelay,mode==='normal'?60:undefined)
+  }
+})

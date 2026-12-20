@@ -1,4 +1,4 @@
-import { exposed, escort, advice, secondSalvo } from './counters.mjs'
+import { exposed, escort, advice, secondSalvo, royalFront } from './counters.mjs'
 import { squads } from './squads.mjs'
 import { insignia } from './spectacle.mjs'
 import { comparePaths, branchInfo, samples } from './practice.mjs'
@@ -536,7 +536,7 @@ function resources() {
     warning.setAttribute('aria-label', theme.name + ' · ' + theme.threat + ' · 적군 정보')
     if (actors.size) updateRisk()
   } else warning.replaceChildren()
-  if (!theme && actors.size && sealRule(s)) updateRisk()
+  if (!theme && actors.size && (sealRule(s) || royalFront(s,s.army).length)) updateRisk()
   const note = boss
     ? (s.r % 10 ? '호위대 · ' : '영웅 · ') + boss.title
     : ['', '마계 국경', '왕국 성채', '왕실 수도'][region] + ' · 관문까지 ' + (5 - (s.r % 5)) + '회'
@@ -720,7 +720,7 @@ function panels(n) {
       .map((u) =>
         btn(
           'enemy:' + u.id,
-          sprite(u) + u.title + '<small>' + (u.pattern || foeInfo[u.k]) + '</small>',
+          sprite(u) + u.title + '<small>' + (enemyHint(u)) + '</small>',
           'unit',
         ),
       )
@@ -779,7 +779,7 @@ function enemy(id) {
     '<div class="row foeinfo">' +
       sprite(u) +
       '<div><h3>' +
-      (u.pattern || foeInfo[u.k]) +
+      (enemyHint(u)) +
       '</h3>' +
       numbers(formation(s).find((a) => a.side && a.id === id)) +
       '</div></div>',
@@ -929,12 +929,18 @@ function closest(x, y) {
   }
   return cell
 }
+function enemyHint(u) {
+  if (u.command===3 && royalFront(s,s.army).length) return '3초 후 시작 최전열 포격 · 처치 시 취소'
+  return u.pattern || foeInfo[u.k]
+}
 function updateRisk() {
   const seal=sealRule(s)
   const key = seal?.shape || s.enemy[0]?.squad
-  if (s.phase !== 'prep' || s.r <= 10 || !['volley','siege','ambush'].includes(key)) return
+  if (s.phase !== 'prep' || s.r <= 10) return
+  const front = royalFront(s,s.army)
+  if (!front.length && !['volley','siege','ambush'].includes(key)) return
   const team = formation(s).filter(u=>!u.side)
-  const targets = key==='ambush' ? team.filter(u=>u.range>=2 && !escort(team,u)) : exposed(team,key)
+  const targets = front.length ? front : key==='ambush' ? team.filter(u=>u.range>=2 && !escort(team,u)) : exposed(team,key)
   const ids = new Set(seal ? sealIds(team,seal) : targets.map(u=>u.id))
   for (const u of team) {
     const actor = actors.get(u.id)
@@ -942,6 +948,10 @@ function updateRisk() {
     actor.querySelector('.risk')?.remove()
     if (ids.has(u.id)) actor.insertAdjacentHTML('beforeend','<span class="risk" aria-hidden="true">!</span>')
     actor.setAttribute('aria-label',unitLabel(u)+(ids.has(u.id)?' · 위험':''))
+  }
+  if (front.length) {
+    $('#bondGoal').textContent = '3초 후 최전열 포격 · '+front.length+'명 표적 · '+(front.length>1?'방어병만 앞에 남기기':'단독 표적')
+    return
   }
   if (seal) {
     $('#bondGoal').textContent = seal.hint + ' · ' + (ids.size ? '⚠ '+ids.size+'명 분산 권장' : '낙인 회피') + ' · 패배 시 종료'
@@ -2440,7 +2450,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.8 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }

@@ -29,3 +29,11 @@ export function secondSalvo(s, theme) {
   if (theme === 'volley') return { min:3, hint:'같은 가로줄에 3명 이상이면 2초 뒤 한 번 더 사격합니다.' }
   if (theme === 'siege') return { min:4, hint:'아군 중심 3×3에 4명 이상이면 2초 뒤 한 번 더 폭격합니다.' }
 }
+
+// The other three squads already have a deployment puzzle of their own.
+export function royalFront(s, team) {
+  if (!s.portal || s.mode !== 'normal' || s.r <= 40 || s.r >= 60 || s.r % 5 === 0 ||
+      !s.enemy.some(x=>x.command===3) || ['volley','siege','ambush'].includes(s.enemy[0]?.squad)) return []
+  const col = Math.max(...team.filter(u=>u.pos>=0).map(u=>u.pos%10))
+  return team.filter(u=>u.pos%10===col)
+}

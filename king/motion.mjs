@@ -235,6 +235,14 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           sound('cast')
         }
         if (['폭주', '광전사', '화염 확산', '전염'].includes(k)) rise('perkName', tx, ty - 20, k)
+        if (k === '왕실 포격') {
+          fx('burst', tx, ty, pulse, 480).style.setProperty('--tint','#ff983b')
+          if (clip.cannonTick !== t) {
+            rise('perkName',x,y-20,k)
+            sound('cast')
+            clip.cannonTick = t
+          }
+        }
         if (k === '피해') {
           if (e.source==='낙인 폭발') fx('thornRing',tx,ty,pulse,480)
           if (['혈기 폭발', '혈액 폭발'].includes(e.source)) fx('bloodWave', tx, ty, pulse, 570)

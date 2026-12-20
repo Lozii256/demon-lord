@@ -41,4 +41,4 @@ const html = read('index.html', 'utf8')
       bundled.outputFiles[0].text.replaceAll('</script', '<\\/script') +
       '</script>',
   )
-write(process.argv[2] || 'play.html', html)
+write(process.argv[2] || 'play.html', process.argv.includes('--preview') ? html.replaceAll('demon-lord-098','demon-lord-099-preview') : html)
