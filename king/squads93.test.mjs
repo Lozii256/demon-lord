@@ -52,3 +52,39 @@ test('Expedition-wide theme probability excludes bosses and preserves the introd
     assert(Math.abs(100*n/t-rate)<2.5)
   }
 })
+
+import { exposed, escort } from './counters.mjs'
+test('Opening counters follow deployed rows, diagonals and surviving escorts',()=>{
+  const team=[11,13,22,40].map(pos=>({pos,hp:10,range:1}))
+  team[0].range=4
+  assert.deepEqual(exposed(team,'volley').map(u=>u.pos),[13,11])
+  assert.deepEqual(exposed(team,'siege').map(u=>u.pos),[22,11,13])
+  assert.equal(escort(team,team[0]),team[2])
+  team[2].hp=0
+  assert.equal(escort(team,team[0]),undefined)
+  team[0].pos=0
+  assert.deepEqual(exposed(team,'volley'),[])
+  assert.deepEqual(exposed(team,'siege'),[])
+})
+test('Special attacks stay off through wave ten and telegraphed volleys match replay',()=>{
+  for(const r of [8,16]){
+    let seed=1
+    while(squadKey(seed,r)!=='volley') seed++
+    const s=R.fresh(seed)
+    s.r=r-1
+    s.phase='result'
+    assert(R.next(s))
+    const plain=structuredClone(s)
+    plain.enemy.forEach(u=>delete u.squad)
+    const fast=R.start(structuredClone(s),false)
+    const replay=R.start(s,true)
+    assert.deepEqual(fast.stats,replay.stats)
+    const baseline=R.start(plain,false)
+    if(r===8) assert.deepEqual(fast.stats,baseline.stats)
+    else {
+      const picked=exposed(s.army,'volley').map(u=>u.id)
+      for(const u of s.enemy.filter(u=>u.k===1))
+        assert.deepEqual(replay.opening[u.id].targets,picked)
+    }
+  }
+})

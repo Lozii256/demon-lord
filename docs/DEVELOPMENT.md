@@ -41,7 +41,7 @@ npm run test:lab
 export CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ```
 
-유닛·회귀 시험은 상태 전이, 전투 판정, 저장, 재료 중복 소모와 취소를 검증한다. 브라우저 시험은 빌드한 HTML을 읽어 별도 브라우저 컨텍스트에서 실행한다. 개인 브라우저 기록을 가져오지 않는다. 일반 저장 키는 `demon-lord-093`다.
+유닛·회귀 시험은 상태 전이, 전투 판정, 저장, 재료 중복 소모와 취소를 검증한다. 브라우저 시험은 빌드한 HTML을 읽어 별도 브라우저 컨텍스트에서 실행한다. 개인 브라우저 기록을 가져오지 않는다. 일반 저장 키는 `demon-lord-094`다.
 
 ### 동일 시드 재현
 

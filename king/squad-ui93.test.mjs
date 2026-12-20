@@ -1,3 +1,4 @@
+import { advice } from './counters.mjs'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -13,7 +14,7 @@ try {
   await p.route('**/*',r=>r.request().resourceType()==='document'?r.fulfill({contentType:'text/html',body:html}):r.abort())
   await p.goto('http://localhost:3150/')
   const load=async s=>{
-    await p.evaluate(s=>localStorage.setItem('demon-lord-093',JSON.stringify({s,opt:{fx:false,sound:false}})),s)
+    await p.evaluate(s=>localStorage.setItem('demon-lord-094',JSON.stringify({s,opt:{fx:false,sound:false}})),s)
     await p.reload()
   }
   const shot=async name=>{if(process.env.SHOTS) await p.screenshot({path:process.env.SHOTS+'/'+name+'.jpg'})}
@@ -29,9 +30,18 @@ try {
     const badge=p.locator('#threat')
     assert.equal(await badge.innerText().then(v=>v.includes(squads[key].threat)),true)
     await shot(key)
+    if(key==="volley"){
+      const unit=p.locator(".actor[data-soldier]").filter({has:p.locator(".risk")}).first()
+      assert.equal(await p.locator(".actor .risk").count(),2)
+      const box=await unit.boundingBox()
+      const x=box.x+box.width*0.5,y=box.y+box.height*0.6
+      await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x,y-55,{steps:8});await p.mouse.up()
+      await p.waitForFunction(()=>document.querySelector("#threat em")?.textContent==="표적 없음")
+      assert.equal(await p.locator(".actor .risk").count(),0)
+    }
     await badge.click()
     await p.waitForSelector('.squadInfo')
-    assert((await p.innerText('.squadInfo')).includes(squads[key].advice))
+    assert((await p.innerText('.squadInfo')).includes(r>10?advice[key]:squads[key].advice))
     assert.equal(await p.locator('#right .unit').count(),s.enemy.length)
     await shot(key+'Panel')
     assert(await p.evaluate(()=>['.round','#threat'].every(sel=>document.querySelector(sel).getBoundingClientRect().right < document.querySelector('#right .panel').getBoundingClientRect().left)))

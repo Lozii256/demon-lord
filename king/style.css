@@ -6378,3 +6378,6 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #right .squadInfo {background:#102039;padding:12px 16px;line-height:1.45;font-size:17px;word-break:keep-all}
 #right .squadInfo strong {display:block;margin-bottom:4px}
 #right .panel:has(.squadInfo) .unit small {white-space:normal;text-align:right;line-height:1.15;max-width:195px}
+#threat em {color:#ffda8c;font:inherit;font-weight:bold}
+.actor .risk {display:grid;place-items:center;padding:0;position:absolute;top:3px;right:12px;background:#a12634;color:white;border:2px solid #ffe3ab;border-radius:50%;width:24px;height:24px;font:bold 18px/20px sans-serif;pointer-events:none;z-index:4}
+.playing .risk,.summary .risk,.talking .risk {display:none}

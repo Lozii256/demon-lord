@@ -1,0 +1,24 @@
+// Read deployment cells before movement. The opening salvo locks onto the
+// selected squad, so the warning in preparation matches the actual victims.
+const row = u => Math.floor(u.pos / 10)
+const near = (a,b) => Math.abs(row(a)-row(b))<=1 && Math.abs(a.pos%10-b.pos%10)<=1
+
+export function exposed(team, theme) {
+  let best = []
+  for (const u of team) {
+    const group = team.filter(v => theme === 'volley' ? row(u)===row(v) : near(u,v))
+    if (group.length>best.length) best = [u, ...group.filter(v=>v!==u)]
+  }
+  if (theme==='volley') best.sort((a,b)=>b.pos-a.pos)
+  return best.length >= (theme==='volley'?2:3) ? best : []
+}
+export const escort = (team, target) => team.find(u =>
+  u !== target && u.range < 2 && u.hp>0 && near(u,target))
+
+export const advice = {
+  siege: '폭탄병은 인접한 3명 이상을 먼저 폭격합니다. 표적이 많으면 피해가 커집니다.',
+  volley: '궁수가 가장 많이 겹친 가로줄을 먼저 쏩니다. 맨 앞 병사 뒤에 서면 더 큰 피해를 받습니다.',
+  ambush: '기습병이 고립된 원거리 병사에게 강하게 도약합니다. 처음에 옆이나 대각선에 둔 근접 병사가 살아 있으면 대신 맞습니다.',
+  wall: '방패병과 중갑기사는 정면 피해를 45% 줄입니다. 측면 공격이나 방어 파괴로 뚫으세요.',
+  order: '사제가 1.8초 간격으로 집중 치료합니다. 상흔 각인으로 치유를 줄이거나 사제를 먼저 노리세요.',
+}

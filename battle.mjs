@@ -1,3 +1,4 @@
+import { exposed, escort } from './king/counters.mjs'
 import { surround } from './king/contact.mjs'
 import { schedule, every } from './king/cadence.mjs'
 import { focus, singles } from './king/aim.mjs'
@@ -192,6 +193,10 @@ export function formation(s) {
 export function fight(s, record = false) {
   const initial = formation(s),
     roll = rng(s.seed, s.r, 51)
+  const theme = s.enemy[0]?.squad
+  const tactics = s.r > 10 && theme
+  const marked = tactics === 'volley' || tactics === 'siege'
+    ? exposed(initial.filter(u=>!u.side),theme) : []
   let live = initial.slice(),
     serial = 10000,
     t = 0,
@@ -889,6 +894,20 @@ export function fight(s, record = false) {
       const foes = groups[1 - a.side],
         b = a.target,
         k = a.owner ? -1 : a.k
+      if (a.side && tactics && a.squad === tactics && marked.length && !a.salvo && t >= 8) {
+        const arrows = tactics === 'volley' && k === 1
+        const bomb = tactics === 'siege' && k === 7
+        if (arrows || bomb) {
+          a.salvo = true
+          const victims = marked.filter(u=>u.hp>0)
+          const name = arrows ? '관통' : '폭탄'
+          if (victims.length) {
+            for (const victim of victims)
+              hit(a, victim, arrows ? (victim === marked[0] ? 1 : 2.6) : Math.min(3.6, 0.65*marked.length), 0, name)
+            proc(a, victims[0], name)
+          }
+        }
+      }
       if (a.king && a.precast != null && t >= a.prepareAt) {
         strike(a, b || foes[0], a.hits + 1, foes, a.precast)
         delete a.precast
@@ -939,14 +958,17 @@ export function fight(s, record = false) {
       if (a.champion && t >= a.skill) pattern(a, foes, groups[1], t, { area, hit, proc, zones, line, heal })
       else if (t >= a.skill) {
         if (k === 2 && a.root <= t) {
-          const dest = foes
+          let dest = foes
             .slice()
             .sort((x, y) => (y.range >= 2) - (x.range >= 2) || Math.abs(x.y - a.y) - Math.abs(y.y - a.y))[0]
+          const raid = tactics === 'ambush' && a.squad === tactics
+          const guard = raid && dest.range >= 2 && escort(foes,dest)
+          if (guard) dest = guard
           a.x = clip(dest.x + 0.55, 10)
           a.y = dest.y
           a.lock = null
           a.target = dest
-          hit(a, dest, 1.5, 0, '도약')
+          hit(a, dest, raid && dest.range >= 2 ? 3.5 : 1.5, 0, '도약')
           proc(a, dest, '도약')
           a.skill = Infinity
           continue
@@ -956,8 +978,9 @@ export function fight(s, record = false) {
             .filter((x) => x.hp < x.max && (!s.portal || x.hp <= x.max * 0.8))
             .sort((x, y) => x.hp / x.max - y.hp / y.max)[0]
           if (patient) {
-            heal(a, patient, a.atk * 2.2)
-            a.skill = t + 60
+            const order = tactics === 'order' && a.squad === tactics
+            heal(a, patient, a.atk * (order ? 3.4 : 2.2))
+            a.skill = t + (order ? 36 : 60)
             proc(a, patient, '치료')
           }
         }
@@ -1142,6 +1165,9 @@ export function fight(s, record = false) {
         (b.curse > t ? 1.2 : 1) *
         mult *
         (passive && kind !== '반격' ? 1 : 100 / (100 + defense))
+      if (tactics === 'wall' && b.side && b.squad === tactics && [4,8].includes(b.k) &&
+          !passive && !(b.broken > t) && a.x < b.x && Math.abs(b.y-a.y) <= b.x-a.x)
+        n *= 0.55
       let critical = false
       if (a.king && !passive) {
         if (a.traits['불안정한 마력'] && !['평타', '직격'].includes(kind)) {

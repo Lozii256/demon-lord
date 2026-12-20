@@ -1,3 +1,4 @@
+import { exposed, escort, advice } from './counters.mjs'
 import { squads } from './squads.mjs'
 import { insignia } from './spectacle.mjs'
 import { comparePaths, branchInfo, samples } from './practice.mjs'
@@ -37,7 +38,7 @@ window.addEventListener('resize', fit)
 fit()
 $$('[data-icon]').forEach((x) => (x.outerHTML = ico(x.dataset.icon, x.dataset.w)))
 const testing = typeof __KING_LAB__ !== 'undefined' && __KING_LAB__
-const key = testing ? 'king-dev-only' : 'demon-lord-093'
+const key = testing ? 'king-dev-only' : 'demon-lord-094'
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]
 let s,
   opt = { instant: true, music: 62, sfx: 78, speed: 1.5, fx: true, auto: false, sound: true },
@@ -533,6 +534,7 @@ function resources() {
     warning.style.setProperty('--accent', theme.color)
     warning.innerHTML = `<b>${theme.name}</b><span>${theme.threat}</span><i aria-hidden="true">›</i>`
     warning.setAttribute('aria-label', theme.name + ' · ' + theme.threat + ' · 적군 정보')
+    if (actors.size) updateRisk()
   } else warning.replaceChildren()
   const note = boss
     ? (s.r % 10 ? '호위대 · ' : '영웅 · ') + boss.title
@@ -655,6 +657,7 @@ function paint() {
   rail.replaceChildren()
   icons.clear()
   for (const u of formation(s).filter((u) => !u.side)) place(addActor(u), ...coords(u.pos))
+  updateRisk()
   for (const u of sorted()) {
     const b = document.createElement('button')
     b.setAttribute('aria-label', railLabel(u))
@@ -724,7 +727,7 @@ function panels(n) {
   const theme = squads[s.enemy[0]?.squad]
   $('#threat').setAttribute('aria-expanded', String(panel === 1))
   if (panel === 1 && theme)
-    body = `<div class="squadInfo"><strong style="color:${theme.color}">${theme.name}</strong>${theme.advice}</div>` + body
+    body = `<div class="squadInfo"><strong style="color:${theme.color}">${theme.name}</strong>${s.r>10 ? advice[s.enemy[0].squad] : theme.advice}</div>` + body
   if (panel === 2)
     body = C.counts(s)
       .map((v, i) =>
@@ -925,7 +928,30 @@ function closest(x, y) {
   }
   return cell
 }
+function updateRisk() {
+  const key = s.enemy[0]?.squad
+  if (s.phase !== 'prep' || s.r <= 10 || !['volley','siege','ambush'].includes(key)) return
+  const team = formation(s).filter(u=>!u.side)
+  const targets = key==='ambush' ? team.filter(u=>u.range>=2 && !escort(team,u)) : exposed(team,key)
+  const ids = new Set(targets.map(u=>u.id))
+  for (const u of team) {
+    const actor = actors.get(u.id)
+    if (!actor) continue
+    actor.querySelector('.risk')?.remove()
+    if (ids.has(u.id)) actor.insertAdjacentHTML('beforeend','<span class="risk" aria-hidden="true">!</span>')
+    actor.setAttribute('aria-label',unitLabel(u)+(ids.has(u.id)?' · 위험':''))
+  }
+  const label = key==='ambush' ? '고립' : '표적'
+  const badge = $('#threat')
+  if (!badge.querySelector('em')) badge.querySelector('i')?.insertAdjacentHTML('beforebegin','<em></em>')
+  const tag = badge.querySelector('em')
+  if (tag) {
+    tag.textContent = ids.size ? label+' '+ids.size : label+' 없음'
+    badge.setAttribute('aria-label',squads[key].name+' · '+tag.textContent+' · 적군 정보')
+  }
+}
 function arrange() {
+  updateRisk()
   for (const u of s.army) place(actors.get(u.id), ...coords(u.pos))
 }
 function moveTo(id, p) {
@@ -2341,7 +2367,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.3 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.4 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }

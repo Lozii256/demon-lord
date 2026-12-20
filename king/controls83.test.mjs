@@ -6,7 +6,7 @@ import { effectText, slots } from './imprint.mjs'
 import { formation } from '../battle.mjs'
 import * as R from './run.mjs'
 const br = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
-const key = 'demon-lord-093'
+const key = 'demon-lord-094'
 const html = readFileSync(process.argv[2] || 'play.html', 'utf8')
 const errors = []
 try {
