@@ -12,7 +12,7 @@ try {
   await p.goto('http://localhost:3150/')
   const s=R.fresh(11)
   s.r=10;s.phase="result";R.next(s)
-  await p.evaluate(s=>localStorage.setItem('demon-lord-099-preview', JSON.stringify({s,opt:{speed:1.5,sound:false,fx:true}})),s)
+  await p.evaluate(s=>localStorage.setItem('demon-lord-099-preview', JSON.stringify({s,opt:{speed:1,sound:false,fx:true}})),s)
   await p.clock.install()
   await p.reload()
   await p.clock.pauseAt(new Date(await p.evaluate(()=>Date.now()+300)))

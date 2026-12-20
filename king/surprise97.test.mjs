@@ -71,7 +71,7 @@ try {
     if(kind==='promote')s.army[0].abs=7
     const before=await draw(s)
     if(kind==='late'){
-      await click('quickStack:1:-10')
+      await p.click(".route.stack")
       const after=await saved()
       assert.equal(levelOf(after.army[0],mark),2)
       assert.equal(after.mp,before.mp)

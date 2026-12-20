@@ -138,6 +138,16 @@ export function spawn(u, side, r, ink = false) {
   }
   return actor
 }
+// Role-based endurance. Classify after role, grade and range have been resolved.
+export function endurance(u) {
+  if (u.champion) return 1.85
+  if (u.side) return [0,8,11].includes(u.k) ? 2.65 : u.range < 2 ? 2.25 : 1.78
+  if (u.line === 0 || (u.origin===4 && (u.g===4 || [2,5,6].includes(u.job)))) return 3
+  if (u.k===3) return 1.8
+  if (u.range<2) return 2.3
+  if (u.k===1) return 1.6
+  return u.origin===2 && u.g!==4 && [0,2,5,6].includes(u.job) ? 1.7 : 1.5
+}
 export function formation(s) {
   const freq = counts(s),
     own = field(s).map((u) => spawn(u, 0, s.r, s.nodes?.includes('ink')))
@@ -205,7 +215,12 @@ export function formation(s) {
       u.hp = u.max = Math.round(u.max * stamina)
     }
   }
-  if (s.portal) for (const actor of [...own, ...foes]) schedule(actor)
+  if (s.portal) for (const actor of [...own, ...foes]) {
+    const scale = endurance(actor)
+    actor.endurance = scale
+    actor.hp = actor.max = Math.round(actor.max * scale)
+    schedule(actor)
+  }
   return [...own, ...foes]
 }
 export function fight(s, record = false) {
@@ -318,6 +333,8 @@ export function fight(s, record = false) {
         t,
         units: live.map((a) => ({
           id: a.id,
+          hits: a.hits,
+          lastCast: a.lastCast?.slice(),
           title: a.title,
           el: a.el,
           lord: a.lord,
@@ -367,6 +384,8 @@ export function fight(s, record = false) {
   snapshot()
   for (t = 1; t <= 1200; t++) {
     for (const u of live) if (u.vanish === t) u.hp = 0
+    // Both sides break stalemates after 35 seconds, independent of playback speed.
+    const pressure = s.portal ? Math.max(0, (t-700)/500) : 0
     live = live.filter((u) => u.hp > 0)
     const groups = [live.filter((x) => !x.side), live.filter((x) => x.side)]
     if (!groups[0].length || !groups[1].length) {
@@ -405,6 +424,7 @@ export function fight(s, record = false) {
           emit('침묵의 부적', b, b)
         }
       }
+      n *= 1 - pressure * 0.9
       if (n > 0) (b.heals ??= []).push([a, Math.round(n), drain, mark, source, study])
     }
     const zone = (a, b, r, kind) => {
@@ -1262,6 +1282,7 @@ export function fight(s, record = false) {
         }
       }
       if (b.counterEnd > t && !passive) hit(b, a, 0.27, 0, '방벽 반격', true)
+      n *= 1 + 2.4 * pressure
       const raw = n
       if (b.incoming) n *= b.incoming
       if (kind === '가시 반사') n = a.atk * p * mult

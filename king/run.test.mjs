@@ -144,7 +144,7 @@ test('60 waves, independent saves and deterministic full run', () => {
   assert(!R.next(s))
   assert(!R.draw(s))
   if (s.r < R.limit(s)) assert.equal(s.history.at(-1).win, false)
-  const cleared = simulate(1016, 'focus', 6, undefined, 'normal', true, 47)
+  const cleared = simulate(1017, 'focus', 6, undefined, 'normal', true, 47)
   assert.equal(cleared.r, 60)
   assert(cleared.history[59].win)
   assert.equal(cleared.found[3]+cleared.found[4],0)
@@ -294,7 +294,7 @@ test('Tank intercepts, vampire stays near the line, sniper fires from range, bra
     dress({ ...make(3, 1, 2), pos: 21 }, 3),
     dress({ ...make(4, 4, 2), pos: 33 }, 3),
   ]
-  s.enemy = [16, 26, 36].map((pos, i) => ({ id: 100 + i, k: 0, g: 0, lv: 1, pos, pressure: [450, 115] }))
+  s.enemy = [16, 26, 36].map((pos, i) => ({ id: 100 + i, k: 0, g: 0, lv: 1, pos, pressure: [450, 225] }))
   const b = fight(s, true)
   const by = (id, kind) => b.events.find((e) => e.a === id && e.kind === kind)
   assert(!by(2, '그림자 도약'))
@@ -449,12 +449,12 @@ test('Marks use their own seed stream and keep the born slot through promotion a
   s.army[1].mark = 0
   s.army[2].mark = 2
   const preview = R.estimate(s, 1, 2)
-  assert.equal(preview.mark, 0)
+  assert.equal(preview.mark, 5)
   assert.deepEqual(R.feed(s, 1, 2), preview)
   s.army[0].keepMark = true
   R.upgrade(s)
   assert(!('keepMark' in s.army[0]))
-  assert.equal(R.feed(s, 1, 3).mark, 2)
+  assert.equal(R.feed(s, 1, 3).mark, 5)
   assert.equal(R.invested(s.army[0]), 4 * R.BASE_PERCENT)
   s.army[0].abs = 26
   s.pending = 1
@@ -462,13 +462,13 @@ test('Marks use their own seed stream and keep the born slot through promotion a
   R.evolve(s, 0)
   R.evolve(s, 0)
   assert.equal(s.army[0].lv, 3)
-  assert.deepEqual(slots(s.army[0]), [2])
+  assert.deepEqual(slots(s.army[0]), [5])
   const a = R.get(s, 1)
   s.army.push({ ...make(7, 4, 2), mark: 2 })
   assert(R.estimate(s, 1, 7, false).practice > 0)
   s.army.at(-1).mark = 3
   assert(R.feed(s, 1, 7))
-  assert.deepEqual([a.mark, a.rune, a.abs], [3, 3, 26])
+  assert.deepEqual([a.mark, a.rune, a.abs], [5, 3, 26])
 })
 test('Same marks stack additively, reflected damage is recorded, replacement transfers exactly one born mark', () => {
   const a = { g: 1, max: 100, atk: 100, interval: 1, mark: 0, inherited: 0 }
@@ -482,7 +482,7 @@ test('Same marks stack additively, reflected damage is recorded, replacement tra
   R.draw(s)
   const card = s.offer[0]
   const u = R.replace(s, 0, 2, 0)
-  assert.deepEqual(slots(u), card.g ? [card.mark, 0] : [0])
+  assert.deepEqual(slots(u), card.g ? [card.mark, 0] : [card.mark])
   s.enemy = [{ pos: 26, k: 4, id: 100, g: 0, lv: 1, pressure: [180, 85] }]
   const b = fight(s, true)
   assert(b.events.some((e) => e.source === '가시 반사' && e.value > 0))
@@ -644,7 +644,7 @@ test('Replacement carries earned progress, requires actual thresholds and cannot
       s.offer = [{ ...make(-10, 0, j), mark: 7 }]
       const u = R.replace(s, 0, 1, 0)
       assert.equal(R.invested(u), Math.min((limits[j][1] - 1) * 100, (limits[i][1] - 1) * [70, 75, 80, 90, 100][j]))
-      assert.deepEqual(slots(u), j ? [7, 6] : [6])
+      assert.deepEqual(slots(u), j ? [7, 6] : [7])
       assert.equal(!!s.pending, u.abs >= limits[j][0])
       while (s.pending) assert(R.evolve(s, 0))
       assert.equal(u.lv, u.abs >= limits[j][1] ? 3 : u.abs >= limits[j][0] ? 2 : 1)
@@ -757,7 +757,7 @@ test('MP rebates are earned only on valid attempts and reset by round', () => {
   assert(!('deepMisses' in win))
 })
 
-test('Capacity by grade, immutable born, FIFO even after reload, only one mark transferred', () => {
+test('Capacity by grade, immutable born, fixed slots even after reload, only one mark transferred', () => {
   for (let g = 0; g < 5; g++) {
     const s = R.fresh(9)
     const a = (s.army[0] = { ...make(1, 0, g), mark: 0 })
@@ -766,14 +766,14 @@ test('Capacity by grade, immutable born, FIFO even after reload, only one mark t
       const v = R.estimate(s, 1, -10)
       assert.deepEqual(R.feed(s, 1, -10), v)
       R.upgrade(s)
-      const expected = g ? [0, ...Array.from({ length: Math.min(g, m) }, (_, i) => m - i).reverse()] : [m]
+      const expected = Array.from({length:Math.min(g,m)+1},(_,i)=>i)
       assert.deepEqual(slots(a), expected)
       assert.deepEqual(slots(JSON.parse(JSON.stringify(a))), expected)
       while (s.pending) assert(R.evolve(s, 0))
     }
   }
 })
-test('Fourth copy blocked without evicting, new transfers replace oldest slot; max star no-op rejected', () => {
+test('Fourth copy blocked without evicting, full slots retain marks; max star no-op rejected', () => {
   const s = R.fresh(1)
   const a = (s.army[0] = { ...make(1, 0, 4), mark: 0, transfers: [4, 0, 0, 7] })
   s.offer = [{ ...make(-10, 0, 0), mark: 0 }]
@@ -792,7 +792,7 @@ test('Fourth copy blocked without evicting, new transfers replace oldest slot; m
   s.army[1].mark = 0
   s.offer = [{ ...make(-10, 0, 0), mark: 1 }]
   assert(R.feed(s, 2, -10))
-  assert.deepEqual(slots(s.army[1]), [1])
+  assert.deepEqual(slots(s.army[1]), [0])
   a.lv = 3
   a.paths = [0, 1, 0]
   a.transfers = [6]
@@ -1196,7 +1196,8 @@ test('Only direct summon training counts, excluding swaps, donor recycling, reli
   target.lv = 3
   target.paths = [1, 0, 1]
   s.offer = [make(-10, 1, 0)]
-  s.offer[0].mark = (target.mark + 1) % 5
+  s.offer[0].mark = 3
+  target.mark=3
   assert(R.feed(s, target.id, -10))
   assert.equal(s.trainingCredit, 90)
   s.offer = [make(-10, 1, 0)]
@@ -1451,7 +1452,7 @@ test('Combat experience applies once per battle, retains overflow and triggers s
   assert.equal(a.rune, a.el)
   assert.deepEqual([R.battleXP(5, true), R.battleXP(1, false), R.battleXP(20, true)], [50, 15, 100])
 })
-test('Declining transfers keeps marks through growth, swap preview, actual swap and mastery', () => {
+test('Full common slots keep marks through growth, swap preview, actual swap and mastery', () => {
   const s = R.fresh(1)
   const a = s.army[0]
   a.mark = 8

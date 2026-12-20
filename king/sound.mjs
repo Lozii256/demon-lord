@@ -116,6 +116,12 @@ export function mixer(ctx, destination = ctx.destination) {
       const metal = kind === 'royal' || kind === 'relic'
       if (kind === 'finish' || kind === 'evolve3' || kind === 'royal')
         boom(0.018, kind === 'finish' ? 83 : 132)
+      if (kind === 'evolve2') boom(0,110)
+      if (kind === 'evolve3' || kind === 'evolve2') {
+        dust(2800,0.04,0.22,0.15)
+        note(1760,1760,0.26,0.66,0.09)
+        if(kind==='evolve3') note(96,48,0.24,0.68,0.28,'triangle')
+      }
       if (kind === 'finish') dust(380, 0, 0.74, 0.39)
       if (kind === 'rise') note(90, 1120, 0, 0.32, 0.12, 'sine', 0.24)
       if (kind === 'approach') dust(2200, 0, 0.29, 0.1)

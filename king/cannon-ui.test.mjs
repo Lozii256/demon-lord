@@ -20,7 +20,7 @@ try {
   await p.goto('http://localhost:3150/')
   const act=a=>p.click('[data-act="'+a+'"]')
   for(const s of cases){
-    await p.evaluate(s=>localStorage.setItem('demon-lord-099-preview',JSON.stringify({s,opt:{fx:true,sound:false,speed:1.5}})),s)
+    await p.evaluate(s=>localStorage.setItem('demon-lord-099-preview',JSON.stringify({s,opt:{fx:true,sound:false,speed:2}})),s)
     await p.reload()
     await p.waitForSelector('.actor[data-soldier]')
     if(s.r>40){

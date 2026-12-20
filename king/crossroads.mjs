@@ -50,6 +50,11 @@ export function describeStory(s) {
     const u = s.army.find((x) => x.id === id)
     const p = planMarks(u, m)
     data[3] = u.title + ' · 숙련 +6 (3성부터 사용)'
+    if (!p.changed) {
+      data[4] = '마력을 회수한다'
+      data[5] = '각인 변경 없이 3 MP 획득'
+      return data
+    }
     const before =
       p.count > 1
         ? marks[m][0] + ' Lv.' + (p.count - 1)
@@ -79,7 +84,8 @@ export function answer(s, index) {
     else s.harvest = 3
   }
   if (e.type === 1) {
-    if (index) Object.assign(u, planMarks(u, e.m).fields)
+    if (index && !planMarks(u,e.m).changed) s.mp += 3
+    else if (index) Object.assign(u, planMarks(u, e.m).fields)
     else u.practice = (u.practice || 0) + 6
   }
   if (e.type === 2) {

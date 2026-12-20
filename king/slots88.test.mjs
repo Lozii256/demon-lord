@@ -35,12 +35,10 @@ test('All 27 traits level independently in 1–5 sockets, including the born soc
       }
       const next = (id + 6) % marks.length
       const p = planMarks(a, next)
-      assert.equal(p.removed, ids[g ? 1 : 0])
-      assert.equal(p.removedLevel, 3)
-      Object.assign(a, p.fields)
-      assert.equal(levelOf(a, p.removed), 0)
-      assert.equal(levelOf(a, next), 1)
-      assert.deepEqual(slots(a), [...ids.filter((i) => i !== p.removed), next])
+      assert(p.full && !p.changed)
+      Object.assign(a,p.fields)
+      assert.equal(levelOf(a,next),0)
+      assert.deepEqual(slots(a),ids)
       if (g) assert.equal(levelOf(a, id), 3)
     }
 })
@@ -56,7 +54,7 @@ test('Loading older saves merges repeats once and retains inherited order across
   const b = JSON.parse(JSON.stringify(a))
   normalizeMarks(b)
   assert.deepEqual(b, a)
-  assert.equal(planMarks(b, 7).removed, 1)
+  assert(planMarks(b, 7).full)
   assert.equal(levelOf(b, 1), 3)
 })
 test('Training encounter previews the same upgrade it applies', () => {

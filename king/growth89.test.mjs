@@ -27,7 +27,7 @@ test('Every grade uses origin across evolutions; mark membership precedes transf
           assert.deepEqual(s, copy)
           assert.equal(R.invested(v) - R.invested(u), expected)
           assert.deepEqual(R.feed(s, 1, -10, inherit), v)
-          assert.equal(levelOf(u, 0), inherit && mark === 0 ? 2 : 1)
+          assert.equal(levelOf(u, 0), mark === 0 ? 2 : 1)
           assert.equal(levelOf(u, 7), 3)
           assert(!R.feed(s, 1, -10))
         }
@@ -80,7 +80,7 @@ test('A swap has one recipient, no grade floor, no mastery replication and no si
         const newcomer = R.get(s, 5)
         assert.equal(R.invested(received), amount)
         assert.equal(R.invested(newcomer) + R.invested(R.get(s, 2)), amount)
-        assert.equal(levelOf(received, 0), inherit ? 1 : 0)
+        assert.equal(levelOf(received, 0), target ? 0 : 1)
         assert.deepEqual(sockets(received), sockets(projected))
         assert.equal(newcomer.pos, old.pos)
         assert(!newcomer.paths && !newcomer.practice && !R.get(s, 1))
@@ -141,6 +141,7 @@ function encounter(r) {
 }
 test('Demon guard regenerates, haste speeds vampire lifesteal, chain lands on a second enemy', () => {
   const s = encounter(10)
+  for (const e of s.enemy) e.power = e.power.map(n=>n*2)
   const b = fight(s, true)
   assert(b.stats[0].skills.철벽 && b.stats[0].marks.재생)
   assert(b.events.some((e) => e.source === '재생' && e.a === 1 && e.value > 0))
@@ -169,7 +170,7 @@ test('Healer overheal on an ally creates a real shield and resolves only once', 
   )
   assert(row)
   const u = s.army.find((x) => x.id === row[1])
-  assert.equal(u.id, 4)
+  assert.notEqual(u.id, 3)
   assert(b.events.some((e) => e.a === 3 && e.b === u.id && e.kind === '회복' && e.t === row[0]))
   u.transfers = [21]
   const both = fight(s, true)

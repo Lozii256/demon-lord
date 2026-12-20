@@ -79,7 +79,6 @@ try {
   await page.reload()
   await page.click('.gate')
   await page.click('.compareRow[data-soldier="1"]')
-  await page.click('[data-act="train:1:-10"]')
   await page.waitForSelector('[data-act="evolve:0"]')
   assert.equal(await page.locator('.arrival.tier3').count(),0)
   await page.click('[data-act="evolve:0"]')

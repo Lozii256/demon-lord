@@ -39,7 +39,6 @@ try {
       }
       requestAnimationFrame(read)
     })
-    await p.click('[data-act^="train:"]')
     if(promote)await p.click('[data-act="evolve:0"]')
     await p.waitForSelector('.statRoll')
     await p.waitForTimeout(promote?850:620)

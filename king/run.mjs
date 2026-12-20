@@ -271,7 +271,7 @@ export function transfer(s, b, a, recruit = s.offer?.[0] ?? a) {
   return { budget, exp, lost: budget - exp }
 }
 function previewGrowth(s, a, b, exp, inherit) {
-  const next = { ...a, ...(inherit ? planMarks(a, b.mark).fields : {}) }
+  const next = { ...a, ...planMarks(a, b.mark).fields }
   if (a.lv === 3) {
     if (M.canTrain(s, a))
       next.practice = Math.min(
@@ -296,7 +296,7 @@ export function estimate(s, id, donor, inherit = true) {
     s.phase !== 'prep' ||
     s.pending ||
     Boolean(s.offer) !== donor < 0 ||
-    (!M.canTrain(s, a) && !(inherit && planMarks(a, b.mark).changed))
+    (!M.canTrain(s, a) && !planMarks(a, b.mark).changed)
   )
     return
   return previewGrowth(s, a, b, trainingGain(s, b, a).exp, inherit)

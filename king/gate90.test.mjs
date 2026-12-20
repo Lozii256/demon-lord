@@ -59,3 +59,14 @@ test('Movement smooths crowd jitter without crossing teleports or changing game 
   assert.equal(a[7].walk,false)
   assert.equal(a[8].px,205)
 })
+
+test('All jobs and mythics expose their current techniques and passive descriptions',async()=>{
+  const {guide}=await import('./skill-guide.mjs')
+  const {dress,myth}=await import('./roster.mjs')
+  for(let g=0;g<=4;g++)for(const origin of g===4?myth:[0,1,2,3,4])for(let job=0;job<7;job++){
+    const u=dress({origin,g,abs:1},job)
+    const rows=guide(u)
+    assert.equal(rows.length,[2,2,3,4,5][g])
+    for(const r of rows) assert.ok(r.effect && !r.effect.includes('undefined'),r.name)
+  }
+})

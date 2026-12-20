@@ -75,10 +75,9 @@ export function planMarks(u, m) {
   const unchanged = { changed: false, blocked: false, fields: {}, count: same?.level || 0 }
   if (!Number.isInteger(m) || !marks[m]) return unchanged
   if (same?.level === MAX_LEVEL) return { ...unchanged, blocked: true }
-  let removed
   if (same) same.level++
   else {
-    if (rows.length === capacityOf(u)) removed = rows.splice(u.g ? 1 : 0, 1)[0]
+    if (rows.length >= capacityOf(u)) return { ...unchanged, full:true }
     rows.push({ id: m, level: 1 })
   }
   const count = same?.level || 1
@@ -86,8 +85,6 @@ export function planMarks(u, m) {
     changed: true,
     blocked: false,
     count,
-    removed: removed?.id,
-    removedLevel: removed?.level,
     fields: fields(rows),
   }
 }

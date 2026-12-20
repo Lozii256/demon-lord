@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { simulate } from './simulate.mjs'
 const cases=[]
-simulate(1016,'focus',6,s=>{
+simulate(1017,'focus',6,s=>{
   if ([3,11,24,46].includes(s.r)) cases.push(structuredClone(s))
 },'normal',true,47)
 assert.equal(cases.length,4)
@@ -20,7 +20,7 @@ try {
     const key=html.includes('demon-lord-099-preview')?'demon-lord-099-preview':'demon-lord-098'
     await page.goto('http://localhost:3150/')
     for (const s of cases){
-      await page.evaluate(([key,s])=>localStorage.setItem(key,JSON.stringify({s,opt:{speed:1.5,fx:true,sound:false}})),[key,s])
+      await page.evaluate(([key,s])=>localStorage.setItem(key,JSON.stringify({s,opt:{speed:1,fx:true,sound:false}})),[key,s])
       await page.reload()
       await page.click('#go')
       if(await page.isVisible('[data-act=deferStudy]'))await page.click('[data-act=deferStudy]')

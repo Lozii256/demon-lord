@@ -23,7 +23,7 @@ try {
     const s=structuredClone(states[wave])
     const pos=layout==='spread'?[23,3,43,12,32,0,40,21]:[23,13,22,12,21,11,20,10]
     ;[...s.army].sort((a,b)=>b.pos%10-a.pos%10||a.id-b.id).forEach((a,i)=>move(s,a.id,pos[i]))
-    await p.evaluate(s=>localStorage.setItem('demon-lord-098',JSON.stringify({s,opt:{fx:true,sound:false,speed:1.5}})),s)
+    await p.evaluate(s=>localStorage.setItem('demon-lord-098',JSON.stringify({s,opt:{fx:true,sound:false,speed:2}})),s)
     await p.reload()
     await p.waitForSelector('.actor[data-soldier]')
     if(layout==='drag'){
