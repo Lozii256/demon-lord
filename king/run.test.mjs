@@ -186,7 +186,7 @@ test('Stone purchases persist, cannot spend twice or pay in MP, with no base HP 
     assert(R.settle(s, { r: 5, win: false, kills: [], stats: [] }))
     assert.equal(s.stones, 0)
     assert(!R.learn(s, i))
-    assert.equal(s.mp, mp + 12)
+    assert.equal(s.mp, mp + 9)
     assert.equal(s.stones, 0)
     s = R.fresh(13, JSON.parse(JSON.stringify(s)))
   }
@@ -301,7 +301,7 @@ test('Tank intercepts, vampire stays near the line, sniper fires from range, bra
   assert.deepEqual(b.stats, fight(s, false).stats)
 })
 
-test('No gold, 267 MP through R19, no kill income, exactly 89 draws, 3 MP consolation and gate loss', () => {
+test('No gold, 210 MP through R19, no kill income, exactly 70 draws, 3 MP consolation and gate loss', () => {
   const s = R.fresh(1)
   assert.equal(s.mp, 15)
   assert(!('gold' in s))
@@ -312,20 +312,20 @@ test('No gold, 267 MP through R19, no kill income, exactly 89 draws, 3 MP consol
     const lose = structuredClone(t)
     const result = { r, win: true, kills: t.enemy.map((u) => u.id), stats: [] }
     assert(R.settle(t, result))
-    assert.equal(t.history.at(-1).mp, r === 10 ? 24 : r % 5 === 0 ? 18 : 12)
+    assert.equal(t.history.at(-1).mp, r === 10 ? 21 : r % 5 === 0 ? 15 : 9)
     assert(R.settle(lose, { ...result, win: false }))
     assert.equal(lose.history.at(-1).mp, r % 5 ? 3 : 0)
     assert.equal(lose.phase, r % 5 ? 'result' : 'end')
     resolveRewards(t)
     assert(R.next(t))
   }
-  assert.equal(t.mp, 267)
+  assert.equal(t.mp, 210)
   while (t.mp) {
     assert(R.draw(t, t.gate === 3 ? 'safe' : undefined))
     if (t.offer) R.dismissOffer(t)
   }
-  assert.equal(t.draw, 89)
-  assert.equal(t.found.reduce((a, b) => a + b) + t.misses + t.itemDraws, 89)
+  assert.equal(t.draw, 70)
+  assert.equal(t.found.reduce((a, b) => a + b) + t.misses + t.itemDraws, 70)
 })
 test('Four commanders, round-specific escort and formation affinity', () => {
   for (const r of [5, 10, 15, 20]) {
@@ -516,10 +516,10 @@ test('Dark elf bow and staff forks each give two distinct skills and correct wea
 })
 test('Vampires reach the solo boss in a crowd and every live HP delta matches the combat log', () => {
   let tested = false
-  for (const seed of [1020, 1047])
+  for (const seed of [1020, 1047, 1054])
     simulate(seed, 'focus', false, (s) => {
       const b = fight(s, true)
-      if (seed === 1020 && s.r === 10) {
+      if (seed === 1054 && s.r === 10) {
         tested = true
         assert.equal(R.get(s, 6).origin, 3)
         assert(b.events.some((e) => e.kind === '공격' && e.a === 6 && e.t < 85))
@@ -812,7 +812,8 @@ test('All modes end at wave 30/60/90, stage changes carry the run, new modes ret
       assert.equal(s.phase, i === n ? 'end' : 'result')
       assert.equal(s.choices, undefined)
       const payouts = i < 20 ? [12, 18, 24] : [3, 6, 9]
-      const waveMP = payouts[i % 10 === 0 ? 2 : i % 5 === 0 ? 1 : 0]
+      const shift = mode !== 'normal' ? 0 : i < 20 ? -3 : i % 2 === 0 && i <= 56 ? 3 : 0
+      const waveMP = shift + payouts[i % 10 === 0 ? 2 : i % 5 === 0 ? 1 : 0]
       const winMP = i === n ? 0 : waveMP + (i % (n / 3) === 0 ? 12 : 0)
       assert.equal(s.history.at(-1).mp, winMP)
       assert.equal(R.rewardMP(s, false), i % 5 ? 3 : 0)

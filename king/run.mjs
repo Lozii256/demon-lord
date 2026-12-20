@@ -391,6 +391,11 @@ export function rewardMP(s, win) {
   if (!win) return s.r % 5 === 0 ? 0 : 3
   if (s.r === limit(s)) return 0
   const bonus = s.r % 10 === 0 ? 6 : s.r % 5 === 0 ? 3 : 0
+  if (s.mode === 'normal') {
+    // Move one draw from each of 19 opening wins to 19 even waves (20–56).
+    if (s.r < 20) return 9 + bonus * 2
+    return 3 + bonus + (stageEnd(s) ? 12 : 0) + (s.r % 2 === 0 && s.r <= 56 ? 3 : 0)
+  }
   if (s.r < 20) return 12 + bonus * 2 + (stageEnd(s) ? 12 : 0)
   return 3 + bonus + (stageEnd(s) ? 12 : 0)
 }

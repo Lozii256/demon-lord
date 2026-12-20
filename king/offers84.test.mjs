@@ -17,7 +17,7 @@ try {
       : r.abort(),
   )
   await p.goto('http://localhost:3150/')
-  const key = 'demon-lord-090'
+  const key = 'demon-lord-091'
   const value = () => p.evaluate((k) => JSON.parse(localStorage.getItem(k)).s, key)
   const load = async (s, fx = false) => {
     await p.evaluate(
