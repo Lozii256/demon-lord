@@ -1,12 +1,12 @@
 # Demon Lord (Working Title)
 
-**v0.8.9 · PC 브라우저용 판타지 오토배틀러**
+**v0.9.0 테스트 빌드 · PC 브라우저용 판타지 오토배틀러**
 
-[지금 플레이](https://lozii256.github.io/last-shelter-play/soulbound/v0.8.9/) · [v0.8.8과 비교](https://lozii256.github.io/last-shelter-play/soulbound/v0.8.8/)
+[기존 공개판 v0.8.9](https://lozii256.github.io/last-shelter-play/soulbound/v0.8.9/) · [v0.8.8과 비교](https://lozii256.github.io/last-shelter-play/soulbound/v0.8.8/)
 
 착한 마왕이 되어 인간 왕국의 토벌대를 막는다. 마력으로 소환한 병사를 영입할지, 한 장 남겨 둘지, 기존 군단을 강화할지 결정한다. 동족과 각인의 조합, 전열과 후열의 배치, 3성 이후의 특화가 자동 전투에 영향을 준다.
 
-기존 공개 플레이 주소에는 한국어 제목이 남아 있다. 이 저장소의 빌드는 제목만 **Demon Lord**로 표시한다. v0.8.9의 게임 규칙, 화면 구성, 아트와 사운드는 같다. 저장 기록은 브라우저와 실행 주소에 따라 구분된다.
+이 브랜치는 전설·신화의 전투력, 교체 경험치, 원정 후반 소환 확률, 등장 연출을 조정한다. 기존 공개판과 저장 키를 분리했다. 아래 빌드 절차로 새 버전을 실행할 수 있다.
 
 ## 로컬 실행
 

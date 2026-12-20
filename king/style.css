@@ -6253,3 +6253,91 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #tray .swapChoices .choice .accent {font-variant-numeric:tabular-nums}
 #tray .swapChoices .swapLinks {font-size:14px;white-space:nowrap;letter-spacing:-.3px}
 #tray .swapChoices .choice {column-gap:4px}
+
+/* High-tier entrances stay inside the existing field; the card rail still flips. */
+.summonEntrance {
+  --aura: #ffb623;
+  --rim: #fff1a3;
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 23px;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #472109dd, #110e20ed 65%, #0a0915f7);
+  animation: gateVeil var(--entrance) both;
+}
+.summonEntrance.rift {
+  --aura: #ff385c;
+  --rim: #ffe7b1;
+  background: radial-gradient(ellipse at center, #55123a, #130921 58%, #050411);
+}
+.summonCrest {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 310px;
+  height: 366px;
+  border-radius: 50% 50% 8px 8px / 42% 42% 8px 8px;
+  background: radial-gradient(ellipse at 50% 72%, #ffffe2, var(--aura) 19%, #330f1399 58%, #120c22);
+  border: 4px solid var(--rim);
+  box-shadow: 0 0 0 6px #311524, 0 0 0 10px var(--aura), 0 0 82px 15px var(--aura);
+  overflow: hidden;
+}
+.coronation .summonCrest {
+  border-radius: 50%;
+  height: 310px;
+  outline: 4px double var(--rim);
+  outline-offset: 16px;
+}
+.gateLight {
+  position: absolute;
+  inset: -45%;
+  background: repeating-conic-gradient(from 5deg, var(--rim) 0 3deg, transparent 4deg 18deg);
+  animation: gateRays var(--entrance) both;
+}
+.summonHero {
+  position: relative;
+  animation: gateHero var(--entrance) both;
+}
+.summonHero img.pixel {
+  width: 240px;
+  height: 240px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 9px 0 #180c2b55) drop-shadow(0 0 16px #fff8c0);
+}
+.doorLeaf {
+  --slide: -105%;
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: #211732 url(art/card-back.svg) left center / 200% 100% no-repeat;
+  border-right: 3px solid var(--rim);
+  box-shadow: 0 0 24px 5px var(--aura);
+  animation: gateSplit var(--entrance) both;
+}
+.rightLeaf {
+  --slide: 105%;
+  inset: 0 0 0 50%;
+  border: 0;
+  border-left: 3px solid var(--rim);
+  background-position: right center;
+}
+.summonTitle {
+  color: white;
+  font-size: 39px;
+  text-align: center;
+  font-weight: 900;
+  text-shadow: 0 3px 0 #160725, 0 0 24px var(--aura);
+  animation: gateCaption var(--entrance) both;
+}
+.summonTitle small {display: block; font-size: 22px; color: var(--rim); margin-bottom: 4px}
+@keyframes gateVeil {0%,100%{opacity:0} 15%,90%{opacity:1}}
+@keyframes gateSplit {0%,30%{transform:translateX(0)} 40%{transform:translateX(calc(var(--slide) * .055))} 62%,100%{transform:translateX(var(--slide))}}
+@keyframes gateRays {0%{opacity:0;transform:rotate(-26deg)} 50%{opacity:.55} 100%{opacity:.1;transform:rotate(18deg)}}
+@keyframes gateHero {0%,25%{opacity:0;filter:brightness(.2);transform:scale(.62)} 46%{opacity:1;filter:brightness(2);transform:scale(1.09)} 61%,100%{opacity:1;filter:none;transform:scale(1)}}
+@keyframes gateCaption {0%,42%{opacity:0;transform:translateY(11px)} 59%,100%{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce) {
+  .arrival .halo, .cardBack i, .summonEntrance, .summonEntrance * {animation:none!important}
+}

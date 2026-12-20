@@ -628,7 +628,7 @@ test('Replacement carries earned progress, requires actual thresholds and cannot
       s.army[0] = old
       s.offer = [{ ...make(-10, 0, j), mark: 7 }]
       const u = R.replace(s, 0, 1, 0)
-      assert.equal(R.invested(u), Math.min((limits[j][1] - 1) * 100, (limits[i][1] - 1) * 70))
+      assert.equal(R.invested(u), Math.min((limits[j][1] - 1) * 100, (limits[i][1] - 1) * [70, 75, 80, 90, 100][j]))
       assert.deepEqual(slots(u), j ? [7, 6] : [6])
       assert.equal(!!s.pending, u.abs >= limits[j][0])
       while (s.pending) assert(R.evolve(s, 0))
@@ -636,7 +636,7 @@ test('Replacement carries earned progress, requires actual thresholds and cannot
       assert(R.gain(u) <= R.gain(old) + j + 2)
     }
   const u = dress({ ...make(1, 0, 0), abs: 17 }, 1)
-  assert.deepEqual(R.transfer({}, u, make(2, 0, 4)), { budget: 1600, exp: 1120, lost: 480 })
+  assert.deepEqual(R.transfer({}, u, make(2, 0, 4)), { budget: 1600, exp: 1600, lost: 0 })
 })
 test('All multiple-of-ten bosses including the last offer one relic and grant stones automatically', () => {
   for (const mode of Object.keys(R.modes)) {

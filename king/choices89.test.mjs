@@ -6,8 +6,8 @@ import { dress } from './roster.mjs'
 import { undead } from '../campaign.mjs'
 import { sockets } from './imprint.mjs'
 const html = readFileSync(process.argv[2] || 'play.html', 'utf8')
-const key = 'good-king-089',
-  legacy = 'good-king-20-resonance'
+const key = 'demon-lord-090',
+  legacy = 'good-king-089'
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
 try {
   const p = await browser.newPage({ viewport: { width: 1280, height: 720 }, offline: true })
@@ -19,7 +19,7 @@ try {
       ? r.fulfill({ contentType: 'text/html', body: html })
       : r.abort(),
   )
-  const url = 'http://localhost:3150/soulbound/v0.8.9/'
+  const url = 'http://localhost:3150/soulbound/v0.9.0/'
   const saved = () => p.evaluate((k) => JSON.parse(localStorage.getItem(k)).s, key)
   const load = async (s) => {
     await p.evaluate(
@@ -191,7 +191,7 @@ try {
   }
   assert.equal(await p.evaluate((k) => localStorage.getItem(k), legacy), original)
   assert.deepEqual(errors, [])
-  console.log('PASS isolated v088 save')
+  console.log('PASS isolated v089 save')
 } finally {
   await browser.close()
 }

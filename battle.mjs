@@ -40,22 +40,26 @@ const cone = (a, b, c, cos = 0.866) =>
   (c.x - a.x) * (b.x - a.x) + (c.y - a.y) * (b.y - a.y) >= cos * D(a, b) * D(a, c)
 const line = (a, b, c, r = 0.65) =>
   cone(a, b, c, 0) && Math.abs((c.x - a.x) * (b.y - a.y) - (c.y - a.y) * (b.x - a.x)) <= r * D(a, b)
+// One stat budget per grade. Extra techniques, passives and unique kits
+// account for the rest of the effective power measured in power90.test.mjs.
+const kingScale = [1, 1.15, 1.31, 1.63, 1.86]
+const kingSecond = [1.58, 1.55, 1.52, 1.49, 1.32]
+const kingThird = [1.88, 1.83, 1.81, 1.68, 1.51]
+// High grades promote at higher levels. Interpolate their bonus to avoid
+// double-counting the extra 1% per level and guarantee a non-decreasing curve.
+function kingPromotion(u) {
+  if (u.lv === 1) return 1
+  if (u.lv === 3) return kingThird[u.g]
+  const [from, to] = limits[u.g]
+  const progress = Math.max(0, Math.min(1, (u.abs - from) / (to - from)))
+  return kingSecond[u.g] + (kingThird[u.g] - 0.01 - kingSecond[u.g]) * progress
+}
 export function spawn(u, side, r, ink = false) {
   const [h, a, armor, delay, reach, speed, block] = stats[u.k]
   const player = u.origin != null
   const ratio = player
-    ? (u.king ? [1, 1.17, 1.38, 1.61, 1.86][u.g] : scale[u.g]) *
-      [
-        0,
-        1,
-        u.king
-          ? 1.58 +
-            ([0.29, 0.21, 0.14, 0.1, 0.05][u.g] *
-              Math.min(limits[u.g][1] - limits[u.g][0], Math.max(0, u.abs - limits[u.g][0]))) /
-              (limits[u.g][1] - limits[u.g][0])
-          : 1.39,
-        u.king ? [1.88, 1.8, 1.73, 1.69, 1.64][u.g] : finalStar[u.g],
-      ][u.lv] *
+    ? (u.king ? kingScale[u.g] : scale[u.g]) *
+      (u.king ? kingPromotion(u) : [0, 1, 1.39, finalStar[u.g]][u.lv]) *
       (1 + (u.king ? 0.01 : 0.006) * (Math.min(u.abs, (u.king ? limits : thresholds)[u.g][1]) - 1))
     : 1
   const elite = 1 + [0, 0.1, 0.2, 0.5, 0.65, 0][u.g]
@@ -100,7 +104,7 @@ export function spawn(u, side, r, ink = false) {
     speed,
     interval:
       delay *
-      (u.king && u.origin === 4 && [1, 3].includes(u.job) ? (u.job === 3 ? 0.68 : 0.85) : 1) *
+      (u.king && u.g !== 4 && u.origin === 4 && [1, 3].includes(u.job) ? (u.job === 3 ? 0.68 : 0.85) : 1) *
       (u.line === 4 && u.lv === 3 ? 1.32 : 1),
     block: block + Number(u.line === 0),
     dodge: (u.origin === 3 && u.g === 1 ? 0.18 : 0) + (u.line === 10 ? (u.lv === 3 ? 0.3 : 0.2) : 0),

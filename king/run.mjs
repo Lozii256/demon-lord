@@ -255,9 +255,11 @@ export function trainingGain(s, b, a) {
 }
 // Route one and the same investment to the new recruit OR one remaining
 // ally. No grade grant, mastery recycling or second multiplier on a swap.
-export function transfer(s, b, a) {
+// Rate depends on the summoned recruit even when the player redirects EXP.
+export const transferPercent = (recruit) => [70, 75, 80, 90, 100][recruit.g]
+export function transfer(s, b, a, recruit = s.offer?.[0] ?? a) {
   const budget = invested(b)
-  const amount = Math.floor((budget * 7) / 10)
+  const amount = Math.floor((budget * transferPercent(recruit)) / 100)
   const room =
     a.lv === 3
       ? Math.floor(precision(((M.milestones(s)[2] - (a.practice || 0)) * 100) / M.practiceRate(s)))
@@ -323,7 +325,7 @@ export function swapPreview(s, i, oldId, target, inherit = false) {
     a = target === 0 ? card : get(s, target)
   if (!card || !fodder(b) || !a || a === b || !M.canTrain(s, a) || free(s) || s.phase !== 'prep' || s.pending)
     return
-  return previewGrowth(s, a, b, transfer(s, b, a).exp, inherit)
+  return previewGrowth(s, a, b, transfer(s, b, a, card).exp, inherit)
 }
 export function replace(s, i, oldId, target, inherit = true) {
   const next = swapPreview(s, i, oldId, target, inherit)

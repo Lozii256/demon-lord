@@ -36,7 +36,7 @@ window.addEventListener('resize', fit)
 fit()
 $$('[data-icon]').forEach((x) => (x.outerHTML = ico(x.dataset.icon, x.dataset.w)))
 const testing = typeof __KING_LAB__ !== 'undefined' && __KING_LAB__
-const key = testing ? 'king-dev-only' : 'good-king-089'
+const key = testing ? 'king-dev-only' : 'demon-lord-090'
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]
 let s,
   opt = { music: 62, sfx: 78, speed: 1.5, fx: true, auto: false, sound: true },
@@ -87,9 +87,9 @@ function amount(a, next) {
     a.lv === 3 ? points((next.practice || 0) - (a.practice || 0)) : points(exactLV(next) - exactLV(a))
   return diff ? '+' + diff + (a.lv === 3 ? ' 숙련' : ' LV') : '전수만'
 }
-function swapCost(b, a) {
-  const { exp, lost } = R.transfer(s, b, a)
-  return '이전 ' + exp + ' EXP · 손실 ' + lost + ' EXP'
+function swapCost(b, a, card = s.offer[0]) {
+  const { exp, lost } = R.transfer(s, b, a, card)
+  return R.transferPercent(card) + '% 이전 ' + exp + ' EXP · 손실 ' + lost + ' EXP'
 }
 const promotionText = (u) =>
   !R.ready(u) ? '' : u.g === 4 ? '성급 상승' : (u.abs >= limits[u.g][1] ? '3성' : '2성') + ' 진화 가능'
@@ -1134,6 +1134,22 @@ function grow(id) {
   )
   markSelection(id, 0, id)
 }
+// Only the original draw opens the gate. Reopening a held card or restoring a
+// save never replays the entrance or consumes another draw.
+function summonEntrance(u, duration) {
+  const scene = document.createElement('div')
+  const mythic = u.g === 4
+  scene.className = 'summonEntrance ' + (mythic ? 'rift' : 'coronation')
+  scene.setAttribute('aria-hidden', 'true')
+  scene.style.setProperty('--entrance', duration + 'ms')
+  scene.innerHTML = `<div class="summonCrest">
+    <div class="gateLight"></div>
+    <div class="summonHero">${sprite(u)}</div>
+    ${mythic ? '<i class="doorLeaf"></i><i class="doorLeaf rightLeaf"></i>' : ''}
+  </div><div class="summonTitle"><small>◆　${C.tiers[u.g]}　◆</small>${u.title}</div>`
+  arena.append(scene)
+  return scene
+}
 let rolling = false
 function summon(mode, repeatId) {
   if (rolling) return
@@ -1159,17 +1175,20 @@ function summon(mode, repeatId) {
   s.stopChain = g >= 2 || item != null || !!s.twin
   save()
   $('#mp').innerHTML = ico('gem') + s.mp + ' MP'
-  const duration = opt.fx ? (g === 4 ? 990 : g >= 2 || item != null ? 780 : 540) : 0
+  const motion = opt.fx && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const duration = !motion ? 0 : g === 4 ? 1520 : g === 3 ? 960 : g >= 2 || item != null ? 780 : 540
+  const entrance = motion && g >= 3 ? summonEntrance(s.offer[0], duration) : null
   const backFace = $('.cardBack')
-  if (opt.fx) {
-    sound(duration === 990 ? 'mythicDraw' : duration === 780 ? 'charged' : 'charge')
+  if (motion) {
+    sound(g === 4 ? 'mythicDraw' : g === 3 ? 'legendDraw' : duration === 780 ? 'charged' : 'charge')
     backFace.style.setProperty('--reveal', item != null ? '#ffe292' : gradeColors[g] || '#a5c1df')
     backFace.style.setProperty('--charge', duration + 'ms')
     backFace.classList.add('unsealing')
   }
   setTimeout(() => {
+    entrance?.remove()
     backFace.classList.remove('unsealing')
-    if (opt.fx) sound('unseal')
+    if (motion && g < 3) sound('unseal')
     rolling = false
     $('#screen').inert = false
     resources()
@@ -1178,7 +1197,7 @@ function summon(mode, repeatId) {
       return
     }
     if (g < 0) {
-      if (opt.fx) {
+      if (motion) {
         sound('miss')
         $('.gateArt').animate([{ filter: 'brightness(.53)' }, { filter: 'none' }], 200)
       }
@@ -1187,7 +1206,7 @@ function summon(mode, repeatId) {
         s.refund === s.paid
           ? '마력의 심장 · 실패 비용 전액 환급'
           : (mode === 'deep' ? '심연' : '소환') + ' 실패　−' + (s.paid - s.refund) + ' MP'
-      if (opt.fx)
+      if (motion)
         hint.animate(
           [
             { opacity: 0, translate: '0 10px' },
@@ -1216,8 +1235,9 @@ function summon(mode, repeatId) {
       }
       return
     }
-    offers(true)
-    if (opt.fx) {
+    offers(motion)
+    if (opt.fx && !motion && g >= 2) sound(g)
+    if (motion) {
       const offer = s.offer
       setTimeout(() => {
         if (
@@ -1814,7 +1834,7 @@ function setReview(inherit) {
       ? '출전 ' + s.army.length + ' → ' + (s.army.length - 1) + '명'
       : ''
   const warning = b.lv === 3 ? '숙련 ' + points(b.practice) + ' · 특화 초기화' : ''
-  const change = oldId ? swapCost(b, a) : M.canTrain(s, a) ? bonus(a, b) : ''
+  const change = oldId ? swapCost(b, a, s.offer[i]) : M.canTrain(s, a) ? bonus(a, b) : ''
   const join =
     oldId && target
       ? [
@@ -2257,7 +2277,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.8.9 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.0 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }

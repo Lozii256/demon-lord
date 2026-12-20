@@ -73,7 +73,7 @@ test('A swap has one recipient, no grade floor, no mastery replication and no si
         s.offer = [card(4, 4, 7)]
         const before = structuredClone(s)
         const projected = R.swapPreview(s, 0, 1, target, inherit)
-        const amount = [0, 1167, 1750][lv - 1]
+        const amount = [0, 1668, 2500][lv - 1]
         assert.equal(R.invested(projected), amount)
         assert.deepEqual(s, before)
         const received = R.replace(s, 0, 1, target, inherit)
@@ -108,9 +108,10 @@ test('Three-star cap and repeated swaps cannot generate free EXP, queues survive
     const prior = R.invested(last)
     s.offer = [card(0, 4, 3)]
     last = R.replace(s, 0, last.id, 0, false)
-    assert.equal(R.invested(last), Math.floor((prior * 7) / 10))
+    while (s.pending) assert(R.evolve(s, 0))
+    assert.equal(R.invested(last), prior)
   }
-  assert.equal(R.invested(last), 0)
+  assert.equal(R.invested(last), 2500)
   const t = R.fresh(1)
   t.army[0].abs = 5
   t.army[1].abs = 7
@@ -177,4 +178,21 @@ test('Healer overheal on an ally creates a real shield and resolves only once', 
   // Check the actual healing tick. Subsequent self-leech can trigger the recipient's own mark.
   const untilHeal = (r) => rows(r).filter((x) => x[0] <= row[0])
   assert.deepEqual(untilHeal(both), untilHeal(caster))
+})
+
+test('Recruit grade determines retention for both destinations, including fractional XP', () => {
+  for (const [g, percent] of [70, 75, 80, 90, 100].entries()) {
+    for (const target of [0, 2]) {
+      const s = R.fresh(11)
+      Object.assign(s.army[0], { abs: 5, xp: 73 })
+      s.offer = [card(0, g, 3)]
+      const expected = Math.floor(473 * percent / 100)
+      const preview = R.swapPreview(s, 0, 1, target)
+      assert.equal(R.invested(preview), expected)
+      const actual = R.replace(s, 0, 1, target, false)
+      assert.equal(R.invested(actual), expected)
+      assert.equal(s.army.reduce((sum, u) => sum + R.invested(u), 0), expected)
+      assert(!R.replace(s, 0, 1, target))
+    }
+  }
 })

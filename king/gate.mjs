@@ -1,3 +1,4 @@
+import { limit } from './march.mjs'
 import { grant, gatePool } from './expedition.mjs'
 import { rollMark, planMarks } from './imprint.mjs'
 import { rng } from '../game.mjs'
@@ -5,8 +6,7 @@ import { undead } from '../campaign.mjs'
 import { dress, myth } from './roster.mjs'
 export const cost = 3
 export const states = ['안정', '활성', '공명', '최대 공명', '과부하', '붕괴']
-// Basis points. Only the last 200 rolls of each former miss band grant a unique artifact.
-// The five unit bands keep the same boundaries and seeded results.
+// Opening-wave weights in basis points. Miss and artifact remain the first two bands.
 export const MISS = -2
 export const ITEM = -1
 export const rates = [
@@ -38,6 +38,17 @@ export function result(row, n) {
 export const drawCost = (s) => cost - Number((!s.attempted && s.artifacts?.includes('coupon')) || false)
 export function odds(s, index) {
   const row = rates[index].slice()
+  // Scale against the entire expedition, including waves after a region reset.
+  // Keep stabilization low-grade only and preserve the deep gate's 30% success.
+  if (index !== 3 && s.r > 1) {
+    const progress = Math.min(1, (s.r - 1) / (limit(s) - 1))
+    const scale = index === 5 ? 0.3 : index === 4 ? 0.65 : 1
+    const legendary = Math.round(480 * progress * scale)
+    const mythical = Math.round(104 * progress * scale)
+    row[index === 6 ? 4 : 2] -= legendary + mythical
+    row[5] += legendary
+    row[6] += mythical
+  }
   if (s.nodes?.includes('hunt')) {
     row[0] -= 100
     row[1] += 100

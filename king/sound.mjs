@@ -145,8 +145,23 @@ export function mixer(ctx, destination = ctx.destination) {
       }
       return
     }
-    if (kind === 'charge' || kind === 'charged' || kind === 'mythicDraw') {
-      const length = kind === 'charge' ? 0.54 : kind === 'charged' ? 0.78 : 0.99
+    if (kind === 'legendDraw' || kind === 'mythicDraw') {
+      const mythic = kind === 'mythicDraw'
+      const hit = mythic ? 0.62 : 0.35
+      // The crack lands as the doors part. The existing tier chime answers at the flip.
+      note(mythic ? 56 : 110, mythic ? 164 : 440, 0, hit + 0.12, 0.16, 'triangle', hit)
+      if (mythic) {
+        dust(360, 0, 0.59, 0.25)
+        note(115, 45, 0.18, 0.47, 0.19)
+        dust(3200, hit, 0.38, 0.14)
+      }
+      boom(hit, mythic ? 95 : 175)
+      const bells = mythic ? [147, 220, 349, 440, 587] : [440, 660, 880]
+      bells.forEach((hz, i) => note(hz, hz * 1.004, hit + i * 0.072, 0.6, 0.09))
+      return
+    }
+    if (kind === 'charge' || kind === 'charged') {
+      const length = kind === 'charge' ? 0.54 : 0.78
       for (let i = 0; i < 6; i++) {
         const at = length * (i / 6) ** 0.76
         dust(1350 + i * 510, at, 0.073, 0.105)
