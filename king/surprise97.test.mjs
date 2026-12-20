@@ -37,7 +37,14 @@ try {
   assert(pair && single)
   const state = await draw(R.fresh(pair))
   assert(state.twin.g>=3)
-  const capture = async () => p.evaluate(()=>['#summons','#tray','#routes','#hint'].map(q=>document.querySelector(q).innerHTML))
+  // Compare identical idle frames, retaining the full sprite bytes and all UI details.
+  const capture = async () => {
+    const frame = await p.waitForFunction(()=>{
+      if(document.querySelector('.walk95 img')?.dataset.pose !== '1') return false
+      return ['#summons','#tray','#routes','#hint'].map(q=>document.querySelector(q).innerHTML)
+    })
+    return frame.jsonValue()
+  }
   const first = await capture()
   delete state.twin
   await reset(state)

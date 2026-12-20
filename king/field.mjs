@@ -1,7 +1,7 @@
 import { rng } from '../game.mjs'
 import { sprite } from './pixels.mjs'
 import { tiers } from '../campaign.mjs'
-export const colors = ['#f5f6fa', '#3498ff', '#b44dff', '#ffad19', '#ff303d']
+export const colors = ['#cdd7e4', '#51edab', '#cf94ff', '#ffca54', '#ff797e']
 // Project all world positions through the same lanes, including spell radii and deployment.
 export const lane = (y) => Math.min(83, Math.max(39, 40 + y * 10.6))
 export function road(canvas, region = 1) {

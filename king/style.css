@@ -6434,3 +6434,76 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 }
 #results.defeat .sealSummary { color: #ffd796; }
 #threat em.doubleSalvo { color:#ffb38b; font-weight:900; }
+
+/* The same badge follows the visible soldier from gate to party. */
+#screen .rankPlate {
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  white-space:nowrap;color:#0b1628;background:var(--rank);
+  font:900 14px/18px 'Noto Sans CJK KR',sans-serif;
+  border-radius:3px;text-shadow:none;letter-spacing:0;pointer-events:none;
+}
+.rankPlate svg {width:1em;height:1em;flex:none}
+#summons .arrival .unit95>.rank95 {
+  top:9px;left:9px;z-index:2;padding:0;border:0;background:none;
+}
+#summons .rank95 .rankPlate {
+  font-size:23px;line-height:36px;padding:0 12px;gap:7px;
+  border-radius:4px;box-shadow:0 3px 0 #08162e, inset 0 2px #ffffff66;
+}
+#summons .arrival .portrait.unit95 {
+  border-radius:10px;
+  background:radial-gradient(ellipse at center, transparent 28%, #07102877 90%),
+    linear-gradient(125deg,color-mix(in srgb,var(--frame) 42%,#101b36),#14203e 54%,color-mix(in srgb,var(--frame) 25%,#111d37));
+  box-shadow:inset 0 0 0 3px var(--frame);
+}
+#summons .arrival .unit95>.element95 {
+  background:#0b1833e6;border-radius:5px;padding:4px 7px;right:9px;top:9px;
+}
+#summons .arrival .unit95>.portal95 {height:96%;top:2%}
+#screen :is(.route,.heldCard)>.rankFace {
+  width:56px;flex:0 0 56px;display:grid;justify-items:center;gap:0;
+  border-radius:6px;background:color-mix(in srgb,var(--rank) 14%,#081933);
+  box-shadow:inset 0 0 0 2px var(--rank);pointer-events:none;
+}
+#screen .rankFace>.pixel {width:43px;height:43px}
+#screen .rankFace .rankPlate {width:100%;border-radius:0 0 5px 5px}
+#screen .heldCard>.rankFace>.pixel {width:35px;height:35px}
+#routes .route {border-left:1px solid #547097}
+#routes .route small {color:#ffe4a8}
+#routes .heldCard,#reserveShelf .heldCard {background:#1d3452;border-color:#647da1}
+#party button:not(.fighting) small {
+  display:flex;gap:2px;align-items:center;padding:0 2px 0 0;white-space:nowrap;
+}
+#party button small .rankPlate {font-size:12px;line-height:16px;padding:0 3px}
+#party .rankPlate svg {display:none}
+#party button small strong {font-size:12px}
+
+/* Dim scenery alone. Soldiers, telegraphs and drop targets stay fully lit. */
+#screen header,#screen footer {background:#141824;border-color:#394052}
+#screen .side {background:#10131e;border-color:#35394a}
+#screen :is(header,footer) .tool:not(:hover) {background:#242936;border-color:#484f60;box-shadow:none}
+#screen .side.drawn #summons:not([hidden]) {background:#10131e!important}
+.side.drawn #summons .arrival .rays {display:none}
+#summons .arrival:is(.tier2,.tier3,.tier4) .unit95:before {
+  content:'';display:block;position:absolute;inset:0;pointer-events:none;
+  background:repeating-conic-gradient(var(--frame) 0 4deg,transparent 4deg 16deg);
+  mask-image:radial-gradient(ellipse,#000,transparent 70%);opacity:.3;
+}
+#screen .side.drawn .markLine,#screen .side.drawn .manaGain {background:#1d2130}
+#screen .side.drawn .markLine {border-color:#72798a}
+#screen .side.drawn .reserveAction:not(:hover) {background:#343948;border-color:#677084;box-shadow:0 3px #202430}
+#screen .side.drawn .rosterActions .tool:not(:hover) {background:#262b38;border-color:#4e5566;box-shadow:0 3px #171a24}
+#screen #routes:not([hidden]) {background:#121620f7;border-color:#636b7f}
+#routes :is(.route,.heldCard):not(:hover):not(:focus-visible):not(.linked) {background:#222735;border-color:#40485c}
+#routes .route small {color:#c9d0df}
+#routes .route :is(.gainLink,.lossLink){font-weight:700}
+#routes :is(.route,.heldCard):is(:hover,:focus-visible,.linked) {background:#32394b;border-color:#ffdc8a}
+#screen #party {background:#101520f2;border-color:#51586c}
+#screen .side.drawn .compareRow:not(:hover) {background:#202534}
+#field::after {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(#0c11269c,#0f132277 55%,#0c112699);
+  opacity:0;transition:opacity .16s ease;
+}
+.side.drawn:has(.arrival) ~ #field:not(.carrying)::after {opacity:1}
+@media(prefers-reduced-motion: reduce){#field::after {transition:none}}

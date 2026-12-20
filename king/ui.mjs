@@ -63,13 +63,23 @@ function save() {
 }
 const signs = ['fire', 'ice', 'poison', 'drop', 'dark']
 // Saturated edges over grass, lighter text in the same hues on navy.
-const inks = ['#f5f6fa', '#86cbff', '#dfaaff', '#ffd061', '#ff9191']
+const inks = ['#f5f6fa', '#72ffc2', '#e2b3ff', '#ffd061', '#ff9191']
 const named = (u) => `<span class="unitName" style="color:${inks[u.g]}">${u.title}</span>`
 const identity = (u) => `data-soldier="${u.id}" style="--grade:${gradeColors[u.g]}"`
 const face = (u) => sprite(u)
 const stars = (u) => '<strong style="color:' + inks[u.g] + '">' + '★'.repeat(u.lv) + '</strong>'
 const element = (u) => ico(signs[u.el], 21) + ' ' + C.elements[u.el]
 const grade = (u) => '<b style="color:' + inks[u.g] + '">' + C.tiers[u.g] + '</b>'
+// A single, solid rank plate independent of element, promotion stars and action colours.
+const crests = [
+  'M3 4H13V12H3Z',
+  'M1 4L8 0L15 4V7L8 3L1 7ZM1 10L8 6L15 10V14L8 10L1 14Z',
+  'M8 0L16 8L8 16L0 8ZM8 4L4 8L8 12L12 8Z',
+  'M0 3L5 7L8 1L11 7L16 3L14 12H2ZM2 13H14V15H2Z',
+  'M8 0L11 5L15 3L13 9L16 11L10 12L8 16L6 12L0 11L3 9L1 3L5 5Z',
+]
+const rankPlate = u => `<span class="rankPlate" style="--rank:${gradeColors[u.g]}"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="${crests[u.g]}"/></svg>${C.tiers[u.g]}</span>`
+const rankFace = u => `<span class="rankFace" style="--rank:${gradeColors[u.g]}">${face(u)}${rankPlate(u)}</span>`
 const level = (u) =>
   u.lv === 3
     ? M.rank(u) === 3
@@ -669,7 +679,7 @@ function paint() {
     b.innerHTML =
       face(u) +
       '<small>' +
-      stars(u) +
+      rankPlate(u) + stars(u) +
       '</small>' +
       railProgress(u) +
       (lockLabel(u) ? '<i class="padlock" aria-label="보호 중"></i>' : '')
@@ -1626,9 +1636,8 @@ function heldCard() {
           : '확장까지 마석 ' + (slot.cost - s.stones)
   return btn(
     'openHeld',
-    face(u) +
-      '<span><small>보관 중　' +
-      grade(u) +
+    rankFace(u) +
+      '<span><small>보관 중' +
       ' · ' +
       element(u) +
       '</small><b>' +
@@ -1646,7 +1655,7 @@ function heldCard() {
   )
 }
 function option(action, u, label, info, body, cls) {
-  return `<button data-act="${action}" class="route ${cls}" ${u.id > 0 ? identity(u) : ''}>${face(u)}<span><small>${label}</small><b>${info}</b><span>${body}</span></span><i>›</i></button>`
+  return `<button data-act="${action}" class="route ${cls}" ${u.id > 0 ? identity(u) : ''}>${rankFace(u)}<span><small>${label}</small><b>${info}</b><span>${body}</span></span><i>›</i></button>`
 }
 // Only the explicitly labelled route may upgrade a matching mark in one click.
 function quickStack(u, card) {
@@ -1794,7 +1803,7 @@ function portalSoldier(u) {
     : '끌어서 배치 · 강화'
   return `<span class="portrait unit95">
     <span class="portal95"></span>
-    <span class="rank95">${grade(u)}</span><em class="element95">${element(u)}</em>
+    <span class="rank95">${rankPlate(u)}</span><em class="element95">${element(u)}</em>
     <span class="walk95">${sprite(u)}</span>
     <span class="tag95">${tag || '끌어서 배치 · 강화'}</span>
   </span>`
@@ -1855,7 +1864,7 @@ function offers(animate = false) {
   compareCard(u)
   summons.innerHTML = `<div class="arrival tier${g}" style="--frame:${gradeColors[g]}">
  <div class="rays"><div class="halo"></div></div>
- <button class="card rank${g}" data-pick="0" aria-label="${u.title} 집기">
+ <button class="card rank${g}" data-pick="0" aria-label="${C.tiers[g]} ${u.title} 집기">
  ${portalSoldier(u)}
  <span class="bio"><b>${named(u)} ${stars(u)}</b><small>${type(u)}</small>
  <span class="abilities">${summary(u)
@@ -2450,7 +2459,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.2 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
