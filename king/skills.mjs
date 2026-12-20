@@ -2,14 +2,14 @@ import { cluster, focus } from './aim.mjs'
 import { limits } from './gate.mjs'
 export function recovery(u,i) {
   const trained = u.lv===2 && u.abs>=Math.ceil(limits[u.g][0]*0.6+limits[u.g][1]*0.4)
-  return (i===2 ? 4 : u.lv===3 || trained ? 2 : 3)+(u.traits?.['불안정한 마력']||0)
+  return (i===2 ? 4 : u.lv===3 || trained ? 2 : 3)
 }
 // Cast one ready technique per strike. Healing and crowd control can wait for a useful target.
 export function technique(
   a,
   b,
   h,
-  { prepared, kin, foes, hit, heal, area, zone, proc, nearby, pierce, poison, t, pending },
+  { prepared, repeat, kin, foes, hit, heal, area, zone, proc, nearby, pierce, poison, t, pending },
 ) {
   const { g, lv, job: j, origin: o } = a
   const weak = kin.reduce((p, x) => (p.hp / p.max <= x.hp / x.max ? p : x))
@@ -20,7 +20,7 @@ export function technique(
   for (let i = 0; i < limit; i++) {
     if (prepared != null && prepared !== i) continue
     const name = a.kit[i]
-    if (casts[i] != null && h-casts[i] < recovery(a,i)) continue
+    if (!repeat && casts[i] != null && h-casts[i] < recovery(a,i)) continue
     const healing = ['응급 치유', '집중 치유', '성역', '구원'].includes(name)
     if (healing && weak.hp > weak.max * 0.8) continue
     const crowd = [
@@ -49,7 +49,7 @@ export function technique(
   }
   if (!available.length) return
   const { name, i } = available.sort((x, y) => y.score - x.score)[0]
-  casts[i] = h
+  if (!repeat) casts[i] = h
   b = cluster(a, b, foes, name)
   if (name === '정밀 저격' || name === '집중 사격') b = focus(a, b, foes, name) || b
   const shield = (x, r) => (x.shield = Math.max(x.shield, Math.round(x.max * r / Math.sqrt(x.endurance || 1))))
@@ -291,4 +291,5 @@ export function technique(
       throw Error('Unknown ability ' + name)
   }
   proc(a, target, name)
+  return i
 }

@@ -6585,3 +6585,15 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #field.carrying .markDrop em {font: bold 14px/16px sans-serif}
 #field.carrying .actor .markDrop:hover {background:#ffe19b;color:#291d34;outline:3px solid white}
 #field.carrying .actor:has(.markDrop) .risk {visibility:hidden}
+#field .markFlash { width:56px; height:56px; border:4px solid var(--tone); border-radius:50%; box-shadow:0 0 10px var(--tone),inset 0 0 8px var(--tone) }
+#field .markFlash.spike {border-style:dashed}
+#field .markFlash.guard {border-radius:10px 10px 50% 50%;border-top-width:7px}
+#field .markFlash.focus {border-radius:4px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 70%,100% 70%,100% 30%,0 30%)}
+#field .markFlash.echo {border-width:6px;border-style:double;box-shadow:9px -7px 0 -3px var(--tone)}
+#field .markFlash.venom {border-style:dotted}
+#field .markBit {width:6px;height:6px;box-shadow:0 1px 3px #0009}
+#field .markTrail {width:38px;height:5px;box-shadow:0 5px 0 #fff}
+#field .markCaption {white-space:nowrap;font:bold 17px/1.4 sans-serif;padding:1px 6px;background:#0a1226eb;border-radius:5px;z-index:8}
+/* Status glyphs must not inherit the field soldier's 74px sprite size. */
+#screen.playing #field .actor .skillPing img {width:22px;height:22px;margin:0;transform:none}
+#field .markCaption.chain {font-size:18px;border:1px solid currentColor;padding:1px 7px}

@@ -225,7 +225,8 @@ export function formation(s) {
 }
 export function fight(s, record = false) {
   const initial = formation(s),
-    roll = rng(s.seed, s.r, 51)
+    roll = rng(s.seed, s.r, 51),
+    markRoll = rng(s.seed, s.r, 853)
   const seal = initial.find(u => u.side && u.seal)?.seal
   const sealReport = seal && { marked: seal.length, targets: 0, damage: 0 }
   const theme = s.enemy[0]?.squad
@@ -266,6 +267,10 @@ export function fight(s, record = false) {
     opening = {}
   const emit = (kind, a, b, value = 0, detail) => {
     if (record) events.push({ t, kind, a: a.id, b: b.id, value, ...detail })
+  }
+  function react(a,b,source) {
+    countUse(a,source)
+    emit('각인 발동',a,b,0,{source})
   }
   const proc = (a, b, kind, mastery = false) => {
     a.log.casts++
@@ -418,7 +423,14 @@ export function fight(s, record = false) {
     }
     const heal = (a, b, n, drain = false, mark = false, source) => {
       if (b.side && s.portal && n > 0) {
-        if (b.scarUntil > t) n *= Math.max(0, 1 - b.scar)
+        if (b.scarUntil > t) {
+          const lost = Math.min(n, Math.max(0,b.max-b.hp)) * Math.min(1,b.scar)
+          n *= Math.max(0, 1 - b.scar)
+          if (lost>=1 && b.scarOwner.atk>0) {
+            hit(b.scarOwner,b,lost*0.5/(b.scarOwner.atk*mult),0,'상흔',true)
+            react(b.scarOwner,b,'상흔')
+          }
+        }
         if (b.hp < b.max && charges.delete('silence')) {
           n *= 0.1
           emit('침묵의 부적', b, b)
@@ -436,7 +448,7 @@ export function fight(s, record = false) {
     const area = (a, b, r, p, stun = 0, kind = '광역', passive = false) => {
       for (const x of zone(a, b, r, kind)) hit(a, x, p, stun, kind, passive)
     }
-    function poison(a, b, n = 1, transfer = false) {
+    function poison(a, b, n = 1, transfer = false, cap = null) {
       if (b.k >= 12 && b.poison >= 5 && a.affinity === 6 && !transfer) {
         b.ticks = (b.ticks || []).filter((x) => x > t - 20)
         if (b.ticks.length < 2) {
@@ -446,7 +458,8 @@ export function fight(s, record = false) {
         }
       }
       if (!transfer) b.infected = false
-      b.poison = Math.min(a.el === 2 && a.affinity < 4 ? 1 : 5, b.poison + n)
+      const limit = cap ?? (a.el === 2 && a.affinity < 4 ? 1 : 5)
+      b.poison = Math.max(b.poison, Math.min(limit,b.poison+n))
       b.venom = a
       b.expire = t + 80
       b.tick ??= t + 20
@@ -483,12 +496,9 @@ export function fight(s, record = false) {
         }
         if (a.el === 4 && level >= 4 && h % 4 === 0) hit(a, b, 0.55, 0, '그림자 추격', true)
         if (a.traits.연쇄 && h % 3 === 0) {
-          const x = closest(
-            b,
-            groups[1].filter((x) => x !== b),
-          )
-          if (x) countUse(a, '연쇄')
-          if (x) hit(a, x, 0.62 * a.traits.연쇄, 0, '연쇄 번개', true)
+          const targets = groups[1].filter(x=>x!==b).sort((x,y)=>D(x,b)-D(y,b)).slice(0,a.traits.연쇄)
+          if (targets.length) countUse(a,'연쇄')
+          for (const x of targets) hit(a,x,0.62,0,'연쇄 번개',true)
         }
       }
       if (a.el === 1 && level >= 2) b.slow = t + 40
@@ -543,7 +553,7 @@ export function fight(s, record = false) {
         }
       }
     }
-    function strike(a, b, h, foes, prepared) {
+    function strike(a, b, h, foes, prepared, repeat = false, scale = 1) {
       const final = a.lv === 3,
         rank = a.g,
         path = a.line,
@@ -558,8 +568,10 @@ export function fight(s, record = false) {
         for (const x of foes) if (rays.some((ray) => line(a, ray, x))) hit(a, x, p, 0, '관통')
       }
       const ability = innate[a.origin][rank].replace(/^[23]타 /, '').split(' · ')[0]
-      if (a.king)
-        return technique(a, b, h, {
+      if (a.king) {
+        const start=queue.length, delayed=pending.length
+        const index=technique(a, b, h, {
+          repeat,
           prepared,
           kin,
           foes,
@@ -574,6 +586,25 @@ export function fight(s, record = false) {
           t,
           pending,
         })
+        if (index==null || (queue.length===start && pending.length===delayed)) return
+        // One roll per attack skill, shared by its projectiles. Echoes never charge themselves.
+        if (!repeat) {
+          a.lastAttack=index
+          const charge=a.traits.과충전
+          if (charge && (a.charges=(a.charges||0)+1) >= 6-charge) {
+            a.charges=0
+            pending.push({a,b,t:t+6,kind:'과충전',index})
+          }
+          const surge=a.traits['불안정한 마력']
+          if (surge && markRoll(100)<30) {
+            scale+=0.6*surge
+            react(a,a,'불안정한 마력')
+          }
+        }
+        for(let i=start;i<queue.length;i++)queue[i].p*=scale
+        for(let i=delayed;i<pending.length;i++)pending[i].scale=scale
+        return
+      }
       if (a.form === 13 && h % 3 === 0) {
         b.root = t + 35
         hit(a, b, 1, 0, '포식', false, 0.8)
@@ -696,19 +727,34 @@ export function fight(s, record = false) {
       if (e.t > t) continue
       pending.splice(i, 1)
       const b = e.b.hp > 0 ? e.b : closest(e.b, groups[1])
+      const power=e.scale??1
+      if (e.kind==='과충전') {
+        if (e.a.hp>0 && b) {
+          react(e.a,e.a,'과충전')
+          strike(e.a,b,e.a.hits,groups[1],e.index,true)
+        }
+        continue
+      }
+      if (e.kind==='잔상') {
+        if (e.a.hp>0 && b) {
+          react(e.a,b,'잔상')
+          hit(e.a,b,0.6,0,'잔상',true)
+        }
+        continue
+      }
       if (e.kind === '휠윈드' || e.kind === '연속 베기') {
         if (e.a.hp <= 0) continue
-        if (e.kind === '휠윈드') area(e.a, e.a, 2.1, 0.56, 0, e.kind)
-        else if (e.b.hp > 0 && D(e.a, e.b) <= e.a.range + 0.25) hit(e.a, e.b, 0.56, 0, e.kind)
+        if (e.kind === '휠윈드') area(e.a, e.a, 2.1, 0.56*power, 0, e.kind)
+        else if (e.b.hp > 0 && D(e.a, e.b) <= e.a.range + 0.25) hit(e.a, e.b, 0.56*power, 0, e.kind)
         else continue
         emit(e.kind, e.a, b)
       } else if (e.kind === '연발') {
         if (e.b.hp > 0 || e.follow) {
-          hit(e.a, b, 0.47, 0, '연발')
+          hit(e.a, b, 0.47*power, 0, '연발')
           emit('공격', e.a, b)
         }
       } else {
-        area(e.a, e.b, 1.5, e.kind === '폭격' ? 0.49 : 1.35, 0, e.kind, true)
+        area(e.a, e.b, 1.5, e.kind === '폭격' ? 0.49*power : 1.35, 0, e.kind, true)
         proc(e.a, b, e.kind)
       }
     }
@@ -1081,7 +1127,7 @@ export function fight(s, record = false) {
       if (rage && !a.raging) countUse(a, '광전사')
       if (rage && !a.raging) emit('광전사', a, a)
       a.raging = rage
-      a.cooldown = t + Math.round((a.interval * 20) / a.boost / (1 + rage * 0.24))
+      a.cooldown = t + Math.round((a.interval * 20) / a.boost / (1 + rage * 0.24 + (a.hp<=a.max/2 ? (a.traits?.['피의 광란']||0)*0.1 : 0)))
       const h = ++a.hits
       const sniper = a.line === 4
       hit(
@@ -1089,12 +1135,18 @@ export function fight(s, record = false) {
         b,
         (sniper ? (a.lv === 3 ? (a.king ? 1.95 : 2.35) : 1.45) : 1) *
           (a.harvest ? 1.8 : 1) *
-          (a.reap ? 1 + 0.65 * a.reap : 1),
+          (a.reap ? 1 + 0.65 * a.reap : 1) * (1+(a.painStrike||0)),
         0,
         sniper ? '저격' : '평타',
         false,
         k === 3 && a.side ? 0.35 : a.king && a.origin === 3 ? (a.g === 3 ? 0.24 : 0.12) : 0,
       )
+      if (a.painStrike) {
+        emit('각인 발동',a,b,0,{source:'고통의 축복'})
+        a.painStrike=0
+      }
+      if (a.traits?.잔상 && markRoll(100)<20*a.traits.잔상)
+        pending.push({a,b,t:t+4,kind:'잔상'})
       if (a.reap) {
         countUse(a, '사신')
         a.reap = 0
@@ -1209,6 +1261,7 @@ export function fight(s, record = false) {
       const defense =
         b.def *
         (a.talents?.has('갑옷 관통') && !passive ? 0.55 : 1) *
+        (b.exposedUntil>t ? 1-b.armorLoss : 1) *
         (b.chilled > t ? 0.9 : 1) *
         (b.broken > t ? 0.45 : 1)
       let n =
@@ -1223,10 +1276,6 @@ export function fight(s, record = false) {
         n *= 0.55
       let critical = false
       if (a.king && !passive) {
-        if (a.traits['불안정한 마력'] && !['평타', '직격'].includes(kind)) {
-          n *= 1 + 0.35 * a.traits['불안정한 마력']
-          countUse(a, '불안정한 마력')
-        }
         if (a.traits.정조준 && t - (a.moved || 0) >= 20) {
           n *= 1 + 0.05 * a.traits.정조준 * Math.min(4, Math.floor((t - (a.moved || 0)) / 20))
           countUse(a, '정조준')
@@ -1234,20 +1283,28 @@ export function fight(s, record = false) {
         if (a.traits.상흔) {
           b.scarUntil = t + 60
           b.scar = 0.35 * a.traits.상흔
-          countUse(a, '상흔')
+          b.scarOwner=a
         }
-        if (a.traits.과충전 && kind !== '평타') countUse(a, '과충전')
         if (a.traits.처형 && b.hp <= b.max * 0.3) countUse(a, '처형')
         if (perks.has('prism') && a.affinity >= 4 && !['직격', '평타'].includes(kind)) {
           n *= 1.12
           trigger('prism')
         }
-        if (a.traits.과충전) n *= 1 + (kind === '평타' ? -0.1 : 0.24) * a.traits.과충전
         if (a.traits.처형 && b.hp <= b.max * 0.3) n *= 1 + 0.28 * a.traits.처형
       }
-      if (!passive && a.el === 4 && a.affinity >= 2) {
-        if (roll(100) < 10) {
-          n *= a.affinity >= 4 ? 2 : 1.5
+      const darkCrit = a.el===4 && a.affinity>=2
+      const weak = a.traits?.['약점 포착']
+      const precision = a.traits?.정밀 || 0
+      if (!passive && (darkCrit || precision || weak)) {
+        const baseCrit=darkCrit && roll(100)<10
+        if (baseCrit || ((precision||weak) && markRoll(100)<15*precision+(weak?5:0))) {
+          n *= darkCrit && a.affinity >= 4 ? 2 : 1.5
+          if (!baseCrit && precision) countUse(a,'정밀')
+          if (weak) {
+            b.exposedUntil=t+60
+            b.armorLoss=weak*0.2
+            react(a,b,'약점 포착')
+          }
           critical = true
           if (a.talents?.has('재장전') && a.cooldown > t + 5) {
             a.cooldown = t + 5
@@ -1257,7 +1314,7 @@ export function fight(s, record = false) {
             hit(a, b, 65 / (a.atk * mult), 0, '메아리 돌', true)
           emit('치명타', a, b)
         }
-        if (a.affinity === 6 && b.hp > 0 && b.hp <= b.max * 0.15) {
+        if (darkCrit && a.affinity === 6 && b.hp > 0 && b.hp <= b.max * 0.15) {
           if (b.k < 12) {
             n = b.hp + b.shield
             emit('처형', a, b)
@@ -1315,15 +1372,6 @@ export function fight(s, record = false) {
           }
         }
       }
-      if (b.king && b.hp > 0 && !passive && n > 1) {
-        const guard = groups[0].find((x) => x !== b && x.traits?.희생 && x.hp > 0 && D(x, b) <= 2.5)
-        const amount = guard ? Math.floor(n * 0.1 * guard.traits.희생) : 0
-        if (amount) {
-          n -= amount
-          hit(a, guard, amount / (a.atk * mult), 0, '희생', true)
-          countUse(guard, '희생')
-        }
-      }
       const absorbed = Math.min(n, b.shield)
       if (record && absorbed && s.version === 72) emit('보호막 흡수', b, b, absorbed)
       if (record && absorbed && b.wards) {
@@ -1339,7 +1387,7 @@ export function fight(s, record = false) {
       b.shield -= absorbed
       if (absorbed && b.hp > 0 && !b.shield && b.traits?.['마력 역류'] && !(b.reverse > t)) {
         b.reverse = t + 40
-        countUse(b, '마력 역류')
+        react(b,b,'마력 역류')
         area(b, b, 2.35, 0.85 * b.traits['마력 역류'], 0, '마력 역류', true)
       }
       n -= absorbed
@@ -1380,6 +1428,7 @@ export function fight(s, record = false) {
           b.pain = (b.pain || 0) + 1
           b.painBase ??= b.atk
           b.atk += Math.max(1, Math.round(b.painBase * 0.03 * b.traits['고통의 축복']))
+          if (b.pain===5) b.painStrike=0.5*b.traits['고통의 축복']
           countUse(b, '고통의 축복')
         }
         if (!passive && D(a, b) <= 1.8 && charges.delete('needle'))
@@ -1403,9 +1452,26 @@ export function fight(s, record = false) {
           } else if (charges.delete('feather')) {
             b.hp = Math.min(35, b.max)
             emit('귀환 깃털', b, b, b.hp)
-          } else if (b.traits.자폭) {
-            countUse(b, '자폭')
-            area(b, b, 2.5, 1.4 * b.traits.자폭, 0, '자폭', true)
+          } else {
+            if (b.traits.자폭) {
+              countUse(b, '자폭')
+              area(b, b, 2.5, 1.4 * b.traits.자폭, 0, '자폭', true)
+            }
+            if (b.traits.희생) {
+              for (const ally of nearby(groups[0],b,3)) if (ally.hp>0 && ally.king) {
+                ally.shield+=Math.round(ally.max*0.12*b.traits.희생)
+                react(b,ally,'희생')
+              }
+            }
+            const last=b.traits['최후의 발악']
+            const foes=groups[1].filter(u=>u.hp>0)
+            if (last && foes.length) {
+              const victim=closest(b,foes)
+              const scale=0.5+0.3*last
+              react(b,victim,'최후의 발악')
+              if (b.lastAttack!=null) strike(b,victim,b.hits,foes,b.lastAttack,true,scale)
+              else hit(b,victim,scale,0,'최후의 발악',true)
+            }
           }
         }
       }
@@ -1433,6 +1499,10 @@ export function fight(s, record = false) {
         a.log.mark += Math.min(actual, Math.round(n / 6))
       if (kind === '계승') a.log.gift += actual
       if (actual) {
+        if (a.traits?.맹독 && ['평타','저격','연쇄 번개','잔상'].includes(kind)) {
+          poison(a,b,1,false,1+a.traits.맹독)
+          react(a,b,'맹독')
+        }
         emit(
           '피해',
           a,
@@ -1491,7 +1561,7 @@ export function fight(s, record = false) {
           )
           if (extra > 0) {
             u.shield += extra
-            countUse(owner, '과잉 치유')
+            react(owner,u,'과잉 치유')
           }
         }
         if (drain && u.king) {
@@ -1552,6 +1622,8 @@ export function fight(s, record = false) {
           for (const ally of groups[0])
             if (ally.traits?.복수 && ally.hp > 0 && !(ally.vows >= 3)) {
               ally.vows = (ally.vows || 0) + 1
+              ally.revengeSpeed ??= ally.speed
+              ally.speed += ally.revengeSpeed*0.09*ally.traits.복수
               ally.boost += 0.09 * ally.traits.복수
               countUse(ally, '복수')
             }
@@ -1593,7 +1665,11 @@ export function fight(s, record = false) {
           }
         const a = u.killer
         if (a.king && charges.has('pursuit')) a.pursuing = true
-        if (a.traits?.사신) a.reap = a.traits.사신
+        if (a.traits?.사신) {
+          a.pursuing=true
+          a.reap=a.traits.사신
+          a.cooldown=Math.min(a.cooldown,t+5)
+        }
         a.log.kills++
         if (a.traits?.폭주 && a.log.kills <= 3) {
           countUse(a, '폭주')
@@ -1603,6 +1679,14 @@ export function fight(s, record = false) {
         }
         if (u.burner?.affinity === 6 && u.cause !== '연소 폭발')
           pending.push({ a: u.burner, b: u, t: t + 1, kind: '연소 폭발' })
+        if (u.poison && a.traits?.전염 && !u.infected) {
+          const others=nearby(groups[1],u,3).filter(x=>x.hp>0).sort((x,y)=>D(x,u)-D(y,u))
+          for(const x of others.slice(0,a.traits.전염)){
+            poison(a,x,u.poison,true,5)
+            x.infected=true
+            react(a,x,'전염')
+          }
+        }
         if (u.poison && u.venom.affinity === 6 && !u.infected && u.cause !== '연소 폭발')
           for (const x of nearby(groups[1], u, 2))
             if (x.hp > 0) {

@@ -1,3 +1,4 @@
+import {markEffects} from './mark-effects.mjs'
 import { signatures, inkLayer } from './signatures.mjs'
 import { salute, stance } from './spectacle.mjs'
 import { awakeningFx, awakeningHit } from './awakening-fx.mjs'
@@ -45,6 +46,7 @@ const castName = {
   '새끼 거미': '추격대 호출',
 }
 export function timeline(clip, field, actors, column, sound, start = 0, showSkills = true) {
+  const markFx=showSkills ? markEffects() : null
   const byTick = (clip.log = Array.from(clip.frames, () => []))
   project(
     clip.frames,
@@ -244,6 +246,10 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           y = ay - 34,
           ty = by - 34
         const k = e.kind
+        if (k==='각인 발동' || (k==='피해' && e.source==='가시 반사')) {
+          markFx?.(e,x,y,tx,ty,fx,speed,sound)
+          if(k==='각인 발동')continue
+        }
         if (!a.side && party.get(e.a)?.talents?.has(e.source) && e.study) awakeningHit(fx, e, tx, ty)
         if (
           [

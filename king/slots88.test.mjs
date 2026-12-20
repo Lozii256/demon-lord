@@ -5,7 +5,7 @@ import { capacityOf, marks, sockets, levelOf, slots, planMarks, applyMarks, norm
 import { fight } from '../battle.mjs'
 import { describeStory, answer } from './crossroads.mjs'
 
-test('All 27 traits level independently in 1–5 sockets, including the born socket', () => {
+test('All 32 traits level independently in 1–5 sockets, including the born socket', () => {
   for (let g = 0; g <= 4; g++)
     for (let id = 0; id < marks.length; id++) {
       const a = { g, lv:3, mark: id, def: 10, max: 100, atk: 100, interval: 1 }

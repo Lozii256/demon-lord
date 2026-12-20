@@ -1,3 +1,4 @@
+import { planMarks, sockets } from './imprint.mjs'
 import { drawCost } from './gate.mjs'
 import { eligible, ready } from './mastery.mjs'
 import { estimate, reserve } from './run.mjs'
@@ -16,7 +17,7 @@ const reserveTest = process.env.RESERVE === '1'
 const clicksOnly = process.env.CLICKS === '1'
 const style = ['even', 'shop', 'summon', 'preserve'].includes(process.argv[3]) ? process.argv[3] : 'focus'
 const modes = ['easy', 'normal', 'hard']
-const key = 'demon-lord-098'
+const key = html.includes('demon-lord-099-preview') ? 'demon-lord-099-preview' : 'demon-lord-098'
 const run = async (width, height, seed, full, difficulty = 'normal') => {
   const p = await br.newPage({ viewport: { width, height } })
   p.setDefaultTimeout(18000)
@@ -237,7 +238,7 @@ const run = async (width, height, seed, full, difficulty = 'normal') => {
           s = after
           continue
         }
-        const growth = !need && !swap ? estimate(s, target.id, s.offer[i].id) : null
+        const growth = !need && !swap ? estimate(s, target.id, s.offer[i].id,style!=='preserve') : null
         const gain = trainingGain(s, s.offer[i])
         if (training)
           assert((await p.locator('.arrival .manaGain').innerText()).includes('+' + gain.total + ' LV'))
@@ -249,27 +250,21 @@ const run = async (width, height, seed, full, difficulty = 'normal') => {
           await click('replace:0')
           await click('transfer:0:' + swap.id)
           await click('swapTarget:' + swap.id)
-          if (style !== 'preserve' && (await p.locator('#inherit').isEnabled())) await click('#inherit')
           await click('swap:0:' + swap.id + ':0')
-        } else if (clicksOnly) {
-          await click('.compareRow[data-soldier="' + target.id + '"]')
-          if (style !== 'preserve' && (await p.locator('#inherit').isEnabled())) await click('#inherit')
-          await click('train:' + target.id + ':' + s.offer[i].id)
         } else {
-          const card = p.locator('[data-pick="' + i + '"] .bio')
-          const dest = p.locator('.actor[data-id="' + target.id + '"]')
-          if (round % 2) await card.dragTo(dest)
-          else {
-            await card.click()
-            await dest.hover()
-            assert((await p.locator('#carry').innerText()).match(/LV|숙련|특화|각성/))
-            if (round === 2) await shot('hover')
-            await dest.click()
-          }
-          count += round % 2 ? 1 : 2
-          if (style !== 'preserve' && (await p.locator('#inherit').isEnabled())) await click('#inherit')
-          await click('train:' + target.id + ':' + s.offer[i].id)
-          assert(!(await state()).offer || s.twin)
+          const transfer = planMarks(target,s.offer[i].mark)
+          const useIcon = style!=='preserve' && transfer.changed && transfer.count===1
+          if(useIcon || !clicksOnly) {
+            const src=await p.locator('.portrait').boundingBox()
+            await p.mouse.move(src.x+src.width/2,src.y+src.height/2)
+            await p.mouse.down()
+            const dest=p.locator('.actor[data-id="'+target.id+'"]'+(useIcon?' .markDrop':''))
+            const box=await dest.boundingBox()
+            await p.mouse.move(box.x+box.width/2,box.y+box.height/2,{steps:3})
+            await p.mouse.up()
+            count++
+          } else await click('.compareRow[data-soldier="'+target.id+'"]')
+          if(await p.locator('.reviewBody').count()) await click('train:'+target.id+':'+s.offer[i].id)
         }
         await p.waitForFunction(() => !document.querySelector('#screen').inert, null, { polling: 10 })
         let next = await state()
@@ -281,6 +276,7 @@ const run = async (width, height, seed, full, difficulty = 'normal') => {
             after.lv === 3 && growth.lv === 2 && growth.xp
               ? Math.round(((growth.practice || 0) + growth.xp / 100) * 100) / 100
               : growth.practice
+          assert.deepEqual(sockets(after), sockets(growth))
           assert.equal(after.practice, expectedPractice)
           assert.equal(next.trainingCredit, gain.credit)
         }
