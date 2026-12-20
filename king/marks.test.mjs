@@ -7,7 +7,7 @@ import { dress } from './roster.mjs'
 import { slots, levelOf, sockets } from './imprint.mjs'
 const br = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
 const html = readFileSync(new URL('./play.html', import.meta.url), 'utf8')
-const key = 'demon-lord-091'
+const key = 'demon-lord-092'
 try {
   for (const width of [1280, 1920]) {
     const p = await br.newPage({ viewport: { width, height: (width * 9) / 16 } })
@@ -19,7 +19,7 @@ try {
     const state = () => p.evaluate((k) => JSON.parse(localStorage.getItem(k)).s, key)
     const load = async (s) => {
       await p.evaluate(
-        ([key, s]) => localStorage.setItem(key, JSON.stringify({ s, opt: { fx: false, sound: false } })),
+        ([key, s]) => localStorage.setItem(key, JSON.stringify({ s, opt: { instant: false, fx: false, sound: false } })),
         [key, s],
       )
       await p.reload()

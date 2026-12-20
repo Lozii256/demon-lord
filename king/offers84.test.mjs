@@ -17,12 +17,12 @@ try {
       : r.abort(),
   )
   await p.goto('http://localhost:3150/')
-  const key = 'demon-lord-091'
+  const key = 'demon-lord-092'
   const value = () => p.evaluate((k) => JSON.parse(localStorage.getItem(k)).s, key)
   const load = async (s, fx = false) => {
     await p.evaluate(
       ([s, fx, key]) =>
-        localStorage.setItem(key, JSON.stringify({ s, opt: { fx, sound: false, auto: false } })),
+        localStorage.setItem(key, JSON.stringify({ s, opt: { instant: false, fx, sound: false, auto: false } })),
       [s, fx, key],
     )
     await p.reload()

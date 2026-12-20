@@ -6,8 +6,8 @@ import { dress } from './roster.mjs'
 import { undead } from '../campaign.mjs'
 import { sockets } from './imprint.mjs'
 const html = readFileSync(process.argv[2] || 'play.html', 'utf8')
-const key = 'demon-lord-091',
-  legacy = 'demon-lord-090'
+const key = 'demon-lord-092',
+  legacy = 'demon-lord-091'
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
 try {
   const p = await browser.newPage({ viewport: { width: 1280, height: 720 }, offline: true })
@@ -19,12 +19,12 @@ try {
       ? r.fulfill({ contentType: 'text/html', body: html })
       : r.abort(),
   )
-  const url = 'http://localhost:3150/soulbound/v0.9.1/'
+  const url = 'http://localhost:3150/soulbound/v0.9.2/'
   const saved = () => p.evaluate((k) => JSON.parse(localStorage.getItem(k)).s, key)
   const load = async (s) => {
     await p.evaluate(
       ([k, s]) =>
-        localStorage.setItem(k, JSON.stringify({ s, opt: { sound: false, fx: false, auto: false } })),
+        localStorage.setItem(k, JSON.stringify({ s, opt: { instant: false, sound: false, fx: false, auto: false } })),
       [key, s],
     )
     await p.reload()
@@ -64,7 +64,7 @@ try {
   }
   const old = R.fresh(200, {}, 0, 'hard')
   old.mp = 77
-  const original = JSON.stringify({ s: old, opt: { sound: false } })
+  const original = JSON.stringify({ s: old, opt: { instant: false, sound: false } })
   await p.addInitScript(
     ([key, text]) => {
       if (!localStorage.getItem(key)) localStorage.setItem(key, text)
@@ -191,7 +191,7 @@ try {
   }
   assert.equal(await p.evaluate((k) => localStorage.getItem(k), legacy), original)
   assert.deepEqual(errors, [])
-  console.log('PASS isolated v090 save')
+  console.log('PASS isolated v091 save')
 } finally {
   await browser.close()
 }

@@ -6341,3 +6341,19 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 @media (prefers-reduced-motion:reduce) {
   .arrival .halo, .cardBack i, .summonEntrance, .summonEntrance * {animation:none!important}
 }
+
+.feedModes {display:flex;gap:5px;min-height:32px}
+.side #tray .feedModes button {display:flex;align-items:center;justify-content:center;flex:1;padding:3px 2px;border-radius:6px;border:1px solid #647e9e;background:#142541;color:#c9d6e8;font-size:14px;font-weight:700;white-space:nowrap}
+.side #tray .feedModes button:first-child {flex:1.22}
+.side #tray .feedModes button[aria-pressed=true] {background:#124941;color:#c0ffe8;border-color:#6defbe}
+.side #tray .feedModes button:last-child[aria-pressed=true] {background:#503b28;color:#ffe4a5;border-color:#ffd084}
+.miniParty .compareRow.instantTarget {border-color:#51cda9}
+.feedModes button:hover,.feedModes button:focus-visible {outline:2px solid #fff}
+.reviewBody .spendNote {color:#ffd592;font-weight:bold}
+.studyList {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:360px;overflow:auto;margin:12px 0}
+.studyList .soldierSummary {min-width:0}
+#studyDoor:not([hidden]) {background:linear-gradient(#855426,#533113);border-color:#ffda79;box-shadow:0 0 14px #fcc35788}
+
+.studyList .soldierSummary:only-child {grid-column:1/-1}
+.markPair [role=button] {cursor:pointer}
+.markPair [role=button]:is(:hover,:focus-visible) {outline:2px solid #ffe3a1;outline-offset:1px}

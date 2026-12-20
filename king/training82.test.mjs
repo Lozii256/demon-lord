@@ -4,7 +4,7 @@ import { chromium } from 'playwright-core'
 import { dress } from './roster.mjs'
 import * as R from './run.mjs'
 const html = readFileSync(process.argv[2] || 'play.html', 'utf8')
-const key = 'demon-lord-091'
+const key = 'demon-lord-092'
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
 const errors = []
 try {
@@ -20,7 +20,7 @@ try {
   const saved = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k)).s, key)
   const load = async (s, fx = false) => {
     await page.evaluate(
-      ([k, s, fx]) => localStorage.setItem(k, JSON.stringify({ s, opt: { fx, sound: true, speed: 1 } })),
+      ([k, s, fx]) => localStorage.setItem(k, JSON.stringify({ s, opt: { instant: false, fx, sound: true, speed: 1 } })),
       [key, s, fx],
     )
     await page.reload()

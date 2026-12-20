@@ -6,7 +6,7 @@ import { effectText, slots } from './imprint.mjs'
 import { formation } from '../battle.mjs'
 import * as R from './run.mjs'
 const br = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
-const key = 'demon-lord-091'
+const key = 'demon-lord-092'
 const html = readFileSync(process.argv[2] || 'play.html', 'utf8')
 const errors = []
 try {
@@ -23,7 +23,7 @@ try {
   const reset = async (s, fx = false) => {
     await p.evaluate(
       ([key, s, fx]) =>
-        localStorage.setItem(key, JSON.stringify({ s, opt: { fx, sound: false, auto: false } })),
+        localStorage.setItem(key, JSON.stringify({ s, opt: { instant: false, fx, sound: false, auto: false } })),
       [key, s, fx],
     )
     await p.reload()

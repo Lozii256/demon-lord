@@ -8,7 +8,7 @@ import { dress } from './roster.mjs'
 const html = readFileSync(process.argv[2] || new URL('./play.html', import.meta.url), 'utf8')
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
 try {
-  const key = 'demon-lord-091'
+  const key = 'demon-lord-092'
   const errors = []
   const p = await browser.newPage()
   p.setDefaultTimeout(4000)
@@ -22,7 +22,7 @@ try {
   const load = async (s) => {
     await p.evaluate(
       ([key, s]) =>
-        localStorage.setItem(key, JSON.stringify({ s, opt: { sound: false, fx: false, speed: 1 } })),
+        localStorage.setItem(key, JSON.stringify({ s, opt: { instant: false, sound: false, fx: false, speed: 1 } })),
       [key, s],
     )
     await p.reload()

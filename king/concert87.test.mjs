@@ -6,7 +6,7 @@ import { mixer } from './sound.mjs'
 import { fresh, stage } from './run.mjs'
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
 try {
-  const key = 'demon-lord-091'
+  const key = 'demon-lord-092'
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, offline: true })
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
