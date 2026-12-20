@@ -6357,3 +6357,24 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 .studyList .soldierSummary:only-child {grid-column:1/-1}
 .markPair [role=button] {cursor:pointer}
 .markPair [role=button]:is(:hover,:focus-visible) {outline:2px solid #ffe3a1;outline-offset:1px}
+
+/* The threat shares the existing enemy drawer. Keep the deployment area free. */
+#threat:not([hidden]) {
+  position:absolute; top:104px; left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; gap:12px; padding:6px 14px; z-index:2;
+  background:#12233ef5; border:2px solid var(--accent); border-radius:8px;
+  box-shadow:0 3px 0 #0b1f39a8; color:white; font-size:18px; white-space:nowrap;
+}
+#threat b, #threat i {color:var(--accent)}
+#threat i {font: bold 24px/1 sans-serif}
+#threat span {border-left:1px solid #8192aa; padding-left:12px}
+#threat:hover, #threat:focus-visible {outline:3px solid white;outline-offset:2px}
+:is(.playing,.talking,.summary) #threat:not([hidden]),
+#field:has(.arrival) #threat:not([hidden]),
+#field.carrying #threat:not([hidden]) {display:none}
+#field:has(+ #right .panel) #threat:not([hidden]),
+#field:has(+ #right .panel):has(#threat:not([hidden])) .round {left:37%}
+#right .panel:has(.squadInfo) {max-height:640px;overflow-y:auto;scrollbar-width:thin}
+#right .squadInfo {background:#102039;padding:12px 16px;line-height:1.45;font-size:17px;word-break:keep-all}
+#right .squadInfo strong {display:block;margin-bottom:4px}
+#right .panel:has(.squadInfo) .unit small {white-space:normal;text-align:right;line-height:1.15;max-width:195px}

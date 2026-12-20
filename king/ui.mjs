@@ -1,3 +1,4 @@
+import { squads } from './squads.mjs'
 import { insignia } from './spectacle.mjs'
 import { comparePaths, branchInfo, samples } from './practice.mjs'
 import { combatView } from './combat-view.mjs'
@@ -36,7 +37,7 @@ window.addEventListener('resize', fit)
 fit()
 $$('[data-icon]').forEach((x) => (x.outerHTML = ico(x.dataset.icon, x.dataset.w)))
 const testing = typeof __KING_LAB__ !== 'undefined' && __KING_LAB__
-const key = testing ? 'king-dev-only' : 'demon-lord-092'
+const key = testing ? 'king-dev-only' : 'demon-lord-093'
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]
 let s,
   opt = { instant: true, music: 62, sfx: 78, speed: 1.5, fx: true, auto: false, sound: true },
@@ -525,6 +526,14 @@ function resources() {
     arena.dataset.region = region
     road($('#road'), region)
   }
+  const theme = squads[s.enemy[0]?.squad]
+  const warning = $('#threat')
+  warning.hidden = !theme || !!boss || s.phase !== 'prep'
+  if (theme) {
+    warning.style.setProperty('--accent', theme.color)
+    warning.innerHTML = `<b>${theme.name}</b><span>${theme.threat}</span><i aria-hidden="true">›</i>`
+    warning.setAttribute('aria-label', theme.name + ' · ' + theme.threat + ' · 적군 정보')
+  } else warning.replaceChildren()
   const note = boss
     ? (s.r % 10 ? '호위대 · ' : '영웅 · ') + boss.title
     : ['', '마계 국경', '왕국 성채', '왕실 수도'][region] + ' · 관문까지 ' + (5 - (s.r % 5)) + '회'
@@ -712,6 +721,10 @@ function panels(n) {
         ),
       )
       .join('')
+  const theme = squads[s.enemy[0]?.squad]
+  $('#threat').setAttribute('aria-expanded', String(panel === 1))
+  if (panel === 1 && theme)
+    body = `<div class="squadInfo"><strong style="color:${theme.color}">${theme.name}</strong>${theme.advice}</div>` + body
   if (panel === 2)
     body = C.counts(s)
       .map((v, i) =>
@@ -2328,7 +2341,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.2 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.3 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }

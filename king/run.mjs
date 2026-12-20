@@ -1,3 +1,4 @@
+import { assignSquad } from "./squads.mjs"
 import { turningPoints } from './turning.mjs'
 import { story } from './crossroads.mjs'
 export { answer, describeStory } from './crossroads.mjs'
@@ -42,7 +43,7 @@ export function learn(s, i) {
 }
 function opponents(s) {
   const r = profile(s)
-  return C.encounter({ ...s, r, seed: s.seed + (s.r - r) * 719 })
+  return assignSquad(s, C.encounter({ ...s, r, seed: s.seed + (s.r - r) * 719 }))
 }
 export const stonePayout = { normal: 1, mid: 5, boss: 15 }
 export function stoneReward(s, win) {

@@ -4,7 +4,7 @@ import { chromium } from 'playwright-core'
 import { dress } from './roster.mjs'
 import * as R from './run.mjs'
 const html = readFileSync(process.argv[2] || 'play.html', 'utf8')
-const key = 'demon-lord-092'
+const key = 'demon-lord-093'
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
 const errors = []
 try {
