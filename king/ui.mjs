@@ -14,7 +14,7 @@ import { capacityOf, marks, slots as markSlots, planMarks, sockets, levelOf, eff
 import { sprite, pose, animateIdle, skin, pixel } from './pixels.mjs'
 import { lane, road, colors as gradeColors, map as enemyMap, report } from './field.mjs'
 import { limits, rates, states, kinship } from './gate.mjs'
-import { bosses, sealRule, sealIds, sealSummary } from './raids.mjs'
+import { bosses, sealRule, sealIds, sealSummary, sealAdvice, sealPower } from './raids.mjs'
 import { soundtrack } from './music.mjs'
 animateIdle()
 import { timeline } from './motion.mjs'
@@ -936,6 +936,11 @@ function enemyHint(u) {
   if (u.command===3 && royalFront(s,s.army).length) return '3초 후 시작 최전열 포격 · 처치 시 취소'
   return u.pattern || foeInfo[u.k]
 }
+function sealBadge(index,live=false) {
+  const line=s.r===40
+  const label=line ? '관통 '+Math.round(100*sealPower(40,index))+'%' : '왕관 흡수 표적'
+  return '<span class="'+(live?'sealLive':'risk')+'" title="'+label+'">'+(line?index+1:'!')+'</span>'
+}
 function updateRisk() {
   const seal=sealRule(s)
   const key = seal?.shape || s.enemy[0]?.squad
@@ -949,7 +954,7 @@ function updateRisk() {
     const actor = actors.get(u.id)
     if (!actor) continue
     actor.querySelector('.risk')?.remove()
-    if (ids.has(u.id)) actor.insertAdjacentHTML('beforeend','<span class="risk" aria-hidden="true">!</span>')
+    if (ids.has(u.id)) actor.insertAdjacentHTML('beforeend',seal ? sealBadge([...ids].indexOf(u.id)) : '<span class="risk" aria-hidden="true">!</span>')
     actor.setAttribute('aria-label',unitLabel(u)+(ids.has(u.id)?' · 위험':''))
   }
   if (front.length) {
@@ -957,7 +962,7 @@ function updateRisk() {
     return
   }
   if (seal) {
-    $('#bondGoal').textContent = seal.hint + ' · ' + (ids.size ? '⚠ '+ids.size+'명 분산 권장' : '낙인 회피') + ' · 패배 시 종료'
+    $('#bondGoal').textContent = ids.size ? '낙인 '+ids.size+'명 · '+sealAdvice(s.r,ids.size) : seal.hint+' · 낙인 회피'
     return
   }
   const label = key==='ambush' ? '고립' : '표적'
@@ -2446,7 +2451,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.7 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.8 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2581,7 +2586,7 @@ function bossPreview() {
   const kind = R.loot(s)
   modal(
     boss.title + ' · 보상 미리보기',
-    `<div class="previewBox">${sealRule(s)?'<p>'+sealRule(s).hint+' · 두 번째 기술에 ! 표적 추가 피해'+(s.r===60?' · 타락 시 최대 체력 18% 보호막':'')+'</p>':''}<p>${boss.pattern} · 패배 시 남은 생명과 관계없이 원정 종료</p><div>${rewardLine()}</div>
+    `<div class="previewBox">${sealRule(s)?'<p>'+sealRule(s).hint+' · 두 번째 기술에 '+(s.r===60?'표적마다 공격력 112% 피해 · 생존 표적당 보스 보호막 5% (최대 30%) · 타락 시 별도 18%':'앞에서부터 공격력 120% → 185% → 250% → 315% 관통 피해')+'</p>':''}<p>${boss.pattern} · 패배 시 남은 생명과 관계없이 원정 종료</p><div>${rewardLine()}</div>
  <p>마석은 승리 즉시 지급됩니다. ${{ chance: '추가로 ' + R.dropRate(s) + '% 확률로 유물 1개를 획득합니다.', guaranteed: '남은 유물 중 최대 세 가지를 제시합니다. 하나를 선택하세요.', complete: '모든 유물을 보유하고 있습니다.' }[kind]}</p>
  <p>${formationGoal()}</p><p>유물은 이번 원정 동안 자동 적용되며 마석은 다음 원정에도 남습니다.</p>
  ${btn('back', '준비 계속', 'hot')}</div>`,
@@ -2714,6 +2719,9 @@ function playClip(record, afterIntro, replay, seek = 0) {
         ? '호위대 격파'
         : '전투 중'
   const boss = clip.initial.find((a) => a.champion)
+  clip.sealOrder=boss?.seal
+  if (clip.sealOrder?.length)
+    clip.sealEnd=clip.events.find(e=>e.kind==='낙인 폭발' && e.a===boss.id)?.t ?? Infinity
   score(boss ? 'crown' : 'march')
   updateBoss(boss)
   if (boss && !afterIntro) sound('boss')
@@ -2813,6 +2821,11 @@ function drawFrame(n) {
     }
     el.style.translate = ''
     if (!u) continue
+    if (clip.sealOrder?.includes(id)) {
+      const badge=el.querySelector('.sealLive')
+      if (n>=clip.sealEnd) badge?.remove()
+      else if (!badge) el.insertAdjacentHTML('beforeend',sealBadge(clip.sealOrder.indexOf(id),true))
+    }
     place(el, (u.px / width) * 100, (u.py / height) * 100)
     const dest = upcoming.get(id)
     if (dest) {

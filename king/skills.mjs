@@ -144,7 +144,8 @@ export function technique(
         pending.push({ a, b, t: t + 3 * n, kind: '연발', follow: lv === 3 })
       break
     case '화살비':
-      area(a, b, 2, 1, 0, name)
+      area(a, b, 2, 0.66, 0, name)
+      pending.push({ a, b, x:b.x, y:b.y, t:t+7, kind:'잔류 화살비' })
       if (g === 3) pierce(0.55, true)
       break
     case '약점 사격':
@@ -164,6 +165,11 @@ export function technique(
         if (j === 6) clean(x)
         if (j === 5) shield(x, 0.09)
         if (j === 2) shield(x, 0.075)
+      }
+      if (name==='성역') {
+        const ally=nearby(kin,weak,2).filter(x=>x!==weak && x.hp<x.max)
+          .sort((x,y)=>x.hp/x.max-y.hp/y.max)[0]
+        if (ally) heal(a,ally,a.atk*0.55,false,false,'성역')
       }
       break
     case '저주':
@@ -207,7 +213,14 @@ export function technique(
       b.broken = t + 40
       leech(0.65)
       break
-    case '박쥐 떼':
+    case '박쥐 떼': {
+      hit(a,b,1,0,name,false,0.32)
+      b.bleed=a
+      b.bleedEnd=t+44
+      const rear=foes.filter(x=>x!==b).sort((x,y)=>y.x-x.x).slice(0,2)
+      rear.forEach((x,i)=>pending.push({a,b:x,t:t+4*(i+1),kind:'박쥐 추격'}))
+      break
+    }
     case '혈폭풍':
     case '핏빛 파동':
       for (const x of zone(a, b, g === 3 ? 2.25 : 1.6, name)) {
@@ -220,6 +233,12 @@ export function technique(
       break
     case '방벽':
     case '철벽':
+      if (name==='철벽') {
+        const absorbed=a.log?.absorbed||0
+        const blocked=absorbed-(a.lastBlocked||0)
+        a.lastBlocked=absorbed
+        if (blocked>0) area(a,a,1.6,Math.min(0.7,blocked*0.25/Math.max(1,a.atk)),0,'방패 파동')
+      }
       shield(a, j === 5 ? 0.2 : 0.14)
       target = a
       break

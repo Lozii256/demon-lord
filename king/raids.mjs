@@ -152,6 +152,14 @@ export function regional(s, region, last, local, size) {
   // Retain the base encounter's weapon reach and HP coefficients.
   Object.assign(boss, { champion: id, title, pattern, costume: 88 + id - 21 })
 }
+export const sealPower = (wave, index) => wave===40 ? 1.2+0.65*index : 1.12
+export const sealShield = count => Math.min(30,count*5)
+export function sealAdvice(wave,count) {
+  if (!count) return '낙인 회피'
+  return wave===40 ? '뒤로 갈수록 강한 관통 · 줄마다 2명 이하' :
+    '보스 보호막 +'+sealShield(count)+'% · 주변 3×3에 3명 이하'
+}
+
 export function pattern(a, foes, kin, t, { area, hit, proc, zones, line, heal }) {
   const target = foes.reduce((x, y) => (x.x < y.x ? x : y))
   const h = ++a.cycle
@@ -165,7 +173,13 @@ export function pattern(a, foes, kin, t, { area, hit, proc, zones, line, heal })
     if (a.seal && h===2) {
       const marked=foes.filter(u=>a.seal.includes(u.id))
       if (marked.length) {
-        for(const u of marked) hit(a,u,0.94,0,'낙인 폭발')
+        // The front-to-back order is locked when deploying, even if someone falls.
+        for(const u of marked) hit(a,u,sealPower(a.champion===24?40:60,a.seal.indexOf(u.id)),0,'낙인 폭발')
+        if(a.champion===26 && a.seal.length>=4){
+          a.sealWard=sealShield(marked.length)
+          a.shield+=Math.round(a.max*a.sealWard/100)
+          skill('왕관 흡수',a)
+        }
         skill('낙인 폭발',marked[0])
       }
     }
@@ -278,6 +292,12 @@ export function sealSummary(round) {
   if (!marked) return '분산 배치 성공 · 낙인 표적 없음'
   if (!targets) return '낙인 ' + marked + '명 · 폭발 타격 없음'
   const tip = round.r === 40 ? '가로줄마다 2명 이하' : '아군 중심 3×3에 3명 이하'
+  if(report.wave){
+    const result=round.r===40?'관통':'흡수'
+    const cost=report.ward?' · 보스 보호막 +'+report.ward+'%':''
+    return result+' '+targets+'명 · 체력 피해 '+damage.toLocaleString('ko-KR')+cost+
+      (round.win?'':' · '+tip)
+  }
   return '낙인 폭발 ' + targets + '명 · 체력 피해 ' + damage.toLocaleString('ko-KR') +
     (damage && !round.win ? ' · ' + tip : '')
 }

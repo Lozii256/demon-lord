@@ -246,6 +246,11 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           y = ay - 34,
           ty = by - 34
         const k = e.kind
+        if (showSkills && k==='왕관 흡수') {
+          fx('guardBell',tx,ty,pulse,620)
+          rise('perkName',tx,ty-35,k)
+        }
+        if (showSkills && k==='박쥐 추격') fx('thornRing',tx,ty,pulse,380)
         if (k==='각인 발동' || (k==='피해' && e.source==='가시 반사')) {
           markFx?.(e,x,y,tx,ty,fx,speed,sound)
           if(k==='각인 발동')continue
@@ -303,6 +308,11 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
         if (k === '범위' && ink?.replaced.has(e)) continue
         if (k === '범위') {
           const [cx, cy] = coords(e)
+          if (showSkills && e.source==='잔류 화살비') {
+            for (let i=-2;i<=2;i++) fx('rainBolt',cx+i*23,cy-12+(i%2)*10,
+              [{transform:'translate(22px,-85px)'},{transform:'translate(0,0)',opacity:1,offset:0.72},{opacity:0}],320+i*24)
+          }
+          if (showSkills && e.source==='방패 파동') fx('guardBell',cx,cy-25,pulse,500)
           wave(fx, e.source, cx, cy, e.value * field.clientWidth * 0.087)
           const zone = fx('zone', 0, 0, [{ opacity: 0.95 }, { opacity: 0.2 }, { opacity: 0 }], 510)
           zone.dataset.source = e.source

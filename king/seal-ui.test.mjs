@@ -19,9 +19,9 @@ try {
   await p.route('**/*',r=>r.request().resourceType()==='document'?r.fulfill({contentType:'text/html',body:html}):r.abort())
   await p.goto('http://localhost:3150/')
   const act=a=>p.click('[data-act="'+a+'"]')
-  for(const [wave,layout] of [[40,'drag'],[60,'packed'],[60,'spread']]){
+  for(const [wave,layout] of [[40,'drag'],[40,'packed'],[60,'packed'],[60,'spread']]){
     const s=structuredClone(states[wave])
-    const pos=layout==='spread'?[23,3,43,12,32,0,40,21]:[23,13,22,12,21,11,20,10]
+    const pos=layout==='spread'?[23,3,43,12,32,0,40,20]:[23,13,22,12,21,11,20,10]
     ;[...s.army].sort((a,b)=>b.pos%10-a.pos%10||a.id-b.id).forEach((a,i)=>move(s,a.id,pos[i]))
     await p.evaluate(s=>localStorage.setItem('demon-lord-098',JSON.stringify({s,opt:{fx:true,sound:false,speed:2}})),s)
     await p.reload()
@@ -44,6 +44,11 @@ try {
     await act('skipTalk')
     await p.waitForSelector('[data-act=skipBattle]')
     if(layout!=='packed') await act('skipBattle')
+    else {
+      await p.waitForSelector('.actor .sealLive')
+      assert.equal(await p.locator('.actor .sealLive').count(),b.sealReport.marked)
+      await p.waitForSelector('.actor .sealLive',{state:'hidden',timeout:20000})
+    }
     await p.waitForSelector('#results .sealSummary',{timeout:65000})
     const summary=await p.innerText('#results .sealSummary')
     console.log(wave,layout,summary)

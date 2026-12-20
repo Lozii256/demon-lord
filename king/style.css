@@ -6375,7 +6375,7 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #right .squadInfo strong {display:block;margin-bottom:4px}
 #right .panel:has(.squadInfo) .unit small {white-space:normal;text-align:right;line-height:1.15;max-width:195px}
 #threat em {color:#ffda8c;font:inherit;font-weight:bold}
-.actor .risk {display:grid;place-items:center;padding:0;position:absolute;top:3px;right:12px;background:#a12634;color:white;border:2px solid #ffe3ab;border-radius:50%;width:24px;height:24px;font:bold 18px/20px sans-serif;pointer-events:none;z-index:4}
+.actor .sealLive,.actor .risk {display:grid;place-items:center;padding:0;position:absolute;top:3px;right:12px;background:#a12634;color:white;border:2px solid #ffe3ab;border-radius:50%;width:24px;height:24px;font:bold 18px/20px sans-serif;pointer-events:none;z-index:4}
 .playing .risk,.summary .risk,.talking .risk {display:none}
 /* The same portal frames the waiting gate and the draggable field unit. */
 .side .gate .gateArt,.side.drawn #summons:not([hidden]){background:radial-gradient(ellipse at 50% 47%,#6548a6,#222753 60%,#101b36 93%)!important}
@@ -6597,3 +6597,5 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 /* Status glyphs must not inherit the field soldier's 74px sprite size. */
 #screen.playing #field .actor .skillPing img {width:22px;height:22px;margin:0;transform:none}
 #field .markCaption.chain {font-size:18px;border:1px solid currentColor;padding:1px 7px}
+.actor .sealLive {top:-22px;right:0;box-shadow:0 0 0 2px #341524}
+#field .rainBolt {width:3px;height:24px;background:#c4f5ff;box-shadow:0 0 5px 2px #2191fa;rotate:15deg}

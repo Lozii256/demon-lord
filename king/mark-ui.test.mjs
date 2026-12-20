@@ -11,7 +11,7 @@ try {
   const key=html.includes('demon-lord-099-preview')?'demon-lord-099-preview':'demon-lord-098'
   await p.route('**/*',r=>r.fulfill({contentType:'text/html',body:html}))
   await p.goto('http://localhost:3150/')
-  for(const [r,i,ids,mode] of [[1,1,[27,9,28],'venom'],[17,0,[12,25,18],'echo'],[1,1,[27,9,28],'reduced'],[1,1,[27,9,28],'off']]){
+  for(const [r,i,ids,mode] of [[2,1,[27,9,28],'venom'],[17,0,[12,25,18],'echo'],[2,1,[27,9,28],'reduced'],[2,1,[27,9,28],'off']]){
     await p.emulateMedia({reducedMotion:mode==='reduced'?'reduce':'no-preference'})
     const s=markFixture(r,i,ids)
     await p.evaluate(([key,s,mode])=>localStorage.setItem(key,JSON.stringify({s,opt:{fx:mode!=='off',sound:false,speed:mode==='venom'?1:3}})),[key,s,mode])

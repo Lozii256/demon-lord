@@ -228,7 +228,7 @@ export function fight(s, record = false) {
     roll = rng(s.seed, s.r, 51),
     markRoll = rng(s.seed, s.r, 853)
   const seal = initial.find(u => u.side && u.seal)?.seal
-  const sealReport = seal && { marked: seal.length, targets: 0, damage: 0 }
+  const sealReport = seal && { wave:s.r, marked: seal.length, targets: 0, damage: 0 }
   const theme = s.enemy[0]?.squad
   const tactics = s.r > 10 && theme
   const marked = tactics === 'volley' || tactics === 'siege'
@@ -273,6 +273,7 @@ export function fight(s, record = false) {
     emit('각인 발동',a,b,0,{source})
   }
   const proc = (a, b, kind, mastery = false) => {
+    if(kind==='왕관 흡수' && sealReport) sealReport.ward=a.sealWard
     a.log.casts++
     countUse(a, kind, 'skills')
     emit(kind, a, b, 0, record && mastery ? { mastery: true } : undefined)
@@ -728,6 +729,17 @@ export function fight(s, record = false) {
       pending.splice(i, 1)
       const b = e.b.hp > 0 ? e.b : closest(e.b, groups[1])
       const power=e.scale??1
+      if (e.kind==='잔류 화살비') {
+        if (e.a.hp>0) area(e.a,{id:e.b.id,x:e.x,y:e.y},2,0.43*power,0,e.kind)
+        continue
+      }
+      if (e.kind==='박쥐 추격') {
+        if (e.a.hp>0 && e.b.hp>0) {
+          hit(e.a,e.b,0.78*power,0,e.kind,false,0.32)
+          emit(e.kind,e.a,e.b)
+        }
+        continue
+      }
       if (e.kind==='과충전') {
         if (e.a.hp>0 && b) {
           react(e.a,e.a,'과충전')
@@ -745,7 +757,11 @@ export function fight(s, record = false) {
       if (e.kind === '휠윈드' || e.kind === '연속 베기') {
         if (e.a.hp <= 0) continue
         if (e.kind === '휠윈드') area(e.a, e.a, 2.1, 0.56*power, 0, e.kind)
-        else if (e.b.hp > 0 && D(e.a, e.b) <= e.a.range + 0.25) hit(e.a, e.b, 0.56*power, 0, e.kind)
+        else if (e.b.hp > 0 && D(e.a, e.b) <= e.a.range + 0.25) {
+          hit(e.a,e.b,0.56*power,0,e.kind)
+          for (const x of nearby(groups[1],e.b,1.25))
+            if (x!==e.b && D(e.a,x)<=e.a.range+0.6) hit(e.a,x,0.32*power,0,'가로 베기')
+        }
         else continue
         emit(e.kind, e.a, b)
       } else if (e.kind === '연발') {
