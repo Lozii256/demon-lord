@@ -14,7 +14,7 @@ try {
   await p.route('**/*', r => r.request().resourceType() === 'document'
     ? r.fulfill({contentType:'text/html', body:html}) : r.abort())
   await p.goto('http://localhost:3150/')
-  const key = 'demon-lord-095'
+  const key = 'demon-lord-096'
   const reset = async s => {
     await p.evaluate(([k,s])=>localStorage.setItem(k,JSON.stringify({s,opt:{fx:false,sound:false}})),[key,s])
     await p.reload()

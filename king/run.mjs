@@ -136,6 +136,7 @@ export function draw(s, mode) {
 function revealTwin(s) {
   if (s.twin) {
     s.offer = [s.twin]
+    s.secondEntrance = true
     delete s.twin
     s.lastProc = s.offer[0].naturalTwin ? [] : ['mirror']
   }

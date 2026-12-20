@@ -38,7 +38,7 @@ window.addEventListener('resize', fit)
 fit()
 $$('[data-icon]').forEach((x) => (x.outerHTML = ico(x.dataset.icon, x.dataset.w)))
 const testing = typeof __KING_LAB__ !== 'undefined' && __KING_LAB__
-const key = testing ? 'king-dev-only' : 'demon-lord-095'
+const key = testing ? 'king-dev-only' : 'demon-lord-096'
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]
 let s,
   opt = { instant: true, music: 62, sfx: 78, speed: 1.5, fx: true, auto: false, sound: true },
@@ -1220,20 +1220,15 @@ function summon(mode, repeatId) {
   save()
   $('#mp').innerHTML = ico('gem') + s.mp + ' MP'
   const motion = opt.fx && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const reopen = s.offer?.[0].reopen
-  const duration = !motion ? 0 : reopen ? 1080 : g === 4 ? 1520 : g === 3 ? 960 : g >= 2 || item != null ? 780 : 470
-  const entrance = motion && g >= 3 ? summonEntrance(s.offer[0], duration) : null
+  const duration = !motion ? 0 : g >= 2 || item != null ? 780 : 470
   const backFace = $('.cardBack')
   if (motion) {
-    sound(g === 4 ? 'mythicDraw' : g === 3 ? 'legendDraw' : duration === 780 ? 'charged' : 'charge')
+    sound(duration === 780 ? 'charged' : 'charge')
     backFace.style.setProperty('--reveal', item != null ? '#ffe292' : gradeColors[g] || '#a5c1df')
     backFace.style.setProperty('--charge', duration + 'ms')
-    backFace.classList.toggle('reopen95', !!reopen)
-    if (reopen) setTimeout(() => sound('charged'), 565)
     backFace.classList.add('unsealing')
   }
   setTimeout(() => {
-    entrance?.remove()
     backFace.classList.remove('unsealing','reopen95')
     if (motion && g < 3) sound('unseal')
     rolling = false
@@ -1757,16 +1752,51 @@ function compareCard(card) {
 }
 function portalSoldier(u) {
   const pair = s.twin && u.pairDraw === s.twin.pairDraw && u.id === -10
-  const tag = pair ? '쌍둥이 소환 · 1/2' : u.id === -11 ? '쌍둥이 소환 · 2/2' : u.reopen ? '다시 열린 문' : ''
+  const tag = pair ? '쌍둥이 · 한 명 더 대기 중' : u.id === -11
+    ? (u.naturalTwin && u.g<3 ? '두 번째 병사 · 재료 경험치 50%' : '쌍둥이 · 두 번째 병사')
+    : '끌어서 배치 · 강화'
   return `<span class="portrait unit95">
     <span class="portal95"></span>
     <span class="rank95">${grade(u)}</span><em class="element95">${element(u)}</em>
-    <span class="walk95${pair ? ' pair95' : ''}">${sprite(u)}${pair ? sprite(s.twin) : ''}</span>
+    <span class="walk95${pair ? ' pair95' : ''}">${sprite(u)}${pair ? '<b class="unknown96">?</b>' : ''}</span>
     <span class="tag95">${tag || '끌어서 배치 · 강화'}</span>
   </span>`
 }
+let evolving96 = false
+function secondEntrance(u) {
+  delete s.secondEntrance
+  save()
+  const motion=opt.fx && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!motion) {
+    if (opt.fx) sound(u.g)
+    return false
+  }
+  rolling=true
+  $('#screen').inert=true
+  resetTray()
+  summons.hidden=true
+  $('.side').classList.remove('drawn')
+  const face=$('.cardBack')
+  const duration=u.g===4 ? 1520 : u.g===3 ? 960 : u.g===2 ? 680 : 470
+  face.style.setProperty('--charge',duration+'ms')
+  face.style.setProperty('--reveal',gradeColors[u.g])
+  face.classList.add('unsealing')
+  sound(u.g===4?'mythicDraw':u.g===3?'legendDraw':'charged')
+  const intro=u.g>=3 ? summonEntrance(u,duration) : null
+  setTimeout(()=>{
+    intro?.remove()
+    face.classList.remove('unsealing')
+    rolling=false
+    $('#screen').inert=false
+    offers(true)
+  },duration)
+  return true
+}
 function offers(animate = false) {
-  if (!s.offer) return
+  if (!s.offer || rolling) return
+  if (s.secondEntrance && s.offer[0].id===-11) {
+    if (evolving96 || secondEntrance(s.offer[0])) return
+  }
   close()
   resetTray()
   panel = -1
@@ -2357,8 +2387,8 @@ function settings() {
    )
    .join('')}</div>
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
- <div class="notice">일반·고급은 2% 확률로 쌍둥이 등장 (쌍생의 인장과 동시 발동 시 한 쌍만 지급). 희귀 4회 중 평균 1회는 문이 다시 열리는 연출입니다. 추가 MP 소모 없음.<br>기본 소환 3 MP · 현재 ${drawCost(s)} MP. 병사 선택 후 즉시 강화는 각인을 유지합니다. 전수를 원하면 대상 선택 전에 각인 비교를 누르세요. 병사가 나오면 단계가 오릅니다. 유물은 중복 없이 즉시 적용됩니다.<br>최대 공명은 성공 여부와 관계없이 한 번만 시도합니다. 다음 라운드에 안정 상태로 돌아가며 남은 MP는 유지됩니다.<br>일반전 / 관문 / 보스 승리 보상은 누적 1~19웨이브에 12 / 18 / 24 MP, 20웨이브부터 3 / 6 / 9 MP입니다.<br>다음 지역 진입 +12 MP · 일반전 패배 3 MP · 마지막 보스 0 MP<br>1~2성 전투 EXP는 승리 시 일반 30 · 5의 배수 50 · 10의 배수 100, 패배 시 15입니다. 100마다 +1 LV, 레벨당 기본 체력과 공격력 +1%.<br>강화 시 기본은 각인 유지입니다. 전수 선택 시 고급 이상은 태생 각인을 남기고 가장 오래된 전수부터 교체합니다. 일반부터 신화까지 1~5칸. 같은 각인을 전수하면 기존 칸에서 Lv.3까지 상승합니다. 각인 레벨업 추천은 전수가 선택된 상태로 열립니다. 우클릭 취소.<br>유물 ${odds(s, 0)[1] / 100}% · 일반 유물 수집 완료 시 1 MP 환급. 3성부터 전투와 강화로 숙련 ×${M.practiceRate(s)} · ${M.milestones(s).join(' / ')} LV에서 특화와 각성을 선택합니다.</div>
-</details> <table class="odds"><tr><th>단계</th>${['실패', '유물', ...C.tiers].map((x) => '<th>' + x + '</th>').join('')}</tr>${[
+ <div class="notice">첫 병사는 일반~희귀. 쌍둥이는 소환당 12% (붕괴 10%). 첫 병사를 처리하면 무료로 다음 병사가 나옵니다. 두 번째 등급은 일반 25%, 고급 25%, 희귀 20%, 전설 24%, 신화 6%. 안정화의 두 번째는 일반·고급 각 50%. 신화 외에는 동족입니다. 일반~희귀 두 번째는 재료 경험치 50%. 황금 계약서로 희귀 승급 시 전설 이상 동반, 쌍생의 인장은 단독 결과에만 별도 적용됩니다.<br>기본 소환 3 MP · 현재 ${drawCost(s)} MP. 병사 선택 후 즉시 강화는 각인을 유지합니다. 전수를 원하면 대상 선택 전에 각인 비교를 누르세요. 병사가 나오면 단계가 오릅니다. 유물은 중복 없이 즉시 적용됩니다.<br>최대 공명은 성공 여부와 관계없이 한 번만 시도합니다. 다음 라운드에 안정 상태로 돌아가며 남은 MP는 유지됩니다.<br>일반전 / 관문 / 보스 승리 보상은 누적 1~19웨이브에 12 / 18 / 24 MP, 20웨이브부터 3 / 6 / 9 MP입니다.<br>다음 지역 진입 +12 MP · 일반전 패배 3 MP · 마지막 보스 0 MP<br>1~2성 전투 EXP는 승리 시 일반 30 · 5의 배수 50 · 10의 배수 100, 패배 시 15입니다. 100마다 +1 LV, 레벨당 기본 체력과 공격력 +1%.<br>강화 시 기본은 각인 유지입니다. 전수 선택 시 고급 이상은 태생 각인을 남기고 가장 오래된 전수부터 교체합니다. 일반부터 신화까지 1~5칸. 같은 각인을 전수하면 기존 칸에서 Lv.3까지 상승합니다. 각인 레벨업 추천은 전수가 선택된 상태로 열립니다. 우클릭 취소.<br>유물 ${odds(s, 0)[1] / 100}% · 일반 유물 수집 완료 시 1 MP 환급. 3성부터 전투와 강화로 숙련 ×${M.practiceRate(s)} · ${M.milestones(s).join(' / ')} LV에서 특화와 각성을 선택합니다.</div>
+</details> <table class="odds"><caption>첫 병사 출현 확률 · 유물 적용 전</caption><tr><th>단계</th>${['실패', '유물', ...C.tiers.slice(0,3)].map((x) => '<th>' + x + '</th>').join('')}</tr>${[
       0, 1, 2, 3, 6, 4, 5,
     ]
       .map(
@@ -2366,14 +2396,14 @@ function settings() {
           '<tr><td>' +
           (i === 3 ? '최대 · 안정화' : i === 6 ? '최대 · 심연' : states[i]) +
           '</td>' +
-          odds(s, i)
+          odds(s, i).slice(0,5)
             .map((x) => '<td>' + x / 100 + '%</td>')
             .join('') +
           '</tr>',
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.5 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.6 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -3162,7 +3192,7 @@ const actions = {
     if (!R.reserve(s)) return
     instantCard = null
     commit()
-    if (opt.fx) sound('charge')
+    if (opt.fx && !rolling) sound('charge')
     if (active && !previous) toast(active.title + ' 보관 · 이번 원정 중 무료로 꺼내기')
   },
   routeJoin() {
@@ -3221,6 +3251,7 @@ const actions = {
     const before = skin(get(s.pending)),
       a = R.evolve(s, i)
     if (!a) return
+    evolving96=true
     commit()
     const actor = actors.get(a.id),
       img = actor.querySelector('img'),
@@ -3276,7 +3307,9 @@ const actions = {
     }, 305)
     setTimeout(() => {
       $('#screen').inert = false
+      evolving96=false
       if (promptPractice()) return
+      if (!s.pending && s.secondEntrance && s.offer) return offers()
       if (s.pending) afterPick(a, a.title + ' ' + a.lv + '성 진화')
     }, 795)
   },

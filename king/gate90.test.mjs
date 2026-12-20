@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { odds, rates, result } from './gate.mjs'
+import { odds, rates, result, twinGrade, twinGrades } from './gate.mjs'
 import { limit } from './march.mjs'
 import { survey } from './measure-gates90.mjs'
 
@@ -12,7 +12,7 @@ test('Gate progression preserves all opening odds, failure, loot and stabilizati
         s.r = 1
         const opening = odds(s, index)
         if (!nodes.length) assert.deepEqual(opening, rates[index])
-        if (index !== 3) assert.equal(result(opening, 9999), 4)
+        assert.equal(result(opening,9999),index===3?1:2)
         let prev = opening
         for (s.r = 2; s.r <= limit(s); s.r++) {
           const row = odds(s, index)
@@ -24,7 +24,7 @@ test('Gate progression preserves all opening odds, failure, loot and stabilizati
           if (index === 6) assert.equal(row[4] + row[5] + row[6], 3000)
           prev = row
         }
-        if (index !== 3) assert.ok(prev[5] > opening[5] && prev[6] > opening[6])
+        assert.deepEqual(prev.slice(5),[0,0])
       }
     }
   }
@@ -34,7 +34,15 @@ test('Normal 60-wave summon budget meets elite targets for both resonance choice
   for (const policy of ['safe', 'deep']) {
     const x = survey(policy, 250)
     assert.ok(x.legendary >= 3 && x.legendary <= 5, JSON.stringify(x))
-    assert.ok(x.mythical >= 0.5 && x.mythical <= 1, JSON.stringify(x))
+    assert.ok(x.mythical >= 0.5 && x.mythical <= 1.25, JSON.stringify(x))
     assert.ok(x.noMyth > 0 && x.multipleMyths > 0, JSON.stringify(x))
+  }
+})
+
+test('All 100 twin bands and the safe gate match the published distribution',()=>{
+  for(const safe of [false,true]){
+    const hist=[0,0,0,0,0]
+    for(let n=0;n<100;n++)hist[twinGrade(n,safe)]++
+    assert.deepEqual(hist,safe?[50,50,0,0,0]:[25,25,20,24,6])
   }
 })

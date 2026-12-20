@@ -14,7 +14,7 @@ try {
   await p.route('**/*',r=>r.request().resourceType()==='document'?r.fulfill({contentType:'text/html',body:html}):r.abort())
   await p.goto('http://localhost:3150/')
   const load=async s=>{
-    await p.evaluate(s=>localStorage.setItem('demon-lord-095',JSON.stringify({s,opt:{fx:false,sound:false}})),s)
+    await p.evaluate(s=>localStorage.setItem('demon-lord-096',JSON.stringify({s,opt:{fx:false,sound:false}})),s)
     await p.reload()
   }
   const shot=async name=>{if(process.env.SHOTS) await p.screenshot({path:process.env.SHOTS+'/'+name+'.jpg'})}

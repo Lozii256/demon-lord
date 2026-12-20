@@ -14,7 +14,7 @@ try {
   await p.route('**/*', r => r.request().resourceType() === 'document'
     ? r.fulfill({contentType:'text/html', body:html}) : r.abort())
   await p.goto('http://localhost:3150/')
-  const key = 'demon-lord-095'
+  const key = 'demon-lord-096'
   const reset = async s => {
     await p.evaluate(([k,s])=>localStorage.setItem(k,JSON.stringify({s,opt:{fx:true,sound:false}})),[key,s])
     await p.reload()
@@ -28,8 +28,8 @@ try {
   for(let seed=1;seed<=2000 && !(cases.twins&&cases.reopen);seed++){
     const s=R.fresh(seed)
     R.draw(s)
-    if(s.twin) cases.twins??=seed
-    if(s.offer?.[0]?.reopen) cases.reopen??=seed
+    if(s.twin && s.twin.g<2) cases.twins??=seed
+    if(s.twin?.g===2) cases.reopen??=seed
   }
   assert(cases.twins && cases.reopen)
   for(const kind of ['twins','reopen']){
@@ -39,10 +39,10 @@ try {
     await reset(s)
     await snap('closed95')
     await p.click('.gate')
-    if(kind==='reopen')await p.waitForSelector('.reopen95.unsealing')
+    await p.waitForSelector('.unknown96')
     await p.waitForSelector('.walk95 img.pixel')
     await p.waitForFunction(()=>[...document.querySelectorAll('.walk95 img')].every(e=>e.naturalWidth))
-    assert.equal(await p.locator('.walk95 img').count(),kind==='twins'?2:1)
+    assert.equal(await p.locator('.walk95 img').count(),1)
     await p.waitForFunction(()=>document.querySelector('.walk95 img').getAnimations().every(a=>a.playState==='finished'))
     const icon=await p.locator(".element95 img").boundingBox()
     assert(Math.abs(icon.width-icon.height)<1)
@@ -56,6 +56,7 @@ try {
     assert.equal(after.mp,12)
     assert.equal(after.draw,1)
     assert.equal(await p.locator('.actor[data-id="5"] img.pixel').first().getAttribute('data-skin'),skin)
+    await p.waitForSelector('.tag95:has-text("두 번째")')
     if(kind==='twins'){
       assert.equal(after.offer[0].id,-11)
       await p.reload()

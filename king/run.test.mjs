@@ -329,10 +329,10 @@ test('No gold, 210 MP through R19, no kill income, exactly 70 draws, 3 MP consol
   assert.equal(t.mp, 210)
   while (t.mp) {
     assert(R.draw(t, t.gate === 3 ? 'safe' : undefined))
-    if (t.offer) R.dismissOffer(t)
+    while (t.offer) R.dismissOffer(t)
   }
   assert.equal(t.draw, 70)
-  assert.equal(t.found.reduce((a, b) => a + b) + t.misses + t.itemDraws, 70)
+  assert.equal(t.found.reduce((a, b) => a + b) + t.misses + t.itemDraws, 70 + (t.bonusUnits || 0))
 })
 test('Four commanders, round-specific escort and formation affinity', () => {
   for (const r of [5, 10, 15, 20]) {
@@ -525,6 +525,13 @@ test('Vampires reach the solo boss in a crowd and every live HP delta matches th
   let tested = false
   for (const seed of [1020, 1047, 1054])
     simulate(seed, 'focus', false, (s) => {
+      // Preserve the pre-twin melee crowd fixture independently of summon outcomes.
+      if (seed === 1054 && s.r === 10) {
+        s = structuredClone(s)
+        s.army = [[1,0,3,0,23,2,4],[2,1,3,0,11,1,20],[5,3,0,3,31,3,1],[6,3,0,3,13,1,13]]
+          .map(([id,o,job,g,pos,el,mark])=>dress({...make(id,o,g,el),pos,mark},job))
+        assert.equal(s.enemy.length,1)
+      }
       const b = fight(s, true)
       if (seed === 1054 && s.r === 10) {
         tested = true
@@ -577,7 +584,7 @@ test('Deep attempts ignore previous misses, even across saves with the old power
     assert(!('deepMisses' in s))
   }
   assert.equal(s.misses, 5)
-  assert.deepEqual(rates[6], [6800, 200, 0, 0, 2800, 180, 20])
+  assert.deepEqual(rates[6], [6800, 200, 0, 0, 3000, 0, 0])
   for (let seed = 1; seed <= 1000; seed++) {
     const current = R.fresh(seed)
     current.gate = 3
@@ -1004,7 +1011,8 @@ test('Summon effects trigger only on recruits, preserve existing branch choice a
     rolls++
     const u = s.offer[0]
     const has = (id) => !!s.lastProc?.includes(id)
-    assert.equal(u.g, original.offer[0].g + Number(has('contract')))
+    assert.equal(u.g, Math.min(2,original.offer[0].g + Number(has('contract'))))
+    if (has('contract') && original.offer[0].g===2) assert(s.twin.g>=3)
     assert.equal(R.ready(u), has('crown'))
     assert.equal(
       sockets(u).reduce((n, x) => n + x.level, 0),
@@ -1469,25 +1477,26 @@ test('One percent base health and attack per earned level, with integer rounding
   }
 })
 
-test('Natural twins cost once and rare gate reopens never add a roll',()=>{
-  let twins=0,reopen=0
-  for(let seed=1;seed<=1200;seed++){
+test('Only second units can be elite, free and stable after save and reserve',()=>{
+  const seen = new Set(), legends=new Set(), named=new Set()
+  let pairs=0
+  for(let seed=1;seed<=4000;seed++){
     const s=R.fresh(seed)
     assert(R.draw(s))
-    const u=s.offer?.[0]
-    if(!u) continue
-    if(u.reopen){
-      reopen++
-      assert.equal(u.g,2)
-      assert(!s.twin)
-    }
+    if(!s.offer)continue
+    const u=s.offer[0]
+    assert(u.g<=2)
     if(!s.twin)continue
-    twins++
-    assert(u.g<2 && s.twin.naturalTwin)
+    pairs++
+    const b=s.twin
+    seen.add(b.g)
+    if(b.g===4){assert(myth.includes(b.origin));named.add(b.origin)}
+    else assert.equal(b.origin,u.origin)
+    if(b.g===3)legends.add(b.origin)
     const t=JSON.parse(JSON.stringify(s))
     assert(R.reserve(t))
     assert.deepEqual(t.held,u)
-    assert.equal(t.offer[0].id,-11)
+    assert.deepEqual(t.offer[0],b)
     assert(!R.draw(t))
     assert(R.dismissOffer(t))
     assert(!t.offer && !t.twin)
@@ -1495,5 +1504,8 @@ test('Natural twins cost once and rare gate reopens never add a roll',()=>{
     assert.equal(t.draw,1)
     assert.equal(t.gate,1)
   }
-  assert(twins && reopen)
+  assert.equal(seen.size,5)
+  assert.equal(legends.size,5)
+  assert.equal(named.size,3)
+  assert(pairs>400 && pairs<560)
 })

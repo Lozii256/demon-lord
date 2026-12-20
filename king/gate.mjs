@@ -1,4 +1,3 @@
-import { limit } from './march.mjs'
 import { grant, gatePool } from './expedition.mjs'
 import { rollMark, planMarks } from './imprint.mjs'
 import { rng } from '../game.mjs'
@@ -10,13 +9,13 @@ export const states = ['안정', '활성', '공명', '최대 공명', '과부하
 export const MISS = -2
 export const ITEM = -1
 export const rates = [
-  [1800, 200, 6000, 1700, 250, 45, 5],
-  [2800, 200, 4600, 1900, 400, 90, 10],
-  [3800, 200, 3200, 2000, 650, 135, 15],
+  [1800, 200, 6050, 1700, 250, 0, 0],
+  [2800, 200, 4700, 1900, 400, 0, 0],
+  [3800, 200, 3350, 2000, 650, 0, 0],
   [800, 200, 6000, 3000, 0, 0, 0],
-  [6800, 200, 1500, 1000, 400, 90, 10],
-  [8800, 200, 600, 300, 50, 45, 5],
-  [6800, 200, 0, 0, 2800, 180, 20],
+  [6800, 200, 1600, 1000, 400, 0, 0],
+  [8800, 200, 650, 300, 50, 0, 0],
+  [6800, 200, 0, 0, 3000, 0, 0],
 ]
 export const limits = [
   [8, 26],
@@ -26,7 +25,7 @@ export const limits = [
   [22, 50],
 ]
 export const goal = (u) => (u?.origin != null ? limits[u.g][u.lv - 1] : undefined)
-export const baseGain = (u) => 2 + u.g
+export const baseGain = (u) => (2 + u.g) * (u.id === -11 && u.naturalTwin && u.g < 3 ? 0.5 : 1)
 export const gain = (u) => baseGain(u) + (u.bonusLV || 0) + Math.floor((u.abs - 1 - (u.unearned || 0)) * 0.9)
 export function result(row, n) {
   for (let i = 0; i < row.length; i++) {
@@ -36,19 +35,14 @@ export function result(row, n) {
   throw Error('Invalid summon distribution')
 }
 export const drawCost = (s) => cost - Number((!s.attempted && s.artifacts?.includes('coupon')) || false)
-export function odds(s, index) {
+// First arrivals never carry legendary or mythic grades.
+export const twinGrades = [25,25,20,24,6]
+export function twinGrade(n, safe=false) {
+  if (safe) return n < 50 ? 0 : 1
+  return result([0,0,...twinGrades],n)
+}
+export function odds(s,index) {
   const row = rates[index].slice()
-  // Scale against the entire expedition, including waves after a region reset.
-  // Keep stabilization low-grade only and preserve the deep gate's 30% success.
-  if (index !== 3 && s.r > 1) {
-    const progress = Math.min(1, (s.r - 1) / (limit(s) - 1))
-    const scale = index === 5 ? 0.3 : index === 4 ? 0.65 : 1
-    const legendary = Math.round(480 * progress * scale)
-    const mythical = Math.round(104 * progress * scale)
-    row[index === 6 ? 4 : 2] -= legendary + mythical
-    row[5] += legendary
-    row[6] += mythical
-  }
   if (s.nodes?.includes('hunt')) {
     row[0] -= 100
     row[1] += 100
@@ -97,11 +91,13 @@ export function rollGate(s, mode) {
   }
   const proc = []
   const lucky = (id, n, stream) => s.artifacts.includes(id) && rng(s.seed, s.draw, stream)(100) < n
-  if (g < 4 && lucky('contract', 10, 7812)) {
-    g++
+  const promoted = lucky('contract', 10, 7812)
+  const extraLegend = promoted && g===2
+  if (promoted) {
+    if (!extraLegend) g++
     proc.push('contract')
   }
-  const o = g === 4 ? myth[random(3)] : random(5)
+  const o = random(5)
   s.offer = [dress(undead(-10, o, g, random(5)))]
   s.offer[0].mark = rollMark(s.seed, s.draw)
   const a = s.offer[0]
@@ -125,15 +121,21 @@ export function rollGate(s, mode) {
       proc.push('spark')
     }
   }
-  // Presentation only. A rare arrival can reopen the gate without rerolling.
-  if (g === 2 && rng(s.seed, s.draw, 9501)(100) < 25) a.reopen = true
-  const mirror = lucky('mirror', 8, 7817)
-  const pair = g < 2 && rng(s.seed, s.draw, 9502)(100) < 2
-  if (mirror || pair) {
+  // Roll conditional on a unit, to give 12% per paid attempt (10% at collapse).
+  const pool = 10000 - odds(s,mode==='deep'?6:index)[0] - odds(s,mode==='deep'?6:index)[1]
+  const pair = rng(s.seed,s.draw,9601)(pool) < 1200
+  const mirror = !pair && !extraLegend && lucky('mirror',8,7817)
+  if (pair || extraLegend || mirror) {
     a.pairDraw = s.draw
-    s.twin = { ...a, id: -11, transfers: [...(a.transfers || [])] }
+    const roll = rng(s.seed,s.draw,9602)
+    let grade = mirror ? g : twinGrade(roll(100),mode==='safe')
+    if (extraLegend) grade=Math.max(grade,3)
+    const origin = grade===4 ? myth[roll(myth.length)] : o
+    s.twin = mirror ? {...a,id:-11,transfers:[...(a.transfers||[])]}
+      : {...dress(undead(-11,origin,grade,roll(5))), mark:rollMark(s.seed+9603,s.draw),naturalTwin:true,pairDraw:s.draw}
     if (mirror) proc.push('mirror')
-    else s.twin.naturalTwin = true
+    s.bonusUnits = (s.bonusUnits || 0)+1
+    s.found[grade]++
   }
   if (proc.length) s.lastProc = proc
   s.found[g]++

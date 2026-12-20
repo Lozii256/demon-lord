@@ -6424,3 +6424,10 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #summons .arrival .bio>b{color:var(--frame);text-shadow:0 2px 2px #121425}
 #summons .arrival .unit95>.element95{width:max-content;white-space:nowrap}
 #summons .arrival .unit95>.element95 img.pixel{width:22px;height:22px;flex:none}
+#summons .unit95 .pair95 img.pixel{translate:-22% 0}
+#summons .unit95 .unknown96{
+  position:absolute;left:60%;bottom:15%;display:grid;place-items:center;
+  width:64px;height:76px;font:bold 42px Georgia;color:#ffe8ac;
+  border:3px solid #ffd888;border-radius:32px 32px 6px 6px;
+  background:radial-gradient(#783da9,#1a153e);box-shadow:0 0 15px #ffd06a88
+}
