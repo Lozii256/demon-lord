@@ -6507,3 +6507,19 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 }
 .side.drawn:has(.arrival) ~ #field:not(.carrying)::after {opacity:1}
 @media(prefers-reduced-motion: reduce){#field::after {transition:none}}
+
+.inheritBar {display:flex;gap:6px;align-items:stretch}
+.inheritBar .inheritOption {flex:1;gap:6px;font-size:17px}
+.inheritBar .ownedMarks {
+  background:#202938;color:#ecf3ff;border:1px solid #768aa6;border-radius:7px;
+  font-size:16px;padding:4px 10px;white-space:nowrap;cursor:pointer
+}
+.ownedMarks:is(:hover,:focus-visible) {outline:2px solid #ffdc8a}
+.reviewBody .markPair .markLine {padding:6px 8px;background:#192333;line-height:1.27}
+.reviewBody .markPair .markLine b {margin-bottom:4px}
+.reviewBody .markPair .sigil {display:inline-block;margin-top:2px;font-size:17px}
+.reviewBody .markPair .markState {display:block;line-height:1.2}
+.reviewBody .markPair.keep .markLine:first-child {background:#133739;border-color:#62dbc1}
+.reviewBody .markPair.take .markLine:last-child {background:#392e23;border-color:#ffca68}
+.markPair.replaceMark .markLine:first-child b {color:#ffaf9d}
+.ownedList .markLine {font-size:17px;padding:10px}

@@ -1,3 +1,4 @@
+import {undead} from '../campaign.mjs'
 import { dress } from './roster.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
@@ -125,7 +126,10 @@ try {
       assert(await p.isDisabled('#inherit'))
       continue
     }
-    if (removed == null) assert.match(await pair.first().innerText(), /빈 슬롯/)
+    if (removed == null) {
+      assert.match(await pair.last().innerText(), /빈 슬롯에 추가/)
+      assert((await pair.first().innerText()).includes(effectText(born).split(' · ')[0]))
+    }
     else assert((await pair.first().innerText()).includes(effectText(removed).split(' · ')[0]))
     assert((await pair.last().innerText()).includes(effectText(incoming).split(' · ')[0]))
     await shot('compare' + g)
@@ -137,6 +141,25 @@ try {
       g ? [born, ...transfers.slice(-(g - 1)), incoming] : [incoming],
     )
   }
+  const example = start()
+  example.army[0].mark=21
+  example.offer=[{...dress(undead(-10,1,2,0)),mark:15}]
+  await reset(example)
+  await click('[data-act="replace:0"]')
+  await click('[data-act="transfer:0:1"]')
+  await click('[data-act="swapTarget:1"]')
+  assert.match(await p.innerText('.markPair .markLine:first-child'),/수호/)
+  assert.match(await p.innerText('.markPair .markLine:last-child'),/과잉 치유/)
+  await click('.markPair .markLine:last-child')
+  assert.match(await p.innerText('.markPlan'),/수호 Lv.1 · 과잉 치유 Lv.1/)
+  await shot('incoming-guard')
+  await click('.ownedMarks')
+  assert.match(await p.innerText('.ownedList'),/14%/)
+  await p.keyboard.press('Escape')
+  assert(await p.isChecked('#inherit'))
+  await click('[data-act="swap:0:1:0"]')
+  assert.deepEqual(slots((await saved()).army.find(u=>u.g===2)),[15,21])
+  console.log('PASS guard retained and overheal added')
   const swap = R.fresh(6001, undefined, 0, 'easy')
   R.draw(swap)
   await reset(swap)

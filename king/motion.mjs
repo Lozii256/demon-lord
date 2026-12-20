@@ -161,6 +161,33 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
     }
   }
   for (let t = start + 1; t <= start + 5; t++) windup(t)
+  // Render between recorded ticks. Only draw() dispatches combat events.
+  function moveFlights(n) {
+    for (let i = flights.length - 1; i >= 0; i--) {
+      const { node, x, y, tx, ty, end, piercing } = flights[i]
+      if (Math.floor(n) > end + (piercing ? 1 : 0)) {
+        node.remove()
+        flights.splice(i, 1)
+        continue
+      }
+      const f = Math.min(piercing ? 1.1 : 1, 1 - (end - n) / 5)
+      node.style.transform =
+        'translate(' +
+        (x + (tx - x) * f) +
+        'px,' +
+        (y + (ty - y) * f) +
+        'px) ' +
+        center +
+        'rotate(' +
+        Math.atan2(ty - y, tx - x) +
+        'rad)'
+    }
+  }
+  clip.glide = fraction => {
+    for (const {el,dx,dy} of clip.steps)
+      el.style.translate = (dx*fraction)+'px '+(dy*fraction)+'px'
+    if (fraction && flights.length) moveFlights(clip.stepTick + fraction)
+  }
   return function draw(prev, n, speed) {
     paintSkills?.(n)
     const duration = (ms) => ms / Math.sqrt(speed)
@@ -558,25 +585,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
         }
       }
     }
-    for (let i = flights.length - 1; i >= 0; i--) {
-      const { node, x, y, tx, ty, end, piercing } = flights[i]
-      if (n > end + (piercing ? 1 : 0)) {
-        node.remove()
-        flights.splice(i, 1)
-        continue
-      }
-      const f = Math.min(piercing ? 1.1 : 1, 1 - (end - n) / 5)
-      node.style.transform =
-        'translate(' +
-        (x + (tx - x) * f) +
-        'px,' +
-        (y + (ty - y) * f) +
-        'px) ' +
-        center +
-        'rotate(' +
-        Math.atan2(ty - y, tx - x) +
-        'rad)'
-    }
+    moveFlights(n)
     for (const [id, el] of actors) {
       const u = at(id, n),
         last = at(id, prev),

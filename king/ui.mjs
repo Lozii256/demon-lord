@@ -216,7 +216,7 @@ const stamp = (id, kind, split = false, n = 1) => {
       return '<span class="' + (loss ? 'drawback' : 'benefit') + '">' + x + '</span>'
     })
     .join(split ? '<br>' : ' · ')
-  return `<span class="markLine lvl${n}"><b>${kind ? kind + ' · ' : ''}${markTag(id)} <em>${rankText(n)}</em></b> ${line}</span>`
+  return `<span class="markLine lvl${n}"><b>${kind ? (split ? '<span class="markState">'+kind+'</span>' : kind + ' · ') : ''}${markTag(id)} <em>${rankText(n)}</em></b> ${line}</span>`
 }
 const markNames = (u) =>
   sockets(u)
@@ -234,17 +234,22 @@ function imprints(u) {
  ${list.map(({ id, level }, i) => stamp(id, i ? '전수 ' + i : u.g ? '태생 고정' : '현재', false, level)).join('')}</div>`
 }
 function compareMarks(a, b, p, inherit) {
-  if (b.mark == null) return '<div class="markPair">전수할 각인 없음</div>'
-  const current = levelOf(a, b.mark)
-  const before = current
-    ? stamp(b.mark, '현재', true, current)
-    : p.removed != null
-      ? stamp(p.removed, a.g ? '교체될 전수' : '현재', true, p.removedLevel)
-      : '<span class="markLine"><b>빈 슬롯</b>기존 각인 모두 유지</span>'
-  const candidate = p.blocked
-    ? '<span class="markLine lvl3"><b>최고 레벨</b>각인을 유지하고 경험치만 획득</span>'
-    : stamp(b.mark, inherit ? '확정 시' : '전수 선택 시', true, p.count)
-  return `<div class="markPair ${inherit ? 'take' : 'keep'}">${before}${candidate}</div>`
+  const list = sockets(a)
+  const same = levelOf(a,b.mark)
+  const replace = p.removed != null
+  // The receiving unit may be the new recruit. Never read the departing unit's slots here.
+  const id = same ? b.mark : replace ? p.removed : list[0]?.id
+  const beforeLabel = replace ? '현재 · 전수 시 사라짐' : same ? '현재' : '현재 · 유지'
+  const before = id == null
+    ? '<span class="markLine"><b>현재 각인 없음</b>빈 슬롯</span>'
+    : stamp(id,beforeLabel,true,levelOf(a,id))
+  const action = same ? '전수 시 레벨업' : replace ? '전수 시 교체' : '빈 슬롯에 추가'
+  const candidate = b.mark == null
+    ? '<span class="markLine"><b>전수할 각인 없음</b>기존 각인 유지</span>'
+    : p.blocked
+      ? '<span class="markLine lvl3"><b>최고 레벨</b>각인을 유지하고 경험치만 획득</span>'
+      : stamp(b.mark,action,true,p.count)
+  return `<div class="markPair ${inherit ? 'take' : 'keep'} ${replace ? 'replaceMark' : ''}">${before}${candidate}</div>`
 }
 function changeText(u, card) {
   if (card.mark == null) return '전수할 각인 없음'
@@ -1990,6 +1995,8 @@ function setReview(inherit) {
   const job = oldId ? 'swap:' + i + ':' + oldId + ':' + target : 'train:' + a.id + ':' + b.id
   const gain = next || a
   const active = markNames(gain)
+  const held = sockets(a)
+  const status = !review.inherit ? '현재 유지' : p.count > 1 ? '레벨업' : p.removed != null ? '교체' : '추가'
   const note = oldId
     ? linksAfter(s.offer[i], b) || '조합 단계 유지'
     : b.id > 0
@@ -2020,7 +2027,7 @@ function setReview(inherit) {
  ${summaryRow(b, '귀환', 'LV ' + exactLV(b) + (b.mark == null ? '' : ' · ' + sign(b.mark) + ' Lv.' + levelOf(b, b.mark)))}
  ${summaryRow(a, oldId && !target ? '신규 영입' : '강화 대상', a.lv === 3 ? (M.eligible(a) ? '숙련 ' + points(a.practice) + ' → ' + points(gain.practice) : '최종 각성') : 'LV ' + exactLV(a) + ' → ' + exactLV(gain))}
  <div class="upgradeNote">${!next ? '경험치 상승 불가 · 각인 전수만 가능' : R.progressReady(s, gain) ? (a.lv === 3 ? M.stepName(a) + ' 가능' : promotionText(gain)) : a.lv === 3 ? amount(a, gain) : '진화까지 ' + leftLV(gain) + ' LV'}${change ? '<small>' + change + '</small>' : ''}<small>${delta(a, gain, after)}</small></div>
- <label class="inheritOption"><input id="inherit" type="checkbox" ${review.inherit ? 'checked' : ''} ${!p.changed ? 'disabled' : ''}> 각인 전수 <b>${review.inherit ? (p.count > 1 ? '각인 레벨업' : '전수함') : '기존 각인 유지'}</b></label>
+ <div class="inheritBar"><label class="inheritOption"><input id="inherit" type="checkbox" ${review.inherit ? 'checked' : ''} ${!p.changed ? 'disabled' : ''}> 각인 전수 <b>${status}</b></label><button class="ownedMarks" type="button" aria-haspopup="dialog">보유 각인 ${held.length}/${a.g+1} ›</button></div>
  ${compareMarks(a, b, p, review.inherit)}
  ${runeLine(a, next, b)}
  <p class="markPlan">${p.blocked ? sign(b.mark) + ' Lv.3 MAX · 전수 불가' : '강화 후　' + active}</p>
@@ -2029,6 +2036,19 @@ function setReview(inherit) {
  ${!oldId && canRepeat(b, next) ? btn('trainNext:' + a.id + ':' + b.id, '강화 후 다음 소환　' + ico('gem', 19) + ' ' + drawCost(s) + ' MP', 'nextDraw', false, '추가 병사 등장 시 MP 소모 없이 멈춤 · 다음 강화는 직접 확정') : ''}
  ${row(btn('cancelSheet', '취소', 'tool'), btn(job, label, 'hot', !next))}</div>`
   tray.append(panel)
+  const inspect = panel.querySelector('.ownedMarks')
+  inspect.onclick = () => {
+    const lines = held.map(({id,level})=>{
+      const state = id===p.removed ? '전수 시 사라짐' :
+        id===b.mark && p.changed ? '전수 시 Lv.'+p.count : '유지'
+      return stamp(id,state,false,level)
+    }).join('')
+    modal(a.title+' · 보유 각인', '<div class="inscription ownedList">'+(lines || '현재 각인 없음')+'</div>',()=>{
+      close()
+      inspect.focus({preventScroll:true})
+    })
+    veil.querySelector('.close').focus()
+  }
   syncSelection()
   // The comparison panes change the preview only. Spending is a separate action.
   if (p.changed) $$('.reviewBody .markPair .markLine').forEach((node, i) => {
@@ -2459,7 +2479,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.2 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.3 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2805,6 +2825,10 @@ function drawFrame(n) {
       extra.style.pointerEvents = 'none'
     }
   const live = new Map(frame.units.map((x) => [x.id, x]))
+  const upcoming = new Map(clip.frames[n+1]?.units.map(u=>[u.id,u]))
+  const width = arena.clientWidth, height = arena.clientHeight
+  clip.steps = []
+  clip.stepTick = n
   for (const [id, el] of actors) {
     const u = live.get(id)
     el.hidden = !u
@@ -2820,10 +2844,18 @@ function drawFrame(n) {
         member.lastElementChild.textContent = u ? '대기' : '전투 불능'
       }
     }
+    el.style.translate = ''
     if (!u) continue
-    place(el, (u.px / arena.clientWidth) * 100, (u.py / arena.clientHeight) * 100)
+    place(el, (u.px / width) * 100, (u.py / height) * 100)
+    const dest = upcoming.get(id)
+    if (dest) {
+      const dx = dest.px-u.px, dy = dest.py-u.py
+      // Preserve actual jumps/teleports instead of sliding across the map.
+      const distance = dx*dx + dy*dy
+      if (distance > 0.0001 && distance < 120*120) clip.steps.push({el,dx,dy})
+    }
     el.style.setProperty('--shield', Math.min(100, (100 * u.shield) / u.max) + '%')
-    el.style.zIndex = u.py > arena.clientHeight * 0.63 ? '2' : '1'
+    el.style.zIndex = u.py > height * 0.63 ? '2' : '1'
     el.style.setProperty('--hp', (100 * u.hp) / u.max + '%')
     el.querySelector('small').textContent = u.curse
       ? '☠'
@@ -2940,6 +2972,7 @@ function loop(now) {
   tick += (dt * (slowed ? 0.65 : pace)) / 50
   const n = Math.min(Math.floor(tick), clip.frames.length - 1)
   if (frame !== clip.frames[n]) drawFrame(n)
+  if (n < clip.frames.length - 1) clip.glide(clip.stop > 0 ? 0 : tick-n)
   if (n === clip.frames.length - 1 && clip.stop <= 0) {
     if (tick - n > 8) return endBattle()
     clip.visual(n, Math.floor(tick), opt.speed)
