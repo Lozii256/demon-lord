@@ -16,7 +16,7 @@ const reserveTest = process.env.RESERVE === '1'
 const clicksOnly = process.env.CLICKS === '1'
 const style = ['even', 'shop', 'summon', 'preserve'].includes(process.argv[3]) ? process.argv[3] : 'focus'
 const modes = ['easy', 'normal', 'hard']
-const key = 'demon-lord-097'
+const key = 'demon-lord-098'
 const run = async (width, height, seed, full, difficulty = 'normal') => {
   const p = await br.newPage({ viewport: { width, height } })
   p.setDefaultTimeout(18000)

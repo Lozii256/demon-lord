@@ -1,3 +1,4 @@
+import { signatures, inkLayer } from './signatures.mjs'
 import { salute, stance } from './spectacle.mjs'
 import { awakeningFx, awakeningHit } from './awakening-fx.mjs'
 import { slots } from './imprint.mjs'
@@ -42,7 +43,7 @@ const castName = {
   '지면 강타': '대지 파쇄',
   '새끼 거미': '추격대 호출',
 }
-export function timeline(clip, field, actors, column, sound, start = 0) {
+export function timeline(clip, field, actors, column, sound, start = 0, showSkills = true) {
   const byTick = (clip.log = Array.from(clip.frames, () => []))
   project(
     clip.frames,
@@ -79,6 +80,8 @@ export function timeline(clip, field, actors, column, sound, start = 0) {
     byTick[e.t]?.push(e)
     if (e.kind === '사망') dead.set(e.b, e.t)
   }
+  const ink = showSkills ? signatures(byTick, party) : null
+  const paintSkills = ink?.schedule.size ? inkLayer(field, ink.schedule, at, coords, actors) : null
   const labels = new Map()
   const flashes = new Set()
   for (const tick of byTick) {
@@ -133,7 +136,7 @@ export function timeline(clip, field, actors, column, sound, start = 0) {
         b = at(e.b, t)
       if (!a) continue
       if (e.kind === '공격' || e.kind === '연속 베기' || e.kind === '휠윈드') strike.set(e.a, t)
-      if (!b || !ranged(a)) continue
+      if (!b || !ranged(a) || ink?.replaced.has(e)) continue
       if (
         e.kind === '공격' ||
         (e.kind === '피해' &&
@@ -158,6 +161,7 @@ export function timeline(clip, field, actors, column, sound, start = 0) {
   }
   for (let t = start + 1; t <= start + 5; t++) windup(t)
   return function draw(prev, n, speed) {
+    paintSkills?.(n)
     const duration = (ms) => ms / Math.sqrt(speed)
     function fx(kind, x, y, frames, ms = 340, text = '') {
       const node = particle(kind, x, y, text)
@@ -253,6 +257,7 @@ export function timeline(clip, field, actors, column, sound, start = 0) {
           sound(ranged(a) ? (magic(a) ? 'cast' : 'bow') : a.k === 8 ? 'heavy' : 'hit')
         }
         if (flashes.has(e) && dest) impact(fx, e, ...coords(at(e.b, t) || b))
+        if (k === '범위' && ink?.replaced.has(e)) continue
         if (k === '범위') {
           const [cx, cy] = coords(e)
           wave(fx, e.source, cx, cy, e.value * field.clientWidth * 0.087)
@@ -341,11 +346,20 @@ export function timeline(clip, field, actors, column, sound, start = 0) {
               300,
             )
           }
-          if (!a.side && ['저격', '정밀 저격', '집중 사격'].includes(e.source)) {
+          if (!ink?.replaced.has(e) && !a.side && ['저격', '정밀 저격', '집중 사격'].includes(e.source)) {
             fx('bullseye', tx, ty, pulse, 450)
           }
           hurt.set(e.b, t)
-          if (!dest.classList.contains('wounded')) {
+          const reaction = ink?.impacts.get(e)
+          if (reaction) {
+            const [dx,dy,turn] = {scope:[10,-2,6],blade:[8,-7,12],sigil:[0,-12,-5],fang:[-5,1,-9]}[reaction]
+            const sign = tx >= x ? 1 : -1
+            dest.querySelector('img').animate([
+              {translate:'0px',rotate:'0deg'},
+              {translate:dx*sign+'px '+dy+'px',rotate:turn*sign+'deg',offset:.32},
+              {translate:'0px',rotate:'0deg'}
+            ],duration(230))
+          } else if (!ink?.replaced.has(e) && !dest.classList.contains('wounded')) {
             dest
               .querySelector('img')
               .animate(
@@ -354,7 +368,7 @@ export function timeline(clip, field, actors, column, sound, start = 0) {
               )
             fx('hitStar', tx, ty, pulse, 155)
           }
-          if (e.drain)
+          if (e.drain && !ink?.replaced.has(e))
             fx(
               'blood',
               tx,
@@ -392,7 +406,7 @@ export function timeline(clip, field, actors, column, sound, start = 0) {
               330,
             )
           }
-          if (['관통', '관통 사격', '왕의 종말'].includes(e.source)) {
+          if (!ink?.replaced.has(e) && ['관통', '관통 사격', '왕의 종말'].includes(e.source)) {
             const ray = fx('ray', x, y, [{ opacity: 0.95 }, { opacity: 0 }], 300)
             ray.style.width = Math.hypot(tx - x, ty - y) + 'px'
             ray.style.transform = 'rotate(' + Math.atan2(ty - y, tx - x) + 'rad)'
@@ -411,7 +425,7 @@ export function timeline(clip, field, actors, column, sound, start = 0) {
           continue
         }
         if (k === '조준') {
-          fx('target', tx, ty, pulse, 490)
+          if (!ink || party.get(e.a)?.title !== '스나이퍼') fx('target', tx, ty, pulse, 490)
           continue
         }
         if (k === '거미줄' || k === '왕실 포획망')

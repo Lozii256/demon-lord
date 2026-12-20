@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import * as R from './run.mjs'
 const html = readFileSync(process.argv[2] || 'play.html', 'utf8')
-const key = 'demon-lord-097'
+const key = 'demon-lord-098'
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })

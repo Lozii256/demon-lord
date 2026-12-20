@@ -8,7 +8,7 @@ import { dress } from './roster.mjs'
 const html = readFileSync(process.argv[2] || new URL('./play.html', import.meta.url), 'utf8')
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
 try {
-  const key = 'demon-lord-097'
+  const key = 'demon-lord-098'
   const errors = []
   const p = await browser.newPage()
   p.setDefaultTimeout(4000)

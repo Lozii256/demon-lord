@@ -1,6 +1,6 @@
 # Demon Lord (Working Title)
 
-**v0.9.7 테스트 빌드 · PC 브라우저용 판타지 오토배틀러**
+**v0.9.8 테스트 빌드 · PC 브라우저용 판타지 오토배틀러**
 
 [기존 공개판 v0.8.9](https://lozii256.github.io/last-shelter-play/soulbound/v0.8.9/) · [v0.8.8과 비교](https://lozii256.github.io/last-shelter-play/soulbound/v0.8.8/)
 

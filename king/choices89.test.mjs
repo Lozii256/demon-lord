@@ -6,7 +6,7 @@ import { dress } from './roster.mjs'
 import { undead } from '../campaign.mjs'
 import { sockets } from './imprint.mjs'
 const html = readFileSync(process.argv[2] || 'play.html', 'utf8')
-const key = 'demon-lord-097',
+const key = 'demon-lord-098',
   legacy = 'demon-lord-092'
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
 try {
@@ -19,7 +19,7 @@ try {
       ? r.fulfill({ contentType: 'text/html', body: html })
       : r.abort(),
   )
-  const url = 'http://localhost:3150/soulbound/v0.9.7/'
+  const url = 'http://localhost:3150/soulbound/v0.9.8/'
   const saved = () => p.evaluate((k) => JSON.parse(localStorage.getItem(k)).s, key)
   const load = async (s) => {
     await p.evaluate(
