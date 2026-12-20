@@ -270,8 +270,11 @@ export function transfer(s, b, a, recruit = s.offer?.[0] ?? a) {
   const exp = Math.min(amount, Math.max(0, room))
   return { budget, exp, lost: budget - exp }
 }
+function trainingMarks(a, b, inherit) {
+  return inherit || levelOf(a, b.mark) ? planMarks(a,b.mark) : { changed:false, fields:{} }
+}
 function previewGrowth(s, a, b, exp, inherit) {
-  const next = { ...a, ...planMarks(a, b.mark).fields }
+  const next = { ...a, ...trainingMarks(a,b,inherit).fields }
   if (a.lv === 3) {
     if (M.canTrain(s, a))
       next.practice = Math.min(
@@ -296,7 +299,7 @@ export function estimate(s, id, donor, inherit = true) {
     s.phase !== 'prep' ||
     s.pending ||
     Boolean(s.offer) !== donor < 0 ||
-    (!M.canTrain(s, a) && !planMarks(a, b.mark).changed)
+    (!M.canTrain(s, a) && !trainingMarks(a,b,inherit).changed)
   )
     return
   return previewGrowth(s, a, b, trainingGain(s, b, a).exp, inherit)
@@ -322,7 +325,7 @@ export function feed(s, id, donor, inherit = true) {
   if (s.quick === donor) delete s.quick
   return commitProgress(s, a, next)
 }
-export function swapPreview(s, i, oldId, target, inherit = false) {
+export function swapPreview(s, i, oldId, target, inherit = true) {
   const card = s.offer?.[i],
     b = get(s, oldId),
     a = target === 0 ? card : get(s, target)

@@ -6,7 +6,7 @@ export const marks = [
   ['거인', '체력 +18% · 공격 속도 −10%', 0, 18, 0, -10],
   ['질풍', '공격 속도 +15% · 체력 −12%', 0, -12, 0, 15],
   ['정밀', '공격 +13% · 체력 −10%', 13, -10, 0, 0],
-  ['가시', '직격 피해 20% 반사 · 공격 −6%', -6, 0, 0, 0, 20],
+  ['가시', '직격·수호 피해 20% 반사 · 공격 −6%', -6, 0, 0, 0, 20],
   ['광전사', '체력 절반 이하 공속 +24%'],
   ['불굴', '치명상 후 0.65초간 생존'],
   ['처형', '체력 30% 이하에 직격 +28%'],
@@ -18,7 +18,7 @@ export const marks = [
   ['자폭', '사망 시 주변에 공격 140% 피해'],
   ['수호', '인근 아군 직격 피해 14% 대신 받기'],
   ['재생', '3초마다 체력 4% 회복'],
-  ['고통의 축복', '피격마다 공격 +3% · 최대 5회'],
+  ['고통의 축복', '피격·수호 시 공격 +3% · 최대 5회'],
   ['피의 광란', '잃은 체력에 비례해 직격 흡혈 최대 18%'],
   ['마력 역류', '보호막 소진 시 주변에 공격 85% 피해 · 2초 간격'],
   ['복수', '아군 전사마다 공속 +9% · 최대 3회'],
@@ -34,7 +34,13 @@ export const rollMark = (seed, i) => rng(seed, i, 781)(marks.length)
 // Transfer order belongs to the socket, not to individual levels. The oldest
 // inherited socket stays oldest when its level increases.
 export const imprintOf = (u) => u?.mark
-export const capacityOf = (u) => u.g + 1
+// Decode the entire legacy inventory before applying the star gate to new additions.
+export const capacityOf = u => {
+  const tier = u.g + 1
+  if (u.g === 4) return tier
+  const unlocked = (u.lv ?? 1) + (u.g === 3 ? 1 : 0)
+  return Math.min(tier, Math.max(unlocked, sockets(u).length))
+}
 export const MAX_LEVEL = 3
 export function sockets(u) {
   const queue = u.transfers ?? (u.inherited == null ? [] : [u.inherited])
@@ -44,7 +50,7 @@ export function sockets(u) {
     if (!Number.isInteger(id) || !marks[id]) continue
     const row = rows.find((r) => r.id === id)
     if (row) row.level = Math.min(MAX_LEVEL, row.level + 1)
-    else if (rows.length < capacityOf(u)) {
+    else if (rows.length < u.g + 1) {
       const saved = u.markLevels?.[id]
       rows.push({ id, level: Number.isInteger(saved) ? Math.max(1, Math.min(MAX_LEVEL, saved)) : 1 })
     }
@@ -77,7 +83,7 @@ export function planMarks(u, m) {
   if (same?.level === MAX_LEVEL) return { ...unchanged, blocked: true }
   if (same) same.level++
   else {
-    if (rows.length >= capacityOf(u)) return { ...unchanged, full:true }
+    if (rows.length >= capacityOf(u)) return { ...unchanged, full:true, locked:rows.length < u.g + 1 }
     rows.push({ id: m, level: 1 })
   }
   const count = same?.level || 1
@@ -126,7 +132,7 @@ export function effectText(id, n = 1, ink = false) {
     `체력 +${value(18)}% · 공속 −${10 * n}%`,
     `공속 +${value(15)}% · 체력 −${12 * n}%`,
     `공격 +${value(13)}% · 체력 −${10 * n}%`,
-    `직격 ${value(20)}% 반사 · 공격 −${6 * n}%`,
+    `직격·수호 피해 ${value(20)}% 반사 · 공격 −${6 * n}%`,
     `체력 절반 이하 공속 +${24 * n}%`,
     `치명상 후 ${(65 * n) / 100}초 생존`,
     `체력 30% 이하 적에게 직격 +${28 * n}%`,
@@ -138,7 +144,7 @@ export function effectText(id, n = 1, ink = false) {
     `사망 시 주변에 공격 ${140 * n}% 피해`,
     `인근 아군 직격 피해 ${14 * n}% 대신 받기`,
     `3초마다 체력 ${4 * n}% 회복`,
-    `피격마다 공격 +${3 * n}% · 최대 5회`,
+    `피격·수호 시 공격 +${3 * n}% · 최대 5회`,
     `잃은 체력에 비례해 직격 흡혈 최대 ${18 * n}%`,
     `보호막 소진 시 주변에 공격 ${85 * n}% · 2초 간격`,
     `아군 전사마다 공속 +${9 * n}% · 최대 3회`,

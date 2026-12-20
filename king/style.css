@@ -6575,3 +6575,13 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #field .growthCall .learnedSkill {display:block;width:100%;text-align:center;color:#ffe296;font-weight:bold;font-size:16px}
 @keyframes ping5 {0%{scale:.5;opacity:0}25%{scale:1.1;opacity:1}75%{opacity:1}100%{translate:0 -15px;opacity:0}}
 @keyframes job5 {0%{scale:.3}100%{scale:2.1;opacity:0}}
+#field.carrying .actor .markDrop {
+  position:absolute; top:-7px; right:-3px; z-index:12; display:grid;
+  width:48px; height:46px; place-content:center; text-align:center;
+  color:#ffe39b; border:2px solid #f8c565; border-radius:12px;
+  box-shadow:0 2px 5px #0009; background:#251d37; pointer-events:auto;
+  font:bold 18px/18px sans-serif;
+}
+#field.carrying .markDrop em {font: bold 14px/16px sans-serif}
+#field.carrying .actor .markDrop:hover {background:#ffe19b;color:#291d34;outline:3px solid white}
+#field.carrying .actor:has(.markDrop) .risk {visibility:hidden}

@@ -35,17 +35,33 @@ try{
  const base=R.fresh(11,{},0,'normal')
  base.army[0].g=2
  base.army[0].mark=11
- for(const mark of [10,0,15,10]){
+ const dragMark=async()=>{
+   const src=await page.locator('.portrait').boundingBox()
+   await page.mouse.move(src.x+src.width/2,src.y+src.height/2)
+   await page.mouse.down()
+   const dot=target.locator('.markDrop')
+   await dot.waitFor({state:'visible'})
+   const box=await dot.boundingBox()
+   await page.mouse.move(box.x+box.width/2,box.y+box.height/2,{steps:12})
+   await shot('mark6')
+   await page.mouse.up()
+ }
+ for(const [star,mark,transfer,count] of [[1,10,false,1],[2,10,false,1],[2,10,true,2],[2,0,false,2],[3,0,true,3],[3,15,false,3],[3,10,false,3]]){
+   base.army[0]=dress({...base.army[0],abs:[0,1,11,31][star]},[0,0,1,3][star])
    base.offer=[dress({...base.army[1],id:-10,mark,g:0})]
    await load(base)
-   await page.locator('.portrait').dragTo(target)
+   if(transfer) await dragMark()
+   else await page.locator('.portrait').dragTo(target)
    await page.waitForFunction(key=>!JSON.parse(localStorage.getItem(key)).s.offer,key)
    assert.equal(await page.locator('.reviewBody').count(),0)
    base.army=(await saved()).s.army
+   assert.equal(sockets(base.army[0]).length,count)
  }
  assert.deepEqual(sockets(base.army[0]),[{id:11,level:1},{id:10,level:2},{id:0,level:1}])
- console.log('PASS automatic transfer, no replacement, matching mark on full unit')
- base.offer=[dress({...base.army[1],id:-10,mark:10,g:3})]
+ console.log('PASS star gate, body vs mark target, no replacement, matching mark on full unit')
+ // A protected card must survive cancel, then retain the chosen transfer intent on confirmation.
+ base.army[0].transfers=[10]
+ base.offer=[dress({...base.army[1],id:-10,mark:0,g:3})]
  await load(base)
  await act('offerSkills')
  assert.match(await page.innerText('.window'),/재사용까지 기본 공격/)
@@ -54,6 +70,10 @@ try{
  assert(await page.isVisible('.reviewBody'))
  await page.keyboard.press('Escape')
  assert.equal((await saved()).s.offer[0].g,3)
+ await dragMark()
+ assert.match(await page.innerText('.markPlan'),/새 각인 추가/)
+ await act('train:1:-10')
+ assert.equal(sockets((await saved()).s.army[0]).length,3)
  const state=R.fresh(12,{},0,'normal')
  await load(state)
  await page.evaluate(key=>{const d=JSON.parse(localStorage.getItem(key));d.opt.speed=1.5;localStorage.setItem(key,JSON.stringify(d))},key)

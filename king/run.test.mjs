@@ -644,7 +644,7 @@ test('Replacement carries earned progress, requires actual thresholds and cannot
       s.offer = [{ ...make(-10, 0, j), mark: 7 }]
       const u = R.replace(s, 0, 1, 0)
       assert.equal(R.invested(u), Math.min((limits[j][1] - 1) * 100, (limits[i][1] - 1) * [70, 75, 80, 90, 100][j]))
-      assert.deepEqual(slots(u), j ? [7, 6] : [7])
+      assert.deepEqual(slots(u), j >= 3 ? [7, 6] : [7])
       assert.equal(!!s.pending, u.abs >= limits[j][0])
       while (s.pending) assert(R.evolve(s, 0))
       assert.equal(u.lv, u.abs >= limits[j][1] ? 3 : u.abs >= limits[j][0] ? 2 : 1)
@@ -760,7 +760,7 @@ test('MP rebates are earned only on valid attempts and reset by round', () => {
 test('Capacity by grade, immutable born, fixed slots even after reload, only one mark transferred', () => {
   for (let g = 0; g < 5; g++) {
     const s = R.fresh(9)
-    const a = (s.army[0] = { ...make(1, 0, g), mark: 0 })
+    const a = (s.army[0] = dress({ ...make(1, 0, g), mark: 0, abs: limits[g][1] }, 3))
     for (let m = 1; m <= 6; m++) {
       s.offer = [{ ...make(-10, 1, 3), mark: m, transfers: [12, 13, 14] }]
       const v = R.estimate(s, 1, -10)

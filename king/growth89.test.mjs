@@ -80,7 +80,7 @@ test('A swap has one recipient, no grade floor, no mastery replication and no si
         const newcomer = R.get(s, 5)
         assert.equal(R.invested(received), amount)
         assert.equal(R.invested(newcomer) + R.invested(R.get(s, 2)), amount)
-        assert.equal(levelOf(received, 0), target ? 0 : 1)
+        assert.equal(levelOf(received, 0), !target && inherit ? 1 : 0)
         assert.deepEqual(sockets(received), sockets(projected))
         assert.equal(newcomer.pos, old.pos)
         assert(!newcomer.paths && !newcomer.practice && !R.get(s, 1))

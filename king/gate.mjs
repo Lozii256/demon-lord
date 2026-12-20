@@ -110,7 +110,8 @@ export function rollGate(s, mode) {
     proc.push('crown')
   }
   if (g && lucky('script', 10, 7814)) {
-    Object.assign(a, planMarks(a, rollMark(s.seed + 17, s.draw)).fields)
+    const gift = planMarks(a, rollMark(s.seed + 17, s.draw))
+    Object.assign(a, gift.changed ? gift.fields : planMarks(a, a.mark).fields)
     proc.push('script')
   }
   if (!s.refund && lucky('purse', 15, 7815)) {

@@ -1,14 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { marks, sockets, levelOf, slots, planMarks, applyMarks, normalizeMarks } from './imprint.mjs'
+import { capacityOf, marks, sockets, levelOf, slots, planMarks, applyMarks, normalizeMarks } from './imprint.mjs'
 import { fight } from '../battle.mjs'
 import { describeStory, answer } from './crossroads.mjs'
 
 test('All 27 traits level independently in 1–5 sockets, including the born socket', () => {
   for (let g = 0; g <= 4; g++)
     for (let id = 0; id < marks.length; id++) {
-      const a = { g, mark: id, def: 10, max: 100, atk: 100, interval: 1 }
+      const a = { g, lv:3, mark: id, def: 10, max: 100, atk: 100, interval: 1 }
       const ids = Array.from({ length: g + 1 }, (_, i) => (id + i) % marks.length)
       for (const i of ids.slice(1)) Object.assign(a, planMarks(a, i).fields)
       for (const i of ids) {
@@ -91,3 +91,35 @@ for (const melee of [false, true])
       }
     },
   )
+
+test('Star gates only constrain new inscriptions and preserve all historical slots',()=>{
+  for(const [g,row] of [[1,1,1],[1,2,2],[1,2,3],[2,3,4],[5,5,5]].entries()){
+    for(const [i,n] of row.entries()){
+      const u={g,lv:i+1,mark:0}
+      assert.equal(capacityOf(u),n)
+      for(let j=1;j<n;j++)Object.assign(u,planMarks(u,j).fields)
+      assert(planMarks(u,10).full)
+      assert.equal(planMarks(u,0).count,2)
+    }
+  }
+  const old={g:2,lv:1,mark:10,transfers:[1,3],markLevels:{1:2}}
+  normalizeMarks(old)
+  assert.deepEqual(slots(old),[10,1,3])
+  assert.equal(capacityOf(old),3)
+  assert.equal(planMarks(old,1).count,3)
+})
+
+test('Guard shares activate thorns and capped pain once per actual hit',async()=>{
+  const {fresh}=await import('./run.mjs')
+  const s=fresh(11,{},0,'normal')
+  const u=s.army[3]
+  Object.assign(u,{mark:15,g:2,transfers:[5,17],markLevels:{15:3}})
+  const c=fight(s,true)
+  const taken=c.events.filter(e=>e.b===u.id&&e.kind==='피해'&&e.value>0)
+  const shared=taken.filter(e=>e.source==='수호')
+  assert(shared.length>=5)
+  const log=c.stats.find(x=>x.id===u.id)
+  assert.equal(log.marks.가시,taken.length)
+  assert.equal(log.marks['고통의 축복'],5)
+  assert.deepEqual(c.stats,fight(s).stats)
+})

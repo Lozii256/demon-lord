@@ -1369,12 +1369,14 @@ export function fight(s, record = false) {
       // Lethal overkill cannot become hidden debt against a simultaneous heal.
       if (kind === '분산' || kind === '수호' || kind === '희생') b.log.shared += actual
       b.hp -= s.portal ? actual : n
+      // Guard damage can trigger reactions, but never another redirect or a reflection loop.
+      const reactive = !passive || kind === '수호'
       if (b.king && actual) {
         if (b.hp > 0 && b.hp <= b.max * 0.5 && charges.delete('candle')) {
           b.shield += 55
           emit('수호의 촛불', b, b)
         }
-        if (b.hp > 0 && !passive && b.traits['고통의 축복'] && !(b.pain >= 5)) {
+        if (b.hp > 0 && reactive && b.traits['고통의 축복'] && !(b.pain >= 5)) {
           b.pain = (b.pain || 0) + 1
           b.painBase ??= b.atk
           b.atk += Math.max(1, Math.round(b.painBase * 0.03 * b.traits['고통의 축복']))
@@ -1411,7 +1413,7 @@ export function fight(s, record = false) {
         for (const ally of groups[0])
           if (ally.king && ally.hp < ally.max) heal(ally, ally, 20, false, false, '도깨비 심지')
       }
-      if (b.thorns && actual && !passive && a.hp > 0) {
+      if (b.thorns && actual && reactive && a.hp > 0) {
         if (b.traits?.가시) countUse(b, '가시')
         hit(b, a, (actual * b.thorns) / (b.atk * mult), 0, '가시 반사', true)
         if (perks.has('scale') && b.king) {

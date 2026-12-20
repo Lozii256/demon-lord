@@ -10,7 +10,7 @@ import { drawCost, odds } from './gate.mjs'
 import { priceFor, specials, royal } from './expedition.mjs'
 import { united } from './march.mjs'
 import { artifacts, fieldBuffs, affinityText } from './expedition.mjs'
-import { marks, slots as markSlots, planMarks, sockets, levelOf, effectText } from './imprint.mjs'
+import { capacityOf, marks, slots as markSlots, planMarks, sockets, levelOf, effectText } from './imprint.mjs'
 import { sprite, pose, animateIdle, skin, pixel } from './pixels.mjs'
 import { lane, road, colors as gradeColors, map as enemyMap, report } from './field.mjs'
 import { limits, rates, states, kinship } from './gate.mjs'
@@ -227,23 +227,25 @@ const markNames = (u) =>
 function imprints(u) {
   const list = sockets(u)
   if (!list.length) return ''
-  const hint = list.length === u.g+1 ? '가득 참 · 같은 각인만 성장' : '빈칸 자동 전수'
-  return `<div class="inscription"><small>각인 ${list.length}/${u.g + 1}　·　${hint}</small>
+  const hint = list.length < capacityOf(u) ? '◆에 놓으면 새 각인 전수' : capacityOf(u)<u.g+1 ? '다음 진화에 슬롯 개방' : '가득 참 · 같은 각인만 성장'
+  return `<div class="inscription"><small>각인 ${list.length}/${capacityOf(u)}　·　${hint}</small>
  ${list.map(({ id, level }, i) => stamp(id, i ? '전수 ' + i : u.g ? '태생 고정' : '현재', false, level)).join('')}</div>`
 }
-function changeText(u, card) {
+function changeText(u, card, inherit=true) {
   if (card.mark == null) return '전수할 각인 없음'
   const p = planMarks(u, card.mark)
+  if (p.locked) return '진화 후 슬롯 개방 · 기존 유지'
   if (p.full) return '각인 가득 참 · 기존 유지'
   if (p.blocked) return markName(card.mark, 3) + ' · 전수 불가'
   if (p.count > 1) return sign(card.mark) + ' Lv.' + (p.count - 1) + ' → ' + rankText(p.count)
-  return '자동 추가 · ' + markName(card.mark, 1)
+  return inherit ? '새 각인 추가 · ' + markName(card.mark, 1) : '강화만 · 새 각인은 ◆에 놓기'
 }
-function preview(a, b) {
+function preview(a, b, inherit=true) {
   const p = planMarks(a, b.mark)
+  if (p.locked || (p.count===1 && !inherit)) return '<small class="match">'+changeText(a,b,inherit)+'</small>'
   if (p.full) return '<small class="match">각인 가득 참 · 기존 유지</small>'
   if (p.blocked) return '<small class="match">' + sign(b.mark) + ' Lv.3 MAX · 기존 각인 유지</small>'
-  return stamp(b.mark, p.count > 1 ? 'Lv.' + (p.count - 1) + ' →' : '자동 추가', false, p.count)
+  return stamp(b.mark, p.count > 1 ? 'Lv.' + (p.count - 1) + ' →' : '새 각인 추가', false, p.count)
 }
 function numbers(a) {
   return (
@@ -481,7 +483,7 @@ function autoTrain(repeatId) {
   const u = get(repeatId || s.quick),
     card = s.offer?.[0]
   if (!u || !card || (repeatId ? card.g > 1 : !s.autoGrades?.includes(card.g)) || s.stopChain) return false
-  const next = R.estimate(s, u.id, card.id)
+  const next = R.estimate(s, u.id, card.id,false)
   const watch = s.watch || []
   if (
     !next ||
@@ -614,7 +616,7 @@ function railMarks(u) {
   const rows = sockets(u)
   return Array.from({ length: u.g + 1 }, (_, i) => {
     const n = rows[i]?.level
-    return `<span class="notch n${n || 0}">${n || '·'}</span>`
+    return `<span class="notch n${n || 0}">${n || (i>=capacityOf(u) ? '–' : '·')}</span>`
   }).join('')
 }
 function railProgress(u, preview = u) {
@@ -632,7 +634,7 @@ function railProgress(u, preview = u) {
  <span class="railMarks">${railMarks(u)}</span></span>`
 }
 function railLabel(u) {
-  return unitLabel(u) + ' · 각인 ' + markSlots(u).length + '/' + (u.g + 1) + ' · ' + markNames(u)
+  return unitLabel(u) + ' · 각인 ' + markSlots(u).length + '/' + capacityOf(u) + ' · ' + markNames(u)
 }
 function refreshRail(card) {
   for (const u of s.army) {
@@ -833,7 +835,7 @@ function unit(id) {
   if (review) {
     if (review.oldId) {
       if ((id === review.oldId ? 0 : id) !== review.target) reviewSwap(id)
-    } else if (review.b.id < 0 && id !== review.a.id) confirmFeed(id, review.b.id)
+    } else if (review.b.id < 0 && id !== review.a.id) confirmFeed(id, review.b.id, review.inherit)
     return
   }
   if (swapping) return reviewSwap(id)
@@ -876,7 +878,7 @@ function unit(id) {
     <section><h3>보유 스킬</h3><ul>${skills}</ul>
     <small>사용 후 표시된 횟수만큼 기본 공격하면 다시 쓸 수 있어요. 한 번에 한 기술만 발동해요.</small>
     ${mastery?'<h3>특화</h3><ul>'+mastery+'</ul>':''}
-    <details><summary>각인 ${sockets(u).length}/${u.g+1} · ${markNames(u)}</summary>${imprints(u)}</details></section>
+    <details><summary>각인 ${sockets(u).length}/${capacityOf(u)} · ${markNames(u)}</summary>${imprints(u)}</details></section>
     ${played||sideBack||s.offer?'':`<footer>${M.ready(s,u)?btn('studyMenu:'+id,'특화 선택','hot'):''}${btn('quick:'+id,s.quick===id?'빠른 강화 해제':'빠른 강화 지정','tool')}${row(btn('entry:'+id,'도감'),btn('lock:'+id,u.locked?'보호 중':'보호'),btn('grow:'+id,'성장','hot'))}</footer>`}`
   $('.side').append(panel)
 }
@@ -1066,11 +1068,12 @@ function promptPractice() {
 }
 
 const combatStats = [['공격','atk'],['방어','def'],['체력','max']]
-function dragStats(u,card) {
-  if (carrying.statId !== u.id) {
+function dragStats(u,card,inherit) {
+  if (carrying.statId !== u.id || carrying.withMark !== inherit) {
+    carrying.withMark = inherit
     carrying.statId = u.id
     const old = stats(u)
-    const next = R.estimate(s,u.id,card.id,false)
+    const next = R.estimate(s,u.id,card.id,inherit)
     const after = next && stats(next)
     carrying.statText = '<span class="dragStats">' + combatStats.map(([name,k]) =>
       name + ' ' + old[k] + (after && after[k] !== old[k] ? ' → ' + after[k] : '')
@@ -1123,7 +1126,7 @@ function showGrowth(before, unit, kind, from) {
   const promotion = kind === 'evolve' || study
   const diff =
     unit.lv === 3 ? (unit.practice || 0) - (before.practice || 0) : points(exactLV(unit) - exactLV(before))
-  const raised = !promotion && sockets(unit).find((r) => r.level > 1 && r.level > levelOf(before, r.id))
+  const raised = !promotion && sockets(unit).find((r) => r.level > levelOf(before, r.id))
   if (!promotion && diff <= 0 && !raised) return
   const headline = raised
     ? markName(raised.id, raised.level)
@@ -1135,13 +1138,13 @@ function showGrowth(before, unit, kind, from) {
           ? '숙련 +' + points(diff)
           : 'LV ' + exactLV(before) + ' → ' + exactLV(unit)
   const label = raised
-    ? '각인 레벨업'
+    ? (raised.level === 1 ? '새 각인 전수' : '각인 레벨업')
     : study
       ? awakened
         ? '최종 각성'
         : '특화 습득'
       : promotion
-        ? unit.lv + '성 진화'
+        ? unit.lv + '성 진화' + (capacityOf(unit)>capacityOf(before) ? ' · ◆ 슬롯 개방' : '')
         : M.ready(s, unit)
           ? '특화 가능'
           : '강화 성공'
@@ -1200,7 +1203,7 @@ function afterPick(u, text, repeatId) {
   if (s.pending && get(s.pending).g === 4 && get(s.pending).lv < 3) return actions.evolve(0)
   if (s.pending) return evolution()
   if (repeatId && !s.offer) return summon(undefined, repeatId)
-  toast(text + ' · 각인 ' + markSlots(u).length + '/' + (u.g + 1))
+  toast(text + ' · 각인 ' + markSlots(u).length + '/' + capacityOf(u))
   if (
     opt.auto &&
     !s.stopChain &&
@@ -1217,7 +1220,7 @@ function choice(u, action, extra = '', disabled = false) {
   return `<button class="choice" ${identity(u)} data-act="${action}" ${disabled ? 'disabled' : ''}>
     ${face(u)}<span class="details"><span>${named(u)} ${stars(u)}</span>
     <span>${grade(u)} · ${element(u)}　${level(u)}</span>
-    ${u.mark != null ? '<small>각인 ' + markSlots(u).length + '/' + (u.g + 1) + ' · ' + sign(u.mark) + '</small>' : ''}
+    ${u.mark != null ? '<small>각인 ' + markSlots(u).length + '/' + capacityOf(u) + ' · ' + sign(u.mark) + '</small>' : ''}
     </span><span class="accent">${extra}</span></button>`
 }
 const summaryRow = (u, label, detail = level(u)) =>
@@ -1378,7 +1381,7 @@ function resetCarry() {
   $('#carry')?.remove()
   arena.classList.remove('carrying')
   $$('.landing').forEach((e) => e.classList.remove('landing'))
-  $$('.summonSpot').forEach((x) => x.remove())
+  $$('.summonSpot,.markDrop').forEach((x) => x.remove())
 }
 function resetTray() {
   $('#routes').hidden = true
@@ -1418,15 +1421,16 @@ function dropInfo(e) {
   if (swapping) return swapInfo(u)
   const card = s.offer[carrying.i]
   if (u) {
-    const next = R.estimate(s, u.id, card.id)
+    const inherit = !!el?.closest('.markDrop')
+    const next = R.estimate(s, u.id, card.id,inherit)
     if (!next)
       return {
-        label: u.title + ' · ' + changeText(u, card),
+        label: u.title + ' · ' + changeText(u, card,inherit),
         node: actors.get(u.id),
       }
     if (u.lv === 3 && M.canTrain(s, u))
       return {
-        u,
+        u, inherit,
         node: actors.get(u.id),
         label:
           meter(u, next) +
@@ -1439,13 +1443,13 @@ function dropInfo(e) {
           ' / ' +
           M.target(s, u) +
           '</span>' +
-          preview(u, card),
+          preview(u, card,inherit),
       }
     if (u.lv === 3)
       return {
-        u,
+        u, inherit,
         node: actors.get(u.id),
-        label: `<b>${named(u)} · MAX</b>각인만 성장${preview(u, card)}`,
+        label: `<b>${named(u)} · MAX</b>각인만 성장${preview(u, card,inherit)}`,
       }
     const rune = next.abs >= limits[u.g][1]
     const promote = R.ready(next)
@@ -1460,13 +1464,13 @@ function dropInfo(e) {
       ? (u.g === 4 ? '성급 상승' : '전직 가능') + '　' + u.lv + '성 → ' + (rune ? 3 : 2) + '성'
       : '전직까지 ' + leftLV(next) + ' LV'
     return {
-      u,
+      u, inherit,
       node: actors.get(u.id),
       label: `${meter(u, next)}<b>${named(u)}　LV ${exactLV(u)} → ${exactLV(next)}</b>
         <span>${bonus(u, card)} ${amount(u, next)} · ${outcome}</span>
-        ${dragStats(u,card)}
+        ${dragStats(u,card,inherit)}
         ${path}
-        ${preview(u, card)}
+        ${preview(u, card,inherit)}
         ${rune ? '<span>' + C.elements[card.el] + ' 룬 · ' + C.runes[card.el] + '</span>' : ''}`,
     }
   }
@@ -1522,7 +1526,12 @@ function grab(i, e) {
   carrying = { i, x: e.clientX, y: e.clientY, down: true }
   const card = s.offer[i]
   arena.classList.add('carrying')
-  $('#hint').innerText = '우클릭 또는 Esc로 병사 다시 보기'
+  for (const u of s.army) {
+    const plan = planMarks(u,card.mark)
+    if (!plan.changed || plan.count !== 1 || !R.estimate(s,u.id,card.id,true)) continue
+    actors.get(u.id)?.insertAdjacentHTML('beforeend','<span class="markDrop" aria-label="강화와 각인 전수">◆<em>전수</em></span>')
+  }
+  $('#hint').innerText = '몸에 놓으면 강화 · ◆에 놓으면 강화 + 전수 · 같은 각인은 자동 성장'
   if (R.free(s))
     for (const p of slots.filter((p) => !s.army.some((u) => u.pos === p))) {
       const el = document.createElement('i')
@@ -1545,12 +1554,12 @@ function cancelPick() {
 }
 function drop(e) {
   const { i } = carrying
-  const { u, cell } = follow(e)
+  const { u, cell, inherit } = follow(e)
   // Keep holding on invalid targets. Only a valid drop resolves the paid choice.
   if (!u && cell == null) return
   resetCarry()
   if (swapping) return reviewSwap(u.id)
-  if (u) return pickFeed(u.id, s.offer[i].id)
+  if (u) return pickFeed(u.id, s.offer[i].id,inherit)
   const a = R.recruit(s, i)
   if (a) {
     R.move(s, a.id, cell)
@@ -1758,7 +1767,7 @@ function routes(card) {
         u,
         direct ? '각인 즉시 레벨업 · 강화' : '각인 레벨업 · 사용 확인',
         named(u) + '　' + changeText(u, card),
-        [bonus(u, card), amount(u, R.estimate(s, u.id, card.id)), '다른 각인 유지']
+        [bonus(u, card), amount(u, R.estimate(s, u.id, card.id,false)), '다른 각인 유지']
           .filter(Boolean)
           .join(' · '),
         'stack',
@@ -1784,25 +1793,25 @@ function gainLabel(card) {
 function instantTarget(u,card) {
   return !!u && card.g<3 && !s.watch?.includes(card.mark) && !R.ready(card)
 }
-function pickFeed(id,donor) {
+function pickFeed(id,donor,inherit=false) {
   const card=s.offer?.[0], u=get(id)
   if (rolling || carrying || review || swapping || card?.id!==donor || !u) return
-  if (!R.estimate(s,id,donor)) return toast('강화와 각인 성장이 모두 완료됐습니다.')
-  if (!instantTarget(u,card)) return confirmFeed(id,donor)
-  finishFeed(id,donor,true)
+  if (!R.estimate(s,id,donor,inherit)) return toast(R.estimate(s,id,donor,true) ? '전장 ◆에 놓아 각인을 추가하세요.' : '강화와 각인 성장이 모두 완료됐습니다.')
+  if (!instantTarget(u,card)) return confirmFeed(id,donor,inherit)
+  finishFeed(id,donor,inherit)
 }
 function compareCard(card) {
   routes(card)
   refreshRail(card)
   tray.classList.add('compare')
-  const mode='<div class="compareHead">강화 대상 <small>전장 병사는 눌러서 정보 보기</small></div>'
+  const mode='<div class="compareHead">강화 대상 <small>몸은 강화 · ◆는 강화 + 전수</small></div>'
   tray.innerHTML = mode + `<div class="miniParty">${sorted()
     .map((u) => {
-      const next = R.estimate(s, u.id, card.id)
+      const next = R.estimate(s, u.id, card.id,false)
       const label = amount(u, next)
       const reason = next && M.canTrain(s, u) ? bonus(u, card) : ''
       const instant = instantTarget(u, card)
-      const detail = [instant ? '즉시 강화 · 자동 전수' : '강화 미리보기', unitLabel(u), label, reason, changeText(u, card)].filter(Boolean).join(' · ')
+      const detail = [instant ? '즉시 강화' : '강화 미리보기', unitLabel(u), label, reason, changeText(u, card,false)].filter(Boolean).join(' · ')
       const tag = next && R.progressReady(s, next)
         ? (u.lv === 3 ? '특화 가능' : '진화 가능')
         : reason || 'LV ' + u.abs
@@ -1883,7 +1892,7 @@ function offers(animate = false) {
  <span class="abilities">${summary(u)
    .map((x) => '<span>' + x + '</span>')
    .join('')}</span></span>
- ${stamp(u.mark, '각인 ' + markSlots(u).length + '/' + (u.g + 1), false, levelOf(u, u.mark))}
+ ${stamp(u.mark, '각인 ' + markSlots(u).length + '/' + capacityOf(u), false, levelOf(u, u.mark))}
  <span class="manaGain">${gainLabel(u)}</span></button>
  ${get(s.quick) ? '<button class="fastHint" data-act="pickFeed:' + s.quick + ':' + u.id + '">빠른 강화 · ' + named(get(s.quick)) + '</button>' : ''}
  <div class="rosterActions">${free ? btn('join:0', '영입', 'hot') : btn('replace:0', '교체', 'hot', !s.army.some(R.fodder))}${btn('reserve', s.held ? '맞바꾸기' : '보관', 'reserveAction', false, s.held ? '보관한 ' + s.held.title + '와 교환' : '병사 한 명을 이번 원정 동안 보관')}${btn('offerSkills','스킬','tool')}${btn('pass', '귀환', 'tool')}</div>
@@ -1957,12 +1966,12 @@ function offersOrExit() {
   if (s.offer) offers()
   else sideBack?.()
 }
-function confirmFeed(id, donor) {
+function confirmFeed(id, donor, inherit=donor>0) {
   const a = get(id),
     b = R.material(s, donor)
-  if (!R.estimate(s, id, donor)) return toast('강화할 수 없는 대상입니다.')
+  if (!R.estimate(s, id, donor, inherit)) return toast('강화할 수 없는 대상입니다.')
   sheet('강화 확인', '', () => (s.offer ? offers() : grow(id)))
-  review = { a, b }
+  review = { a, b, inherit }
   markSelection(id, donor, id)
   setReview()
 }
@@ -1986,7 +1995,7 @@ function canRepeat(b, next) {
 function setReview() {
   if (!review) return
   const { a, b, oldId, target, i } = review
-  const next = oldId ? R.swapPreview(s,i,oldId,target) : R.estimate(s,a.id,b.id)
+  const next = oldId ? R.swapPreview(s,i,oldId,target) : R.estimate(s,a.id,b.id,review.inherit)
   const label = oldId ? '교체 확정' : '강화 확정'
   const job = oldId ? 'swap:' + i + ':' + oldId + ':' + target : 'train:' + a.id + ':' + b.id
   const gain = next || a
@@ -2020,7 +2029,7 @@ function setReview() {
  ${summaryRow(a, oldId && !target ? '신규 영입' : '강화 대상', a.lv === 3 ? (M.eligible(a) ? '숙련 ' + points(a.practice) + ' → ' + points(gain.practice) : '최종 각성') : 'LV ' + exactLV(a) + ' → ' + exactLV(gain))}
  ${summaryRow(b, '재료 · 귀환', 'LV ' + exactLV(b) + (b.mark == null ? '' : ' · ' + sign(b.mark) + ' Lv.' + levelOf(b, b.mark)))}
  <div class="upgradeNote">${!next ? '경험치 상승 불가 · 각인 전수만 가능' : R.progressReady(s, gain) ? (a.lv === 3 ? M.stepName(a) + ' 가능' : promotionText(gain)) : a.lv === 3 ? amount(a, gain) : '진화까지 ' + leftLV(gain) + ' LV'}${change ? '<small>' + change + '</small>' : ''}<small>${delta(a, gain, after)}</small></div>
- <p class="markPlan">${changeText(a,b)}</p>
+ <p class="markPlan">${changeText(a,b,oldId || review.inherit)}</p>
  ${runeLine(a,next,b)}
  ${note || warning || join ? '<small class="spendNote">' + [join, note, warning].filter(Boolean).join(' · ') + '</small>' : ''}
  <div class="reviewActions">
@@ -2116,7 +2125,7 @@ function swapInfo(u) {
   const { i, b, card } = swapping
   if (!u) return { label: b.title + ' · 전달할 아군 선택　/　우클릭 취소' }
   const a = u === b ? card : u
-  const next = R.swapPreview(s, i, b.id, u === b ? 0 : u.id, false)
+  const next = R.swapPreview(s, i, b.id, u === b ? 0 : u.id, true)
   if (!next) return { label: '최종 각성 완료 · 다른 병사를 선택하세요' }
   return {
     u,
@@ -2140,7 +2149,7 @@ function reviewSwap(id) {
   if (!swapping) return
   const { i, b, card } = swapping
   const target = b.id === id ? 0 : id
-  if (!R.swapPreview(s, i, b.id, target, false)) return toast('강화 가능한 아군을 선택하세요.')
+  if (!R.swapPreview(s, i, b.id, target, true)) return toast('강화 가능한 아군을 선택하세요.')
   resetCarry()
   const a = target ? get(target) : card
   tray.innerHTML = '<h3>교체 · 강화 확인</h3>'
@@ -2420,7 +2429,7 @@ function settings() {
    )
    .join('')}</div>
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
- <div class="notice">첫 병사는 일반~희귀. 쌍둥이는 소환당 12% (붕괴 10%). 첫 병사를 처리하면 무료로 다음 병사가 나옵니다. 두 번째 등급은 일반 40%, 고급 38.46%, 희귀 20%, 전설 1.25%, 신화 0.29%. 안정화의 두 번째는 일반·고급 각 50%. 신화 외에는 동족입니다. 일반~희귀 두 번째는 재료 경험치 50%. 황금 계약서가 희귀에 발동하면 강화 재료로 쓸 때 +1 LV, 쌍생의 인장은 단독 결과에만 별도 적용됩니다.<br>기본 소환 3 MP · 현재 ${drawCost(s)} MP. 소환 병사를 아군 위에 놓거나 강화 목록에서 대상을 선택합니다. 전설·신화, 관심 각인, 진화 준비 병사는 사용 전 확인합니다. 병사가 나오면 단계가 오릅니다. 유물은 중복 없이 즉시 적용됩니다.<br>최대 공명은 성공 여부와 관계없이 한 번만 시도합니다. 다음 라운드에 안정 상태로 돌아가며 남은 MP는 유지됩니다.<br>일반전 / 관문 / 보스 승리 보상은 누적 1~19웨이브에 12 / 18 / 24 MP, 20웨이브부터 3 / 6 / 9 MP입니다.<br>다음 지역 진입 +12 MP · 일반전 패배 3 MP · 마지막 보스 0 MP<br>1~2성 전투 EXP는 승리 시 일반 30 · 5의 배수 50 · 10의 배수 100, 패배 시 15입니다. 100마다 +1 LV, 레벨당 기본 체력과 공격력 +1%.<br>각인은 자동으로 빈칸에 추가되며 교체할 수 없습니다. 가득 차도 같은 각인은 Lv.3까지 오릅니다. 전투가 35초를 넘으면 양측의 피해가 증가하고 회복이 약해집니다. 우클릭 취소.<br>유물 ${odds(s, 0)[1] / 100}% · 일반 유물 수집 완료 시 1 MP 환급. 3성부터 전투와 강화로 숙련 ×${M.practiceRate(s)} · ${M.milestones(s).join(' / ')} LV에서 특화와 각성을 선택합니다.</div>
+ <div class="notice">첫 병사는 일반~희귀. 쌍둥이는 소환당 12% (붕괴 10%). 첫 병사를 처리하면 무료로 다음 병사가 나옵니다. 두 번째 등급은 일반 40%, 고급 38.46%, 희귀 20%, 전설 1.25%, 신화 0.29%. 안정화의 두 번째는 일반·고급 각 50%. 신화 외에는 동족입니다. 일반~희귀 두 번째는 재료 경험치 50%. 황금 계약서가 희귀에 발동하면 강화 재료로 쓸 때 +1 LV, 쌍생의 인장은 단독 결과에만 별도 적용됩니다.<br>기본 소환 3 MP · 현재 ${drawCost(s)} MP. 소환 병사를 아군 위에 놓거나 강화 목록에서 대상을 선택합니다. 전설·신화, 관심 각인, 진화 준비 병사는 사용 전 확인합니다. 병사가 나오면 단계가 오릅니다. 유물은 중복 없이 즉시 적용됩니다.<br>최대 공명은 성공 여부와 관계없이 한 번만 시도합니다. 다음 라운드에 안정 상태로 돌아가며 남은 MP는 유지됩니다.<br>일반전 / 관문 / 보스 승리 보상은 누적 1~19웨이브에 12 / 18 / 24 MP, 20웨이브부터 3 / 6 / 9 MP입니다.<br>다음 지역 진입 +12 MP · 일반전 패배 3 MP · 마지막 보스 0 MP<br>1~2성 전투 EXP는 승리 시 일반 30 · 5의 배수 50 · 10의 배수 100, 패배 시 15입니다. 100마다 +1 LV, 레벨당 기본 체력과 공격력 +1%.<br>병사 몸이나 강화 목록은 강화만, 전장 ◆는 강화와 새 각인 전수입니다. 같은 각인은 자동 성장합니다. 새 슬롯은 진화할 때 열리며 교체할 수 없습니다. 가득 차도 같은 각인은 Lv.3까지 오릅니다. 전투가 35초를 넘으면 양측의 피해가 증가하고 회복이 약해집니다. 우클릭 취소.<br>유물 ${odds(s, 0)[1] / 100}% · 일반 유물 수집 완료 시 1 MP 환급. 3성부터 전투와 강화로 숙련 ×${M.practiceRate(s)} · ${M.milestones(s).join(' / ')} LV에서 특화와 각성을 선택합니다.</div>
 </details> <table class="odds"><caption>첫 병사 출현 확률 · 유물 적용 전</caption><tr><th>단계</th>${['실패', '유물', ...C.tiers.slice(0,3)].map((x) => '<th>' + x + '</th>').join('')}</tr>${[
       0, 1, 2, 3, 6, 4, 5,
     ]
@@ -2436,7 +2445,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.5 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.6 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -3285,12 +3294,12 @@ const actions = {
   },
 
   trainNext(id, b) {
-    if (review && !review.oldId && canRepeat(review.b, R.estimate(s, id, b, true)))
+    if (review && !review.oldId && canRepeat(review.b, R.estimate(s, id, b, review.inherit)))
       actions.train(id, b, id)
   },
   train(id, b, repeatId) {
     if (!review || review.oldId || review.a.id !== id || review.b.id !== b) return
-    finishFeed(id, b, true, repeatId)
+    finishFeed(id, b, review.inherit, repeatId)
   },
   evolve(i) {
     s.stopChain = true
