@@ -10,6 +10,7 @@ const center = 'translate(-50%,-50%) '
 const ranged = (u) => !u.owner && [1, 5, 7, 9, 10, 13, 14].includes(u.k)
 const magic = (u) => [7, 9, 10, 14].includes(u.k)
 const regionalSkills = new Set([
+  '낙인 폭발',
   '성채 기도',
   '방패 대형',
   '기사 돌격',
@@ -235,6 +236,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
         }
         if (['폭주', '광전사', '화염 확산', '전염'].includes(k)) rise('perkName', tx, ty - 20, k)
         if (k === '피해') {
+          if (e.source==='낙인 폭발') fx('thornRing',tx,ty,pulse,480)
           if (['혈기 폭발', '혈액 폭발'].includes(e.source)) fx('bloodWave', tx, ty, pulse, 570)
           if (['눈보라', '연쇄 번개'].includes(e.source))
             fx(

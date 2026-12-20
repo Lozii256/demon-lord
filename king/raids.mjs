@@ -1,4 +1,19 @@
 import { unit } from '../game.mjs'
+import { exposed } from './counters.mjs'
+
+// Lock from the starting formation. Movement during combat cannot retarget the seal.
+export function sealRule(s) {
+  if (s.mode !== 'normal') return
+  if (s.r === 40 && s.enemy.some(u=>u.champion===24))
+    return { shape:'volley', hint:'같은 가로줄 3명부터 낙인', min:3 }
+  if (s.r === 60 && s.enemy.some(u=>u.champion===26))
+    return { shape:'siege', hint:'주변 3×3에 4명부터 낙인', min:4 }
+}
+export function sealIds(team, rule) {
+  if (!rule) return []
+  const group = exposed(team,rule.shape)
+  return group.length>=rule.min ? group.map(u=>u.id) : []
+}
 export const bosses = {
   21: [
     11,
@@ -147,6 +162,13 @@ export function pattern(a, foes, kin, t, { area, hit, proc, zones, line, heal })
     const weak = foes.reduce((p, u) => (p.hp / p.max < u.hp / u.max ? p : u))
     const skill = (name, x = close) => proc(a, x, name)
     let delay = 80
+    if (a.seal && h===2) {
+      const marked=foes.filter(u=>a.seal.includes(u.id))
+      if (marked.length) {
+        for(const u of marked) hit(a,u,0.94,0,'낙인 폭발')
+        skill('낙인 폭발',marked[0])
+      }
+    }
     switch (a.champion) {
       case 21:
         for (const x of kin) x.shield = Math.max(x.shield, Math.round(x.max * 0.06))
@@ -192,6 +214,10 @@ export function pattern(a, foes, kin, t, { area, hit, proc, zones, line, heal })
         if (a.hp <= a.max * 0.5 && !a.enraged) {
           a.enraged = true
           a.boost = 1.28
+          if (a.seal) {
+            a.shield += Math.round(a.max * .18)
+            a.boost = 1.45
+          }
           skill('타락 · 2페이즈', a)
         }
         if (a.enraged) {

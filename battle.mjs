@@ -10,7 +10,7 @@ const countUse = (u, k, group = 'marks') => {
 import { united } from './king/march.mjs'
 import { applyMarks } from './king/imprint.mjs'
 import { kinship, limits } from './king/gate.mjs'
-import { pattern } from './king/raids.mjs'
+import { pattern, sealRule, sealIds } from './king/raids.mjs'
 import { prepare, orders, frontline } from './king/tactics.mjs'
 import { technique } from './king/skills.mjs'
 import { counts, tier, paths, innate, thresholds } from './campaign.mjs'
@@ -184,6 +184,12 @@ export function formation(s) {
     if (s.artifacts?.includes('banner')) own.reduce((a, b) => (a.max >= b.max ? a : b)).shield += 70
   }
   const foes = s.enemy.map((u) => spawn(u, 1, s.r))
+  const rule = s.portal && sealRule(s)
+  if (rule) {
+    const boss=foes.find(u=>u.champion)
+    boss.seal=sealIds(own,rule)
+    boss.atk=Math.round(boss.atk*(s.r===60?1.12:1.10))
+  }
   if (s.portal && s.mode === 'easy' && s.r === 30 && united(freq)) {
     for (const enemy of foes) if (enemy.champion) enemy.atk = Math.round(enemy.atk * 0.85)
   }

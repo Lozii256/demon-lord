@@ -1509,3 +1509,30 @@ test('Only second units can be elite, free and stable after save and reserve',()
   assert.equal(named.size,3)
   assert(pairs>400 && pairs<560)
 })
+
+test('Normal boss seals target only the largest starting formation above threshold', async () => {
+  const { sealRule, sealIds } = await import('./raids.mjs')
+  const rule = (r, champion, mode='normal') => sealRule({ r, mode, enemy:[{ champion }] })
+  const team = (...cells) => cells.map((pos,id)=>({pos,id}))
+  assert.deepEqual(sealIds(team(20,21,22,13), rule(40,24)), [2,1,0])
+  assert.deepEqual(sealIds(team(20,21,12), rule(40,24)), [])
+  assert.deepEqual(sealIds(team(10,11,20,21,43), rule(60,26)), [0,1,2,3])
+  assert.deepEqual(sealIds(team(10,11,20,43), rule(60,26)), [])
+  for (const mode of ['easy','hard']) assert.equal(rule(40,24,mode), undefined)
+  assert.equal(rule(30,24), undefined)
+  assert.equal(rule(60,25), undefined)
+})
+
+test('Seals fire once on skill two and the final boss gains a single shield', async () => {
+  const { pattern } = await import('./raids.mjs')
+  const boss = { champion:26, cycle:0, hp:50, max:100, shield:0, seal:[1,3] }
+  const hits = []
+  const foes = [1,2].map(id=>({id,hp:100,max:100,x:id,y:0}))
+  const api = { area(){}, proc(){}, hit(a,u,p,d,name){if(name==='낙인 폭발') hits.push(u.id)} }
+  pattern(boss,foes,[],0,api)
+  assert.deepEqual(hits,[])
+  assert.equal(boss.shield,18)
+  for(const t of [100,200,300]) pattern(boss,foes,[],t,api)
+  assert.deepEqual(hits,[1])
+  assert.equal(boss.shield,18)
+})

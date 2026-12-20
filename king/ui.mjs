@@ -13,7 +13,7 @@ import { marks, slots as markSlots, planMarks, sockets, levelOf, effectText } fr
 import { sprite, pose, animateIdle, skin, pixel } from './pixels.mjs'
 import { lane, road, colors as gradeColors, map as enemyMap, report } from './field.mjs'
 import { limits, rates, states, kinship } from './gate.mjs'
-import { bosses } from './raids.mjs'
+import { bosses, sealRule, sealIds } from './raids.mjs'
 import { soundtrack } from './music.mjs'
 animateIdle()
 import { timeline } from './motion.mjs'
@@ -536,6 +536,7 @@ function resources() {
     warning.setAttribute('aria-label', theme.name + ' · ' + theme.threat + ' · 적군 정보')
     if (actors.size) updateRisk()
   } else warning.replaceChildren()
+  if (!theme && actors.size && sealRule(s)) updateRisk()
   const note = boss
     ? (s.r % 10 ? '호위대 · ' : '영웅 · ') + boss.title
     : ['', '마계 국경', '왕국 성채', '왕실 수도'][region] + ' · 관문까지 ' + (5 - (s.r % 5)) + '회'
@@ -929,17 +930,22 @@ function closest(x, y) {
   return cell
 }
 function updateRisk() {
-  const key = s.enemy[0]?.squad
+  const seal=sealRule(s)
+  const key = seal?.shape || s.enemy[0]?.squad
   if (s.phase !== 'prep' || s.r <= 10 || !['volley','siege','ambush'].includes(key)) return
   const team = formation(s).filter(u=>!u.side)
   const targets = key==='ambush' ? team.filter(u=>u.range>=2 && !escort(team,u)) : exposed(team,key)
-  const ids = new Set(targets.map(u=>u.id))
+  const ids = new Set(seal ? sealIds(team,seal) : targets.map(u=>u.id))
   for (const u of team) {
     const actor = actors.get(u.id)
     if (!actor) continue
     actor.querySelector('.risk')?.remove()
     if (ids.has(u.id)) actor.insertAdjacentHTML('beforeend','<span class="risk" aria-hidden="true">!</span>')
     actor.setAttribute('aria-label',unitLabel(u)+(ids.has(u.id)?' · 위험':''))
+  }
+  if (seal) {
+    $('#bondGoal').textContent = seal.hint + ' · ' + (ids.size ? '⚠ '+ids.size+'명 분산 권장' : '낙인 회피') + ' · 패배 시 종료'
+    return
   }
   const label = key==='ambush' ? '고립' : '표적'
   const badge = $('#threat')
@@ -2566,7 +2572,7 @@ function bossPreview() {
   const kind = R.loot(s)
   modal(
     boss.title + ' · 보상 미리보기',
-    `<div class="previewBox"><p>${boss.pattern} · 패배 시 남은 생명과 관계없이 원정 종료</p><div>${rewardLine()}</div>
+    `<div class="previewBox">${sealRule(s)?'<p>'+sealRule(s).hint+' · 두 번째 기술에 ! 표적 추가 피해'+(s.r===60?' · 타락 시 최대 체력 18% 보호막':'')+'</p>':''}<p>${boss.pattern} · 패배 시 남은 생명과 관계없이 원정 종료</p><div>${rewardLine()}</div>
  <p>마석은 승리 즉시 지급됩니다. ${{ chance: '추가로 ' + R.dropRate(s) + '% 확률로 유물 1개를 획득합니다.', guaranteed: '남은 유물 중 최대 세 가지를 제시합니다. 하나를 선택하세요.', complete: '모든 유물을 보유하고 있습니다.' }[kind]}</p>
  <p>${formationGoal()}</p><p>유물은 이번 원정 동안 자동 적용되며 마석은 다음 원정에도 남습니다.</p>
  ${btn('back', '준비 계속', 'hot')}</div>`,
