@@ -32,17 +32,30 @@ test('Gate progression preserves all opening odds, failure, loot and stabilizati
 
 test('Normal 60-wave summon budget meets elite targets for both resonance choices', () => {
   for (const policy of ['safe', 'deep']) {
-    const x = survey(policy, 250)
-    assert.ok(x.legendary >= 3 && x.legendary <= 5, JSON.stringify(x))
-    assert.ok(x.mythical >= 0.5 && x.mythical <= 1.25, JSON.stringify(x))
-    assert.ok(x.noMyth > 0 && x.multipleMyths > 0, JSON.stringify(x))
+    const x = survey(policy, 1000)
+    assert.ok(Math.abs(x.legendRuns - 0.20) < 0.035, JSON.stringify(x))
+    assert.ok(Math.abs(x.mythRuns - 0.05) < 0.02, JSON.stringify(x))
+    assert.ok(x.multipleMyths < 0.01, JSON.stringify(x))
   }
 })
 
-test('All 100 twin bands and the safe gate match the published distribution',()=>{
+test('All 10000 twin bands and the safe gate match the published distribution',()=>{
   for(const safe of [false,true]){
     const hist=[0,0,0,0,0]
-    for(let n=0;n<100;n++)hist[twinGrade(n,safe)]++
-    assert.deepEqual(hist,safe?[50,50,0,0,0]:[25,25,20,24,6])
+    for(let n=0;n<10000;n++)hist[twinGrade(n,safe)]++
+    assert.deepEqual(hist,safe?[5000,5000,0,0,0]:[4000,3846,2000,125,29])
   }
+})
+
+test('Movement smooths crowd jitter without crossing teleports or changing game positions',async()=>{
+  const {smoothTracks}=await import('./field.mjs')
+  const frames=[0,5,10,23,20,25,30,200,205,210].map(x=>({units:[{id:1,x,px:x,py:2}]}))
+  smoothTracks(frames)
+  const a=frames.map(f=>f.units[0])
+  assert.equal(a[3].x,23)
+  assert.equal(a[3].px,18)
+  assert.equal(a[6].px,30)
+  assert.equal(a[7].px,200)
+  assert.equal(a[7].walk,false)
+  assert.equal(a[8].px,205)
 })

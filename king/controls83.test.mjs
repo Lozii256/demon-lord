@@ -141,6 +141,19 @@ try {
       g ? [born, ...transfers.slice(-(g - 1)), incoming] : [incoming],
     )
   }
+  const demo = start()
+  demo.army[0]={...dress(undead(1,4,0,0,23)),mark:11}
+  demo.offer=[{...dress(undead(-10,4,1,0)),mark:19}]
+  await reset(demo)
+  await click(actor(1))
+  assert(await p.isChecked('#keepMark'))
+  assert.match(await p.innerText('.markPlan'),/폭주 Lv.1 유지/)
+  await shot('keep-rage')
+  await click('.markPair .markLine:last-child')
+  assert.match(await p.innerText('.markPlan'),/폭주 Lv.1 → 마력 역류 Lv.1 교체/)
+  await shot('take-reflux')
+  await click(train)
+  assert.deepEqual(slots((await saved()).army[0]),[19])
   const example = start()
   example.army[0].mark=21
   example.offer=[{...dress(undead(-10,1,2,0)),mark:15}]

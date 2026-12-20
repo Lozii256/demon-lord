@@ -6523,3 +6523,23 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 .reviewBody .markPair.take .markLine:last-child {background:#392e23;border-color:#ffca68}
 .markPair.replaceMark .markLine:first-child b {color:#ffaf9d}
 .ownedList .markLine {font-size:17px;padding:10px}
+.reviewBody .inheritBar {align-items:center;justify-content:space-between}
+.reviewBody .markPair label {cursor:pointer;min-width:0}
+.reviewBody .markPair label:focus-within {outline:2px solid #f7f7ff;outline-offset:1px}
+.reviewBody .markPair .markState {display:flex;align-items:center;gap:6px;font-weight:bold;font-size:16px;color:#ecf3ff;margin-bottom:5px}
+.markState input {width:18px;height:18px;margin:0;accent-color:#61e0c5}
+.markState #inherit {accent-color:#ffca68}
+.reviewBody .markPair label:has(:disabled) {cursor:default;opacity:.7}
+.reviewBody .markPair label:has(:checked) .markState {color:#83ffe1}
+.reviewBody .markPair.take label:has(:checked) .markState {color:#ffda82}
+#carry .dragStats {color:#99f8da;font-size:16px;font-variant-numeric:tabular-nums}
+#field .growthCall:has(.statRoll) {right:auto;flex-wrap:wrap;width:344px;max-width:100%;padding:7px 10px;gap:5px 9px;z-index:18}
+#field .growthCall:has(.statRoll) img {width:48px;height:48px}
+.growthCall:has(.statRoll) section {flex:1;min-width:0;word-break:keep-all}
+.growthCall:has(.statRoll) b {font-size:20px}
+#field .growthCall .statRoll {display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:4px;font-size:15px;text-align:center;color:#c8d4e6;font-variant-numeric:tabular-nums}
+.statRoll div {background:#0c1627;padding:3px;border-radius:5px}
+.statRoll strong {display:block;font-size:23px;line-height:1.1}
+.statRoll small {font-size:14px;color:inherit}
+.statRoll .up {color:#75ffd6}
+.statRoll .down {color:#ff9d91}

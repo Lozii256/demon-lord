@@ -221,4 +221,44 @@ export function project(frames, bosses, column, w, h) {
     }
     previous = new Map(units.map((u) => [u.id, u]))
   }
+  smoothTracks(frames)
+}
+
+// Smooth the projected crowd offsets, never the simulation. Keep spell targets
+// and sprites on the same track. Split at teleports, spawns and disappearances.
+export function smoothTracks(frames) {
+  let previous = new Map()
+  const paths = []
+  for (const { units } of frames) {
+    const current = new Map()
+    for (const u of units) {
+      let path = previous.get(u.id)
+      const last = path?.at(-1)
+      if (!last || Math.hypot(u.px-last.px,u.py-last.py) >= 120) {
+        path = []
+        paths.push(path)
+      }
+      current.set(u.id,path)
+      path.push(u)
+    }
+    previous = current
+  }
+  for (const path of paths) {
+    const raw = path.map(u => [u.px,u.py])
+    let stride = 0
+    for (const [i,u] of path.entries()) {
+      const before = path[i-1]
+      if (before && i+1 < path.length) {
+        // Symmetric weights keep constant velocity and preserve event timing.
+        const a=raw[Math.max(0,i-2)], b=raw[i-1], c=raw[i], d=raw[i+1], e=raw[Math.min(i+2,path.length-1)]
+        const blend = k => (a[k]+4*b[k]+6*c[k]+4*d[k]+e[k])/16
+        u.px=blend(0)
+        u.py=blend(1)
+      }
+      const travel = before ? Math.hypot(u.px-before.px,u.py-before.py) : 0
+      u.walk = travel > 1 && !u.frozen && !u.stun && !u.root
+      if (u.walk) stride += Math.min(11,travel)
+      u.step = Math.floor(stride/26)%2
+    }
+  }
 }

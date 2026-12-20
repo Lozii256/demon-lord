@@ -612,7 +612,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           [{ transform: center + 'scale(.4)' }, { transform: center + 'scale(1.3)', opacity: 0 }],
           390,
         )
-      const moving = last && Math.abs(u.x - last.x) + Math.abs(u.y - last.y) > 0.002
+      const moving = u.walk
       const recent = n - hurt.get(id) < 2
       el.classList.toggle('wounded', recent)
       pose(
@@ -624,7 +624,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             : recent
               ? 6
               : moving
-                ? 2 + ((n >> 2) % 2)
+                ? 2 + u.step
                 : (n >> 3) % 2,
       )
     }

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build:preview": "node king/build.mjs play-preview.html --preview",
-    "test:preview": "npm run build:preview && cd king && node cannon-ui.test.mjs && node rank-ui.test.mjs && node playback-ui.test.mjs",
+    "test:preview": "npm run build:preview && cd king && node cannon-ui.test.mjs && node rank-ui.test.mjs && node playback-ui.test.mjs && node growth-ui.test.mjs",
     "build": "node king/build.mjs",
     "build:lab": "node king/build.mjs lab.html --lab",
     "test": "node --test king/signatures.test.mjs king/run.test.mjs king/growth89.test.mjs king/cadence87.test.mjs king/reserve.test.mjs king/encore86.test.mjs king/slots88.test.mjs king/gate90.test.mjs king/power90.test.mjs king/squads93.test.mjs",
@@ -16,6 +16,6 @@
     "esbuild": "0.28.2",
     "playwright-core": "1.66.1"
   },
-  "version": "0.9.9-dev.3",
+  "version": "0.9.9-dev.4",
   "description": "Demon Lord (Working Title) — PC fantasy auto-battler"
 }

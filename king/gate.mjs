@@ -36,9 +36,9 @@ export function result(row, n) {
 }
 export const drawCost = (s) => cost - Number((!s.attempted && s.artifacts?.includes('coupon')) || false)
 // First arrivals never carry legendary or mythic grades.
-export const twinGrades = [25,25,20,24,6]
+export const twinGrades = [4000,3846,2000,125,29] // basis points
 export function twinGrade(n, safe=false) {
-  if (safe) return n < 50 ? 0 : 1
+  if (safe) return n < 5000 ? 0 : 1
   return result([0,0,...twinGrades],n)
 }
 export function odds(s,index) {
@@ -92,15 +92,19 @@ export function rollGate(s, mode) {
   const proc = []
   const lucky = (id, n, stream) => s.artifacts.includes(id) && rng(s.seed, s.draw, stream)(100) < n
   const promoted = lucky('contract', 10, 7812)
-  const extraLegend = promoted && g===2
+  const extraTraining = promoted && g===2
   if (promoted) {
-    if (!extraLegend) g++
+    if (!extraTraining) g++
     proc.push('contract')
   }
   const o = random(5)
   s.offer = [dress(undead(-10, o, g, random(5)))]
   s.offer[0].mark = rollMark(s.seed, s.draw)
   const a = s.offer[0]
+  if (extraTraining) {
+    a.contractTraining = true
+    a.bonusLV = 1
+  }
   if (lucky('crown', 5, 7813)) {
     a.abs = limits[g][0]
     proc.push('crown')
@@ -117,19 +121,18 @@ export function rollGate(s, mode) {
   if (s.artifacts.includes('spark')) {
     s.sparkCount = ((s.sparkCount || 0) + 1) % 4
     if (!s.sparkCount) {
-      a.bonusLV = 1
+      a.bonusLV = (a.bonusLV || 0) + 1
       proc.push('spark')
     }
   }
   // Roll conditional on a unit, to give 12% per paid attempt (10% at collapse).
   const pool = 10000 - odds(s,mode==='deep'?6:index)[0] - odds(s,mode==='deep'?6:index)[1]
   const pair = rng(s.seed,s.draw,9601)(pool) < 1200
-  const mirror = !pair && !extraLegend && lucky('mirror',8,7817)
-  if (pair || extraLegend || mirror) {
+  const mirror = !pair && lucky('mirror',8,7817)
+  if (pair || mirror) {
     a.pairDraw = s.draw
     const roll = rng(s.seed,s.draw,9602)
-    let grade = mirror ? g : twinGrade(roll(100),mode==='safe')
-    if (extraLegend) grade=Math.max(grade,3)
+    const grade = mirror ? g : twinGrade(roll(10000),mode==='safe')
     const origin = grade===4 ? myth[roll(myth.length)] : o
     s.twin = mirror ? {...a,id:-11,transfers:[...(a.transfers||[])]}
       : {...dress(undead(-11,origin,grade,roll(5))), mark:rollMark(s.seed+9603,s.draw),naturalTwin:true,pairDraw:s.draw}

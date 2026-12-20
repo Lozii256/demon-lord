@@ -28,7 +28,7 @@ export function survey(policy, runs = 1000, start = 7001) {
   }
   const arrivals = first.sort((a, b) => a - b)
   return { policy, runs, start, draws: draws / runs, legendary: legendary / runs, mythical: mythical / runs,
-    noMyth: noMyth / runs, multipleMyths: multipleMyths / runs,
+    legendRuns: first.length / runs, mythRuns: (runs - noMyth) / runs, noMyth: noMyth / runs, multipleMyths: multipleMyths / runs,
     firstLegendMedianIfFound: arrivals[Math.floor(arrivals.length / 2)] ?? null }
 }
 if (process.argv[1]?.endsWith('/measure-gates90.mjs'))

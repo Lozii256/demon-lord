@@ -147,6 +147,7 @@ test('60 waves, independent saves and deterministic full run', () => {
   const cleared = simulate(1016, 'focus', 6, undefined, 'normal', true, 47)
   assert.equal(cleared.r, 60)
   assert(cleared.history[59].win)
+  assert.equal(cleared.found[3]+cleared.found[4],0)
   assert(!R.next(cleared))
   assert.equal(s.level, 4)
   assert.equal(s.army.length, s.level)
@@ -1012,7 +1013,9 @@ test('Summon effects trigger only on recruits, preserve existing branch choice a
     const u = s.offer[0]
     const has = (id) => !!s.lastProc?.includes(id)
     assert.equal(u.g, Math.min(2,original.offer[0].g + Number(has('contract'))))
-    if (has('contract') && original.offer[0].g===2) assert(s.twin.g>=3)
+    const training = has('contract') && original.offer[0].g === 2
+    assert.equal(u.bonusLV || 0, Number(training) + Number(has('spark')))
+    if (training) assert.equal(s.twin?.g, original.twin?.g)
     assert.equal(R.ready(u), has('crown'))
     assert.equal(
       sockets(u).reduce((n, x) => n + x.level, 0),
@@ -1480,14 +1483,14 @@ test('One percent base health and attack per earned level, with integer rounding
 test('Only second units can be elite, free and stable after save and reserve',()=>{
   const seen = new Set(), legends=new Set(), named=new Set()
   let pairs=0
-  for(let seed=1;seed<=4000;seed++){
+  for(const seed of [...Array.from({length:4000},(_,i)=>i+1),4370,4835,12246,14561]){
     const s=R.fresh(seed)
     assert(R.draw(s))
     if(!s.offer)continue
     const u=s.offer[0]
     assert(u.g<=2)
     if(!s.twin)continue
-    pairs++
+    if(seed<=4000) pairs++
     const b=s.twin
     seen.add(b.g)
     if(b.g===4){assert(myth.includes(b.origin));named.add(b.origin)}

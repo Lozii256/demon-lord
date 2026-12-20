@@ -197,6 +197,14 @@ export function formation(s) {
   if (s.portal && s.mode === 'easy' && s.r === 30 && united(freq)) {
     for (const enemy of foes) if (enemy.champion) enemy.atk = Math.round(enemy.atk * 0.85)
   }
+  // More exchanges in ordinary fights. Preserve boss timing and damage patterns.
+  if (s.portal && s.mode === 'normal') {
+    const boss = s.r % 10 === 0
+    for (const u of [...own, ...foes]) {
+      const stamina = (boss ? 1 : 1.18) * (!u.side && s.r >= 10 && u.g <= 2 ? (boss ? 1.20 : 1.12) : 1)
+      u.hp = u.max = Math.round(u.max * stamina)
+    }
+  }
   if (s.portal) for (const actor of [...own, ...foes]) schedule(actor)
   return [...own, ...foes]
 }
