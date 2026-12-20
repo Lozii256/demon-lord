@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import * as R from './run.mjs'
 const html = readFileSync(process.argv[2] || 'play.html', 'utf8')
-const key = 'demon-lord-096'
+const key = 'demon-lord-097'
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
@@ -28,7 +28,9 @@ try {
       [key, s, { fx, auto: true, sound }])
     await page.reload()
     await page.click('.gate')
-    await page.waitForSelector('.unknown96')
+    await page.waitForSelector('.tag95')
+    assert.equal(await page.innerText('.tag95'),'끌어서 배치 · 강화')
+    assert.equal(await page.locator('.pair95,.unknown96').count(),0)
     assert.equal(await page.locator('.walk95 img').count(),1)
     assert.equal(await page.locator('.summonEntrance').count(),0)
     if(process.env.SHOTS) await page.screenshot({path:process.env.SHOTS+'/mystery.png'})

@@ -6,7 +6,7 @@ import { dress } from './roster.mjs'
 import { undead } from '../campaign.mjs'
 import { sockets } from './imprint.mjs'
 const html = readFileSync(process.argv[2] || 'play.html', 'utf8')
-const key = 'demon-lord-096',
+const key = 'demon-lord-097',
   legacy = 'demon-lord-092'
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
 try {
@@ -19,7 +19,7 @@ try {
       ? r.fulfill({ contentType: 'text/html', body: html })
       : r.abort(),
   )
-  const url = 'http://localhost:3150/soulbound/v0.9.6/'
+  const url = 'http://localhost:3150/soulbound/v0.9.7/'
   const saved = () => p.evaluate((k) => JSON.parse(localStorage.getItem(k)).s, key)
   const load = async (s) => {
     await p.evaluate(
@@ -171,13 +171,22 @@ try {
     if (kind === 'evolve') start.army[0].abs = 7
     await load(start)
     await p.click('.gate')
-    await p.waitForSelector(kind === 'normal' ? '#inherit' : '.compareRow')
+    const ordinary = kind === 'normal' || kind === 'twin'
+    await p.waitForSelector(ordinary ? '#inherit' : '.compareRow')
     const now = await saved()
     assert.equal(now.mp, 12)
     assert.equal(now.draw, 1)
     assert.deepEqual(now.army, start.army)
-    assert.equal(await p.locator('#inherit').count(), kind === 'normal' ? 1 : 0)
-    if (kind !== 'normal') assert(now.stopChain, kind)
+    assert.equal(await p.locator('#inherit').count(), ordinary ? 1 : 0)
+    if (!ordinary) assert(now.stopChain, kind)
+    if (kind === 'twin') {
+      await p.click('.nextDraw')
+      await p.waitForSelector('.tag95:has-text("두 번째")')
+      const extra = await saved()
+      assert.equal(extra.draw,1)
+      assert.equal(extra.mp,12)
+      assert.equal(extra.offer[0].id,-11)
+    }
     if (kind === 'normal') {
       assert(!(await p.isChecked('#inherit')))
       await p.click('.nextDraw')

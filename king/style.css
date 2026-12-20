@@ -6398,9 +6398,7 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 .portal95.unsealing:before,.portal95.unsealing:after{display:none}
 .portal95.unsealing .doors95:before,.portal95.unsealing .doors95:after{animation:gateOpen95 var(--charge) both}
 .portal95.unsealing .doors95:after{--way:100%}
-.portal95.reopen95 .doors95:before,.portal95.reopen95 .doors95:after{animation-name:gateAgain95}
 @keyframes gateOpen95{0%,15%{translate:0}60%,100%{translate:var(--way,-100%)}}
-@keyframes gateAgain95{0%,43%,54%{translate:0}25%,73%,100%{translate:var(--way,-100%)}}
 .side.drawn #summons .arrival .card,.side.drawn #summons .appearing .card{
   animation:none;transform:none;border:none;background:none;box-shadow:none;padding:0;overflow:visible
 }
@@ -6411,10 +6409,8 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #summons .arrival .unit95>.element95{top:6px;right:8px;color:white;font:18px sans-serif}
 #summons .arrival .unit95>.walk95{inset:10% 0 9%;display:flex;align-items:end;justify-content:center;pointer-events:none}
 #summons .unit95 .walk95 img.pixel{width:auto;height:86%;max-width:46%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 5px 1px #0e102b88)}
-#summons .unit95 .pair95 img.pixel{height:76%;margin:0 -4%}
 #summons .arrival .unit95>.tag95{inset:auto auto 0 50%;translate:-50%;white-space:nowrap;color:#ffdfa2;background:#0f1a36f2;border-radius:5px;padding:3px 10px;font:bold 16px sans-serif}
 #summons .appearing .walk95 img.pixel{animation:step95 .26s ease-out both}
-#summons .appearing .pair95 img.pixel+img.pixel{animation-delay:.19s}
 @keyframes step95{0%{scale:.38;translate:0 -20%;opacity:0}55%{translate:0 -10%}82%{translate:0 3%}100%{scale:1;translate:0}}
 @media(prefers-reduced-motion:reduce){#summons .appearing .walk95 img.pixel{animation:none}}
 #summons .arrival .unit95>.element95{display:flex;align-items:center;gap:6px}
@@ -6424,10 +6420,7 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #summons .arrival .bio>b{color:var(--frame);text-shadow:0 2px 2px #121425}
 #summons .arrival .unit95>.element95{width:max-content;white-space:nowrap}
 #summons .arrival .unit95>.element95 img.pixel{width:22px;height:22px;flex:none}
-#summons .unit95 .pair95 img.pixel{translate:-22% 0}
-#summons .unit95 .unknown96{
-  position:absolute;left:60%;bottom:15%;display:grid;place-items:center;
-  width:64px;height:76px;font:bold 42px Georgia;color:#ffe8ac;
-  border:3px solid #ffd888;border-radius:32px 32px 6px 6px;
-  background:radial-gradient(#783da9,#1a153e);box-shadow:0 0 15px #ffd06a88
-}
+.portal95.closing97 .doors95{--reveal:#ac92ff}
+.portal95.closing97 .doors95:before,.portal95.closing97 .doors95:after{animation:shut97 .18s ease-in both}
+.portal95.closing97 .doors95:after{--way:100%}
+@keyframes shut97{from{translate:var(--way,-100%)}to{translate:0}}

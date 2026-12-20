@@ -137,6 +137,7 @@ function revealTwin(s) {
   if (s.twin) {
     s.offer = [s.twin]
     s.secondEntrance = true
+    s.stopChain = true
     delete s.twin
     s.lastProc = s.offer[0].naturalTwin ? [] : ['mirror']
   }

@@ -17,7 +17,7 @@ try {
       : r.abort(),
   )
   await p.goto('http://localhost:3150/')
-  const key = 'demon-lord-096'
+  const key = 'demon-lord-097'
   const value = () => p.evaluate((k) => JSON.parse(localStorage.getItem(k)).s, key)
   const load = async (s, fx = false) => {
     await p.evaluate(
@@ -108,7 +108,12 @@ try {
     const swapped = await value()
     assert.deepEqual(swapped.held, c.held)
     assert.equal(swapped.army.length, 4)
-    assert(!swapped.offer)
+    if (b.twin) {
+      assert.deepEqual(swapped.offer, [b.twin])
+      await act("pass")
+      await act("discard")
+      assert.deepEqual((await value()).held,c.held)
+    } else assert(!swapped.offer)
     await hit('#reserveShelf .heldCard')
     await hit('.route.raise')
     await hit('[data-act^="train:"]')

@@ -6,7 +6,7 @@ import { effectText, slots } from './imprint.mjs'
 import { formation } from '../battle.mjs'
 import * as R from './run.mjs'
 const br = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/chromium' })
-const key = 'demon-lord-096'
+const key = 'demon-lord-097'
 const html = readFileSync(process.argv[2] || 'play.html', 'utf8')
 const errors = []
 try {
@@ -47,7 +47,7 @@ try {
     await p.click(q)
     clicks++
   }
-  const start = () => R.fresh(3, undefined, 0, 'easy')
+  const start = () => R.fresh(11, undefined, 0, 'easy')
   const runs = []
   for (const repeat of [false, true]) {
     await reset(start(), true)

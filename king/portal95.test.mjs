@@ -14,7 +14,7 @@ try {
   await p.route('**/*', r => r.request().resourceType() === 'document'
     ? r.fulfill({contentType:'text/html', body:html}) : r.abort())
   await p.goto('http://localhost:3150/')
-  const key = 'demon-lord-096'
+  const key = 'demon-lord-097'
   const reset = async s => {
     await p.evaluate(([k,s])=>localStorage.setItem(k,JSON.stringify({s,opt:{fx:true,sound:false}})),[key,s])
     await p.reload()
@@ -39,7 +39,9 @@ try {
     await reset(s)
     await snap('closed95')
     await p.click('.gate')
-    await p.waitForSelector('.unknown96')
+    await p.waitForSelector('.tag95')
+    assert.equal(await p.innerText('.tag95'),'끌어서 배치 · 강화')
+    assert.equal(await p.locator('.pair95,.unknown96').count(),0)
     await p.waitForSelector('.walk95 img.pixel')
     await p.waitForFunction(()=>[...document.querySelectorAll('.walk95 img')].every(e=>e.naturalWidth))
     assert.equal(await p.locator('.walk95 img').count(),1)

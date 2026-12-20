@@ -38,7 +38,7 @@ window.addEventListener('resize', fit)
 fit()
 $$('[data-icon]').forEach((x) => (x.outerHTML = ico(x.dataset.icon, x.dataset.w)))
 const testing = typeof __KING_LAB__ !== 'undefined' && __KING_LAB__
-const key = testing ? 'king-dev-only' : 'demon-lord-096'
+const key = testing ? 'king-dev-only' : 'demon-lord-097'
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]
 let s,
   opt = { instant: true, music: 62, sfx: 78, speed: 1.5, fx: true, auto: false, sound: true },
@@ -695,7 +695,7 @@ function paint() {
   if (count && !s.offer) go.querySelector('b').textContent = '특화 ' + count + '명 확인'
   go.setAttribute('aria-label', count ? '전투 전 특화 확인' : '전투 시작')
   go.disabled = !s.army.length || !!s.offer || s.phase !== 'prep'
-  if (s.offer && !s.pending) return offers()
+  if (s.offer && !s.pending && !(s.secondEntrance && evolving96)) return offers()
   resetTray()
   panels()
 }
@@ -1021,12 +1021,18 @@ arena.addEventListener('click', (e) => {
   clearUnit()
 })
 function commit() {
+  const returning = !s.offer && !summons.hidden
   parkStudy()
   $('#screen').classList.remove('summary')
   for (const e of $$('.gate,.library,#settings,#shop,.bagGrid button')) e.disabled = false
   close()
   save()
   paint()
+  if (returning && opt.fx && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const face = $('.cardBack')
+    face.classList.add('closing97')
+    setTimeout(() => { if (!rolling) face.classList.remove('closing97') }, 220)
+  }
 }
 function promptPractice() {
   if (s.phase !== 'prep' || s.pending) return false
@@ -1151,7 +1157,7 @@ const summaryRow = (u, label, detail = level(u)) =>
   `<div class="soldierSummary" ${identity(u)}>${face(u)}<span>${named(u)} ${stars(u)}<small>${grade(u)} · ${detail}</small></span><b>${label}</b></div>`
 const grid = (rows) => '<div class="choices">' + rows.join('') + '</div>'
 function grow(id) {
-  if (s.offer && !s.pending) return offers()
+  if (s.offer && !s.pending && !(s.secondEntrance && evolving96)) return offers()
   const a = get(id)
   if (!a || s.phase !== 'prep') return
   sheet(
@@ -1196,7 +1202,7 @@ let instantCard = null
 let rolling = false
 function summon(mode, repeatId) {
   if (rolling) return
-  if (s.offer && !s.pending) return offers()
+  if (s.offer && !s.pending && !(s.secondEntrance && evolving96)) return offers()
   if (s.pending) return evolution()
   if (!R.idle(s)) return
   if (s.mp < drawCost(s)) return toast('소환에는 ' + drawCost(s) + ' MP가 필요합니다.')
@@ -1216,7 +1222,7 @@ function summon(mode, repeatId) {
   const g = s.offer?.[0].g ?? -1
   rolling = true
   $('#screen').inert = true
-  s.stopChain = g >= 2 || item != null || !!s.twin
+  s.stopChain = g >= 2 || item != null
   save()
   $('#mp').innerHTML = ico('gem') + s.mp + ' MP'
   const motion = opt.fx && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -1226,10 +1232,11 @@ function summon(mode, repeatId) {
     sound(duration === 780 ? 'charged' : 'charge')
     backFace.style.setProperty('--reveal', item != null ? '#ffe292' : gradeColors[g] || '#a5c1df')
     backFace.style.setProperty('--charge', duration + 'ms')
+    backFace.classList.remove('closing97')
     backFace.classList.add('unsealing')
   }
   setTimeout(() => {
-    backFace.classList.remove('unsealing','reopen95')
+    backFace.classList.remove('unsealing','closing97')
     if (motion && g < 3) sound('unseal')
     rolling = false
     $('#screen').inert = false
@@ -1622,6 +1629,16 @@ function heldCard() {
 function option(action, u, label, info, body, cls) {
   return `<button data-act="${action}" class="route ${cls}" ${u.id > 0 ? identity(u) : ''}>${face(u)}<span><small>${label}</small><b>${info}</b><span>${body}</span></span><i>›</i></button>`
 }
+// Only the explicitly labelled route may upgrade a matching mark in one click.
+function quickStack(u, card) {
+  if (!opt.instant || s.r <= 20 || !card || card !== instantCard || card.g >= 2 ||
+      R.free(s) || R.ready(card) || card.bonusLV || card.transfers?.length ||
+      s.watch?.includes(card.mark) || !u || !M.canTrain(s,u)) return false
+  const mark = planMarks(u, card.mark)
+  if (!mark.changed || mark.removed != null || mark.count < 2) return false
+  const next = R.estimate(s, u.id, card.id, true)
+  return !!next && !R.progressReady(s,next)
+}
 function routes(card) {
   const options = placements(s, card)
   // Prefer a new bond. Show the cost if no lossless option exists.
@@ -1680,12 +1697,13 @@ function routes(card) {
     buttons.push(option('pickFeed:' + u.id + ':' + card.id, u, (direct ? '즉시 강화 · ' : '') + label, info, detail, 'raise'))
   }
   if (stack) {
-    const { u, mark } = stack
+    const { u } = stack
+    const direct = quickStack(u, card)
     buttons.push(
       option(
-        'inheritMatch:' + u.id + ':' + card.id,
+        (direct ? 'quickStack:' : 'inheritMatch:') + u.id + ':' + card.id,
         u,
-        '각인 레벨업 · 전수 미리보기',
+        direct ? '각인 즉시 레벨업 · 강화' : '각인 레벨업 · 전수 미리보기',
         named(u) + '　' + changeText(u, card),
         [bonus(u, card), amount(u, R.estimate(s, u.id, card.id)), '다른 각인 유지']
           .filter(Boolean)
@@ -1694,6 +1712,7 @@ function routes(card) {
       ),
     )
   }
+  if (s.r > 20 && stack) buttons.unshift(buttons.pop())
   const area = $('#routes')
   area.innerHTML = `<div class="routeHead">${ico('flag', 24)} 편성 선택 <small>다른 아군도 직접 선택 가능</small></div>${buttons.join('')}${heldCard()}`
   area.hidden = !buttons.length && !s.held
@@ -1711,7 +1730,7 @@ function gainLabel(card) {
 }
 function simpleOffer(card) {
   return !!card && card === instantCard && card.g < 2 && card.id < 0 &&
-    !R.free(s) && !s.twin && !s.stopChain && !R.ready(card) && !card.bonusLV &&
+    !R.free(s) && (!s.stopChain || card.id === -11) && !R.ready(card) && !card.bonusLV &&
     !card.transfers?.length && !s.watch?.includes(card.mark) &&
     !s.army.some(u => levelOf(u, card.mark) > 0)
 }
@@ -1751,19 +1770,19 @@ function compareCard(card) {
   syncSelection()
 }
 function portalSoldier(u) {
-  const pair = s.twin && u.pairDraw === s.twin.pairDraw && u.id === -10
-  const tag = pair ? '쌍둥이 · 한 명 더 대기 중' : u.id === -11
+  const tag = u.id === -11
     ? (u.naturalTwin && u.g<3 ? '두 번째 병사 · 재료 경험치 50%' : '쌍둥이 · 두 번째 병사')
     : '끌어서 배치 · 강화'
   return `<span class="portrait unit95">
     <span class="portal95"></span>
     <span class="rank95">${grade(u)}</span><em class="element95">${element(u)}</em>
-    <span class="walk95${pair ? ' pair95' : ''}">${sprite(u)}${pair ? '<b class="unknown96">?</b>' : ''}</span>
+    <span class="walk95">${sprite(u)}</span>
     <span class="tag95">${tag || '끌어서 배치 · 강화'}</span>
   </span>`
 }
 let evolving96 = false
 function secondEntrance(u) {
+  instantCard = u
   delete s.secondEntrance
   save()
   const motion=opt.fx && !matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -1778,6 +1797,15 @@ function secondEntrance(u) {
   $('.side').classList.remove('drawn')
   const face=$('.cardBack')
   const duration=u.g===4 ? 1520 : u.g===3 ? 960 : u.g===2 ? 680 : 470
+  // Finish closing in neutral colours before any sound or tier cue.
+  face.classList.add('closing97')
+  setTimeout(() => {
+    face.classList.remove('closing97')
+    openSecond(face,u,duration)
+  }, 260)
+  return true
+}
+function openSecond(face,u,duration) {
   face.style.setProperty('--charge',duration+'ms')
   face.style.setProperty('--reveal',gradeColors[u.g])
   face.classList.add('unsealing')
@@ -1790,7 +1818,6 @@ function secondEntrance(u) {
     $('#screen').inert=false
     offers(true)
   },duration)
-  return true
 }
 function offers(animate = false) {
   if (!s.offer || rolling) return
@@ -1823,12 +1850,13 @@ function offers(animate = false) {
   summons.hidden = false
   go.disabled = true
   $('#hint').innerText = (s.lastProc || [])
+    .filter(id => u.id === -11 || (id !== 'mirror' && !(id === 'contract' && u.g === 2)))
     .map(
       (id) =>
         artifacts[id][0] +
         ' · ' +
         {
-          mirror: s.twin ? '병사 1명 추가' : '추가 병사',
+          mirror: '추가 병사',
           contract: '등급 상승',
           crown: '2성 진화 가능',
           spark: '강화 +1',
@@ -1905,7 +1933,7 @@ function canRepeat(b, next) {
     !opt.auto &&
     b.id < 0 &&
     b.g < 2 &&
-    !s.twin &&
+    b.id !== -11 &&
     !R.free(s) &&
     next &&
     !R.progressReady(s, next) &&
@@ -1970,7 +1998,7 @@ function setReview(inherit) {
  <p class="markPlan">${p.blocked ? sign(b.mark) + ' Lv.3 MAX · 전수 불가' : '강화 후　' + active}</p>
  ${note || warning || join ? '<small class="spendNote">' + [join, note, warning].filter(Boolean).join(' · ') + '</small>' : ''}
  <div class="reviewActions">
- ${!oldId && canRepeat(b, next) ? btn('trainNext:' + a.id + ':' + b.id, '강화 확정 + 한 장 소환　' + ico('gem', 19) + ' ' + drawCost(s) + ' MP', 'nextDraw', false, '일반 · 고급은 같은 병사에게 미리보기 · 다음 강화는 직접 확정') : ''}
+ ${!oldId && canRepeat(b, next) ? btn('trainNext:' + a.id + ':' + b.id, '강화 후 다음 소환　' + ico('gem', 19) + ' ' + drawCost(s) + ' MP', 'nextDraw', false, '추가 병사 등장 시 MP 소모 없이 멈춤 · 다음 강화는 직접 확정') : ''}
  ${row(btn('cancelSheet', '취소', 'tool'), btn(job, label, 'hot', !next))}</div>`
   tray.append(panel)
   syncSelection()
@@ -2387,7 +2415,7 @@ function settings() {
    )
    .join('')}</div>
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
- <div class="notice">첫 병사는 일반~희귀. 쌍둥이는 소환당 12% (붕괴 10%). 첫 병사를 처리하면 무료로 다음 병사가 나옵니다. 두 번째 등급은 일반 25%, 고급 25%, 희귀 20%, 전설 24%, 신화 6%. 안정화의 두 번째는 일반·고급 각 50%. 신화 외에는 동족입니다. 일반~희귀 두 번째는 재료 경험치 50%. 황금 계약서로 희귀 승급 시 전설 이상 동반, 쌍생의 인장은 단독 결과에만 별도 적용됩니다.<br>기본 소환 3 MP · 현재 ${drawCost(s)} MP. 병사 선택 후 즉시 강화는 각인을 유지합니다. 전수를 원하면 대상 선택 전에 각인 비교를 누르세요. 병사가 나오면 단계가 오릅니다. 유물은 중복 없이 즉시 적용됩니다.<br>최대 공명은 성공 여부와 관계없이 한 번만 시도합니다. 다음 라운드에 안정 상태로 돌아가며 남은 MP는 유지됩니다.<br>일반전 / 관문 / 보스 승리 보상은 누적 1~19웨이브에 12 / 18 / 24 MP, 20웨이브부터 3 / 6 / 9 MP입니다.<br>다음 지역 진입 +12 MP · 일반전 패배 3 MP · 마지막 보스 0 MP<br>1~2성 전투 EXP는 승리 시 일반 30 · 5의 배수 50 · 10의 배수 100, 패배 시 15입니다. 100마다 +1 LV, 레벨당 기본 체력과 공격력 +1%.<br>강화 시 기본은 각인 유지입니다. 전수 선택 시 고급 이상은 태생 각인을 남기고 가장 오래된 전수부터 교체합니다. 일반부터 신화까지 1~5칸. 같은 각인을 전수하면 기존 칸에서 Lv.3까지 상승합니다. 각인 레벨업 추천은 전수가 선택된 상태로 열립니다. 우클릭 취소.<br>유물 ${odds(s, 0)[1] / 100}% · 일반 유물 수집 완료 시 1 MP 환급. 3성부터 전투와 강화로 숙련 ×${M.practiceRate(s)} · ${M.milestones(s).join(' / ')} LV에서 특화와 각성을 선택합니다.</div>
+ <div class="notice">첫 병사는 일반~희귀. 쌍둥이는 소환당 12% (붕괴 10%). 첫 병사를 처리하면 무료로 다음 병사가 나옵니다. 두 번째 등급은 일반 25%, 고급 25%, 희귀 20%, 전설 24%, 신화 6%. 안정화의 두 번째는 일반·고급 각 50%. 신화 외에는 동족입니다. 일반~희귀 두 번째는 재료 경험치 50%. 황금 계약서로 희귀 승급 시 전설 이상 동반, 쌍생의 인장은 단독 결과에만 별도 적용됩니다.<br>기본 소환 3 MP · 현재 ${drawCost(s)} MP. 병사 선택 후 즉시 강화는 각인을 유지합니다. 전수를 원하면 대상 선택 전에 각인 비교를 누르세요. 병사가 나오면 단계가 오릅니다. 유물은 중복 없이 즉시 적용됩니다.<br>최대 공명은 성공 여부와 관계없이 한 번만 시도합니다. 다음 라운드에 안정 상태로 돌아가며 남은 MP는 유지됩니다.<br>일반전 / 관문 / 보스 승리 보상은 누적 1~19웨이브에 12 / 18 / 24 MP, 20웨이브부터 3 / 6 / 9 MP입니다.<br>다음 지역 진입 +12 MP · 일반전 패배 3 MP · 마지막 보스 0 MP<br>1~2성 전투 EXP는 승리 시 일반 30 · 5의 배수 50 · 10의 배수 100, 패배 시 15입니다. 100마다 +1 LV, 레벨당 기본 체력과 공격력 +1%.<br>강화 시 기본은 각인 유지입니다. 전수 선택 시 고급 이상은 태생 각인을 남기고 가장 오래된 전수부터 교체합니다. 일반부터 신화까지 1~5칸. 같은 각인을 전수하면 기존 칸에서 Lv.3까지 상승합니다. 21웨이브부터 동일 각인 추천을 먼저 표시합니다. 즉시 강화 모드에서 각인 즉시 레벨업을 누르면 각인과 병사가 함께 강화됩니다. 진화·특화·관심 각인은 확인 후 적용됩니다. 우클릭 취소.<br>유물 ${odds(s, 0)[1] / 100}% · 일반 유물 수집 완료 시 1 MP 환급. 3성부터 전투와 강화로 숙련 ×${M.practiceRate(s)} · ${M.milestones(s).join(' / ')} LV에서 특화와 각성을 선택합니다.</div>
 </details> <table class="odds"><caption>첫 병사 출현 확률 · 유물 적용 전</caption><tr><th>단계</th>${['실패', '유물', ...C.tiers.slice(0,3)].map((x) => '<th>' + x + '</th>').join('')}</tr>${[
       0, 1, 2, 3, 6, 4, 5,
     ]
@@ -2403,7 +2431,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.6 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.7 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2611,7 +2639,7 @@ function battle(afterIntro = false, defer = false) {
   if (played) return pause()
   if (s.phase !== 'prep') return
   resetTray()
-  if (s.offer && !s.pending) return offers()
+  if (s.offer && !s.pending && !(s.secondEntrance && evolving96)) return offers()
   if (!s.army.length) return toast('왼쪽 마계의 문에서 아군을 먼저 영입하세요.')
   if (!testing && !afterIntro && !defer && studies().length) {
     const ready = studies()
@@ -3220,6 +3248,11 @@ const actions = {
   transfer,
   cancelSheet: () => sideBack?.(),
   confirm: confirmFeed,
+  quickStack(id, donor) {
+    const card = s.offer?.[0]
+    if (rolling || carrying || review || swapping || card?.id !== donor || !quickStack(get(id), card)) return
+    finishFeed(id, donor, true)
+  },
   inheritMatch(id, donor) {
     const u = get(id),
       card = s.offer?.[0]
