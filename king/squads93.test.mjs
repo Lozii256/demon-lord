@@ -88,3 +88,26 @@ test('Special attacks stay off through wave ten and telegraphed volleys match re
     }
   }
 })
+
+import { secondSalvo } from './counters.mjs'
+test('Late salvos repeat only against packed formations in normal region three',()=>{
+  for (const [seed,key,kind,min] of [[5,'volley','관통',3],[3,'siege','폭탄',4]]) {
+    for(const mode of ['easy','hard']) assert.equal(secondSalvo({mode,r:49},key),undefined)
+    for(const r of [39,40,45,60]) assert.equal(secondSalvo({mode:'normal',r},key),undefined)
+    for(const packed of [true,false]){
+      const s=R.fresh(seed)
+      s.r=48;s.phase='result';assert(R.next(s))
+      assert.equal(s.enemy[0].squad,key)
+      assert.equal(secondSalvo(s,key).min,min)
+      // Keep the starting team alive through both salvos in this isolated fixture.
+      s.enemy.forEach(u=>u.pressure[1]*=.12)
+      s.army.forEach((u,i)=>{u.pos=(packed?[11,12,13,22]:[11,12,33,30])[i]})
+      const fast=R.start(structuredClone(s),false)
+      const b=R.start(s,true)
+      assert.deepEqual(fast.stats,b.stats)
+      const repeat=b.events.filter(e=>e.kind===kind&&e.t===48)
+      assert.equal(repeat.length>0,packed)
+      for(const e of repeat) assert(b.events.some(x=>x.t===8&&x.a===e.a&&x.kind===kind))
+    }
+  }
+})

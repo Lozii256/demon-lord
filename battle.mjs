@@ -1,4 +1,4 @@
-import { exposed, escort } from './king/counters.mjs'
+import { exposed, escort, secondSalvo } from './king/counters.mjs'
 import { surround } from './king/contact.mjs'
 import { schedule, every } from './king/cadence.mjs'
 import { focus, singles } from './king/aim.mjs'
@@ -205,6 +205,8 @@ export function fight(s, record = false) {
   const tactics = s.r > 10 && theme
   const marked = tactics === 'volley' || tactics === 'siege'
     ? exposed(initial.filter(u=>!u.side),theme) : []
+  const repeat = secondSalvo(s,tactics)
+  const followUp = repeat && marked.length >= repeat.min
   let live = initial.slice(),
     serial = 10000,
     t = 0,
@@ -903,16 +905,19 @@ export function fight(s, record = false) {
       const foes = groups[1 - a.side],
         b = a.target,
         k = a.owner ? -1 : a.k
-      if (a.side && tactics && a.squad === tactics && marked.length && !a.salvo && t >= 8) {
+      if (a.side && tactics && a.squad === tactics && marked.length && (!a.salvo ? t >= 8 : t >= a.salvo)) {
         const arrows = tactics === 'volley' && k === 1
         const bomb = tactics === 'siege' && k === 7
         if (arrows || bomb) {
-          a.salvo = true
+          const second = !!a.salvo
+          a.salvo = followUp && !second ? t + 40 : Infinity
           const victims = marked.filter(u=>u.hp>0)
           const name = arrows ? '관통' : '폭탄'
           if (victims.length) {
-            for (const victim of victims)
-              hit(a, victim, arrows ? (victim === marked[0] ? 1 : 2.6) : Math.min(3.6, 0.65*marked.length), 0, name)
+            for (const victim of victims) {
+              const power = arrows ? (victim === marked[0] ? 1 : 2.6) : Math.min(3.6, 0.65*marked.length)
+              hit(a, victim, power * (second ? .7 : 1), 0, name)
+            }
             proc(a, victims[0], name)
           }
         }

@@ -22,3 +22,10 @@ export const advice = {
   wall: '방패병과 중갑기사는 정면 피해를 45% 줄입니다. 측면 공격이나 방어 파괴로 뚫으세요.',
   order: '사제가 1.8초 간격으로 집중 치료합니다. 상흔 각인으로 치유를 줄이거나 사제를 먼저 노리세요.',
 }
+
+// Share the threshold between the deployed formation and its warning badge.
+export function secondSalvo(s, theme) {
+  if (s.mode !== 'normal' || s.r <= 40 || s.r >= 60 || s.r % 5 === 0) return
+  if (theme === 'volley') return { min:3, hint:'같은 가로줄에 3명 이상이면 2초 뒤 한 번 더 사격합니다.' }
+  if (theme === 'siege') return { min:4, hint:'아군 중심 3×3에 4명 이상이면 2초 뒤 한 번 더 폭격합니다.' }
+}

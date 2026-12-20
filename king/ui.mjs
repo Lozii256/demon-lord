@@ -1,4 +1,4 @@
-import { exposed, escort, advice } from './counters.mjs'
+import { exposed, escort, advice, secondSalvo } from './counters.mjs'
 import { squads } from './squads.mjs'
 import { insignia } from './spectacle.mjs'
 import { comparePaths, branchInfo, samples } from './practice.mjs'
@@ -728,7 +728,7 @@ function panels(n) {
   const theme = squads[s.enemy[0]?.squad]
   $('#threat').setAttribute('aria-expanded', String(panel === 1))
   if (panel === 1 && theme)
-    body = `<div class="squadInfo"><strong style="color:${theme.color}">${theme.name}</strong>${s.r>10 ? advice[s.enemy[0].squad] : theme.advice}</div>` + body
+    body = `<div class="squadInfo"><strong style="color:${theme.color}">${theme.name}</strong>${s.r>10 ? advice[s.enemy[0].squad] : theme.advice} ${secondSalvo(s,s.enemy[0].squad)?.hint || ''}</div>` + body
   if (panel === 2)
     body = C.counts(s)
       .map((v, i) =>
@@ -952,7 +952,10 @@ function updateRisk() {
   if (!badge.querySelector('em')) badge.querySelector('i')?.insertAdjacentHTML('beforebegin','<em></em>')
   const tag = badge.querySelector('em')
   if (tag) {
-    tag.textContent = ids.size ? label+' '+ids.size : label+' 없음'
+    const rule = secondSalvo(s,key)
+    const twice = rule && ids.size >= rule.min
+    tag.textContent = twice ? '2연타 · '+ids.size+'명' : ids.size ? label+' '+ids.size : label+' 없음'
+    tag.classList.toggle('doubleSalvo',!!twice)
     badge.setAttribute('aria-label',squads[key].name+' · '+tag.textContent+' · 적군 정보')
   }
 }

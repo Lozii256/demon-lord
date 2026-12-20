@@ -57,6 +57,22 @@ try {
     assert(!await badge.isVisible())
     console.log('PASS',key,r,seed)
   }
+  for(const [seed,n] of [[5,3],[3,4]]){
+    const s=R.fresh(seed)
+    s.r=48;s.phase='result';assert(R.next(s))
+    s.army.forEach((u,i)=>{u.pos=[11,12,13,22][i]})
+    await load(s)
+    const tag=p.locator('#threat em')
+    assert.equal(await tag.innerText(),'2연타 · '+n+'명')
+    await p.click('#threat')
+    assert((await p.innerText('.squadInfo')).includes('2초 뒤'))
+    await p.click('#right .panel .head')
+    const box=await p.locator(n===3?'.actor[data-soldier="1"]':'.actor[data-soldier="4"]').boundingBox()
+    const x=box.x+box.width*.5,y=box.y+box.height*.6
+    await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x,y+(n===3?-55:55),{steps:8});await p.mouse.up()
+    await p.waitForFunction(()=>!document.querySelector('#threat em').textContent.includes('2연타'))
+    console.log('PASS double salvo',seed,await tag.innerText())
+  }
   for(const r of [3,5,20]){
     const s=R.fresh(97)
     s.r=r-1
