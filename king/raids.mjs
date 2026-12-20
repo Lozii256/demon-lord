@@ -269,3 +269,15 @@ export function pattern(a, foes, kin, t, { area, hit, proc, zones, line, heal })
   }
   a.skill = t + { 5: 90, 10: h % 2 ? 23 : 61, 15: 81, 20: a.enraged ? 48 : 72 }[a.champion]
 }
+
+// A marked soldier can fall before the cast. Never infer damage from the preview.
+export function sealSummary(round) {
+  const report = round.sealReport
+  if (!report) return ''
+  const { marked, targets, damage } = report
+  if (!marked) return '분산 배치 성공 · 낙인 표적 없음'
+  if (!targets) return '낙인 ' + marked + '명 · 폭발 타격 없음'
+  const tip = round.r === 40 ? '가로줄마다 2명 이하' : '아군 중심 3×3에 3명 이하'
+  return '낙인 폭발 ' + targets + '명 · 체력 피해 ' + damage.toLocaleString('ko-KR') +
+    (damage && !round.win ? ' · ' + tip : '')
+}

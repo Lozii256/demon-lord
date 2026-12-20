@@ -13,7 +13,7 @@ import { marks, slots as markSlots, planMarks, sockets, levelOf, effectText } fr
 import { sprite, pose, animateIdle, skin, pixel } from './pixels.mjs'
 import { lane, road, colors as gradeColors, map as enemyMap, report } from './field.mjs'
 import { limits, rates, states, kinship } from './gate.mjs'
-import { bosses, sealRule, sealIds } from './raids.mjs'
+import { bosses, sealRule, sealIds, sealSummary } from './raids.mjs'
 import { soundtrack } from './music.mjs'
 animateIdle()
 import { timeline } from './motion.mjs'
@@ -3056,6 +3056,7 @@ function results(tab) {
  <div class="rewardStrip">${rewards}</div>
  ${b.artifact ? prize(b.artifact) : b.loot === 'chance' ? '<p class="lootNote">이번 전투에서는 유물이 나오지 않았습니다.</p>' : b.loot === 'complete' ? '<p class="lootNote">모든 유물 수집 완료</p>' : ''}
  ${remaining && !b.win ? `<p class="remaining">${remaining.title} 잔여 체력 ${remaining.hp} / ${remaining.max}</p>` : ''}
+ ${b.sealReport ? '<div class="sealSummary" role="status">' + sealSummary(b) + '</div>' : ''}
  ${!detail ? note : ''}
  ${row(...['가한 피해', '받은 피해', '회복량', ...(h ? ['활약상'] : [])].map((x, i) => btn('results:' + i, x, i === tab ? 'hot' : '')), btn('recap', '전투 상세', 'tool'))}
  ${detail ? '<div class="breakdown">' + breakdown + '</div>' : winners.map((x, i) => '<div class="unit">' + (i + 1) + face(get(x.id)) + resultName(get(x.id)) + '<b>' + x[key].toLocaleString() + '</b></div>').join('')}

@@ -415,6 +415,7 @@ export function settle(s, b) {
   if (s.phase === 'end') delete s.held
   s.stones += stones
   s.history.at(-1).relics = b.relics || {}
+  if (b.sealReport) s.history.at(-1).sealReport = { ...b.sealReport }
   if (b.frames?.length) {
     s.history.at(-1).highlights = highlights(s.army, s.enemy, b)
     s.history.at(-1).moments = turningPoints(s.army, s.enemy, b)

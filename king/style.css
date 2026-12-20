@@ -6424,3 +6424,12 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 .portal95.closing97 .doors95:before,.portal95.closing97 .doors95:after{animation:shut97 .18s ease-in both}
 .portal95.closing97 .doors95:after{--way:100%}
 @keyframes shut97{from{translate:var(--way,-100%)}to{translate:0}}
+
+#results .sealSummary {
+  margin: 5px 0;
+  color: #a7f7ec;
+  font-size: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+#results.defeat .sealSummary { color: #ffd796; }

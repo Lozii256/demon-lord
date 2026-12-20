@@ -1536,3 +1536,20 @@ test('Seals fire once on skill two and the final boss gains a single shield', as
   assert.deepEqual(hits,[1])
   assert.equal(boss.shield,18)
 })
+
+test('Seal feedback distinguishes deployment, skipped cast, shield and damage', async () => {
+  const {sealSummary} = await import('./raids.mjs')
+  assert.equal(sealSummary({}), '')
+  const b = {r:60,win:false,sealReport:{marked:0,targets:0,damage:0}}
+  assert.match(sealSummary(b), /표적 없음/)
+  b.sealReport.marked=4
+  assert.match(sealSummary(b), /타격 없음/)
+  b.sealReport.targets=2
+  assert.match(sealSummary(b), /체력 피해 0$/)
+  b.sealReport.damage=234
+  assert.match(sealSummary(b), /2명 · 체력 피해 234 · 아군 중심 3×3/)
+  b.r=40
+  assert.match(sealSummary(b), /가로줄마다 2명 이하/)
+  b.win=true
+  assert.doesNotMatch(sealSummary(b), /이하/)
+})

@@ -199,6 +199,8 @@ export function formation(s) {
 export function fight(s, record = false) {
   const initial = formation(s),
     roll = rng(s.seed, s.r, 51)
+  const seal = initial.find(u => u.side && u.seal)?.seal
+  const sealReport = seal && { marked: seal.length, targets: 0, damage: 0 }
   const theme = s.enemy[0]?.squad
   const tactics = s.r > 10 && theme
   const marked = tactics === 'volley' || tactics === 'siege'
@@ -374,6 +376,7 @@ export function fight(s, record = false) {
     let study = false
     function hit(a, b, p = 1, stun = 0, kind = '직격', passive = false, leech = 0) {
       if (!b) return
+      if (sealReport && kind === '낙인 폭발') sealReport.targets++
       queue.push({ a, b, p, stun, kind, passive, leech, study })
       if (record && a.side && !a.owner) {
         const o = (opening[a.id] ??= { t, kind, targets: [], x: a.x, y: a.y })
@@ -1376,6 +1379,8 @@ export function fight(s, record = false) {
       }
       a.log.damage += actual
       b.log.taken += actual
+      // Direct HP damage only. Exclude shields, overkill and separately shared hits.
+      if (sealReport && kind === '낙인 폭발') sealReport.damage += actual
       if (kind === '각인') a.log.mark += actual
       if (!passive && a.rune === 4 && b.hp + n <= b.max * 0.3)
         a.log.mark += Math.min(actual, Math.round(n / 6))
@@ -1634,6 +1639,7 @@ export function fight(s, record = false) {
     events,
     opening,
     relics,
+    ...(sealReport ? { sealReport } : {}),
     stats: initial.map((u) => u.log),
   }
 }
