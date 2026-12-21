@@ -163,6 +163,7 @@ export function formation(s) {
     u.affinity = tier(freq[u.el])
     u.atk = Math.round(
       u.atk *
+        (s.portal && s.diceMode && u.origin === 4 ? 0.75 : 1) *
         (1 + bond / 100) *
         (!u.king && s.buffs?.includes(3) ? 1.15 : 1) *
         morale *
@@ -191,7 +192,7 @@ export function formation(s) {
       const hp = focus ? [0.10,0,0.08,0,0][u.origin] : 0
       const atk = focus ? [0,0.16,0,0,0][u.origin] : 0
       u.hp = u.max = Math.round(u.max * (1 + aid + hp))
-      u.atk = Math.round(u.atk * (1 + aid + atk - (u.origin===4 ? (sizes[4]>=3 ? 0.35 : 0.07) : 0)))
+      u.atk = Math.round(u.atk * (1 + aid + atk))
     }
   }
   if (s.portal && own.length) {
