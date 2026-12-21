@@ -11,6 +11,7 @@ const countUse = (u, k, group = 'marks') => {
 import { united, compactTraining } from './king/march.mjs'
 import { applyMarks } from './king/imprint.mjs'
 import { kinship, limits, combatLevel } from './king/gate.mjs'
+import {handController} from './king/hand.mjs'
 import { openingPlan, openingTick, pattern, sealRule, sealIds } from './king/raids.mjs'
 import { prepare, orders, frontline } from './king/tactics.mjs'
 import { technique } from './king/skills.mjs'
@@ -243,6 +244,7 @@ export function fight(s, record = false) {
     markRoll = rng(s.seed, s.r, 853)
   const bossPlan = s.portal && openingPlan(s.enemy,initial.filter(u=>!u.side))
   const commander = bossPlan && initial.find(u=>u.side && u.champion)
+  const hand=(s.hand===100||s.handDecision)?handController(s,initial,commander,openingTick):null
   const targets = commander ? bossPlan.ids.map(id=>initial.find(u=>u.id===id)) : []
   // Let the opening impact read clearly before the recurring skills begin.
   if(commander) commander.skill=Math.max(commander.skill,40)
@@ -414,6 +416,8 @@ export function fight(s, record = false) {
       }
   snapshot()
   for (t = 1; t <= 1200; t++) {
+    hand?.check(t,live,targets,pending)
+    hand?.apply(t,live,pending,emit)
     for (const u of live) if (u.vanish === t) u.hp = 0
     // Both sides break stalemates after 35 seconds, independent of playback speed.
     const pressure = s.portal ? Math.max(0, (t-700)/500) : 0
@@ -450,10 +454,14 @@ export function fight(s, record = false) {
         if (o.t === t && !o.targets.includes(b.id)) o.targets.push(b.id)
       }
     }
+    if(hand)for(const foe of groups[1])if(foe.handHit){
+      hit(groups[0][0],foe,1,0,'마왕의 파멸',true)
+      delete foe.handHit
+    }
     if (commander && (t===1 || t===openingTick)) {
       const victims=targets.filter(u=>u.hp>0)
       const impact=t===openingTick
-      const able=commander.hp>0 && victims.length>0
+      const able=commander.hp>0 && victims.length>0 && !(impact&&s.handDecision?.key==='break'&&s.handDecision.casting&&s.handDecision.at<t)
       if (able || impact) {
         emit(impact?(able?'보스 강타':'보스 취소'):'보스 경고',commander,commander,able?victims.length:0,
           {source:bossPlan.name,ids:able?victims.map(u=>u.id):[],locked:bossPlan.ids,shape:bossPlan.shape,
@@ -1228,6 +1236,7 @@ export function fight(s, record = false) {
         a.contact = b
       }
       if (!b || (D(a, b) > a.range + 0.001 && !(a.crowded >= 6))) continue
+      if(a.handHaste>t&&a.cooldown>t)a.cooldown--
       if (a.cooldown == null) {
         a.cooldown = t + (a.wind ?? Math.round(a.interval * 10))
         if (a.line === 4 && (!a.king || a.cooldown - t < 8)) emit('조준', a, b)
@@ -1372,7 +1381,7 @@ export function fight(s, record = false) {
           emit('냉기 기절', a, b, 0, { source: kind })
       }
       const defense =
-        b.def *
+        b.def * (b.handBreak > t ? 0.5 : 1) *
         (a.talents?.has('갑옷 관통') && !passive ? 0.55 : 1) *
         (b.exposedUntil>t ? 1-b.armorLoss : 1) *
         (b.chilled > t ? 0.9 : 1) *
@@ -1487,6 +1496,7 @@ export function fight(s, record = false) {
           }
         }
       }
+      if(kind==='마왕의 파멸')n=Math.ceil(b.max*.10)
       const absorbed = Math.min(n, b.shield)
       if (record && absorbed && s.version === 72) emit('보호막 흡수', b, b, absorbed)
       if (record && absorbed && b.wards) {
@@ -1877,7 +1887,7 @@ export function fight(s, record = false) {
       win = true
       break
     }
-    if (!live.some((x) => !x.side)) break
+    if (!live.some((x) => !x.side)) {hand?.wipe();break}
     if (!live.some((x) => x.side)) {
       win = true
       break
@@ -1885,6 +1895,7 @@ export function fight(s, record = false) {
   }
   return {
     r: s.r,
+    ...(hand?.crisis?{crisis:hand.crisis}:{}),
     time: Math.min(t, 1200) / 20,
     win,
     first,

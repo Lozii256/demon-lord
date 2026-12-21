@@ -1,3 +1,4 @@
+import {gateCharge} from "./hand.mjs"
 import { assignSquad } from "./squads.mjs"
 import { turningPoints } from './turning.mjs'
 import { story } from './crossroads.mjs'
@@ -69,6 +70,7 @@ function remember(s, u) {
   if (!s.seen.includes(key)) s.seen.push(key)
 }
 export function stage(s) {
+  gateCharge(s)
   s.level = capacity(s)
   s.gate = 0
   s.waveMisses = 0
@@ -408,6 +410,7 @@ export function evolve(s, index) {
 }
 export function beginBattle(s) {
   if (!idle(s) || !s.army.length) return false
+  gateCharge(s)
   s.phase = 'battle'
   return true
 }
@@ -450,6 +453,9 @@ export function settle(s, b) {
   const gold=s.diceMode&&b.win?(s.r%5===0?5:2):0
   if(s.diceMode)s.gold+=gold
   C.settleRound(s, b, () => s.diceMode?{mp,stones,gold}:{mp,stones}, limit(s))
+  if(s.handDecision)s.history.at(-1).hand=s.handDecision.key
+  delete s.handDecision
+  delete s.handWindow
   if (s.phase === 'end') delete s.held
   s.stones += stones
   s.history.at(-1).relics = b.relics || {}

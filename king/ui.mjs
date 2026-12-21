@@ -1,3 +1,5 @@
+import {gateCharge,choose} from './hand.mjs'
+import {gauge,promptHand,handImpact} from './hand-view.mjs'
 import {mountDice,icon as dieIcon} from './dice-grid.mjs'
 import * as D from './dice.mjs'
 import { opener, openingPlan, openingTick } from './raids.mjs'
@@ -44,7 +46,7 @@ fit()
 $$('[data-icon]').forEach((x) => (x.outerHTML = ico(x.dataset.icon, x.dataset.w)))
 const oldKey = 'demon-lord-098-dice-v1'
 const key = 'demon-lord-098-dice-v2'
-const diceRun=(...args)=>Object.assign(R.fresh(...args),{diceMode:true,mp:5,gold:5})
+const diceRun=(...args)=>Object.assign(R.fresh(...args),{diceMode:true,mp:5,gold:5,hand:0})
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]
 let s,
   opt = { music: 62, sfx: 78, speed: 1, fx: true, auto: false, sound: true, tips: true },
@@ -59,6 +61,7 @@ try {
 s ??= diceRun(seed(), undefined, 0, 'easy')
 if (![1,2,3].includes(opt.speed)) opt.speed=1
 R.upgrade(s)
+if(s.phase==="prep")gateCharge(s)
 // Keep the first five equipped relics from older saves and pay for excess.
 if(s.artifacts.length>5){
  const extra=s.artifacts.splice(5)
@@ -543,6 +546,7 @@ function autoTrain(repeatId) {
   return true
 }
 function resources() {
+  gauge(s)
   $('#reserveShelf').innerHTML = R.idle(s) ? heldCard() : ''
   $('#automation').hidden=false
   $('#automation').disabled = (!R.idle(s) || !!played || !!talk || rolling)
@@ -1400,7 +1404,7 @@ function summonEntrance(u, duration) {
   return scene
 }
 const diceView=mountDice($('#diceBoard'),()=>opt)
-let rolling = false, chargeStart=null, chargeFrame, power=0, resultTimer
+let rolling = false, chargeStart=null, chargeFrame, power=0, resultTimer, finishRoll
 function cancelCharge(){
  cancelAnimationFrame(chargeFrame)
  chargeStart=null;diceView.charge(0)
@@ -1442,13 +1446,14 @@ function rollDice(){
  rolling=true;resources()
  $('#screen').inert=true
  function complete(){
-  clearTimeout(resultTimer);resultTimer=null
+  clearTimeout(resultTimer);resultTimer=null;finishRoll=null
   $('#screen').inert=false;rolling=false
   diceChoice()
  }
  if(!opt.fx){diceView.show(s.dice.faces);return complete()}
  diceView.play(s.dice.faces,power,delay=>{
   if(!delay)return complete()
+  finishRoll=complete
   resultTimer=setTimeout(complete,delay)
  })
 }
@@ -1492,7 +1497,8 @@ function takeDice(i){
   }else sound(u.g)
   return autoTrain(repeatId)
  }
- sound(i===5?'relic':'miss');toast(i===5?'유물 수집 완료 · 골드 획득':'한 쌍 · 소환 실패')
+ if(i===5||!opt.fx)sound(i===5?'relic':'miss')
+ toast(i===5?'유물 수집 완료 · 골드 획득':'한 쌍 · 마왕의 손 '+s.hand+'%')
 }
 
 const panelCard = (u, body) =>
@@ -2520,7 +2526,7 @@ ${row(btn('tips','초반 조작 안내 '+(opt.tips?'켜짐':'꺼짐'),'tool'))}
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">주사위 6개 · 한 번에 행동력 1. 한 쌍은 실패, 두 쌍은 먼저 나온 쌍, 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 두 쌍은 병사 우선. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.10.2 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.11.0 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -3010,6 +3016,45 @@ function impact(text, boss = false) {
   fx.onanimationend = () => fx.remove()
   if (boss) sound('finish')
 }
+function availableCrisis(){
+ return !clip.replay&&!s.handDecision&&s.hand===100&&clip.crisis
+}
+function intervene(skip){
+ const c=availableCrisis()
+ if(!c||document.querySelector('#handDialog'))return
+ if(!paused)pause()
+ entry=0
+ tick=c.at
+ if(frame!==clip.frames[tick])drawFrame(tick)
+ s.handWindow={skip,at:c.at}
+ save()
+ sound('bossWindup')
+ promptHand(c,key=>{
+  const windowState=s.handWindow
+  if(!choose(s,c,key))return
+  if(!save()){
+   s.hand=100;delete s.handDecision;s.handWindow=windowState
+   return
+  }
+  return ()=>{
+   gauge(s)
+   if(key==='hold'){
+    if(skip)return endBattle()
+    return pause()
+   }
+   lastFight={initial:formation(s),...R.resumeBattle(s)}
+   $('#playback').remove()
+   arena.querySelectorAll('.vfx,.float,.bolt').forEach(el=>el.remove())
+   playClip(lastFight,true,false,c.at)
+   if(opt.fx){
+    clip.stop=330
+    audio?.pause(true)
+    handImpact(c.casting&&key==='break',cue=>{audio?.pause(paused);sound(cue)})
+   }
+   else sound('bossImpact-quake')
+  }
+ })
+}
 function loop(now) {
   if (!played || paused) return
   const dt = clock ? Math.min(now - clock, 180) : 0
@@ -3033,6 +3078,8 @@ function loop(now) {
   const slowed = clip.slow > 0
   if (slowed) clip.slow -= dt
   tick += dt * opt.speed * (slowed ? 0.65 : 1) / 50
+  const crisis=availableCrisis()
+  if(crisis&&tick>=crisis.at)return intervene(false)
   if (tick>=700 && !clip.pressure) {
     clip.pressure=true
     impact('결전 · 피해 증가 / 회복 감소')
@@ -3060,7 +3107,9 @@ function pause() {
   }
 }
 function endBattle() {
-  if (!played) return
+  if (!played||document.querySelector('#handDialog')) return
+  if(!clip.win&&availableCrisis())return intervene(true)
+  document.querySelector('.handImpact')?.remove()
   cancelAnimationFrame(anim)
   $$('.vfx,.float,.bolt').forEach((x) => x.remove())
   clearUnit()
@@ -3637,11 +3686,11 @@ diceGate.onpointerleave=diceGate.onpointercancel=cancelCharge
 window.addEventListener('blur',cancelCharge)
 diceGate.onclick=releaseCharge
 window.addEventListener('pointerdown',e=>{
- if(rolling&&e.button===0){e.preventDefault();e.stopImmediatePropagation();diceView.skip()}
+ if(rolling&&e.button===0){e.preventDefault();e.stopImmediatePropagation();finishRoll?finishRoll():diceView.skip()}
 },true)
 window.addEventListener('keydown',e=>{
  if(e.code!=='Space')return
- if(rolling){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)diceView.skip();return}
+ if(rolling){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)finishRoll?finishRoll():diceView.skip();return}
  if(!played&&!talk&&!veil.className&&!nodePane.open&&!$('#screen').inert&&!sideBack&&!drag&&!carrying&&s.phase==='prep'&&!s.offer&&!s.pending){
   e.preventDefault();e.stopImmediatePropagation()
   if(!e.repeat)beginCharge()
@@ -3700,10 +3749,12 @@ document.addEventListener('keydown', (e) => {
   if (e.code === 'KeyB') library()
   if (e.code === 'KeyF') go.click()
 })
+let restoreHand=false
 const interrupted = s.phase === 'battle'
 if (interrupted) {
   lastFight = { initial: formation(s), ...R.resumeBattle(s) }
-  R.settle(s, lastFight)
+  restoreHand=!!(lastFight.crisis&&(s.handWindow||!lastFight.win))
+  if(!restoreHand)R.settle(s, lastFight)
   save()
 }
 paint()
@@ -3711,7 +3762,11 @@ if (s.refundedMP) toast('이전 소모품 환불 · +' + s.refundedMP + ' 행동
 delete s.refundedMP
 save()
 if(s.legacySale){toast('기존 유물 초과분 '+s.legacySale+'개 판매');delete s.legacySale;save()}
-if(s.incoming)chooseSlot()
+if(restoreHand){
+ playClip(lastFight,true,false,lastFight.crisis.at)
+ intervene(s.handWindow?.skip??true)
+}
+else if(s.incoming)chooseSlot()
 else if (s.phase === 'end' || s.phase === 'result') results(0)
 else if(s.dice)diceChoice()
 else if (!s.pending) promptPractice()
