@@ -2,7 +2,6 @@ import {chromium} from 'playwright-core'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import * as R from './run.mjs'
-import {encounter} from '../campaign.mjs'
 import {formation,fight} from '../battle.mjs'
 import {openingPlan,openingTick} from './raids.mjs'
 const br=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})

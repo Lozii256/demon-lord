@@ -22,13 +22,19 @@ try{
   await p.reload()
   assert(await p.isVisible('#battleRoad'))
   assert(!await p.isVisible('#road'))
+  // Observe the actual emitted DOM labels, even if a short 3x flash has ended
+  // by the time the test process next polls the browser.
+  await p.evaluate(()=>{
+    window.__volleyLabels=[]
+    new MutationObserver(ms=>{
+      for(const m of ms)for(const n of m.addedNodes)
+        if(n.nodeType===1&&n.matches('.volleyCount'))
+          window.__volleyLabels.push([+n.dataset.tick,n.textContent])
+    }).observe(document.querySelector('#field'),{childList:true,subtree:true})
+  })
   await p.click('#go')
   if(await p.isVisible('[data-act=deferStudy]'))await p.click('[data-act=deferStudy]')
-  // Capture both values in one browser evaluation: the flash is short at 3x.
-  const flash=await p.waitForFunction(()=>{
-    const n=document.querySelector('.volleyCount')
-    return n&&[+n.dataset.tick,n.textContent]
-  })
+  const flash=await p.waitForFunction(()=>window.__volleyLabels[0],{},{timeout:30000})
   const [tick,label]=await flash.jsonValue()
   const byCaster=new Map()
   for(const e of b.events){

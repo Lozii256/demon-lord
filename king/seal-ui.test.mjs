@@ -22,8 +22,8 @@ try {
   const act=a=>p.click('[data-act="'+a+'"]')
   for(const [wave,layout] of [[40,'drag'],[40,'packed'],[60,'packed'],[60,'spread']]){
     const s=structuredClone(states[wave])
-    const pos=layout==='spread'?[23,3,43,12,32,0,40,20]:[23,13,22,12,21,11,20,10]
-    ;[...s.army].sort((a,b)=>b.pos%10-a.pos%10||a.id-b.id).forEach((a,i)=>move(s,a.id,pos[i]))
+    const pos=layout==='spread'?[23,3,43,12,32,0,40,20]:layout==='drag'?[23,13,22,12,21,11,40,0]:[23,13,22,12,21,11,20,10]
+    ;[...s.army].sort((a,b)=>b.pos%10-a.pos%10||a.id-b.id).forEach((a,i)=>a.pos=pos[i])
     await p.evaluate(s=>localStorage.setItem('demon-lord-098',JSON.stringify({s,opt:{fx:true,sound:false,speed:2}})),s)
     await p.reload()
     await p.waitForSelector('.actor[data-soldier]')
