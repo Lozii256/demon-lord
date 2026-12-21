@@ -180,6 +180,20 @@ export function formation(s) {
       if (perks.includes('revenge')) u.thorns += u.thorns ? 0.16 : 0.08
     }
   }
+  if (s.portal && s.diceMode) {
+    // Only the largest allied race assists. Count deployed units once, before combat.
+    const sizes = Array(5).fill(0)
+    for (const u of own) sizes[u.origin]++
+    for (const u of own) {
+      const allies = Math.max(...sizes.map((n,i)=>i===u.origin?0:n))
+      const aid = allies>=4 ? 0.08 : allies>=2 ? 0.01 : 0
+      const focus = sizes[u.origin]>=4
+      const hp = focus ? [0.10,0,0.08,0,0][u.origin] : 0
+      const atk = focus ? [0,0.16,0,0,0][u.origin] : 0
+      u.hp = u.max = Math.round(u.max * (1 + aid + hp))
+      u.atk = Math.round(u.atk * (1 + aid + atk - (u.origin===4 ? 0.07 : 0)))
+    }
+  }
   if (s.portal && own.length) {
     const drill=compactTraining(s,own.length)
     for(const u of own)if(u.king && u.lv>=2){
@@ -226,6 +240,13 @@ export function formation(s) {
   // More exchanges in ordinary fights. Preserve boss timing and damage patterns.
   if (s.portal && s.mode === 'normal') {
     const boss = s.r % 10 === 0
+    if (s.diceMode && [30,40,50,55,60].includes(s.r)) {
+      const pressure = s.r===60 ? 1.05 : s.r===50 ? 2.25 : s.r===55 ? 2.3 : s.r===40 ? 1.85 : 1.50
+      for (const u of foes) {
+        u.atk = Math.round(u.atk * pressure)
+        u.hp = u.max = Math.round(u.max * pressure)
+      }
+    }
     for (const u of [...own, ...foes]) {
       // The first region and the 40/60 boss telegraphs retain their original tuning.
       const late = s.diceMode && u.side && !boss && s.r>20 ? (s.r>40?1.08:1.04) : 1
@@ -1285,7 +1306,7 @@ export function fight(s, record = false) {
       if(a.lineage && a.origin===3 && a.pool>=a.max*0.08){
         a.pool-=a.max*0.08
         area(a,b,2,a.lineage===6?1.1:0.9,0,'진홍 혈폭',true)
-        if(a.lineage===6)for(const x of nearby(groups[0],a,2))if(x.hp>0)heal(a,x,x.max*0.04,false,false,'진홍 혈폭')
+        if(a.lineage===6)for(const x of nearby(groups[0],a,2))if(x.hp>0)heal(a,x,x.max*0.02,false,false,'진홍 혈폭')
         emit('종족 연계',a,b,0,{source:'진홍 혈폭'})
       }
       if (a.painStrike) {
@@ -1521,7 +1542,7 @@ export function fight(s, record = false) {
           }
         }
       }
-      if(kind==='마왕의 파멸')n=Math.ceil(b.max*.10)
+      if(kind==='마왕의 파멸')n=Math.ceil(b.max*(s.diceMode && s.mode==='normal' ? .40 : .10))
       const absorbed = Math.min(n, b.shield)
       if (record && absorbed && s.version === 72) emit('보호막 흡수', b, b, absorbed)
       if (record && absorbed && b.wards) {
@@ -1574,7 +1595,7 @@ export function fight(s, record = false) {
           b.wrath=(b.wrath||0)+1
           b.boost+=0.04
           if(b.wrath===5){
-            if(b.lineage===6)b.atk=Math.round(b.atk*1.15)
+            if(b.lineage===6)b.atk=Math.round(b.atk*1.08)
             emit('종족 연계',b,b,0,{source:'분노 폭발'})
           }
         }

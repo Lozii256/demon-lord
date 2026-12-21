@@ -12,7 +12,7 @@ export function synergy(s,kind,i){
  const n=race?s.army.filter(u=>u.origin===i).length:counts(s)[i]
  const level=tier(n),name=(race?families:elements)[i]
  const at=k=>{
-  if(race)return '공격력·체력 +'+kinship(k)+'%'+(k>=4?' · '+bondText(i,k):'')
+  if(race)return '공격력·체력 +'+kinship(k)+'% · 다른 종족 공격력·체력 +'+(k>=4?8:1)+'% (가장 큰 지원만 적용)'+(k>=4?' · '+bondText(i,k):'')
   if(i===3&&k===4)return '직격 흡혈 15% · 초과 흡혈은 보호막'
   return affinityText[i][k/2-1]
  }

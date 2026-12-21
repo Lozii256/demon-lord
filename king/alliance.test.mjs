@@ -1,0 +1,33 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {fresh} from './run.mjs'
+import {formation} from '../battle.mjs'
+
+function stats(origins,diceMode=true){
+ const s=Object.assign(fresh(11),{diceMode})
+ s.army=origins.map((origin,i)=>({...s.army[0],origin,id:i+1,pos:[23,3,43,12,32,0,40,20][i]}))
+ const u=formation(s).find(x=>!x.side&&x.id===1)
+ return [u.atk,u.max]
+}
+test('other races support once at two and upgrade at four, capped at four',()=>{
+ const one=stats([0,0,1,2,3,4])
+ const two=stats([0,0,1,1,3,4])
+ const threePairs=stats([0,0,1,1,2,2])
+ const four=stats([0,0,1,1,1,1])
+ assert.deepEqual(two,threePairs)
+ assert.ok(two[1]>one[1]&&four[1]>two[1])
+ assert.deepEqual(four,stats([0,0,1,1,1,1,1,1]))
+ assert.deepEqual(stats([0,0,1,1,1,1],false),stats([0,0,1,2,3,4],false))
+})
+
+import {settleRound} from '../campaign.mjs'
+test('normal dice gates cost one life, and the last wave still requires a victory',()=>{
+ for(const [mode,r,life,remaining,phase] of [
+  ['normal',10,3,2,'result'],['normal',55,1,0,'end'],
+  ['normal',60,3,2,'end'],['normal',16,2,1,'result'],['hard',10,3,3,'end']
+ ]){
+  const s=Object.assign(fresh(11),{mode,r,life,diceMode:true,phase:'battle'})
+  settleRound(s,{r,win:false,kills:[]},()=>({mp:1}),60)
+  assert.deepEqual([s.life,s.phase,s.history.at(-1).win],[remaining,phase,false])
+ }
+})

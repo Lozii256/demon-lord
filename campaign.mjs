@@ -397,8 +397,10 @@ export function settleRound(s, b, payout, finishAt = 40) {
     if (!s.portal && r < finishAt) s.souls.push(boss.k)
     if (!s.book.bosses.includes(r)) s.book.bosses.push(r)
   }
-  if (!b.win && r % 5) s.life--
-  const over = r === finishAt || !s.life || (!b.win && r % 5 === 0)
+  const normalHearts = s.portal && s.diceMode && s.mode === 'normal'
+  const fatalGate = !normalHearts && r % 5 === 0
+  if (!b.win && !fatalGate) s.life--
+  const over = r === finishAt || !s.life || (!b.win && fatalGate)
   const payment = payout(dead, boss)
   const { mp } = payment
   s.mp += mp

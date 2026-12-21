@@ -565,7 +565,7 @@ function resources() {
   $('#spoils').hidden = !boss || !R.idle(s)
   if (!$('#spoils').hidden) $('#spoils').innerHTML = rewardLine() + '　상세 ›'
   $('#bondGoal').title = ''
-  $('#bondGoal').textContent = boss ? boss.pattern + '　·　' + (formationGoal() || '패배 시 원정 종료') : ''
+  $('#bondGoal').textContent = boss ? boss.pattern + '　·　' + (formationGoal() || gateRisk()) : ''
   $('#difficulty').textContent = `난이도　${R.modeOf(s).name} ▾`
   $('#difficulty').disabled = s.phase !== 'prep'
   const region = R.stageNo(s)
@@ -2441,7 +2441,7 @@ ${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolli
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">주사위 6개 · 한 번에 행동력 1. 기본 소환 40% · 유물 6% · 골드 14% · 꽝 40%. 꽝마다 다음 소환 확률이 10%p씩 올라 최대 80%가 됩니다. 보상을 받으면 40%로 돌아갑니다. 유물 효과와 재굴림은 표시 확률에 포함되지 않습니다.<br> 한 쌍은 꽝. 두 쌍은 보석이 딱 한 개면 골드 +1, 나머지는 꽝. 같은 병사 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 짝의 계약은 병사 한 쌍 + 보석 한 쌍만 일반 병사로 구제. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.5 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.6 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2576,7 +2576,7 @@ function bossPreview() {
   const kind = R.loot(s)
   modal(
     boss.title + ' · 보상 미리보기',
-    `<div class="previewBox">${sealRule(s)?'<p>'+sealRule(s).hint+' · 두 번째 기술에 '+(s.r===60?'표적마다 공격력 112% 피해 · 생존 표적당 보스 보호막 5% (최대 30%) · 타락 시 별도 18%':'앞에서부터 공격력 120% → 185% → 250% → 315% 관통 피해')+'</p>':''}<p>${enemyHint(boss)} · 패배 시 남은 생명과 관계없이 원정 종료</p><div>${rewardLine()}</div>
+    `<div class="previewBox">${sealRule(s)?'<p>'+sealRule(s).hint+' · 두 번째 기술에 '+(s.r===60?'표적마다 공격력 112% 피해 · 생존 표적당 보스 보호막 5% (최대 30%) · 타락 시 별도 18%':'앞에서부터 공격력 120% → 185% → 250% → 315% 관통 피해')+'</p>':''}<p>${enemyHint(boss)} · ${gateRisk()}</p><div>${rewardLine()}</div>
  <p>마석은 보스전 승리 시 지급됩니다. ${{ chance: '추가로 ' + R.dropRate(s) + '% 확률로 유물 1개를 획득합니다.', guaranteed: '남은 유물 중 최대 세 가지를 제시합니다. 하나를 선택하세요.', complete: '모든 유물을 보유하고 있습니다.', none:'이 전투에서는 유물이 나오지 않습니다.' }[kind]}</p>
  <p>${formationGoal()}</p><p>유물은 이번 원정 동안 자동 적용되며 마석은 다음 원정에도 남습니다.</p>
  ${btn('back', '준비 계속', 'hot')}</div>`,
@@ -3704,3 +3704,9 @@ else if (s.pending) get(s.pending).g === 4 && get(s.pending).lv < 3 ? actions.ev
 if (interrupted) toast('중단된 전투를 같은 편성으로 계산해 결과를 확정했습니다.')
 
 mountHover(()=>s,()=>!!(carrying||drag?.active||veil.className||document.querySelector('dialog[open]')))
+
+function gateRisk(){
+  return s.diceMode && s.mode==='normal' && s.r<R.limit(s)
+    ? '패배 시 하트 1개 소모 · 0개가 되면 원정 종료'
+    : '패배 시 원정 종료'
+}
