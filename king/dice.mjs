@@ -91,9 +91,12 @@ export function evaluate(s){
  if(pattern==='21111')choices=[]
  if(pattern==='222')choices=choices.filter(i=>i!==5)
  if(pattern==='2211'){
-  // A relic pair is not a soldier pair unless the contract is equipped.
-  if(counts[5]===2&&!owns('pair')){grade=-1;choices=[]}
-  else choices=[faces.find(i=>i!==5&&choices.includes(i))]
+  // Only a matched gem pair can activate the contract.
+  if(counts[5]!==2||!owns('pair')){
+   const gold=Number(counts[5]===1)
+   return {pattern,grade:gold?0:-1,choices:[],bonus:0,counts,gold}
+  }
+  choices=choices.filter(i=>i!==5)
  }
  if(pattern==='111111')choices=[0,1,2,3,4]
  if((pattern==='222'&&owns('triple'))||(pattern==='111111'&&owns('reverse')))grade=2
@@ -105,11 +108,11 @@ export function evaluate(s){
  if(pattern==='51'&&rand(100)<(s.dice.used||s.dice.wild?12:50))grade=3
  if(pattern==='6'||grade===3)grade=rand(100)<18?4:3
  const bonus=pattern==='321'?1+Number(owns('echo')):pattern==='51'?2:Number(pattern==='2211'&&owns('pair'))
- return {pattern,grade,choices,bonus,counts}
+ return {pattern,grade,choices,bonus,counts,gold:0}
 }
 export function settleDice(s,i){
  if(!s.dice)return false
- const {pattern,grade,choices,bonus}=evaluate(s)
+ const {pattern,grade,choices,bonus,gold}=evaluate(s)
  if(choices.length?!choices.includes(i):i!==-1)return false
  const random=rng(s.seed,s.draw,8699)
  delete s.soldRelic
@@ -119,7 +122,9 @@ export function settleDice(s,i){
   s.mp++
   if(pattern==='222')s.splitWave=s.r
  }
- if(i===-1){
+ if(gold){
+  s.gold+=gold
+ }else if(i===-1){
   s.hand=Math.min(100,(s.hand||0)+5)
   s.misses++;s.waveMisses++
   if(s.artifacts.includes('mercy'))s.gold++

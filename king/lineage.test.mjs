@@ -8,19 +8,22 @@ import {fresh} from './run.mjs'
 const prep=()=>Object.assign(fresh(11),{diceMode:true,mp:5,hand:0,artifacts:[]})
 test('natural misses, pair rescue and first failed charge',()=>{
  const s=prep()
- let lost=0,rescued=0
+ let lost=0,rescued=0,gold=0,units=0,relics=0
  for(let n=0;n<46656;n++){
   s.dice={faces:Array.from({length:6},(_,i)=>Math.floor(n/6**i)%6)}
   s.artifacts=[]
   const a=D.evaluate(s)
-  assert.equal(a.grade<0,!a.choices.length)
+  assert.equal(a.grade<0,!a.choices.length&&!a.gold)
+  if(a.gold)gold++
+  else if(a.choices.some(i=>i!==5))units++
+  else if(a.choices.includes(5))relics++
   if(a.grade<0){
    lost++
    s.artifacts=['pair']
    if(D.evaluate(s).grade>=0)rescued++
   }
  }
- assert.equal(lost,16200);assert.equal(rescued,5400)
+ assert.deepEqual([lost,rescued,gold,units,relics],[21600,5400,5400,16850,2806])
  s.artifacts=[];s.dice={faces:[5,5,0,0,2,1]}
  assert.ok(D.settleDice(s,-1));assert.equal(s.hand,5)
 })

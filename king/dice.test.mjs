@@ -7,13 +7,28 @@ test('all dice patterns resolve',()=>{
  const s=fresh(), totals={}
  for(let n=0;n<46656;n++){
  s.dice={faces:Array.from({length:6},(_,i)=>Math.floor(n/6**i)%6)}
- const {pattern,choices,grade}=D.evaluate(s)
+ const {pattern,choices,grade,gold}=D.evaluate(s)
  if(choices.includes(5))assert.ok(+pattern[0]>=3)
- assert.ok(Number.isInteger(grade)&&!!choices.length===(grade>=0))
+ assert.ok(Number.isInteger(grade)&&!!choices.length===(grade>=0&&!gold))
  totals[pattern]=(totals[pattern]||0)+1
  }
  assert.equal(Object.keys(totals).length,11)
  assert.equal(totals[33],300);assert.equal(totals[222],1800);assert.equal(totals[6],6)
+})
+test('one gem in two pairs pays only one gold, even with contract or miss relics',()=>{
+ const s=fresh()
+ s.artifacts=['pair','mercy','rescue'];s.hand=35;s.waveMisses=0
+ s.dice={faces:[0,0,1,1,2,5]}
+ const misses=s.misses
+ assert.equal(D.evaluate(s).gold,1)
+ assert.ok(!D.settleDice(s,0));assert.ok(D.settleDice(s,-1))
+ assert.ok(!D.settleDice(s,-1));assert.equal(s.gold,6)
+ assert.equal(s.mp,5);assert.equal(s.hand,35);assert.equal(s.misses,misses)
+ assert.equal(s.waveMisses,0);assert.ok(!s.offer)
+ s.dice={faces:[0,0,1,1,2,3]}
+ assert.ok(D.settleDice(s,-1));assert.equal(s.hand,40)
+ s.dice={faces:[0,0,5,5,2,3]}
+ assert.ok(D.settleDice(s,0));assert.equal(s.offer[0].bonusLV,1)
 })
 test('one reroll, reload and recruit',()=>{
  const s=fresh();s.artifacts=['finger','palm']
