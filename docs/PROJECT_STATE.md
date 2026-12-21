@@ -1,15 +1,15 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신: 2026-12-22 (KST) · v0.12.24 조합·20/40R 밸런스 후보. 사용자 승인 범위만 계산 변경, 공개 배포 없음. **후보 실측 완료, 미배포**.
+갱신: 2026-12-22 (KST) · v0.12.25 공격형 사제·데몬 조정 진행. 이전 v0.12.24가 비교 기준. 공개판 유지.
 
 | 구분 | 확인한 상태 |
 |---|---|
 | 소스 저장소 | Lozii256/demon-lord |
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
-| 현재 작업 기준 | `codex/demon-lord-v0.12.24` — 최신 v0.12.23의 7b771ed에서 분기한 개발 후보, 공개판 아님 |
-| 분기 원본 HEAD | `codex/demon-lord-v0.12.23` / `7b771ed6e9c105db6e98dbd420708335524a1ca3` |
-| 실제 게임 소스 기준 | v0.12.24 후보 — REQ-47~50(사제/서브탱 및 노멀 20·40 보스). v0.12.23 기존 구현/공개판 보존 |
-| 현재 HEAD 조회 | `git ls-remote --heads origin` 및 `git fetch origin refs/heads/codex/demon-lord-v0.12.24:refs/remotes/origin/codex/demon-lord-v0.12.24`. v0.12.24 탐색 f8b704d, 확정 후보 실측 대상 a19ff425d2f4e458212c89df6ecd84d40d5a7ecb + 검증 문서 커밋 |
+| 현재 작업 기준 | `codex/demon-lord-v0.12.25` — 최신 v0.12.24의 10ea2e0에서 분기한 개발 후보, 공개판 아님 |
+| 분기 원본 HEAD | `codex/demon-lord-v0.12.24` / `10ea2e0d4ada509bc0928299b25fe256c48f9034` |
+| 실제 게임 소스 기준 | v0.12.25 REQ-51~53. 공격 전직 이외의 v0.12.24 구현 및 기존 공개판 보존 |
+| 현재 HEAD 조회 | `git ls-remote --heads origin` 및 `git fetch origin refs/heads/codex/demon-lord-v0.12.25:refs/remotes/origin/codex/demon-lord-v0.12.25`. v0.12.24 탐색 f8b704d, 확정 후보 실측 대상 a19ff425d2f4e458212c89df6ecd84d40d5a7ecb + 검증 문서 커밋 |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
@@ -19,7 +19,11 @@
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, package.json version 0.12.18, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
 | 검수 상태 | 1ddc553 CI 기존 193/193 + 추가 16/16 PASS. 후속 로컬 추가 16/16, 정책 3/3, 실제 PC·모바일 레이아웃 및 8인/float 41/41 PASS; 역사 all 자동 탐색·기타 미완료는 TEST_PLAN 및 TASKS. 출시 완료 아님 |
 
-## 다음 작업 (순서)
+## v0.12.25 진행 상황
+
+공격 사제 피해 ×0.34, 공격 데몬 기본 공격력 ×0.90 적용. 94편성 고정 재생 완료. 다음 검증은 개발 브랜치의 대조 시뮬레이션 2,600판과 Playwright, npm test, node build.mjs 및 인수인계 점검.
+
+## 이전 차수 다음 작업 (순서)
 1. 최신 원격 브랜치·HEAD를 조회하고 이 문서를 갱신한다. 현재 차수는 v0.12.24 **개발 작업 브랜치**이며 이전 v0.12.22 공개본 및 v0.12.23 개발 브랜치를 그대로 유지한다. 새 게임 버전은 실제 기능 수정·검증·사용자 배포 지시 전까지 선언하지 않는다.
 2. [TASKS.md](TASKS.md)의 REQ-20261222-21 및 23: 복원 가능한 과거 지시 원문을 보충하고 최신 Chromium/브라우저 환경에서 모바일 세로·가로, PC, 주사위 유물 장착/호버·재굴림, 보스 준비 HUD, 스킵/리플레이/재접속까지 검증. PC는 실제 1R만 확인했으므로 전체 원정으로 간주하지 않는다.
 3. 15~20: 승인된 기존 종족·각인·유물·속성·난이도 규칙 보존. 현재 테스트에 포함된 규칙은 합격했으나 동일 정책/시드 비교 및 실제 체감의 미검증은 유지한다. 속성 수치 원문 확인 없이 변경 금지. 5종족 6인·10개 4+4 각 100판 및 쉬움/보통 목표를 검증할 때 시드·정책·결과를 BALANCE에 기록.

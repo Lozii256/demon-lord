@@ -8,8 +8,8 @@ import {technique} from './skills.mjs'
 import {cast,choices} from './mastery.mjs'
 import {bondText,bannerHint} from './lineage.mjs'
 const unit=(origin,g,job)=>dress({...fresh(1).army[0],origin,g,abs:12,id:1,pos:23},job)
-test('only 20 approved tank forms gain HP, all 31 priest forms lose attack; others remain unchanged',()=>{
- let hp=0,atk=0,forms=0
+test('only 20 approved tank forms gain HP, 31 priest and 12 offensive demon forms lose attack; others unchanged',()=>{
+ let hp=0,atk=0,forms=0,demons=0,priests=0
  for(let o=0;o<5;o++)for(let g=0;g<=4;g++){
    if(g===4&&!myth.includes(o))continue
    for(const j of g===4?[0,1,3]:[0,1,2,3,4,5,6]){
@@ -17,15 +17,20 @@ test('only 20 approved tank forms gain HP, all 31 priest forms lose attack; othe
      forms++
      const expectHP=g!==4&&(o===0&&[1,3,4].includes(j)||o===3&&[4,6].includes(j))
      assert.equal(a.max>before.max,expectHP,[o,g,j].join())
-     assert.equal(a.atk<before.atk,o===2,[o,g,j].join())
+     const offense=g!==4&&[1,3,4].includes(j)
+     const demon=o===4&&offense
+     if(o===2&&offense)priests++
+     assert.equal(a.offensiveDamage,o===2&&offense?tuning.offensivePriestDamage:undefined)
+     assert.equal(a.atk<before.atk,o===2||demon,[o,g,j].join())
      for(const k of ['def','speed','interval','range','block','dodge'])assert.equal(a[k],before[k],[o,g,j,k].join())
      if(expectHP){hp++;assert.ok(Math.abs(a.max-before.max*t.hp)<=1.5)}
      else assert.equal(a.max,before.max)
      if(o===2){atk++;assert.ok(Math.abs(a.atk-before.atk*t.atk)<=1.5);assert.equal(a.priestHealing,tuning.priestHeal)}
+     else if(demon){demons++;assert.equal(t.atk,0.90);assert.ok(Math.abs(a.atk-before.atk*0.90)<=1)}
      else assert.equal(a.atk,before.atk)
    }
  }
- assert.deepEqual([forms,hp,atk],[149,20,31])
+ assert.deepEqual([forms,hp,atk,demons,priests],[149,20,31,12,12])
 })
 test('normal boss modifications apply only to champion in 20/40 of dice campaign',()=>{
  for(const mode of ['easy','normal','hard'])for(const r of [10,15,20,30,40,50,55,60]){

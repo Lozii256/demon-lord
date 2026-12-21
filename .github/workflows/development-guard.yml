@@ -30,12 +30,12 @@ jobs:
         run: npm test
       - name: Latest presentation, mobile coordinates and art tests
         if: success() || failure()
-        run: node --test king/presentation.test.mjs king/choreo.test.mjs king/roster-art.test.mjs king/v01223.test.mjs tools/bot-audit-zero.test.mjs king/v01224.test.mjs
+        run: node --test king/presentation.test.mjs king/choreo.test.mjs king/roster-art.test.mjs king/v01223.test.mjs tools/bot-audit-zero.test.mjs king/v01224.test.mjs king/v01225.test.mjs
       - name: Build standalone game
         if: success() || failure()
         run: node build.mjs
-  live-v01223:
-    if: github.ref_name == 'codex/demon-lord-v0.12.24'
+  live-v01225:
+    if: github.ref_name == 'codex/demon-lord-v0.12.25'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -58,5 +58,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: demon-lord-v01224-browser-evidence
+          name: demon-lord-v01225-browser-evidence
           path: qa-artifact/

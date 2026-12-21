@@ -38,6 +38,7 @@ export function guide(u,current) {
     const wait=last==null ? 0 : Math.max(0,last+period-current.hits)
     const healing=['응급 치유','집중 치유','성역','구원'].includes(name)
     const effect=name==='연속 베기' && u.job===4 ? '두 번째 베기로 주변 적까지 공격'
+      : name==='심판' && u.offensiveDamage ? '체력 30% 미만 적에게 공격력 250% ×'+u.offensiveDamage+' 피해'
       : name==='휠윈드' && u.origin===4 && u.job===3 ? '주변 적에게 0.2초 간격으로 2회 회전 공격'
       : name==='종말의 불꽃' ? '대상 주변에 공격력 '+[0,74,148,230][u.lv]+'% 피해'
       : name==='연쇄 화염' ? '최대 3명에게 공격력 '+[0,37,56,72][u.lv]+'% 피해' : text[name]

@@ -24,6 +24,12 @@ const artifactAttacks = [
   ['wave', 6, 0.55, 1.85, 0.5, '레온의 검집'],
   ['flame', 5, 0.8, 1.65, 0, '셀린의 화로'],
 ]
+// These hits borrow an actor for attribution or redirect damage already computed.
+const externalHits = new Set([
+  '마왕의 파멸','메아리 돌','반격 바늘','가시 반사','역린','상흔','분산','수호','희생',
+  '눈보라','계승',...artifactAttacks.map(row=>row[5]),
+])
+export const damageFactor = (a,kind) => a.offensiveDamage && !externalHits.has(kind) ? a.offensiveDamage : 1
 const D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
 const nearby = (list, p, r) => list.filter((x) => D(x, p) <= r + 0.001)
 const closest = (a, list, weight = 0) => {
@@ -103,6 +109,7 @@ export function spawn(u, side, r, ink = false, diceMode = false) {
   const actor = {
     ...u,
     side,
+    ...(tune.damage<1?{offensiveDamage:tune.damage}:{}),
     ...(tune.heal!==1?{priestHealing:tune.heal}:{}),
     hp,
     max: hp,
@@ -1491,6 +1498,7 @@ export function fight(s, record = false) {
       let n =
         a.atk *
         p *
+        damageFactor(a,kind) *
         (a.banner > t ? 1.1 : 1) *
         (b.curse > t ? 1.2 : 1) * (b.judged>t && !a.side ? 1.08 : 1) *
         mult *
@@ -1735,6 +1743,9 @@ export function fight(s, record = false) {
             }
         }
       }
+      // The hand uses the first ally as its source. Retain the existing score
+      // and separately identify its share for role audits.
+      if(kind==='마왕의 파멸')a.log.handDamage=(a.log.handDamage??0)+actual
       a.log.damage += actual
       b.log.taken += actual
       // Direct HP damage only. Exclude shields, overkill and separately shared hits.

@@ -2,6 +2,8 @@ import {chromium} from 'playwright-core'
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import * as R from './run.mjs'
+import {dress} from './roster.mjs'
+import {formation} from '../battle.mjs'
 import {SAVE_KEY} from './save-store.mjs'
 import {stageBattle} from './motion.mjs'
 const html=readFileSync(new URL('../dist/Demon-Lord-v'+JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version+'.html',import.meta.url),'utf8')
@@ -112,6 +114,22 @@ try {
  assert.equal(metrics.hand.fill,'none')
  await page.locator('.handImpact').waitFor({state:'detached'})
  await page.locator('[data-act=skipBattle]').click()
+ // The preparation hover and battle engine use the same attack and damage values.
+ const roles=fresh(29,'normal')
+ for(const i of [2,3])roles.army[i]=dress({...roles.army[i],abs:12},1)
+ await load(roles)
+ metrics.attackRoles=[]
+ for(const id of [3,4]){
+   const unit=formation(roles).find(u=>!u.side&&u.id===id)
+   await page.locator('#party button[data-soldier="'+id+'"]').first().hover()
+   const hover=page.locator('#hoverStats')
+   await page.waitForFunction(id=>document.querySelector('#hoverStats')?.dataset.unit===String(id),id)
+   const info=await hover.innerText()
+   assert.ok(info.replace(/\s/g,'').includes('공격'+unit.atk),info)
+   assert.equal(info.includes('공격 피해'),id===3)
+   if(id===3)assert.ok(info.includes('×'+unit.offensiveDamage))
+   metrics.attackRoles.push({id,info})
+ }
  // Actual storage reload, old slot still present, new key copied by normal UI save.
  const legacy=fresh(27)
  await load(legacy,'demon-lord-demo-dice-v2')

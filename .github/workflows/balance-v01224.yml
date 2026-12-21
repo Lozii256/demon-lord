@@ -1,8 +1,8 @@
-name: v0.12.24 balance calibration
+name: v0.12.25 balance calibration
 on:
   push:
-    branches: ['codex/demon-lord-v0.12.24']
-    paths: ['tools/balance-v01224-plan.json', '.github/workflows/balance-v01224.yml']
+    branches: ['codex/demon-lord-v0.12.25']
+    paths: ['battle.mjs', 'king/balance-v01224.mjs', 'tools/balance-v01224-plan.json', '.github/workflows/balance-v01224.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Apply isolated pilot values and run
+      - name: Run the selected balance plan
         env:
           V: ${{ matrix.variant }}
           K: ${{ matrix.kind }}
@@ -41,9 +41,9 @@ jobs:
           mkdir -p raw
           f="raw/$V-$K-$G-$M-$FIRST.jsonl"
           if [ "$K" = comp ]; then
-            node tools/composition-audit.mjs "$G" "$FIRST" "$LAST" | tee "$f"
+            node tools/composition-audit.mjs "$G" "$FIRST" "$LAST" > "$f"
           else
-            node tools/bot-audit-zero.mjs "$G" "$M" "$FIRST" "$LAST" | tee "$f"
+            node tools/bot-audit-zero.mjs "$G" "$M" "$FIRST" "$LAST" > "$f"
           fi
           test "$(wc -l < "$f")" -eq "$((LAST-FIRST+1))"
       - uses: actions/upload-artifact@v4
@@ -64,7 +64,7 @@ jobs:
       - run: python tools/aggregate-balance-v01224.py all-raw report
       - uses: actions/upload-artifact@v4
         with:
-          name: balance-v01224-complete
+          name: balance-v01225-complete
           path: |
             all-raw/
             report/

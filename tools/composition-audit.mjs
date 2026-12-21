@@ -6,6 +6,7 @@ import * as M from '../king/mastery.mjs'
 import { choose, choices } from '../king/hand.mjs'
 import { plan, path } from '../king/simulate.mjs'
 import { formation } from '../battle.mjs'
+import { attackBranch } from '../king/balance-v01224.mjs'
 
 // Re-evaluate the reachable 2/4/6 synergy targets from visible roster / relics.
 const targets=[]
@@ -221,6 +222,11 @@ function battleSummary(s,setup,result,before,handAction,goal,preHand){
  const frontDown=own.filter(u=>frontIds.has(u.id)&&Number.isFinite(u.down))
  const boss=foes.find(u=>u.champion)
  const actual=composition(s)
+ const attackDamage=origin=>{
+   const ids=new Set(initial.filter(a=>attackBranch(a,origin)).map(a=>a.id))
+   const units=own.filter(a=>ids.has(a.id))
+   return {n:ids.size,damage:total(units,'damage'),hand:total(units,'handDamage')}
+ }
  // stats.down is a death timestamp (revives may cause a prior down). No fake remaining HP.
  return {r:s.r,win:result.win,before:preHand.win,handAction,hand:before,life:s.life,
   goal:goal.join(''),actual:actual.join(''),exact:exact(actual,goal),coverage:actual.reduce((x,n,i)=>x+Math.min(n,goal[i]),0),
@@ -229,6 +235,7 @@ function battleSummary(s,setup,result,before,handAction,goal,preHand){
   stars3:s.army.filter(u=>u.lv===3).length,rare:s.army.filter(u=>u.g>=2).length,myth:s.army.filter(u=>u.g===4).length,
   rank:s.army.reduce((v,u)=>v+M.rank(u),0),hp:total(initial,'max'),foeHP:total(foes,'max'),
   atk:total(initial,'atk'),damage:total(own,'damage'),heal:total(own,'heal'),taken:total(own,'taken'),
+  attackPriest:attackDamage(2),attackDemon:attackDamage(4),handDamage:total(own,'handDamage'),
   absorbed:total(own,'absorbed'),enemyDamage:total(enemy,'damage'),enemyHeal:total(enemy,'heal'),
   enemyCount:foes.length,enemyKilled:new Set(result.kills).size,bossDown:boss?result.kills.includes(boss.id):null,
   openingDamage:result.openingReport?.damage??null,sealDamage:result.sealReport?.damage??null,
