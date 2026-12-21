@@ -32,12 +32,12 @@ function stance(a, el, dir, ms) {
       ],
       { duration: ms, easing: 'ease-out' },
     )
-  if (a.side) return animate(a.champion ? 24 : 15, -3, 9)
+  if (a.side) return animate(a.champion ? 17 : 10, -3, 9)
   const family = school(a)
-  if (family === 'arrow') return animate(-12, 6, -9, '1.09 .9')
-  if (family === 'blade') return animate(25, -4, 21, 1.12)
+  if (family === 'arrow') return animate(-5, 3, -9, '1.09 .9')
+  if (family === 'blade') return animate(15, -4, 21, 1.12)
   if (family === 'guard') return animate(13, 4, 6, '1.1 .93')
-  if (family === 'blood') return animate(31, -12, 12, 1.08)
+  if (family === 'blood') return animate(21, -9, 12, 1.08)
   if (family === 'support') return animate(-4, -13, -7, 1.07)
   animate(-7, -17, -11, 1.12)
 }

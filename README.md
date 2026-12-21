@@ -1,6 +1,8 @@
 # Demon Lord (Working Title)
 
-**v0.9.9-dev.12 개발 빌드 · PC 브라우저용 판타지 오토배틀러**
+**v0.9.9-dev.13 개발 빌드 · PC 브라우저용 판타지 오토배틀러**
+후열은 적이 바짝 붙으면 짧게 한 발 물러난다. 근접 병사는 이미 사거리에 들어오면 포위 인원이 바뀌어도 자리를 지킨다.
+
 
 [기존 공개판 v0.8.9](https://lozii256.github.io/last-shelter-play/soulbound/v0.8.9/) · [v0.8.8과 비교](https://lozii256.github.io/last-shelter-play/soulbound/v0.8.8/)
 

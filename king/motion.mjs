@@ -451,7 +451,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           hurt.set(e.b, t)
           const reaction = ink?.impacts.get(e)
           if (reaction) {
-            const [dx,dy,turn] = {scope:[10,-2,6],blade:[8,-7,12],sigil:[0,-12,-5],fang:[-5,1,-9]}[reaction]
+            const [dx,dy,turn] = {scope:[6,-2,6],blade:[5,-5,12],sigil:[0,-12,-5],fang:[-5,1,-9]}[reaction]
             const sign = tx >= x ? 1 : -1
             dest.querySelector('img').animate([
               {translate:'0px',rotate:'0deg'},
@@ -462,7 +462,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             dest
               .querySelector('img')
               .animate(
-                [{ translate: '0px' }, { translate: (a.side ? -5 : 5) + 'px 0' }, { translate: '0px' }],
+                [{ translate: '0px' }, { translate: (tx < x ? -2 : 2) + 'px 0' }, { translate: '0px' }],
                 120,
               )
             if(showSkills && !a.side && !flashes.has(e) && e.source==='평타'){

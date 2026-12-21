@@ -925,12 +925,12 @@ export function fight(s, record = false) {
         ranged = a.range >= 2
       const near = closest(a, foes)
       if (!near) continue
-      if (ranged && D(a, near) < (a.king ? 1.65 : 0.8) && a.flee <= t) {
-        a.retreat = t + 12
-        a.flee = t + 80
+      if (ranged && D(a, near) < (a.king ? (s.portal ? 1.15 : 1.65) : 0.8) && a.flee <= t && (!s.portal || a.root <= t)) {
+        a.retreat = t + (s.portal ? 5 : 12)
+        a.flee = t + (s.portal ? 100 : 80)
       }
       if (a.retreat > t) {
-        if (a.root <= t) moves.push([a, near, -1 / 12])
+        if (a.root <= t) moves.push([a, near, s.portal ? -0.065 : -1 / 12])
         continue
       }
       const free = (b) => (seats.get(b) || 0) < (b.k >= 12 ? 8 : 4)

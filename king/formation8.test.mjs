@@ -1,3 +1,4 @@
+import {surround} from './contact.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {pattern} from './raids.mjs'
@@ -40,3 +41,16 @@ for(const [origin,job,source] of [[0,4,'가로 베기'],[1,4,'잔류 화살비']
     if(origin===4) assert.ok(effect.t>events.find(e=>e.kind==='철벽').t)
   })
 }
+
+test('Reassigning the ring keeps soldiers in reach planted while newcomers close in',()=>{
+  const enemy={side:1,x:5,y:2,hp:50,root:0,stun:0}
+  const team=[4.15,5.85,3.1,6.8].map((x,id)=>({
+    id,x,y:2,target:enemy,king:true,range:1,speed:2,root:0,stun:0,retreat:0
+  }))
+  for(const size of [3,4,3]){
+    const before=team[2].x
+    surround(team.slice(0,size),[enemy],10)
+    assert.deepEqual(team.slice(0,2).map(a=>[a.x,a.y]),[[4.15,2],[5.85,2]])
+    assert.ok(team[2].x>before)
+  }
+})

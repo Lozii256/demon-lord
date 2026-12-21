@@ -48,7 +48,7 @@ export function surround(friends, enemies, t) {
       const x = a.x - enemy.x,
         y = a.y - enemy.y
       const dist = Math.hypot(x, y)
-      if (dist > 2.35) continue
+      if (dist > 2.35 || dist <= a.range - 0.03) continue
       // Follow a short arc around the target instead of trying to cross it.
       const theta = Math.atan2(y, x)
       const delta = Math.atan2(x * dy - y * dx, x * dx + y * dy)
