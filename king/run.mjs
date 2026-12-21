@@ -61,7 +61,7 @@ const escort = [
 export const get = C.get
 export const ready = (u) => u && u.lv < 3 && u.abs >= goal(u)
 export const free = (s) => s.army.length < s.level
-export const idle = (s) => s.phase === 'prep' && !s.dice && !s.offer && !s.pending
+export const idle = (s) => s.phase === 'prep' && !s.incoming && !s.dice && !s.offer && !s.pending
 export const order = (a, b) => b.g - a.g || b.lv - a.lv || b.abs - a.abs || a.id - b.id
 export const fodder = (u) => C.food(u)
 function remember(s, u) {
@@ -484,6 +484,7 @@ export function settle(s, b) {
   return true
 }
 export function next(s) {
+  if(s.incoming)return false
   if (s.history.at(-1)?.draft || s.history.at(-1)?.story) return false
   if (s.r >= limit(s) || !C.nextRound(s, opponents)) return false
   stage(s)

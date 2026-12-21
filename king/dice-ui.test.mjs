@@ -4,11 +4,11 @@ import assert from 'node:assert/strict'
 import * as R from './run.mjs'
 import * as D from './dice.mjs'
 const br=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox']})
-const html=readFileSync('play.html','utf8'),key='demon-lord-098-dice-v1'
+const html=readFileSync('play.html','utf8'),key='demon-lord-098-dice-v2'
 try{
 for(const width of [1280,1600]){
  const p=await br.newPage({viewport:{width,height:width*9/16}})
- p.setDefaultTimeout(25000)
+ p.setDefaultTimeout(60000)
  const errors=[]
  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message.slice(0,160))})
  await p.route('**/*',r=>r.fulfill({contentType:'text/html',body:html}))
@@ -41,6 +41,30 @@ for(const width of [1280,1600]){
  await p.waitForTimeout(850)
  console.log(width,(await state()).phase,errors)
  assert.equal((await state()).phase,'result')
+ const load=async data=>{
+  await p.evaluate(({key,data})=>localStorage.setItem(key,JSON.stringify({s:data,opt:{fx:false,sound:false}})),{key,data})
+  await p.reload()
+ }
+ const full=Object.assign(R.fresh(606,null,0,'normal'),{diceMode:true,mp:5,gold:10,artifacts:['pair','mercy','echo','split','reverse']})
+ D.receive(full,'fate');await load(full);await p.reload()
+ await click('[data-act="swapRelic:0"]')
+ assert.equal((await state()).artifacts[0],'fate')
+ await click('.gate');await click('[data-act="chooseFate"]')
+ await click('[data-act="fateIndex:0"]');await click('[data-act="setFate:0:3"]')
+ await p.waitForTimeout(200)
+ assert.equal((await state()).fateStage,1)
+ await load(full);await click('[data-act="swapRelic:-1"]')
+ assert.equal((await state()).gold,22)
+ const result=structuredClone(full);delete result.incoming
+ const battle=R.start(result,false);R.settle(result,battle)
+ result.r=20
+ Object.assign(result.history.at(-1),{r:20,win:true,draft:D.bossChoices(result)})
+ await load(result);await click('[data-act="next"]')
+ const ix=result.history.at(-1).draft.findIndex(x=>!result.artifacts.includes(x))
+ await click('[data-act="relicPick:'+ix+'"]')
+ await click('[data-act="swapRelic:2"]')
+ assert.equal((await state()).artifacts[2],result.history.at(-1).draft[ix])
+ console.log(width,'swap, fate, sell and region draft',errors)
  assert.deepEqual(errors,[])
  await p.close()
 }

@@ -1,4 +1,4 @@
-import {relics} from './dice-relics.mjs'
+import {relics,bossChoices,receive} from './dice-relics.mjs'
 import { rng } from '../game.mjs'
 
 // Stable string IDs also serve as save keys. Charges live only inside fight().
@@ -104,11 +104,16 @@ export function stock(s) {
 }
 export const remaining = (s) => Object.keys(s.diceMode?relics:artifacts).filter((id) => !s.artifacts.includes(id))
 export const gatePool = (s) => remaining(s).filter((id) => !royal.includes(id))
-export const dropRate = (s) => (s.r % 5 ? 0 : s.r % 10 ? (s.nodes?.includes('hunt') ? 25 : 20) : 100)
+const regionalReward=s=>{
+ const size={easy:10,normal:20,hard:30}[s.mode]
+ return s.r===size||s.r===2*size
+}
+export const dropRate = (s) => s.diceMode?Number(regionalReward(s))*100:(s.r % 5 ? 0 : s.r % 10 ? (s.nodes?.includes('hunt') ? 25 : 20) : 100)
 // Keep the probability visible before combat without leaking the actual roll.
 export function loot(s) {
   const rate = dropRate(s)
   if (!rate) return 'none'
+  if(s.diceMode)return 'guaranteed'
   if (!(s.r % 10 ? gatePool(s) : remaining(s)).length) return 'complete'
   return rate === 100 ? 'guaranteed' : 'chance'
 }
@@ -135,6 +140,7 @@ export function award(s) {
   if (!b?.win || b.r !== s.r || b.loot) return
   b.loot = loot(s)
   if (b.loot === 'none' || rng(s.seed, s.r, 7203)(100) >= dropRate(s)) return
+  if(s.diceMode){b.draft=bossChoices(s);return}
   const all = remaining(s)
   if (!all.length) return
   const rare = all.filter((id) => royal.includes(id)),
@@ -194,7 +200,7 @@ export function chooseRelic(s, index) {
   )
     return false
   const id = b.draft[index]
-  if (!grant(s, id)) return false
+  if (!(s.diceMode?receive(s,id):grant(s,id))) return false
   b.artifact = id
   delete b.draft
   return id
@@ -212,7 +218,7 @@ export function equip(s, i) {
     !Number.isInteger(i) ||
     !fieldBuffs[id] ||
     s.fieldBuffs.includes(id) ||
-    s.dice || (s.diceMode?s.gold:s.mp) < priceFor(s, id) + (s.diceMode||s.army.length ? 0 : 3)
+    s.incoming || s.dice || (s.diceMode?s.gold:s.mp) < priceFor(s, id) + (s.diceMode||s.army.length ? 0 : 3)
   )
     return false
   s[s.diceMode?"gold":"mp"] -= priceFor(s, id)

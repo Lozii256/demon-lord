@@ -6738,3 +6738,11 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #screen .gateArt .cardBack,#automation[hidden]{display:none!important}
 .rattling .dieFace{animation:tossDice .38s ease-out both;animation-delay:calc(var(--n)*30ms)}
 @keyframes tossDice{from{transform:translateY(-22px) rotateX(250deg) rotateZ(35deg);opacity:.2}70%{transform:translateY(5px) rotateX(-24deg)}to{transform:none;opacity:1}}
+#screen .side .bagGrid{grid-template-columns:repeat(5,1fr)}
+#screen .relicTier{white-space:nowrap;font-size:18px}
+#screen .bagGrid .relicTier{font-size:14px}
+#screen .expLedger .action{margin-left:auto;white-space:nowrap}
+#screen .rt0{color:#e0e5ed}
+#screen .rt1{color:#74efb6}
+#screen .rt2{color:#d7a1ff}
+#screen .rt3{color:#ffca59}

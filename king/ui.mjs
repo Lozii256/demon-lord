@@ -41,14 +41,15 @@ function fit() {
 window.addEventListener('resize', fit)
 fit()
 $$('[data-icon]').forEach((x) => (x.outerHTML = ico(x.dataset.icon, x.dataset.w)))
-const key = 'demon-lord-098-dice-v1'
+const oldKey = 'demon-lord-098-dice-v1'
+const key = 'demon-lord-098-dice-v2'
 const diceRun=(...args)=>Object.assign(R.fresh(...args),{diceMode:true,mp:5,gold:5})
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]
 let s,
   opt = { music: 62, sfx: 78, speed: 1, fx: true, auto: false, sound: true, tips: true },
   saveFail = false
 try {
-  const data = JSON.parse(localStorage.getItem(key))
+  const data = JSON.parse(localStorage.getItem(key) || localStorage.getItem(oldKey))
   if (data?.s?.portal) {
     s = data.s
     opt = { ...opt, ...data.opt }
@@ -57,6 +58,12 @@ try {
 s ??= diceRun(seed(), undefined, 0, 'easy')
 if (![1,2,3].includes(opt.speed)) opt.speed=1
 R.upgrade(s)
+// Keep the first five equipped relics from older saves and pay for excess.
+if(s.artifacts.length>5){
+ const extra=s.artifacts.splice(5)
+ for(const id of extra)s.gold+=D.value(id)
+ s.legacySale=extra.length
+}
 function save() {
   try {
     localStorage.setItem(key, JSON.stringify({ s, opt }))
@@ -595,19 +602,19 @@ function resources() {
   $('.buff').innerHTML = '조합 ' + (buffs + bonds || '<span class="tiny">없음</span>')
   $('#buffList').innerHTML = ico('helm', 24) + ' 전장 버프 ' + s.fieldBuffs.length
   $('.bag .head').innerHTML =
-    ico('king', 23) + ' 유물 ' + s.artifacts.length + '　' + btn('ledger', '전체 보기 ›', 'allArtifacts')
+    ico('king', 23) + ' 유물 ' + s.artifacts.length + '/5　' + btn('ledger', '전체 보기 ›', 'allArtifacts')
   const bag = s.artifacts
-    .slice(-8)
+    .slice(-5)
     .map((id) =>
       btn(
         'ledger',
-        ico(artifacts[id][2], 31),
+        relicLabel(id,true),
         'empty owned ledger',
         false,
         artifacts[id][0] + ' · ' + artifacts[id][1],
       ),
     )
-  $('.bagGrid').innerHTML = bag.join('') + '<div class="empty">◇</div>'.repeat(8 - bag.length)
+  $('.bagGrid').innerHTML = bag.join('') + '<div class="empty">◇</div>'.repeat(5 - bag.length)
   $('.gate').classList.toggle('poor', s.mp < drawCost(s) && !s.offer)
   $('.gate').title = s.offer ? '선택 중인 후보 보기' : '소환 · ' + drawCost(s) + ' 행동력 (M)'
   $('#choices').hidden=true
@@ -1402,13 +1409,13 @@ function summon(mode, repeatId) {
   if(!D.begin(s))return
   s.dice.repeatId=repeatId;resetTray();save();rollDice()
 }
-function diceTiles(faces,active=false){
+function diceTiles(faces,active=false,action='shake'){
  const groups=D.evaluate({...s,dice:{faces}}).counts
  return faces.map((o,i)=>{
   const art=o===5?ico('gem',50):sprite(dress(C.undead(-10,o,0,0)))
   const body=art+'<small>'+D.names[o]+'</small>'
   const style='class="dieFace '+(groups[o]>=2?'linkedDice':'')+'" style="--n:'+i+';--tint:'+['#d8ddf1','#82e8c1','#ffe49c','#ff929b','#d7a4ff','#7ecfff'][o]+'"'
-  return active?'<button '+style+' data-act="shake:'+i+'">'+body+'</button>':'<span '+style+'>'+body+'</span>'
+  return active?'<button '+style+' data-act="'+action+':'+i+'">'+body+'</button>':'<span '+style+'>'+body+'</span>'
  }).join('')
 }
 function rollDice(){
@@ -1425,23 +1432,27 @@ function diceChoice(){
  const {choices,grade,pattern,bonus}=D.evaluate(s)
  const single=!s.dice.used&&s.artifacts.includes('finger')&&s.fingerWave!==s.r
  const line=!s.dice.used&&s.artifacts.includes('palm')&&s.mp>0
- if(!single&&!line&&choices.length<2)return takeDice(choices[0]??-1)
+ const fate=D.fateReady(s)
+ if(!fate&&!single&&!line&&choices.length<2)return takeDice(choices[0]??-1)
  const options=choices.length?choices:[-1]
- const text=grade<0?'실패':C.tiers[grade]
+ const text=choices.length===1&&choices[0]===5?'유물':grade<0?'실패':C.tiers[grade]
  sound(grade>=2?'charged':'unseal')
  modal('악마의 주사위　⚡ '+s.mp,
   '<div class="diceChoice"><div class="diceGrid">'+diceTiles(s.dice.faces,single)+'</div>'+
   '<h3>'+pattern.split('').join(' + ')+'　·　'+text+(bonus?'　재료 +'+bonus+' LV':'')+'</h3>'+
   (single?'<p>주사위 하나를 눌러 무료 재굴림 · 웨이브당 1회</p>':'')+
   (line?row(btn('shake:6','윗줄 뒤집기 ⚡1'),btn('shake:7','아랫줄 뒤집기 ⚡1')):'')+
-  (single||line?'<small>한 번만 다시 굴릴 수 있어요.</small>':'')+
-  row(...options.map(i=>btn('takeDice:'+i,i<0?'실패 확정':i===5?(s.artifacts.length===Object.keys(D.relics).length?'골드 +'+(3+grade*2):'유물'+(grade?' +'+grade*2+' G':'')):grade===4?'신화 소환':D.names[i]+' 소환','hot')))+
+  (fate?row(btn('chooseFate','운명의 지배자 · 눈 지정','hot')):'')+
+  (single||line||fate?'<small>한 번만 다시 굴릴 수 있어요.</small>':'')+
+  row(...options.map(i=>btn('takeDice:'+i,i<0?'실패 확정':i===5?'유물 획득':grade===4?'신화 소환':D.names[i]+' 소환','hot')))+
   '</div>',null)
 }
 function takeDice(i){
  const repeatId=s.dice?.repeatId
  if(!D.settleDice(s,i))return
  close();save();paint()
+ if(s.incoming)return chooseSlot()
+ if(s.soldRelic)return toast(D.relics[s.soldRelic][0]+' 중복 판매 +'+D.value(s.soldRelic)+' G')
  if(s.lastItem)return showArtifact(s.lastItem)
  if(s.offer){
   const u=s.offer[0]
@@ -2384,17 +2395,28 @@ function codex(o, g = 0, id = 0) {
  <div id="picker">${[0, 1, 4, 2, 3].map((k) => btn('codex:' + k + ':' + (g === 4 && !myth.includes(k) ? 0 : g), face({ origin: k }) + families[k])).join('')}${btn('library', '목록으로')}</div>`,
   )
 }
+function relicLabel(id,mini=false){
+ const [name,,,tier]=D.relics[id]
+ return '<strong class="relicTier rt'+tier+'">'+(mini?name.slice(0,3):D.grades[tier]+' · '+name)+'</strong>'
+}
+function chooseSlot(){
+ const id=s.incoming
+ modal('유물 교체　5 / 5',
+  '<div class="expLedger"><h3>'+relicLabel(id)+'</h3><p>'+D.relics[id][2]+'</p>'+
+  s.artifacts.map((k,i)=>'<div>'+relicLabel(k)+'<span>'+D.relics[k][2]+'</span>'+btn('swapRelic:'+i,'교체 +'+D.value(k)+' G','tool')+'</div>').join('')+
+  '</div>'+row(btn('swapRelic:-1','새 유물 판매 +'+D.value(id)+' G','hot')),null)
+}
 function ledger() {
   const entries = s.artifacts
     .slice()
     .reverse()
     .map((id) => {
       const [name, desc, icon] = artifacts[id]
-      return `<div>${ico(icon, 34)}<b>${name}</b><span>${desc}</span></div>`
+      return `<div>${ico(icon, 34)}${relicLabel(id)}<span>${desc}</span>${R.idle(s)?btn('sellAsk:'+s.artifacts.indexOf(id),'판매 +'+D.value(id)+' G','tool'):''}</div>`
     })
     .join('')
   modal(
-    '유물 ' + s.artifacts.length + '개 · 이번 원정에서 사용',
+    '유물 ' + s.artifacts.length + '/5 · 중복은 자동 판매',
     `<div class="expLedger">${entries || '<p>주사위 소환 또는 보스전에서 유물을 얻을 수 있습니다.</p>'}</div>`,
   )
 }
@@ -2450,7 +2472,7 @@ function shop() {
     .join('')
   modal(
     ico('gem', 34) + ' 마왕군 상점　' + s.gold + ' G',
-    `<div class="expShop">${sale?'<div class="notice">✦ '+sale[0]+' · '+sale[2]+' '+btn('buyDice',sale[1]+' G 구매','hot',s.gold<sale[1])+'</div>':''}<h3>전장 버프　<small>구매 즉시 원정 내내 적용 · ★ 관문 한정 상품 · 특가 -2 G${lateDiscount(s)?' · 후반 지원 -'+lateDiscount(s)+' G (최소 3)':''}</small></h3>
+    `<div class="expShop">${sale?'<div class="notice">✦ '+relicLabel(id)+' · '+sale[2]+' '+btn('buyDice',sale[1]+' G 구매','hot',s.gold<sale[1])+'</div>':''}<h3>전장 버프　<small>구매 즉시 원정 내내 적용 · ★ 관문 한정 상품 · 특가 -2 G${lateDiscount(s)?' · 후반 지원 -'+lateDiscount(s)+' G (최소 3)':''}</small></h3>
  ${stock ? '<div class="expCards">' + stock + '</div>' : '<p>모든 전장 버프를 구매했습니다.</p>'}
  <h3>적용 중　${s.fieldBuffs.length}개</h3><div class="expLedger purchasedBuffs">${buffRows()}</div></div>${row(btn('back', '돌아가기', 'hot'))}`,
   )
@@ -2471,9 +2493,9 @@ function settings() {
 ${row(btn('tips','초반 조작 안내 '+(opt.tips?'켜짐':'꺼짐'),'tool'))}
  <details class="combatGuide"><summary>3가지 기본 조작</summary><div class="notice">① M · 주사위에서 소환, 빈 자리에 끌어 영입<br>② 아군 위에 놓아 강화, ◆에 놓아 새 각인 전수. 동일 각인 자동 성장<br>③ F · 전투 시작 및 다음 웨이브, 보스 전술에서 표적 확인</div></details>
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
- <div class="notice">주사위 6개 · 한 번에 행동력 1. 한 쌍은 실패, 두 쌍은 먼저 나온 쌍, 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물 눈 선택 시 미보유 유물과 등급별 골드를 받습니다. 전부 보유 시 3 G 추가.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 25% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
+ <div class="notice">주사위 6개 · 한 번에 행동력 1. 한 쌍은 실패, 두 쌍은 먼저 나온 쌍, 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 두 쌍은 병사 우선. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.10.0 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.10.1 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2609,7 +2631,7 @@ function bossPreview() {
   modal(
     boss.title + ' · 보상 미리보기',
     `<div class="previewBox">${sealRule(s)?'<p>'+sealRule(s).hint+' · 두 번째 기술에 '+(s.r===60?'표적마다 공격력 112% 피해 · 생존 표적당 보스 보호막 5% (최대 30%) · 타락 시 별도 18%':'앞에서부터 공격력 120% → 185% → 250% → 315% 관통 피해')+'</p>':''}<p>${enemyHint(boss)} · 패배 시 남은 생명과 관계없이 원정 종료</p><div>${rewardLine()}</div>
- <p>마석은 보스전 승리 시 지급됩니다. ${{ chance: '추가로 ' + R.dropRate(s) + '% 확률로 유물 1개를 획득합니다.', guaranteed: '남은 유물 중 최대 세 가지를 제시합니다. 하나를 선택하세요.', complete: '모든 유물을 보유하고 있습니다.' }[kind]}</p>
+ <p>마석은 보스전 승리 시 지급됩니다. ${{ chance: '추가로 ' + R.dropRate(s) + '% 확률로 유물 1개를 획득합니다.', guaranteed: '남은 유물 중 최대 세 가지를 제시합니다. 하나를 선택하세요.', complete: '모든 유물을 보유하고 있습니다.', none:'이 전투에서는 유물이 나오지 않습니다.' }[kind]}</p>
  <p>${formationGoal()}</p><p>유물은 이번 원정 동안 자동 적용되며 마석은 다음 원정에도 남습니다.</p>
  ${btn('back', '준비 계속', 'hot')}</div>`,
   )
@@ -2617,7 +2639,7 @@ function bossPreview() {
 function prize(id) {
   const [name, desc, icon] =
     id === 'complete' ? ['1 행동력 환급', '일반 유물을 모아 마력 1을 돌려받았습니다.', 'gem'] : artifacts[id]
-  return `<div class="prize"><i>${ico(icon, 56)}</i><div><b>${id === 'complete' ? '수집 완료' : '유물 획득'}　${name}</b><span>${desc}</span></div></div>`
+  return `<div class="prize"><i>${ico(icon, 56)}</i><div><b>${id === 'complete' ? '수집 완료' : '유물 획득'}　${D.relics[id]?relicLabel(id):name}</b><span>${desc}</span></div></div>`
 }
 function showArtifact(id) {
   sound(id === 'complete' ? 'voucher' : 'relic')
@@ -3130,7 +3152,7 @@ function results(tab) {
  <div class="resultHeading"><h2>${b.win ? (R.stageEnd(s) ? R.stageNo(s) + '지역 돌파' : '승리') : '패배'}</h2>${lastFight?.stats === b.stats ? btn('replayBattle', '↻ 다시보기', 'tool') : ''}<strong>${wave}</strong></div>
  ${leveled.length ? `<div class="levelGains" aria-label="전투 레벨 상승">LV ↑ ${leveled.map((u) => `<span title="${unitLabel(u)}">${face(u)}${u.abs}${R.ready(u) ? ' 진화' : ''}</span>`).join('')}</div>` : ''}
  <div class="rewardStrip">${rewards}</div>
- ${b.artifact ? prize(b.artifact) : b.loot === 'chance' ? '<p class="lootNote">이번 전투에서는 유물이 나오지 않았습니다.</p>' : b.loot === 'complete' ? '<p class="lootNote">모든 유물 수집 완료</p>' : ''}
+ ${b.artifact && !s.artifacts.includes(b.artifact) && !s.incoming ? '<p class="lootNote">'+D.relics[b.artifact][0]+' 판매 +'+D.value(b.artifact)+' G</p>' : b.artifact ? prize(b.artifact) : b.loot === 'chance' ? '<p class="lootNote">이번 전투에서는 유물이 나오지 않았습니다.</p>' : b.loot === 'complete' ? '<p class="lootNote">모든 유물 수집 완료</p>' : ''}
  ${remaining && !b.win ? `<p class="remaining">${remaining.title} 잔여 체력 ${remaining.hp} / ${remaining.max}</p>` : ''}
  ${!b.win && b.openingReport?.damage ? '<div class="openingSummary" role="status">첫 기술 '+b.openingReport.name+' · '+b.openingReport.hit+'명 체력 피해 '+b.openingReport.damage+' · '+b.openingReport.hint+'</div>' : ''}
  ${b.raidReport ? '<div class="sealSummary" role="status">'+raidSummary(b.raidReport)+'</div>':''}
@@ -3153,7 +3175,7 @@ function decision(b) {
       `<p>${b.stones?'마석은 이미 지급됐습니다.':''} ${s.phase === 'end' ? '마지막 유물은 원정 기록에 남고 다음 원정에는 이월되지 않습니다.' : '선택한 유물은 이번 원정에 즉시 적용됩니다.'}</p><div class="expCards">${b.draft
         .map((id, i) => {
           const [name, desc, icon] = artifacts[id]
-          return `<button class="boon" data-act="relicPick:${i}">${ico(icon, 64)}<strong>${name}</strong><span>${desc}</span><b>${royal.includes(id) ? '고유 유물' : '유물'} 선택</b></button>`
+          return `<button class="boon" data-act="relicPick:${i}">${ico(icon, 64)}${relicLabel(id)}<span>${desc}</span><b>${s.artifacts.includes(id)?'중복 판매 +'+D.value(id)+' G':'선택'}</b></button>`
         })
         .join('')}</div>`,
     )
@@ -3230,7 +3252,32 @@ function finishFeed(id, donor, inherit, repeatId) {
 const actions = {
   takeDice,
   shake(i){if(D.reroll(s,i)){close();save();rollDice()}},
-  buyDice(){if(D.buy(s)){save();resources();sound('relic');shop()}},
+  chooseFate(){
+    if(D.fateReady(s))modal('바꿀 주사위 선택','<div class="diceGrid">'+diceTiles(s.dice.faces,true,'fateIndex')+'</div>',diceChoice)
+  },
+  fateIndex(i){
+    if(D.fateReady(s))modal('원하는 문양 선택','<div class="diceGrid">'+diceTiles([0,1,2,3,4,5],true,'setFate:'+i)+'</div>',diceChoice)
+  },
+  setFate(i,f){if(D.setFace(s,i,f)){close();save();rollDice()}},
+  sellAsk(i){
+    const id=s.artifacts[i]
+    if(!R.idle(s)||!id)return
+    modal('장착 유물 판매','<p>'+relicLabel(id)+' · 이번 원정에서 효과가 사라집니다.</p>'+row(btn('ledger','취소'),btn('sellNow:'+i,'판매 +'+D.value(id)+' G','hot')),ledger)
+  },
+  sellNow(i){
+    if(!R.idle(s)||!s.artifacts[i])return
+    const [id]=s.artifacts.splice(i,1)
+    s.gold+=D.value(id)
+    save();resources();ledger()
+  },
+  swapRelic(index){
+    if(!D.resolve(s,index))return
+    close();save();resources()
+    if(s.phase==='prep')paint()
+    else results(0)
+    toast(index<0?'새 유물 판매 완료':'유물 교체 완료')
+  },
+  buyDice(){if(D.buy(s)){save();resources();sound('relic');if(s.incoming)chooseSlot();else shop()}},
 
   offerSkills() {
     const u=s.offer?.[0]
@@ -3260,12 +3307,15 @@ const actions = {
     switchRule('watch', i)
   },
   relicPick(i) {
+    delete s.soldRelic
     if (R.chooseRelic(s, i)) {
       save()
       close()
       resources()
       results(0)
-      sound(royal.includes(s.history.at(-1).artifact) ? 'royal' : 'relic')
+      if(s.incoming)return chooseSlot()
+      if(s.soldRelic)toast('중복 판매 +'+D.value(s.soldRelic)+' G')
+      sound('relic')
     }
   },
   response(i) {
@@ -3619,7 +3669,9 @@ paint()
 if (s.refundedMP) toast('이전 소모품 환불 · +' + s.refundedMP + ' 행동력')
 delete s.refundedMP
 save()
-if (s.phase === 'end' || s.phase === 'result') results(0)
+if(s.legacySale){toast('기존 유물 초과분 '+s.legacySale+'개 판매');delete s.legacySale;save()}
+if(s.incoming)chooseSlot()
+else if (s.phase === 'end' || s.phase === 'result') results(0)
 else if(s.dice)diceChoice()
 else if (!s.pending) promptPractice()
 else if (s.pending) get(s.pending).g === 4 && get(s.pending).lv < 3 ? actions.evolve(0) : evolution()

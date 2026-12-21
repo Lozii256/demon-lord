@@ -1,5 +1,5 @@
-import {relics} from './dice-relics.mjs'
-export {relics}
+import {relics,pickRelic,receive} from './dice-relics.mjs'
+export * from './dice-relics.mjs'
 import {rng} from '../game.mjs'
 import {undead} from '../campaign.mjs'
 import {dress,myth,families} from './roster.mjs'
@@ -7,18 +7,32 @@ import {rollMark} from './imprint.mjs'
 export const names=[...families,'유물']
 export function shopRelic(s){
  const r=rng(s.seed,s.r,8653)
- return r(100)<25?Object.keys(relics)[r(Object.keys(relics).length)]:null
+ if(s.relicBought===s.r)return null
+ return r(100)<(s.nodes.includes('hunt')?30:25)?pickRelic('shop',r):null
 }
 export function buy(s){
  const id=shopRelic(s)
- if(!id||s.phase!=='prep'||s.dice||s.offer||s.pending||s.artifacts.includes(id)||s.gold<relics[id][1])return false
- s.gold-=relics[id][1];s.artifacts.push(id);return true
+ if(!id||s.incoming||s.phase!=='prep'||s.dice||s.offer||s.pending||s.artifacts.includes(id)||s.gold<relics[id][1])return false
+ s.gold-=relics[id][1];s.relicBought=s.r;return receive(s,id)
 }
 export function begin(s){
- if(s.phase!=='prep'||s.dice||s.pending||s.offer||s.mp<1)return false
+ if(s.incoming||s.phase!=='prep'||s.dice||s.pending||s.offer||s.mp<1)return false
  const r=rng(s.seed,++s.draw,8670)
  s.mp--;s.dice={faces:Array.from({length:6},()=>r(6)),used:false}
+ if(s.artifacts.includes('wild')&&r(100)<12){
+  const f=s.dice.faces.slice(0,5)
+  const freq=x=>f.filter(y=>y===x).length
+  s.dice.faces[5]=[...f].sort((a,b)=>freq(b)-freq(a))[0]
+  s.dice.wild=true
+ }
+ delete s.soldRelic
  delete s.lastItem;delete s.lastProc
+ return true
+}
+export const fateReady=s=>s.artifacts.includes('fate')&&s.fateStage!==Math.ceil(s.r/5)&&!!s.dice&&!s.dice.used
+export function setFace(s,i,face){
+ if(!fateReady(s)||![i,face].every(x=>Number.isInteger(x)&&x>=0&&x<6))return false
+ s.dice.faces[i]=face;s.dice.used=true;s.fateStage=Math.ceil(s.r/5)
  return true
 }
 export function reroll(s,i){
@@ -44,12 +58,16 @@ export function evaluate(s){
  let grade=({21111:-1,2211:0,3111:0,321:0,222:1,411:1,111111:1,42:2,33:2,51:2,6:3})[pattern]
  let choices=counts.flatMap((n,i)=>n===+pattern[0]?[i]:[])
  if(pattern==='21111')choices=[]
- if(pattern==='2211')choices=[faces.find(i=>choices.includes(i))]
+ if(pattern==='222')choices=choices.filter(i=>i!==5)
+ if(pattern==='2211')choices=[faces.find(i=>i!==5&&choices.includes(i))]
  if(pattern==='111111')choices=[0,1,2,3,4]
  if((pattern==='222'&&owns('triple'))||(pattern==='111111'&&owns('reverse')))grade=2
+ if(pattern==='411'&&owns('quartet'))grade=2
+ if(pattern==='321'&&owns('leap'))grade=1
  const rand=rng(s.seed,s.draw,8691)
  if(grade===0&&s.nodes.includes('luck')&&rand(100)<1)grade=1
- if(pattern==='51'&&rand(100)<50)grade=3
+ if(grade===0&&owns('crest'+choices[0])&&rng(s.seed,s.draw,8901)(100)<40)grade=1
+ if(pattern==='51'&&rand(100)<(s.dice.used||s.dice.wild?12:50))grade=3
  if(pattern==='6'||grade===3)grade=rand(100)<18?4:3
  const bonus=pattern==='321'?1+Number(owns('echo')):pattern==='51'?2:Number(pattern==='2211'&&owns('pair'))
  return {pattern,grade,choices,bonus,counts}
@@ -59,23 +77,27 @@ export function settleDice(s,i){
  const {pattern,grade,choices,bonus}=evaluate(s)
  if(choices.length?!choices.includes(i):i!==-1)return false
  const random=rng(s.seed,s.draw,8699)
+ delete s.soldRelic
+ if(pattern==='6'&&s.artifacts.includes('greed'))s.mp+=2
  s.lastDice=s.dice.faces;delete s.dice
  if(pattern==='33'&&s.artifacts.includes('split'))s.mp++
  if(i===-1){
   s.misses++;s.waveMisses++
   if(s.artifacts.includes('mercy'))s.gold++
-  if(s.nodes.includes('refund')&&random(100)<12)s.mp++
+  if(s.artifacts.includes('rescue')&&s.rescueWave!==s.r){s.mp++;s.rescueWave=s.r}
+  else if(s.nodes.includes('refund')&&random(100)<12)s.mp++
  }else if(i===5){
-  const pool=Object.keys(relics).filter(k=>!s.artifacts.includes(k))
-  const id=pool[random(pool.length||1)]
-  if(id){s.artifacts.push(id);s.lastItem=id;s.itemDraws++}
-  else s.gold+=3
-  s.gold+=grade*2
+  const id=pickRelic(pattern[0],random)
+  receive(s,id);s.itemDraws++
+  if(!s.soldRelic&&!s.incoming)s.lastItem=id
  }else{
+  if(s.artifacts.includes('coin'+i))s.gold++
   const o=grade===4?myth[random(myth.length)]:i
   const u=dress(undead(-10,o,grade,random(5)))
   u.mark=rollMark(s.seed,s.draw)
-  if(bonus)u.bonusLV=bonus
+  const extra=bonus+Number(s.artifacts.includes('seal'+i)&&+pattern[0]>=3)
+   +2*Number(grade>=1&&s.artifacts.includes('forge'))+5*Number(+pattern[0]>=5&&s.artifacts.includes('greed'))
+  if(extra)u.bonusLV=extra
   s.offer=[u];s.found[grade]++
  }
  return true
