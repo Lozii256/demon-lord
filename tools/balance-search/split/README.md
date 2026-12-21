@@ -1,5 +1,7 @@
 # 사제 전직 2차 탐색
 
+> 2026-12-22 P13 적용 이후에도 아래 실험의 `current`는 구 개발판 일괄 ×0.34다. 실제 개발판은 `node tools/balance-search/split/run.mjs live easy-simple 52001 52001`로 주입 없이 실행한다. `python3 -B tools/balance-search/split/verify_live.py check`로 P13 전투 640건과 구 대조군 640건을 각각 점검한다.
+
 현행 및 P13을 대조군으로 사용한다. 아군 주사위 비신화 공격 사제의 2성 직업 1과 3성 직업 3·4를 분리했다. 실험은 Node 프로세스 안에서만 동작한다. 보스, 보상, 치유와 게임 원본을 바꾸지 않는다.
 
 ## 사전 선택 규칙

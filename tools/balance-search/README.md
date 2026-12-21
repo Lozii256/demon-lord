@@ -1,5 +1,7 @@
 # 사제 전직 자동 탐색
 
+> 2026-12-22 P13 적용 이후에도 아래 실험의 `current`는 구 개발판 일괄 ×0.34다. 실제 개발판은 `node tools/balance-search/split/run.mjs live easy-simple 52001 52001`로 주입 없이 실행한다. `python3 -B tools/balance-search/split/verify_live.py check`로 P13 전투 640건과 구 대조군 640건을 각각 점검한다.
+
 v0.12.25 개발 전용 도구다. Node.js 24와 Python 3.11 이상을 사용해 저장소 루트에서 실행한다. 추가 패키지 설치는 필요 없다. 게임, 저장 및 배포 파일에 실험 수치를 쓰지 않는다.
 
 ## 결과 확인과 재현

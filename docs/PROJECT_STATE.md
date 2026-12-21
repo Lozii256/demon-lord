@@ -1,6 +1,6 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신: 2026-12-22 (KST) · v0.12.25 사제 2차 탐색과 쉬움 30R 분석 결과 기록. 사제 전직 안내 유지, 실험 배율 미적용. 미배포. 이전 v0.12.24가 비교 기준. 공개판 유지.
+갱신일 2026-12-22 KST · v0.12.25 개발판에 승인된 P13만 반영. 전직 안내 동기화 및 자동 검증 완료. 공개판 v0.12.22 유지.
 
 | 구분 | 확인한 상태 |
 |---|---|
@@ -8,19 +8,26 @@
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
 | 현재 작업 기준 | `codex/demon-lord-v0.12.25` — 최신 v0.12.24의 10ea2e0에서 분기한 개발 후보, 공개판 아님 |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.24` / `10ea2e0d4ada509bc0928299b25fe256c48f9034` |
-| 실제 게임 소스 기준 | v0.12.25 전투 9473273, 사제 안내 47ce12f, 검증 환경 e227375. 공개판 보존 |
-| 현재 HEAD 조회 | `git ls-remote --heads origin` 및 `git fetch origin refs/heads/codex/demon-lord-v0.12.25:refs/remotes/origin/codex/demon-lord-v0.12.25`. 실측 게임 47ce12fc00bfe6d35f95406b97d21dab5c40c459 + 테스트 환경 및 검증 문서 커밋 |
+| 실제 게임 소스 기준 | `b2d0d9e` → [P13 적용 c13fc62](https://github.com/Lozii256/demon-lord/commit/c13fc62bfd0afcea707d7df6b725fdb1e573f21b) |
+| 현재 HEAD 조회 | `git fetch --prune origin` 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 실행 기준 `c13fc62` 이후 관리 문서·증거 커밋 포함 |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,510,172 bytes, SHA256 71a356ab9290cd0918f2f91040ba5c651dcccc149abe2a631c9e2b66468a51f6) |
+| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,512,760 bytes, SHA256 d6e04cab9b6ddc48214bda24084669c7d4b0b2fdca3088c5f84e78d72ee7dcee) |
 | 과거 v0.12.22 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
-| 검수 상태 | 개발 guard 50897793875 및 기존 전직 검증 50889424036 통과. GitHub 193+25건 및 자동 브라우저 전직 검증 11건 통과. 직접 PC 원정 및 출시 차단 유지 |
+| 검수 상태 | 개발 검사 50902589995, P13 일치 검사 50902590140, 원정 50902590032 통과. PC 사람 플레이·출시 검사 미완료 |
 
 
-## 2차 사제 탐색과 쉬움 최종전 · REQ-104~107 · 2026-12-22 KST
+## P13 적용 및 다음 작업 · REQ-108~110 · 2026-12-22 KST
+
+- [P13 적용 검증](validation/v0.12.25/p13/README.md). 주사위 아군 공격 사제 2·3성 평타 ×0.86, 기술·기타 ×0.20, 특정 발동·지속 ×0.48, 직업 4 귀속 중독 ×0.34. C·차등 후보·보스·경험치·진형·손·공개판은 변경하지 않았다.
+- 봇 원정 5,200판. 쉬움 단순 52001~52100에서 25→33승, 1~100에서 19→31승. 전직 전투 3,200건과 고정 60R 94건이 실험과 일치했다. 고정 사제 비중 26.53%로 기존 20.3% 목표 초과. 쉬움 단순 60~70%도 미달이다.
+- 활성 110건 중 검증 82건, 기존 미완료 28건. REQ-96 C는 계속 보류한다. 다음은 REQ-90 PC 실플레이로 전직 체감·20R 이후 회복 가능성·30R 추격검과 사제 생존을 확인한다. 추가 조정은 별도 승인 전 보류한다.
+- 시드 44021은 30R 2단계 진입이 앞당겨져 기존 승리가 패배로 바뀌었다. `node docs/validation/v0.12.25/p13/trace44021.mjs`로 재현한다. 아래 과거 실험에서 ‘현행’은 당시 ×0.34 기준이다.
+
+## 이전 2차 사제 탐색과 쉬움 최종전 · REQ-104~107 · 2026-12-22 KST
 
 [P13 2차 탐색과 30R 원인 분석](validation/v0.12.25/split-search/README.md). `codex/demon-lord-v0.12.25` 기준 5d361d6. 1737cba 최초 실패 후 f8231df 수정 및 탐색, 85b6872 후보 고정과 검증. 결과 기록 SHA는 `git log -1 --format=%H -- docs/validation/v0.12.25/split-search/README.md`로 확인한다.
 
