@@ -3,7 +3,7 @@ import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import * as R from './run.mjs'
 import {dress} from './roster.mjs'
-import {formation} from '../battle.mjs'
+import {formation,damageFactor} from '../battle.mjs'
 import {SAVE_KEY} from './save-store.mjs'
 import {stageBattle} from './motion.mjs'
 const html=readFileSync(new URL('../dist/Demon-Lord-v'+JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version+'.html',import.meta.url),'utf8')
@@ -127,7 +127,12 @@ try {
    const info=await hover.innerText()
    assert.ok(info.replace(/\s/g,'').includes('공격'+unit.atk),info)
    assert.equal(info.includes('공격 피해'),id===3)
-   if(id===3)assert.ok(info.includes('×'+unit.offensiveDamage))
+   if(id===3){
+     for(const [label,kind] of [['평타','평타'],['기술·기타','저주'],['발동·지속','중독']]){
+       assert.ok(info.replace(/\s/g,'').includes(label+'×'+damageFactor(unit,kind)),info)
+     }
+     assert.doesNotMatch(info,/×0\.34/)
+   }
    metrics.attackRoles.push({id,info})
  }
  // Actual storage reload, old slot still present, new key copied by normal UI save.

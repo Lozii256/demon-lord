@@ -14,7 +14,7 @@ async function probe(name) {
     await install(name)
     await assert.rejects(install('current'), /별도 프로세스/)
   }
-  const p = options[name] ?? options.current
+  const p = name==='original' ? options.p13 : options[name]
   const { damageFactor, fight, formation, spawn } = await import('../../battle.mjs')
   const { dress, myth } = await import('../../king/roster.mjs')
   const { fresh, frontline, battleXP } = await import('../../king/run.mjs')
@@ -84,10 +84,11 @@ if (process.argv[2]==='--probe') {
       for (const k of external) assert.equal(factor(attacker,k,1,p),1)
     }
   })
-  test('원본과 current가 같고 개선안 C의 33002 등급 1 역병 17R 승→패를 재현한다',()=>{
-    const original=run('original'), current=run('current'), candidate=run('C')
-    assert.deepEqual(current,original)
+  test('실제 개발판은 P13과 같고 구 대조군 current와 개선안 C의 33002 등급 1 역병 17R 승→패를 재현한다',()=>{
+    const original=run('original'), reference=run('p13'), current=run('current'), candidate=run('C')
+    assert.deepEqual(original,reference)
     const result=({row})=>[row.win,row.total,row.kills,row.time]
+    assert.deepEqual(result(original),[1,4068,2,41.35])
     assert.deepEqual(result(current),[1,4586,4,48.15])
     assert.deepEqual(result(candidate),[0,3124,2,38.85])
   })

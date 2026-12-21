@@ -1,4 +1,4 @@
-import {playerTuning,priestRecovery,bossTuning} from './king/balance-v01224.mjs'
+import {playerTuning,priestRecovery,priestDamageFactor,bossTuning} from './king/balance-v01224.mjs'
 import {skillTier} from './king/lineage.mjs'
 import {applyPact} from './king/pacts.mjs'
 import { exposed, escort, secondSalvo, royalFront, raidTarget, lateField, salvoDelay } from './king/counters.mjs'
@@ -29,7 +29,7 @@ const externalHits = new Set([
   '마왕의 파멸','메아리 돌','반격 바늘','가시 반사','역린','상흔','분산','수호','희생',
   '눈보라','계승',...artifactAttacks.map(row=>row[5]),
 ])
-export const damageFactor = (a,kind) => a.offensiveDamage && !externalHits.has(kind) ? a.offensiveDamage : 1
+export const damageFactor = (a,kind) => a.offensiveDamage && !externalHits.has(kind) ? priestDamageFactor(a,kind) : 1
 const D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
 const nearby = (list, p, r) => list.filter((x) => D(x, p) <= r + 0.001)
 const closest = (a, list, weight = 0) => {

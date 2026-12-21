@@ -1,0 +1,37 @@
+name: Priest live P13
+on:
+  push:
+    branches: ['codex/demon-lord-v0.12.25']
+    paths: ['tools/balance-search/split/verify_live.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tools/balance-search/model.test.mjs tools/balance-search/split/*.test.mjs
+      - id: plan
+        run: echo "matrix=$(python3 -B tools/balance-search/split/verify_live.py)" >> "$GITHUB_OUTPUT"
+  simulate:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - env:
+          JOB: ${{ matrix.job }}
+        run: python3 -B tools/balance-search/split/verify_live.py "$JOB"

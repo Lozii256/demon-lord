@@ -19,5 +19,5 @@ assert.equal(new Set(Object.values(options).map(o=>JSON.stringify(o))).size,i+2)
 export async function install(name){
   assert.ok(Object.hasOwn(options,name))
   const {two,three}=options[name]
-  await installPair(two,three,name==='current')
+  await installPair(two,three)
 }

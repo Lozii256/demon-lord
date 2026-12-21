@@ -1,7 +1,7 @@
 // 저장소 루트에서 node tools/balance-search/guards.mjs train|check|holdout|fresh
 // 후보 배율은 상위 실행기가 설정한다. 전투·승급·피해 판정은 엔진을 그대로 호출한다.
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { pathToFileURL } from 'node:url'
 import { fight } from '../../battle.mjs'
 import { encounter } from '../../campaign.mjs'
@@ -102,20 +102,13 @@ function* scenarios(plan,split="new"){
   }
 }
 
-// 배율을 바꾸지 않은 현행 검증 명령은 check --verify-live.
-// 원본 CSV의 행 순서와 공통 필드 전체를 비교한다. 이 CSV는 쉼표가 든 셀이 없다.
+// split-search/training.zip의 train/p13/check.jsonl에서 후보명만 뺀 640행.
+// 구 개발판 live.csv와 current 대조는 split/verify_live.py check에서 함께 수행한다.
 function verifyLive(rows) {
-  const path = new URL('../../docs/validation/v0.12.25/priest-review/combat/live.csv', import.meta.url)
-  const [header, ...lines] = readFileSync(path, 'utf8').trim().split(/\r?\n/)
-  const columns = header.split(',')
-  assert.equal(rows.length, 640)
-  assert.equal(rows.length, lines.length)
-  rows.forEach((row, i) => {
-    const values = lines[i].split(',')
-    assert.equal(values.length, columns.length)
-    for (const [name, value] of Object.entries(row))
-      assert.equal(String(value), values[columns.indexOf(name)], `live.csv ${i + 2}행 ${name}`)
-  })
+  assert.equal(rows.length,640)
+  const hash=createHash('sha256')
+  for(const row of rows)hash.update(JSON.stringify(row)+'\n')
+  assert.equal(hash.digest('hex'),'6871607095db55ff1872e3e353da2e13416b36010349293e584d8f57b61dec94')
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

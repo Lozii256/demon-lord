@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {install,options,plan} from './engine.mjs'
 const [name,task,start,end]=process.argv.slice(2)
 if(name==='list'){console.log(JSON.stringify(options));process.exit(0)}
-await install(name)
+if(name!=='live')await install(name)
 const emit=row=>console.log(JSON.stringify({name,...row}))
 if(['check','holdout','fresh','new'].includes(task)){
   const {guards,independentGuards}=await import('../guards.mjs')

@@ -24,7 +24,7 @@ async function probe(id){
     await install(id)
     await assert.rejects(install('p13'),/별도 프로세스/)
   }
-  const pair=expected[id]??expected.current
+  const pair=id==='original'?expected.p13:expected[id]
   const {damageFactor,spawn,formation,fight}=await import('../../../battle.mjs')
   const {battleXP,fresh,next,frontline}=await import('../../../king/run.mjs')
   const {dress,myth}=await import('../../../king/roster.mjs')
@@ -77,6 +77,7 @@ async function probe(id){
     const mult=job===1?pair.two:pair.three
     // 3성 저주만 방어를 약화한다.
     const defense=b.def*(job===1?1:.45)
+    assert.equal(first('평타'),Math.round(a.atk*mult.basic*1.2*100/(100+defense)))
     assert.equal(first('직격'),Math.round(a.atk*mult.skill*1.2*.85*100/(100+defense)))
     if(job===4)assert.equal(first('중독'),Math.round(a.atk*.34*1.2*.2))
     fights[job]=[first('평타'),first('직격'),log.stats,log.win,log.time,log.kills]
@@ -98,10 +99,13 @@ if(process.argv[2]==='--probe'){
     assert.deepEqual(Object.keys(expected).filter(n=>n.startsWith('s')&&
       JSON.stringify(expected[n].two)===JSON.stringify(expected[n].three)),['s12'])
   })
-  test('원본과 현행 전투가 같고 P13의 2·3성은 공통 배율을 유지한다',async()=>{
-    const [base,live,reference]=await Promise.all(['original','current','p13'].map(run))
-    assert.deepEqual(base,live)
-    for(const job of [1,3,4])assert.ok(reference[job][0]>live[job][0])
+  test('실제 개발판 2·3성 세 경로는 P13과 동일하며 구 대조군보다 평타 피해가 높고 직격 피해가 낮다',async()=>{
+    const [live,base,reference]=await Promise.all(['original','current','p13'].map(run))
+    assert.deepEqual(live,reference)
+    for(const job of [1,3,4]){
+      assert.ok(live[job][0]>base[job][0])
+      assert.ok(live[job][1]<base[job][1])
+    }
   })
   test('20조합의 실제 전투별 기록·스킵과 149개 형태·보스·보상을 대조한다',async()=>{
     const seen=new Map()

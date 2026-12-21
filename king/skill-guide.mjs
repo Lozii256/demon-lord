@@ -1,5 +1,14 @@
 import {kit} from './tactics.mjs'
 import {recovery} from './skills.mjs'
+import {damageFactor} from '../battle.mjs'
+
+export function damageRows(u) {
+  if (!u.offensiveDamage) return []
+  const proc = damageFactor(u,'화상'), poison = damageFactor(u,'중독')
+  const rows = [['평타',damageFactor(u,'평타')],['기술·기타',damageFactor(u,'직격')],['발동·지속',proc]]
+  if (poison !== proc) rows.push(['중독',poison])
+  return rows
+}
 const text={
  '연속 베기':'검으로 한 번 더 공격', 검격:'공격력 75% 추가 타격', '대검 참격':'대상 주변을 함께 베기', 검기:'일직선 관통 공격',
  '파멸 회전':'주변 적을 베고 기절', 휠윈드:'회전하며 주변 적 공격', '화염 폭발':'대상 주변에 화염 피해', '연쇄 폭발':'광역 폭발 후 연속 폭격',
@@ -31,6 +40,7 @@ export function skillIcon(n) {
 }
 export function guide(u,current) {
   const list=kit(u)
+  const direct=damageFactor(u,'직격')
   return list.map((name,i)=>{
     if(u.g>=3 && i===list.length-1) return {name:'패시브',effect:name,icon:skillIcon(name)}
     const period=recovery(u,i)
@@ -38,7 +48,9 @@ export function guide(u,current) {
     const wait=last==null ? 0 : Math.max(0,last+period-current.hits)
     const healing=['응급 치유','집중 치유','성역','구원'].includes(name)
     const effect=name==='연속 베기' && u.job===4 ? '두 번째 베기로 주변 적까지 공격'
-      : name==='심판' && u.offensiveDamage ? '체력 30% 미만 적에게 공격력 250% ×'+u.offensiveDamage+' 피해'
+      : name==='심판' && u.offensiveDamage ? '체력 30% 미만 적에게 공격력 250% ×'+direct+' 피해'
+      : name==='역병' && u.offensiveDamage ? '주변 적에게 저주와 중독 · 직접 피해 ×'+direct+' · 중독 ×'+damageFactor(u,'중독')
+      : u.offensiveDamage && ['저주','쇠약','속박'].includes(name) ? text[name]+' · 직접 피해 ×'+direct
       : name==='휠윈드' && u.origin===4 && u.job===3 ? '주변 적에게 0.2초 간격으로 2회 회전 공격'
       : name==='종말의 불꽃' ? '대상 주변에 공격력 '+[0,74,148,230][u.lv]+'% 피해'
       : name==='연쇄 화염' ? '최대 3명에게 공격력 '+[0,37,56,72][u.lv]+'% 피해' : text[name]

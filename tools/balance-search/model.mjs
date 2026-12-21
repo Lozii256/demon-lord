@@ -26,18 +26,18 @@ export function factor(a,kind,original,p){
 let active=false
 export async function install(name){
   assert.ok(Object.hasOwn(options,name),'후보 이름 오류')
-  return installPair(options[name],options[name],name==='current')
+  return installPair(options[name],options[name])
 }
 
-export async function installPair(two,three,unmodified=false){
+export async function installPair(two,three){
   for(const p of [two,three])for(const k of ['basic','skill','proc','plaguePoison'])
     assert.ok(Number.isFinite(p[k])&&p[k]>0&&p[k]<=1)
   assert.ok(!active,'후보별 별도 프로세스가 필요합니다')
   active=true
   const config={two,three}
-  if(unmodified)return
+  // current는 탐색 시작 당시의 일괄 ×0.34 대조군이다. 실제 개발판은 live로 별도 실행한다.
   const engine=new URL('../../battle.mjs',import.meta.url).href
-  const marker='export const damageFactor = (a,kind) => a.offensiveDamage && !externalHits.has(kind) ? a.offensiveDamage : 1'
+  const marker='export const damageFactor = (a,kind) => a.offensiveDamage && !externalHits.has(kind) ? priestDamageFactor(a,kind) : 1'
   let found=false
   registerHooks({load(id,ctx,next){
     const mod=next(id,ctx)
@@ -45,7 +45,7 @@ export async function installPair(two,three,unmodified=false){
     const code=String(mod.source)
     assert.equal(code.split(marker).length,2,'전투 엔진 변경. 배율 실험 재검토 필요')
     found=true
-    const original=marker.replace('export const damageFactor','const originalDamageFactor')
+    const original='const originalDamageFactor=(a,kind)=>a.offensiveDamage && !externalHits.has(kind) ? 0.34 : 1'
     const replacement=original+'\nconst probeFactor='+factor.toString()+'\nconst coefficients='+JSON.stringify(config)+'\nexport const damageFactor=(a,kind)=>probeFactor(a,kind,originalDamageFactor(a,kind),a.job===1?coefficients.two:coefficients.three)'
     return {...mod,source:code.replace(marker,()=>replacement)}
   }})

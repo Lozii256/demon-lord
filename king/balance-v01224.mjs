@@ -4,7 +4,11 @@
 export const tuning = Object.freeze({
   priestAttack: 0.88,
   priestHeal: 0.85,
-  offensivePriestDamage: 0.34,
+  // P13. The fallback covers direct skills, marks and other non-external hits.
+  offensivePriestDamage: 0.20,
+  offensivePriestBasic: 0.86,
+  offensivePriestProc: 0.48,
+  plaguePoison: 0.34,
   offensiveDemonAttack: 0.90,
   skeletonTank: Object.freeze({1:1.12,3:1.22,4:1.12}),
   vampireTank: Object.freeze({4:1.22,6:1.15}),
@@ -24,6 +28,13 @@ export function playerTuning(u,side,diceMode) {
   // Native tank/bruiser paths only; the one-star/assassin/mage/myth stay intact.
   const hp=u.g===4?1:u.origin===0?tuning.skeletonTank[u.job]??1:u.origin===3?tuning.vampireTank[u.job]??1:1
   return {hp,atk:1,heal:1}
+}
+const priestProcs = new Set(['중독','화상','출혈','연쇄 번개','잔상'])
+// Poison ticks use the last credited actor, including when multiple sources stack.
+export function priestDamageFactor(a,kind){
+  if(kind==='평타')return tuning.offensivePriestBasic
+  if(kind==='중독' && a.job===4)return tuning.plaguePoison
+  return priestProcs.has(kind) ? tuning.offensivePriestProc : a.offensiveDamage
 }
 export const priestRecovery=(a,n)=>n*(a.priestHealing??1)
 export function bossTuning(s,u){

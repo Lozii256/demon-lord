@@ -8,7 +8,7 @@ import {gauge,promptHand,handImpact} from './hand-view.mjs'
 import {mountDice,icon as dieIcon} from './dice-grid.mjs'
 import * as D from './dice.mjs'
 import { opener, openingPlan, openingTick } from './raids.mjs'
-import { guide, skillIcon } from './skill-guide.mjs'
+import { guide, skillIcon, damageRows } from './skill-guide.mjs'
 import { exposed, escort, advice, secondSalvo, royalFront, raidTarget, lateHint } from './counters.mjs'
 import { squads } from './squads.mjs'
 import { insignia } from './spectacle.mjs'
@@ -34,7 +34,7 @@ import { timeline } from './motion.mjs'
 import { activeCount, type, summary } from './tactics.mjs'
 import * as R from './run.mjs'
 import * as C from '../campaign.mjs'
-import { formation, spawn } from '../battle.mjs'
+import { formation, spawn, damageFactor } from '../battle.mjs'
 import { ico } from './icons.mjs'
 import { branches, families, foeInfo, role, skillText, dress, myth, enemies } from './roster.mjs'
 const $ = (q) => document.querySelector(q),
@@ -316,22 +316,23 @@ function stats(u, army = s.army) {
 function delta(a, b, after = s.army, showDamage = false) {
   const x = stats(a, a.id < 0 ? after : s.army),
     y = stats(b, after)
-  const factors = x.offensiveDamage !== y.offensiveDamage
-    ? ['공격 피해 ×'+(x.offensiveDamage??1)+' → ×'+(y.offensiveDamage??1)]
-    : showDamage ? ['공격 피해 ×'+(y.offensiveDamage??1)] : []
-  return (
-    [
-      ['체력', 'max'],
-      ['공격', 'atk'],
-      ['방어', 'def'],
-      ['사거리', 'range'],
-      ['속성', 'el'],
-    ]
-      .filter(([, k]) => x[k] !== y[k])
-      .map(([n, k]) => k==='el'? '속성 '+element(a)+' → '+element(b):n + ' ' + +x[k].toFixed(2) + ' → ' + +y[k].toFixed(2))
-      .concat(factors)
-      .join(' · ') || '기본 능력치 유지'
-  )
+  const changes = [
+    ['체력', 'max'],
+    ['공격', 'atk'],
+    ['방어', 'def'],
+    ['사거리', 'range'],
+    ['속성', 'el'],
+  ]
+    .filter(([, k]) => x[k] !== y[k])
+    .map(([n, k]) => k==='el'? '속성 '+element(a)+' → '+element(b):n + ' ' + +x[k].toFixed(2) + ' → ' + +y[k].toFixed(2))
+  if (y.offensiveDamage && (showDamage || x.job !== y.job)) {
+    const from = x.offensiveDamage ? '· ' : '×'+damageFactor(x,'평타')+' → '
+    const [basic,skill,proc,poison] = damageRows(y).map(([name,value]) => name+' ×'+value)
+    const first = '공격 피해 '+from+basic+(poison ? ' · '+poison : '')
+    return [changes.join(' · '),first,skill+' · '+proc].filter(Boolean).join('<br>')
+  }
+  if (showDamage || x.offensiveDamage !== y.offensiveDamage) changes.push('공격 피해 ×'+damageFactor(y,'평타'))
+  return changes.join(' · ') || '기본 능력치 유지'
 }
 let audio,
   scene = 'haven'
@@ -875,7 +876,8 @@ function miniStatsContent(u,v,current=null) {
   return `<strong>${u.title}</strong><div>${stars(u)} · LV ${exactLV(u)}</div>
     <span>${ico('heart',18)} 체력 <b>${current ? current.hp+'/'+current.max : v.hp}</b></span>
     <span>${ico('sword',18)} 공격 <b>${v.atk}</b></span>
-    ${v.offensiveDamage ? '<span>공격 피해 <b>×'+v.offensiveDamage+'</b></span>' : ''}
+    ${v.offensiveDamage ? '<div>공격 피해</div>'+damageRows(v).map(([name,value])=>
+      '<span>'+name+' <b>×'+value+'</b></span>').join('') : ''}
     <span>${ico('helm',18)} 방어 <b>${v.def}</b></span>
     <span>${ico(signs[u.el],18)} 속성 <b>${C.elements[u.el]}</b></span>`
 }
@@ -954,9 +956,13 @@ function unit(id) {
   const skills=guide(v,current).map(({name,icon,effect,period,wait})=>
     `<li>${ico(icon,26)}<div><b>${name}</b>${period ? '<em>'+(current ? (wait ? '기본 공격 '+wait+'회 남음':'조건 대기') : '기본 공격 '+period+'회')+'</em>':''}<p>${effect}</p></div></li>`).join('')
   const mastery=M.learned(u).map(([name,effect])=>`<li>${ico(skillIcon(name),24)}<div><b>${name}</b><p>${effect}</p></div></li>`).join('')
+  const damageHint = v.offensiveDamage
+    ? '<small>발동·지속 배율은 화상·출혈·연쇄 번개·잔상'+(damageFactor(v,'중독')!==damageFactor(v,'화상')
+        ? '에 적용돼요. 중독은 별도 배율을 써요.' : '과 중독에 적용돼요.')+'</small>'
+    : ''
   panel.innerHTML=`<header>${face(u)}<div>${grade(u)} · ${element(u)}<strong>${named(u)} ${stars(u)}</strong></div>${btn('clear','×','tool')}</header>
     <section>${u.preStudy?'<small>미리 쌓은 숙련 '+u.preStudy/100+'/14 · 지금 전투력에 반영되고 3성 때 특화에 쓰여요.</small>':''}<h3>보유 스킬</h3><ul>${skills}</ul>${nextSkill(u)}
-    <small>사용 후 표시된 횟수만큼 기본 공격하면 다시 쓸 수 있어요. 한 번에 한 기술만 발동해요.</small>
+    ${damageHint}<small>사용 후 표시된 횟수만큼 기본 공격하면 다시 쓸 수 있어요. 한 번에 한 기술만 발동해요.</small>
     ${mastery?'<h3>특화</h3><ul>'+mastery+'</ul>':''}
     <details><summary>각인 ${sockets(u).length}/${capacityOf(u)} · ${markNames(u)}</summary>${imprints(u)}</details></section>
     ${played||sideBack||s.offer?'':`<footer>${M.ready(s,u)?btn('studyMenu:'+id,'특화 선택','hot'):''}${btn('quick:'+id,s.quick===id?'빠른 강화 해제':'빠른 강화 지정','tool')}${row(btn('entry:'+id,'도감'),btn('lock:'+id,u.locked?'보호 중':'보호'),btn('grow:'+id,'성장','hot'))}</footer>`}`

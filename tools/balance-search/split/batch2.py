@@ -34,7 +34,9 @@ def jobs():
 
 def execute(job,root):
     name,tasks=jobs()[job]
-    stage=PLAN['stage']
+    run_tasks(root,PLAN['stage'],name,tasks)
+
+def run_tasks(root,stage,name,tasks):
     dest=root/stage/name
     dest.mkdir(exist_ok=True,parents=True)
     def run(task):

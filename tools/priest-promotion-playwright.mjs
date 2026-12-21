@@ -34,6 +34,21 @@ function fixture({grade=0, origin=2, job=0, peers=[]}) {
   return s
 }
 const snapshot = async page=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)).s,SAVE_KEY)
+function checkP13(actor, text) {
+  const info = text.replace(/\s/g,'')
+  const factors = [
+    ['평타','평타',.86],
+    ['기술·기타','저주',.20],
+    ['발동·지속','화상',.48],
+  ]
+  if(actor.job===4) factors.push(['중독','중독',.34])
+  else assert.ok(!info.includes('×0.34'),text)
+  for(const [label,kind,expected] of factors) {
+    const actual = damageFactor(actor,kind)
+    assert.equal(actual,expected,actor.title+' '+kind)
+    assert.ok(info.includes(label+'×'+actual),text)
+  }
+}
 async function check(page, spec) {
   const {name, healers, pick, input} = spec
   const s = fixture(spec)
@@ -58,6 +73,11 @@ async function check(page, spec) {
   row.roles = await cards.locator('.priestRole').allInnerTexts()
   row.gains = await cards.locator('.gain').allInnerTexts()
   row.counts = await page.locator('#veil .priestCount').allInnerTexts()
+  if(u.origin===2) options.forEach((candidate,i)=>{
+    const actor = formation({...s,army:s.army.map(a=>a.id===u.id?candidate:a)}).find(a=>!a.side&&a.id===u.id)
+    if([1,3,4].includes(candidate.job)) checkP13(actor,row.gains[i])
+    else assert.doesNotMatch(row.gains[i],/×0\.(86|2|48|34)/)
+  })
   if(healers===undefined) {
     assert.deepEqual(row.roles,[])
     assert.deepEqual(row.counts,[])
@@ -69,9 +89,6 @@ async function check(page, spec) {
     assert.match(row.roles[1],/치유.*보호/)
     assert.deepEqual(await buttons.allInnerTexts(),options.map(o=>o.title+' 선택'))
     assert.ok(row.gains[1].replace(/\s/g,'').includes('×1'),row.gains[1])
-    const attacker = formation({...s,army:s.army.map(a=>a.id===u.id?options[0]:a)}).find(a=>!a.side&&a.id===u.id)
-    const info = (await cards.nth(0).innerText()).replace(/\s/g,'')
-    for(const kind of ['평타','저주']) assert.ok(info.includes('×'+damageFactor(attacker,kind)),info)
     // 텍스트 내용이 맞아도 글꼴이 없으면 한글이 같은 네모로 표시된다.
     row.korean = await page.locator('.priestCount').evaluate(label=>{
       const canvas = document.createElement('canvas')
@@ -87,6 +104,8 @@ async function check(page, spec) {
       return new Set(['사','제','치','유'].map(render)).size===4
     })
     assert.ok(row.korean, name+' 한글 글꼴 확인 실패')
+  }
+  if(u.origin===2) {
     row.layout = await page.evaluate(()=>{
       const dialog = document.querySelector('#veil .window')
       const rects = Array.from(dialog.querySelectorAll('.priestCount,.priestRole,.priestPath span,.evolve .gain,.evolve button')).map(e=>{
@@ -96,7 +115,7 @@ async function check(page, spec) {
       return {width:document.documentElement.clientWidth,height:document.documentElement.clientHeight,rects}
     })
     await page.screenshot({path:out+'/'+name+'.png'})
-    if(input==='tap' && pick===1) {
+    if(input==='tap' && options[pick].job===2) {
       await buttons.nth(pick).scrollIntoViewIfNeeded()
       await page.screenshot({path:out+'/'+name+'-healer.png'})
     }
@@ -132,7 +151,33 @@ async function check(page, spec) {
   await page.reload({waitUntil:'domcontentloaded'})
   await page.locator('#field .actor').first().waitFor({state:'visible'})
   assert.equal(await cards.count(),0)
-  row.reloaded=inspect(await snapshot(page))
+  const resumed = await snapshot(page)
+  row.reloaded=inspect(resumed)
+  if(expected.origin===2 && input!=='tap') {
+    const actor = formation(resumed).find(a=>!a.side&&a.id===u.id)
+    await page.locator('#field .actor[data-id="'+u.id+'"]').click()
+    row.quick = await page.locator('#quick').innerText()
+    row.primary = await page.locator('#skillGuide li').first().innerText()
+    if([1,3,4].includes(expected.job)) checkP13(actor,row.quick)
+    else assert.doesNotMatch(row.quick,/공격 피해/)
+    if(actor.job===1) assert.match(row.primary,/저주[\s\S]*직접 피해\s*×0\.2(?!\d)/)
+    if(actor.job===3) assert.match(row.primary,/심판[\s\S]*250%\s*×0\.2\s*피해/)
+    if(actor.job===4) assert.match(row.primary,/역병[\s\S]*직접 피해\s*×0\.2(?!\d)[\s\S]*중독\s*×0\.34/)
+    await page.screenshot({path:out+'/'+name+'-reloaded.png'})
+    // 2성 공격과 3성 양 갈래는 복귀한 실제 저장본으로 재생까지 마치고 전체 전투 기록을 대조한다.
+    if(row.viewport.width===1600 && !spec.peers?.length && [1,3,4].includes(actor.job)) {
+      const predicted = R.start(structuredClone(resumed),true)
+      await page.locator('#skillGuide [data-act="clear"]').click()
+      await page.locator('#go').click()
+      await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).s.history.length>0,SAVE_KEY)
+      const actual = (await snapshot(page)).history.at(-1)
+      assert.equal(actual.win,predicted.win)
+      assert.deepEqual(actual.stats,JSON.parse(JSON.stringify(predicted.stats)))
+      row.combat = actual.stats.find(a=>!a.side&&a.id===u.id)
+      assert.ok(row.combat.damage>0 && row.combat.casts>0)
+      console.log('전직 후 전투 일치',name,row.combat.damage,row.combat.skills)
+    }
+  }
   console.log('전직 검증',name,row.saved)
 }
 try {
@@ -152,6 +197,7 @@ try {
         await check(page,{name:'two-healers',healers:2,peers:[5,6,1],pick:0,input:'click'})
         await check(page,{name:'other-origin',origin:0,pick:1,input:'click'})
         await check(page,{name:'third-star',job:1,pick:0,input:'click'})
+        await check(page,{name:'third-star-plague',job:1,pick:1,input:'click'})
       }
     }catch(e){
       await page.screenshot({path:out+'/failure-'+width+'.png'}).catch(()=>{})
