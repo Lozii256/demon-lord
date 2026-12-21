@@ -45,7 +45,7 @@ export function gauge(s){
  const amount=s.hand||0
  meter.style.setProperty('--fill',amount+'%')
  meter.classList.toggle('full',amount===100)
- meter.innerHTML=eye+amount+'%'
+ meter.innerHTML=eye+'<span class="powerTrack"><i><b>'+amount+'%</b></i></span>'
 }
 export function promptHand(c,commit){
  const d=document.createElement('dialog')

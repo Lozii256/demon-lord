@@ -6766,3 +6766,69 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #screen .side.drawn .rosterActions{display:flex;gap:7px}
 #screen .side.drawn .rosterActions button{flex:1}
 #field .unitStars:empty,#screen #automation[hidden]{display:none!important}
+
+/* Layout B • shared HUD, compact party and full-height recruit card */
+.crest{display:inline-block;vertical-align:middle;flex:none;color:#ffda80;filter:drop-shadow(0 2px 1px #090d18aa);pointer-events:none}
+#screen>header{background:linear-gradient(#1b2234,#0d1321);border-bottom:2px solid #49536b;padding-inline:21px}
+#screen .logo{font: bold 34px Georgia,serif;letter-spacing:-1px;color:#fff8e7;gap:8px}
+#screen .logo b{color:#ffdd87;margin:0}
+#screen .logo svg{margin-right:6px}
+#screen header :is(.money,.tool),#screen #right button.icon{background:linear-gradient(#29334b,#101827);border:2px solid #4f5a75;border-radius:10px;box-shadow:inset 0 1px #ffffff12,0 3px #080c17}
+#screen header .tool:hover,#screen #right button.icon:is(:hover,.active){border-color:#ffdc88}
+#screen #mp,#screen #mp span{display:flex;align-items:center;gap:9px;color:#fff3cf;line-height:1}
+#screen #mp span{padding-left:19px;margin-left:12px;border-left:1px solid #727c91}
+#screen #settings{width:55px;display:grid;place-items:center;padding:0}
+#screen #shop .crest{color:#79420f}
+#screen #right button.icon{width:60px;height:60px}
+#screen #field #handMeter{left:2%;width:96%;height:35px;top:8px;padding:3px 6px 3px 10px;border:2px solid #edc37a;border-radius:24px;background:#101326;box-shadow:0 3px 6px #0007,inset 0 2px #fff2;gap:11px}
+#field #handMeter svg{width:38px}
+.powerTrack{height:100%;flex:1;position:relative;box-shadow:inset 0 0 5px #03040b;background:#25293c;border-radius:16px}
+.powerTrack i{display:block;width:var(--fill);border-radius:16px;height:100%;background:linear-gradient(#ca98ff,#9852da 48%,#6933b0);box-shadow:inset 0 2px #fff4,0 0 9px #9f6aff66;transition:width .35s}
+.powerTrack b{position:absolute;left:clamp(6px,calc(var(--fill) - 60px),95%);top:0;line-height:25px;font:700 19px/24px sans-serif;text-shadow:0 1px 3px black;color:white}
+#handMeter.full .powerTrack i{background:linear-gradient(#ff986f,#e83652,#922240);box-shadow:0 0 16px #f43}
+#handMeter.full svg{filter:drop-shadow(0 0 6px #f54);transform:scaleY(1.24)}
+#screen #field .round{margin-top:49px}
+#screen .side.drawn:has(.arrival) ~ #field::after{opacity:0}
+#screen .side.drawn{background:linear-gradient(140deg,#1a2336,#0e1422 67%);padding:14px 18px;gap:12px}
+#screen .side.drawn #summons:not([hidden]){background:transparent!important;place-items:stretch}
+#screen .side.drawn #summons .arrival{width:100%;height:100%;gap:12px;justify-content:start}
+#screen .side.drawn #summons .arrival .card{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:0 0 15px;border:3px solid var(--frame);border-radius:14px;background:radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--frame) 25%,#121b32),#11192c 70%);box-shadow:inset 0 0 0 4px #060e1e,0 3px 10px #050812}
+#screen .side.drawn #summons .arrival .unit95{flex:1;width:100%;height:auto;background:none;box-shadow:none;border:0;overflow:visible}
+#screen #summons .unit95>.walk95{inset:9% 0 6%;align-items:end;isolation:isolate}
+#screen #summons .walk95 img.pixel{max-width:74%;height:100%;max-height:285px;filter:drop-shadow(0 7px 2px #07091e99)}
+#screen #summons .walk95:before{content:'';position:absolute;bottom:0;left:24%;width:52%;height:12%;border:3px solid #baffec;box-shadow:0 0 14px #5afcd7,inset 0 0 10px #5afcd7;border-radius:100%;background:#53ecc83d;z-index:-1}
+#screen .side.drawn #summons .bio{padding:5px 0;line-height:1.25}
+#screen .side.drawn #summons .bio b{font-size:29px;line-height:1.3}
+#screen .side.drawn #summons .bio small{font-size:20px;line-height:1.6;color:#e7eeff}
+#screen .side.drawn #summons .arrival .markLine{background:none;border:none;font-size:17px;line-height:1.5;padding:4px 8px;margin:0;text-align:center}
+#screen .side.drawn #summons .rosterActions{margin:0;gap:12px;flex:none}
+#screen .side.drawn #summons .rosterActions button{height:58px;font-size:22px;border-radius:9px}
+#screen .side.drawn #tray.compare:not(:empty){border:2px solid #505f7b;border-radius:12px;background:#0e1525;padding:9px 12px;gap:7px}
+#screen .side.drawn .compareHead{font-size:21px}
+#screen .side.drawn .chanceList{max-height:179px;gap:6px}
+#screen .side.drawn .chanceList .opportunity{height:55px;gap:9px;border:1px solid #546282;border-radius:8px;padding:0 9px;background:linear-gradient(105deg,#29334a,#161d2d)}
+#screen .side.drawn .chanceList .opportunity:hover{border-color:#ffdf93;background:#303e5b}
+#screen .opportunity:after{content:'›';font-size:25px;color:#ffd781}
+#screen .chanceList small,#screen .chanceList b{font-size:17px}
+#screen .chanceList .both b{font-size:15px}
+#screen:not(.playing) #party{left:14px;gap:12px;padding:8px;bottom:9px;border-radius:13px;background:#11192ced;box-shadow:0 4px 8px #12132666}
+#screen #party button:not(.fighting){height:112px;width:108px;border-radius:9px;grid-template-rows:69px 1fr;background:linear-gradient(color-mix(in srgb,var(--grade) 23%,#152137),#0c152a);border:3px solid var(--grade)}
+#screen #party button:not(.fighting) .pixel{width:65px;height:65px}
+#screen #party button:not(.fighting) .railInfo{height:36px;grid-template-rows:22px 8px;background:none}
+#screen #party button:not(.fighting) small{left:auto;right:4px;bottom:39px;background:#10182bde;border-radius:4px}
+#screen #party .railMarks{display:none}
+#screen #party .railLevel{font-size:18px}
+#screen #party .railGauge{height:7px;border-radius:4px}
+#screen #party .railGauge span:first-child{background:#70e7c0}
+#screen #right{top:55px}
+#screen #right .panel{max-height:630px;overflow-y:auto}
+#screen #field #threat:not([hidden]),#screen #field #boss{top:151px}
+#screen #field #bondGoal:not(:empty){top:193px}
+#screen .side.drawn .compareHead{justify-content:flex-start;gap:8px}
+#screen .side.drawn #summons .arrival .card .walk95 img.pixel{image-rendering:pixelated}
+#screen .side.drawn .chanceList .opportunity .pixel{width:42px;height:42px}
+#screen #field #party button[data-chance=both]:after{font-size:14px}
+/* Reserve the lower edge for the eight portrait rail. */
+#field:has(#party button:nth-child(7)) #hint{display:none}
+#field:has(#party button:nth-child(7)) #studyDoor{bottom:148px}
+#field:has(#studyDoor:not([hidden])) #hint{display:none}

@@ -1,3 +1,4 @@
+import {crest} from './heraldry.mjs'
 import {gateCharge,choose} from './hand.mjs'
 import {gauge,promptHand,handImpact} from './hand-view.mjs'
 import {mountDice,icon as dieIcon} from './dice-grid.mjs'
@@ -43,7 +44,7 @@ function fit() {
 }
 window.addEventListener('resize', fit)
 fit()
-$$('[data-icon]').forEach((x) => (x.outerHTML = ico(x.dataset.icon, x.dataset.w)))
+$$('[data-icon]').forEach((x) => (x.outerHTML = ['king','gear','bag'].includes(x.dataset.icon) ? crest(x.dataset.icon,x.dataset.w||28) : ico(x.dataset.icon,x.dataset.w)))
 const oldKey = 'demon-lord-098-dice-v1'
 const key = 'demon-lord-098-dice-v2'
 const diceRun=(...args)=>Object.assign(R.fresh(...args),{diceMode:true,mp:5,gold:5,hand:0})
@@ -379,7 +380,7 @@ function updateBank() {
     '<strong>군단 노드 ' +
     (ready ? '↑' : '') +
     '</strong><kbd>N</kbd>' +
-    ico('stone', 24) +
+    crest('stone',24) +
     '마석 ' +
     s.stones
   $('#stoneBank').classList.toggle('ready', ready)
@@ -484,7 +485,7 @@ function updatePopulation() {
   const drill=compactTraining(s)
   $('.pop').title=drill.xp?'소수 정예 훈련 · 승리 경험치/숙련 +'+drill.xp+'%'+(drill.hp?' · 2성 이상 체력 +'+drill.hp+'% / 공격 +'+drill.atk+'%':''):'군단 인원'
   $('.pop').innerHTML =
-    ico('helm', 42) + '군단 인원<span><b>' + s.army.length + '</b><small> / ' + s.level + '</small></span>' + (drill.hp?'<i class="drillBadge" aria-label="소수 정예 훈련">↑</i>':'')
+    crest('helm',35) + '군단 인원<span><b>' + s.army.length + '</b><small> / ' + s.level + '</small></span>' + (drill.hp?'<i class="drillBadge" aria-label="소수 정예 훈련">↑</i>':'')
 }
 function formationGoal() {
   if (s.mode !== 'easy' || s.r !== 30) return ''
@@ -551,11 +552,11 @@ function resources() {
   $('#automation').disabled = (!R.idle(s) || !!played || !!talk || rolling)
   $('#automation').textContent = get(s.quick) && s.autoGrades?.length ? '빠른 강화 ON' : '빠른 강화'
   updateBank()
-  $('#mp').innerHTML = '⚡ '+s.mp+'　<span style="color:#ffcf70">● '+s.gold+'</span>'
+  $('#mp').innerHTML = crest('bolt',27)+s.mp+'<span>'+crest('coin',27)+s.gold+'</span>'
   $('#hearts').innerHTML =
-    ico('heart', 34).repeat(s.life) +
+    crest('heart',36).repeat(s.life) +
     '<span style="filter:grayscale(1);opacity:.35">' +
-    ico('heart', 34).repeat(3 - s.life) +
+    crest('heart',36).repeat(3 - s.life) +
     '</span>'
   const boss = s.enemy.find((e) => e.champion)
   $('#spoils').hidden = !boss || !R.idle(s)
@@ -642,7 +643,7 @@ function railProgress(u, preview = u) {
     ? '최종 각성'
     : study
       ? '숙련 ' + Math.floor(u.practice || 0)
-      : 'LV ' + u.abs + (promotes ? '' : '/' + R.goal(u))
+      : 'LV ' + u.abs
   return `<span class="railInfo ${promotes ? 'ready' : almost ? 'near' : ''}" aria-hidden="true">
  <span class="railLevel">${title}${promotes ? ' ↑' : ''}</span>
  <span class="railGauge"><span style="width:${pct}%"></span><span class="forecast" style="width:${extra}%"></span></span>
@@ -707,7 +708,7 @@ function paint() {
         ? (s.mp>=drawCost(s)&&R.free(s)?'주사위 (M) · 병사 영입 / 강화':'전투 시작 (F) · 자동 전투')
         : s.r===6&&s.stones>0?'군단 노드 (N) · 마석으로 능력 해금':''
 
-  go.innerHTML = '<i>' + ico('duel', 68) + '</i><b>전투 시작</b>'
+  go.innerHTML = '<i>' + crest('sword',68) + '</i><b>전투 시작</b>'
   if (count && !s.offer) go.querySelector('b').textContent = '특화 ' + count + '명 확인'
   go.setAttribute('aria-label', count ? '전투 전 특화 확인' : '전투 시작')
   go.disabled = !s.army.length || !!s.offer || s.phase !== 'prep'
@@ -773,7 +774,7 @@ function panels(n) {
       .map((text, i) =>
         btn(
           'panel:' + i,
-          ico(['helm', 'sword', 'spark', 'chart', 'map'][i], 32),
+          crest(['helm','sword','spark','chart','map'][i],32),
           'icon ' + (panel === i ? 'active' : ''),
           played,
           text,
@@ -1843,7 +1844,7 @@ function compareCard(card) {
     rows.push({priority:Number(promotion)*2+Number(stack),html:
       `<button class="compareRow opportunity ${chance}" ${identity(u)} data-act="pickFeed:${u.id}:${card.id}" aria-label="${u.title} · ${title} · ${instantTarget(u,card)?'즉시 강화':'확인 후 강화'}">${face(u)}<small>${u.title}</small><b>${title}</b></button>`})
   }
-  tray.innerHTML = rows.length ? '<div class="compareHead">특별 강화</div><div class="chanceList">'+rows.sort((a,b)=>b.priority-a.priority).map(r=>r.html).join('')+'</div>' : ''
+  tray.innerHTML = rows.length ? '<div class="compareHead">'+crest('spark',22)+' 특별 강화</div><div class="chanceList">'+rows.sort((a,b)=>b.priority-a.priority).map(r=>r.html).join('')+'</div>' : ''
   syncSelection()
 }
 function portalSoldier(u) {
@@ -1869,7 +1870,7 @@ function offers(animate = false) {
   compareCard(u)
   summons.innerHTML = `<div class="arrival tier${g}" style="--frame:${gradeColors[g]}">
  <div class="rays"><div class="halo"></div></div>
- <button class="card rank${g}" data-pick="0" aria-label="${C.tiers[g]} ${u.title} 집기">
+ <button class="card rank${g}" data-pick="0" title="${skillText(u).join(" · ")}" aria-label="${C.tiers[g]} ${u.title} 집기">
  ${portalSoldier(u)}
  <span class="bio"><b>${named(u)}</b><small>${type(u).split(' · ')[0]}</small></span>
  ${stamp(u.mark, '', false, levelOf(u, u.mark))}</button>
@@ -2429,7 +2430,7 @@ ${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolli
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">주사위 6개 · 한 번에 행동력 1. 한 쌍은 실패, 두 쌍은 먼저 나온 쌍, 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 두 쌍은 병사 우선. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.11.2 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.11.3 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
