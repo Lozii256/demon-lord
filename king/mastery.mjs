@@ -1,3 +1,4 @@
+import {priestRecovery,priestHealPercent} from './balance-v01224.mjs'
 import { due } from './cadence.mjs'
 import { cluster, focus } from './aim.mjs'
 // Mastery belongs to the trained soldier. Swaps cannot duplicate or recycle it.
@@ -51,7 +52,7 @@ const books = {
     ['생명의 맹세', '기본 공격 1회째부터 4회마다 · 가장 약한 아군에게 보호막'],
     ['정화', '기본 공격 3회째부터 4회마다 · 군단의 기절과 속박 해제'],
     ['성역', '기본 공격 1회째부터 5회마다 · 군단에 보호막 45'],
-    ['구원', '2타부터 체력 80% 이하인 아군이 있으면 군단 12% 회복 · 기본 공격 5회 간격'],
+    ['구원', '2타부터 체력 80% 이하인 아군이 있으면 군단 최대 체력 '+priestHealPercent(12,true)+'% 회복(주사위 원정) · 기본 공격 5회 간격'],
   ],
   spell: [
     ['별똥비', '기본 공격 1회째부터 3회마다 · 대상 주변 광역 피해'],
@@ -118,11 +119,11 @@ export function cast(a, original, h, t, kin, foes, { proc, area, hit, heal, line
         go()
       }
       if (name === '치유의 물결') {
-        for (const x of kin) heal(a, x, a.atk * 0.34, false, false, name)
+        for (const x of kin) heal(a, x, priestRecovery(a,a.atk * 0.34), false, false, name)
         go(a)
       }
       if (name === '응급 처치') {
-        heal(a, low, a.atk * 1.25, false, false, name)
+        heal(a, low, priestRecovery(a,a.atk * 1.25), false, false, name)
         go(low)
       }
       if (name === '마력 창') {
@@ -229,7 +230,7 @@ export function cast(a, original, h, t, kin, foes, { proc, area, hit, heal, line
         go(a)
       }
       if (name === '구원') {
-        for (const x of kin) heal(a, x, x.max * 0.12, false, false, name)
+        for (const x of kin) heal(a, x, priestRecovery(a,x.max * 0.12), false, false, name)
         go(a)
       }
       if (name === '대재앙' || name === '전장 저격') {

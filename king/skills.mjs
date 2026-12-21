@@ -1,3 +1,4 @@
+import {priestRecovery} from './balance-v01224.mjs'
 import { activeCount } from './tactics.mjs'
 import { cluster, focus } from './aim.mjs'
 import { combatLevel, limits } from './gate.mjs'
@@ -163,7 +164,7 @@ export function technique(
     case '구원':
       target = weak
       for (const x of j === 6 ? kin : [weak]) {
-        heal(a, x, a.atk * (g === 3 ? 1.25 : 1) * (!j ? 0.7 : j === 6 ? 1 : j === 5 ? 2.15 : 1.94))
+        heal(a, x, priestRecovery(a,a.atk * (g === 3 ? 1.25 : 1) * (!j ? 0.7 : j === 6 ? 1 : j === 5 ? 2.15 : 1.94)))
         if (j === 6) clean(x)
         if (j === 5) shield(x, 0.09)
         if (j === 2) shield(x, 0.075)
@@ -171,7 +172,7 @@ export function technique(
       if (name==='성역') {
         const ally=nearby(kin,weak,2).filter(x=>x!==weak && x.hp<x.max)
           .sort((x,y)=>x.hp/x.max-y.hp/y.max)[0]
-        if (ally) heal(a,ally,a.atk*0.55,false,false,'성역')
+        if (ally) heal(a,ally,priestRecovery(a,a.atk*0.55),false,false,'성역')
       }
       break
     case '저주':

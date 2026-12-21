@@ -310,7 +310,7 @@ function stats(u, army = s.army) {
   return (
     formation({ ...s, army: army.map((x) => (x.id === u.id ? { ...u, pos: x.pos } : x)) }).find(
       (x) => x.id === u.id,
-    ) || spawn(u, 0, s.r)
+    ) || spawn(u, 0, s.r, false,s.portal&&s.diceMode)
   )
 }
 function delta(a, b, after = s.army) {

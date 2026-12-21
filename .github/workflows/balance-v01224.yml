@@ -1,0 +1,70 @@
+name: v0.12.24 balance calibration
+on:
+  push:
+    branches: ['codex/demon-lord-v0.12.24']
+    paths: ['tools/balance-v01224-plan.json', '.github/workflows/balance-v01224.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.jobs.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: jobs
+        run: echo "matrix=$(python tools/balance-v01224-jobs.py)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    name: ${{ matrix.variant }}-${{ matrix.kind }}-${{ matrix.group }}-${{ matrix.mode }}-${{ matrix.first }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Apply isolated pilot values and run
+        env:
+          V: ${{ matrix.variant }}
+          K: ${{ matrix.kind }}
+          G: ${{ matrix.group }}
+          M: ${{ matrix.mode }}
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        run: |
+          python tools/balance-v01224-jobs.py "$V"
+          mkdir -p raw
+          f="raw/$V-$K-$G-$M-$FIRST.jsonl"
+          if [ "$K" = comp ]; then
+            node tools/composition-audit.mjs "$G" "$FIRST" "$LAST" | tee "$f"
+          else
+            node tools/bot-audit-zero.mjs "$G" "$M" "$FIRST" "$LAST" | tee "$f"
+          fi
+          test "$(wc -l < "$f")" -eq "$((LAST-FIRST+1))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tune-${{ matrix.variant }}-${{ matrix.kind }}-${{ matrix.group }}-${{ matrix.mode }}-${{ matrix.first }}
+          path: raw/
+  merge:
+    needs: run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tune-*
+          merge-multiple: true
+          path: all-raw
+      - run: python tools/aggregate-balance-v01224.py all-raw report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: balance-v01224-complete
+          path: |
+            all-raw/
+            report/

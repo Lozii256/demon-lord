@@ -1,3 +1,4 @@
+import {playerTuning,priestRecovery,bossTuning} from './king/balance-v01224.mjs'
 import {skillTier} from './king/lineage.mjs'
 import {applyPact} from './king/pacts.mjs'
 import { exposed, escort, secondSalvo, royalFront, raidTarget, lateField, salvoDelay } from './king/counters.mjs'
@@ -58,7 +59,8 @@ function kingPromotion(u) {
   const progress = Math.max(0, Math.min(1, (combatLevel(u) - from) / (to - from)))
   return kingSecond[u.g] + (kingThird[u.g] - 0.01 - kingSecond[u.g]) * progress
 }
-export function spawn(u, side, r, ink = false) {
+export function spawn(u, side, r, ink = false, diceMode = false) {
+  const tune=playerTuning(u,side,diceMode)
   const [baseHP, a, armor, delay, reach, speed, block] = stats[u.k]
   const h = !side && u.king && u.origin === 3 ? 110 : baseHP
   const player = u.origin != null
@@ -70,8 +72,8 @@ export function spawn(u, side, r, ink = false) {
   const elite = 1 + [0, 0.1, 0.2, 0.5, 0.65, 0][u.g]
   const [life, damage] =
     u.power ?? (u.revived ? [2.1, 1.75] : side ? u.pressure.map((x) => (x * elite) / 100) : [ratio, ratio])
-  const hp = Math.round(h * life * (u.line === 12 ? 1.18 : 1)),
-    atk = Math.round(a * damage)
+  const hp = Math.round(h * life * (u.line === 12 ? 1.18 : 1) * tune.hp),
+    atk = Math.round(a * damage * tune.atk)
   const range = reach + (u.line === 4 ? u.lv - 1 : 0)
   const log = {
     inherit: u.gift >= 12,
@@ -101,6 +103,7 @@ export function spawn(u, side, r, ink = false) {
   const actor = {
     ...u,
     side,
+    ...(tune.heal!==1?{priestHealing:tune.heal}:{}),
     hp,
     max: hp,
     atk,
@@ -154,7 +157,7 @@ export function endurance(u) {
 }
 export function formation(s) {
   const freq = counts(s),
-    own = field(s).map((u) => spawn(u, 0, s.r, s.nodes?.includes('ink')))
+    own = field(s).map((u) => spawn(u, 0, s.r, s.nodes?.includes('ink'),s.portal&&s.diceMode))
   const morale = own.some((u) => u.origin === 0 && u.g === 4) ? 1.08 : 1
   for (const u of own) {
     if (!u.king && s.buffs?.includes(4)) u.def += 15
@@ -265,6 +268,10 @@ export function formation(s) {
       const stamina = late * (boss ? 1 : 1.18) * (!u.side && s.r >= 10 && u.g <= 2 ? (boss ? 1.20 : 1.12) : 1)
       u.hp = u.max = Math.round(u.max * stamina)
     }
+  }
+  for(const u of foes){
+    const tune=bossTuning(s,u)
+    if(tune){u.hp=u.max=Math.round(u.max*tune.hp);u.atk=Math.round(u.atk*tune.atk)}
   }
   if (s.portal) for (const actor of [...own, ...foes]) {
     const scale = endurance(actor)
@@ -930,7 +937,7 @@ export function fight(s, record = false) {
       }
       if (t % 20 === 0) {
         if (u.king && u.origin === 2 && u.job === 6 && u.g === 3)
-          for (const x of groups[0]) heal(u, x, u.atk * 0.35)
+          for (const x of groups[0]) heal(u, x, priestRecovery(u,u.atk * 0.35))
         if (u.line === 12 && u.hp < u.max * 0.7) heal(u, u, u.lv === 3 ? (u.max - u.hp) * 0.12 : u.max * 0.03)
         if ((u.origin === 4 && u.g === 3) || (u.k === 8 && u.side)) heal(u, u, u.max * 0.02)
       }
@@ -1863,7 +1870,7 @@ export function fight(s, record = false) {
       if (u.hp <= 0) {
         if(u.side && u.judged>t && u.judge?.lineage===6){
           for(const x of groups[0])if(x.hp>0){
-            const amount=Math.min(x.max-x.hp,Math.round(x.max*0.04))
+            const amount=Math.min(x.max-x.hp,Math.round(priestRecovery(u.judge,x.max*0.04)))
             x.hp+=amount
             u.judge.log.heal+=amount
             if(amount)emit('회복',u.judge,x,amount,{source:'구원'})
