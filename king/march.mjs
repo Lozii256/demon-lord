@@ -67,3 +67,18 @@ export function compactTraining(s, count = s.army.filter(u=>u.pos>=0).length) {
     count===5 ? {xp:35,hp:12,atk:5} :
     count===6 ? {xp:15,hp:6,atk:3} : {xp:0,hp:0,atk:0}
 }
+
+// Independent tempo factors, applied once when the encounter is generated.
+// Normal's 15–20 bottleneck is softened; late foes take longer to defeat
+// without stronger damage spikes. The 40/60 scripted bosses stay unchanged.
+export function enemyTempo(s, champion=false) {
+  if(s.mode!=='normal')return [1,1]
+  if(s.r===15)return [.92,.94]
+  if(s.r>=16&&s.r<=19)return [.94,.94]
+  if(s.r===20&&champion)return [.97,.96]
+  if(s.r>=41&&s.r<=59){
+    if(s.r===50&&champion)return [1.4,1]
+    return [1+.22*Math.min(1,(s.r-40)/6),1]
+  }
+  return [1,1]
+}

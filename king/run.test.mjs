@@ -5,6 +5,7 @@ import * as C from '../campaign.mjs'
 import { formation, fight } from '../battle.mjs'
 import { branches, dress, role, myth } from './roster.mjs'
 import { simulate } from './simulate.mjs'
+import { deployment } from './deployment.mjs'
 const make = (id, o, g, el = 2) => dress(C.undead(id, o, g, el, id === 1 ? 23 : 13))
 import { rates, result, kinship, MISS, ITEM } from './gate.mjs'
 test('Single summon is paid once, persists and can only be spent once', () => {
@@ -144,7 +145,13 @@ test('60 waves, independent saves and deterministic full run', () => {
   assert(!R.next(s))
   assert(!R.draw(s))
   if (s.r < R.limit(s)) assert.equal(s.history.at(-1).win, false)
-  const cleared = simulate(7001, "summon", 8, undefined, "normal", true, 0)
+  // v0.9.12 changes the arrival timing of MP; the same old seed still
+  // reaches and beats 60 without rare top grades when using visible advice.
+  const cleared = simulate(7001, "summon", 8, run=>{
+    if(run.r%5!==0)return
+    const rec=deployment(run)?.suggestion
+    if(rec)assert(R.move(run,rec.id,rec.to))
+  }, "normal", true, 0)
   assert.equal(cleared.r, 60)
   assert(cleared.history[59].win)
   assert.equal(cleared.found[3]+cleared.found[4],0)
@@ -811,7 +818,7 @@ test('All modes end at wave 30/60/90, stage changes carry the run, new modes ret
       assert.equal(s.phase, i === n ? 'end' : 'result')
       assert.equal(s.choices, undefined)
       const payouts = i < 20 ? [12, 18, 24] : [3, 6, 9]
-      const shift = mode !== 'normal' ? 0 : i < 20 ? -3 : i % 2 === 0 && i <= 56 ? 3 : 0
+      const shift = mode==='easy' ? (i>=12&&i<=19?-3:i>=21&&i<=28?3:0) : mode==='normal' ? (i<20?-3:((i%2===0&&i<=56&&![24,28,32,36].includes(i))||[43,47,51,55].includes(i)?3:0)) : 0
       const waveMP = shift + payouts[i % 10 === 0 ? 2 : i % 5 === 0 ? 1 : 0]
       const winMP = i === n ? 0 : waveMP + (i % (n / 3) === 0 ? 12 : 0)
       assert.equal(s.history.at(-1).mp, winMP)
@@ -1374,7 +1381,7 @@ test('Gate shop stocks one limited utility, with persisted discount and no doubl
     if (s.sale) {
       sales++
       const id = s.sale
-      const price = fieldBuffs[id][1] - 2
+      const price = Math.max(3,fieldBuffs[id][1] - 2 - (r>=41?3:0))
       assert.equal(priceFor(s, id), price)
       assert(R.equip(s, s.shop.indexOf(id)))
       assert(!R.equip(s, s.shop.indexOf(id)))

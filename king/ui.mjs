@@ -8,7 +8,7 @@ import { combatView } from './combat-view.mjs'
 import { placements, connections, growthOptions, runeFor } from './opportunities.mjs'
 import * as M from './mastery.mjs'
 import { drawCost, odds } from './gate.mjs'
-import { priceFor, specials, royal } from './expedition.mjs'
+import { priceFor, specials, royal, lateDiscount } from './expedition.mjs'
 import { united, compactTraining } from './march.mjs'
 import { deployment } from './deployment.mjs'
 import { batchLimit, batchDecision } from './quick-training.mjs'
@@ -907,6 +907,36 @@ function link(node) {
   const id = node?.closest('[data-soldier]')?.dataset.soldier
   for (const peer of $$('[data-soldier]'))
     peer.classList.toggle('linked', !!id && peer.dataset.soldier === id)
+  hoverUnit(node)
+}
+function miniStatsContent(u,v,current=null) {
+  return `<strong>${u.title}</strong><div>${stars(u)} · LV ${exactLV(u)}</div>
+    <span>${ico('heart',18)} 체력 <b>${current ? current.hp+'/'+current.max : v.hp}</b></span>
+    <span>${ico('sword',18)} 공격 <b>${v.atk}</b></span>
+    <span>${ico('helm',18)} 방어 <b>${v.def}</b></span>
+    <span>${ico('spark',18)} 간격 <b>${+v.interval.toFixed(2)}초</b></span>`
+}
+function hoverUnit(node) {
+  const old=$('#hoverStats')
+  // A single readout only; clicks still open the skill sheet. Live battle
+  // retains its name/damage labels and is never paused by mere hovering.
+  const target=node?.closest('#field .actor[data-soldier],#party button[data-soldier]')
+  const id=Number(target?.dataset.soldier)
+  const u=get(id), a=actors.get(id)
+  if (!u||!a||a.hidden||played||s.phase!=='prep'||selected||carrying||drag?.active||rolling||veil.className||$('#screen').inert) {
+    old?.remove()
+    return
+  }
+  if(old?.dataset.unit===String(id))return
+  old?.remove()
+  const box=document.createElement('div')
+  box.id='hoverStats'
+  box.className='miniStats'
+  box.dataset.unit=id
+  box.style.setProperty('--grade',gradeColors[u.g])
+  box.innerHTML=miniStatsContent(u,stats(u))
+  arena.append(box)
+  locate(box,a)
 }
 for (const type of ['pointerover', 'pointerout', 'focusin', 'focusout']) {
   document.addEventListener(type, (e) => {
@@ -918,6 +948,7 @@ for (const type of ['pointerover', 'pointerout', 'focusin', 'focusout']) {
 function clearUnit() {
   selected = 0
   $('#quick')?.remove()
+  $('#hoverStats')?.remove()
   $('#skillGuide')?.remove()
   syncSelection()
 }
@@ -951,11 +982,7 @@ function unit(id) {
   box.id = 'quick'
   box.className = 'miniStats'
   box.style.setProperty('--grade',gradeColors[u.g])
-  box.innerHTML = `<strong>${u.title}</strong><div>${stars(u)} · LV ${exactLV(u)}</div>
-    <span>${ico('heart',18)} 체력 <b>${current ? current.hp+'/'+current.max : v.hp}</b></span>
-    <span>${ico('sword',18)} 공격 <b>${v.atk}</b></span>
-    <span>${ico('helm',18)} 방어 <b>${v.def}</b></span>
-    <span>${ico('spark',18)} 간격 <b>${+v.interval.toFixed(2)}초</b></span>`
+  box.innerHTML = miniStatsContent(u,v,current)
   arena.append(box)
   locate(box,a)
   const panel=document.createElement('aside')
@@ -1224,19 +1251,46 @@ function promptPractice() {
 }
 
 const combatStats = [['공격','atk'],['방어','def'],['체력','max']]
-function dragStats(u,card,inherit) {
+const dragIcons={max:'heart',atk:'sword',def:'helm',interval:'spark'}
+function dragStats(u,card,inherit,next) {
   if (carrying.statId !== u.id || carrying.withMark !== inherit) {
     carrying.withMark = inherit
     carrying.statId = u.id
-    const old = stats(u)
-    const next = R.estimate(s,u.id,card.id,inherit)
-    const after = next && stats(next)
-    carrying.statText = '<span class="dragStats">' + combatStats.map(([name,k]) =>
-      name + ' ' + old[k] + (after && after[k] !== old[k] ? ' → ' + after[k] : '')
-    ).join(' · ') + '</span>'
+    const old = stats(u), after=stats(next)
+    const rows=[['체력','max'],['공격','atk'],['방어','def']]
+    if(old.interval!==after.interval)rows.push(['간격','interval'])
+    carrying.statText = '<div class="dragStats">' + rows.map(([name,k]) => {
+      const format=n=>k==='interval'?+n.toFixed(2)+'초':n
+      const changed=after[k]!==old[k], better=k==='interval'?after[k]<old[k]:after[k]>old[k]
+      return '<div><span>'+ico(dragIcons[k],18)+' '+name+'</span><b>'+format(old[k])+
+        (changed?' <i>→</i> <strong class="'+(better?'up':'down')+'">'+format(after[k])+'</strong>':'')+'</b></div>'
+    }).join('') + '</div>'
   }
   return carrying.statText
 }
+function dragMark(u,card,inherit) {
+  const p=planMarks(u,card.mark)
+  if(card.mark==null)return ''
+  if(p.count>1 && !p.blocked)return '각인 '+sign(card.mark)+' Lv.'+(p.count-1)+' → '+p.count
+  if(p.changed&&p.count===1&&inherit)return '각인 + '+markName(card.mark,1)
+  // Do not restate all mark descriptions during an ordinary feed.
+  return '기존 각인 유지'
+}
+function compactDrop(u,card,inherit,next) {
+  const promotion=u.lv<3&&R.ready(next)
+  const progressText=u.lv===3?(M.canTrain(s,u)?advance(u,next):'최종 각성'):
+    'LV '+exactLV(u)+' → '+exactLV(next)
+  const gain=R.trainingGain(s,card,u)
+  const family=gain.match?'동일 각인 ×2':gain.same?'동족 ×1.5':''
+  const outcome=u.lv===3?(M.ready(s,next)?'특화 가능':''):
+    promotion?promotionText(next):'진화까지 '+leftLV(next)+' LV'
+  return `<div class="dragCompact" style="--grade:${gradeColors[u.g]}"><strong>${u.title} ${stars(u)}</strong>
+    <span class="dragLevel">${progressText}</span>
+    ${dragStats(u,card,inherit,next)}
+    ${outcome||family?`<small class="dragProgress">${[family,outcome].filter(Boolean).join(' · ')}</small>`:''}
+    <small class="dragMark">${dragMark(u,card,inherit)}</small></div>`
+}
+
 function countGrowth(banner, actor, from, to, promotion) {
   const row = document.createElement('div')
   row.className = 'statRoll'
@@ -1596,51 +1650,7 @@ function dropInfo(e) {
         label: u.title + ' · ' + changeText(u, card,inherit),
         node: actors.get(u.id),
       }
-    if (u.lv === 3 && M.canTrain(s, u))
-      return {
-        u, inherit,
-        node: actors.get(u.id),
-        label:
-          meter(u, next) +
-          '<b>' +
-          named(u) +
-          ' · ' +
-          M.stepName(u) +
-          '</b><span>' +
-          advance(u, next) +
-          ' / ' +
-          M.target(s, u) +
-          '</span>' + dragStats(u,card,inherit) +
-          preview(u, card,inherit),
-      }
-    if (u.lv === 3)
-      return {
-        u, inherit,
-        node: actors.get(u.id),
-        label: `<b>${named(u)} · MAX</b>각인만 성장${preview(u, card,inherit)}`,
-      }
-    const rune = next.abs >= limits[u.g][1]
-    const promote = R.ready(next)
-    // Reveal only the choice that dropping this card would immediately unlock.
-    const path =
-      promote && u.g !== 4
-        ? branches(u)
-            .map((x) => '<strong>' + x.title + ' <small>· ' + role(x) + '</small></strong>')
-            .join('')
-        : ''
-    const outcome = promote
-      ? (u.g === 4 ? '성급 상승' : '전직 가능') + '　' + u.lv + '성 → ' + (rune ? 3 : 2) + '성'
-      : '전직까지 ' + leftLV(next) + ' LV'
-    return {
-      u, inherit,
-      node: actors.get(u.id),
-      label: `${meter(u, next)}<b>${named(u)}　LV ${exactLV(u)} → ${exactLV(next)}</b>
-        <span>${bonus(u, card)} ${amount(u, next)} · ${outcome}</span>
-        ${dragStats(u,card,inherit)}
-        ${path}
-        ${preview(u, card,inherit)}
-        ${rune ? '<span>' + C.elements[card.el] + ' 룬 · ' + C.runes[card.el] + '</span>' : ''}`,
-    }
+    return {u,inherit,node:actors.get(u.id),label:compactDrop(u,card,inherit,next)}
   }
   const [x, y] = point(e)
   if (el === arena || el?.classList.contains('summonSpot')) {
@@ -1669,13 +1679,35 @@ function follow(e) {
   ghost.style.top = y + 'px'
   const tip = ghost.lastElementChild
   if (carrying.label !== v.label) {
-    const card=s.offer?.[carrying.i]
-    const compare=v.u && card && !swapping && card.mark!=null
-    tip.innerHTML = (compare ? `<div class="carryMarks"><div>보유 각인 ${sockets(v.u).length}/${capacityOf(v.u)}<b>${markNames(v.u)||'없음'}</b></div><div>재료 각인<b>${sign(card.mark)}</b></div></div>` : '') + v.label
+    tip.innerHTML = v.label
     carrying.label = v.label
   }
-  tip.style.left = (x + tip.offsetWidth + 76 > 1600 ? -tip.offsetWidth - 24 : 66) + 'px'
-  tip.style.top = Math.max(12 - y, Math.min(-12, 882 - y - tip.offsetHeight)) + 'px'
+  if(v.u&&!swapping){
+    const field=arena.getBoundingClientRect(), a=v.node?.getBoundingClientRect(), roster=rail.getBoundingClientRect()
+    const l=(field.left-box.left)/scale+8, r=(field.right-box.left)/scale-8-tip.offsetWidth
+    const top=(field.top-box.top)/scale+8, bottom=(roster.top-box.top)/scale-8-tip.offsetHeight
+    const w=tip.offsetWidth,h=tip.offsetHeight
+    const ax=a?(a.left-box.left)/scale:x,ay=a?(a.top-box.top)/scale:y
+    const aw=a?a.width/scale:0,ah=a?a.height/scale:0
+    const avoid=[...$$('#field .actor:not([hidden])'),go,$('.round')].filter(el=>el&&el.getClientRects().length).map(el=>{
+      const q=el.getBoundingClientRect()
+      return {x:(q.left-box.left)/scale,y:(q.top-box.top)/scale,w:q.width/scale,h:q.height/scale}
+    })
+    let best
+    for(const [left,up] of [[ax+aw+10,ay],[ax-w-10,ay],[ax+(aw-w)/2,ay-h-10],
+      [ax+(aw-w)/2,ay+ah+10],[ax+aw+10,ay-h/2],[ax-w-10,ay-h/2]]){
+      const px=Math.max(l,Math.min(r,left)),py=Math.max(top,Math.min(bottom,up))
+      const overlap=avoid.reduce((sum,q)=>sum+Math.max(0,Math.min(px+w,q.x+q.w)-Math.max(px,q.x))*
+        Math.max(0,Math.min(py+h,q.y+q.h)-Math.max(py,q.y)),0)
+      const score=overlap*100+Math.hypot(px+w/2-ax-aw/2,py+h/2-ay-ah/2)
+      if(!best||score<best.score)best={px,py,score}
+    }
+    tip.style.left=best.px-x+'px'
+    tip.style.top=best.py-y+'px'
+  }else{
+    tip.style.left = (x + tip.offsetWidth + 76 > 1600 ? -tip.offsetWidth - 24 : 66) + 'px'
+    tip.style.top = Math.max(12 - y, Math.min(-12, 882 - y - tip.offsetHeight)) + 'px'
+  }
   ghost.classList.toggle('edge', x > 1535)
   ghost.classList.toggle('targeting', !!v.u)
   if (carrying.node !== v.node) {
@@ -1820,6 +1852,7 @@ document.addEventListener('pointercancel', () => {
   if (carrying) cancelPick()
 })
 window.addEventListener('blur', () => {
+  $('#hoverStats')?.remove()
   if (carrying) cancelPick()
 })
 // Show gains and losses while the candidate is still in hand. The same soldier IDs drive all views.
@@ -2596,7 +2629,7 @@ function shop() {
         '</span>' +
         btn(
           'equip:' + i,
-          owned ? '적용 중' : (s.sale === id ? '할인 ' : '') + price + ' MP　구매',
+          owned ? '적용 중' : (s.sale === id ? '특가 ' : '') + price + ' MP　구매',
           'tool',
           owned || s.mp < price + (s.army.length ? 0 : drawCost(s)),
         ) +
@@ -2606,7 +2639,7 @@ function shop() {
     .join('')
   modal(
     ico('gem', 34) + ' 마왕군 상점　' + s.mp + ' MP',
-    `<div class="expShop"><h3>전장 버프　<small>구매 즉시 원정 내내 적용 · ★ 관문 한정 상품 · 할인 시 2 MP 절약</small></h3>
+    `<div class="expShop"><h3>전장 버프　<small>구매 즉시 원정 내내 적용 · ★ 관문 한정 상품 · 특가 -2 MP${lateDiscount(s)?' · 후반 지원 -'+lateDiscount(s)+' MP (최소 3)':''}</small></h3>
  ${stock ? '<div class="expCards">' + stock + '</div>' : '<p>모든 전장 버프를 구매했습니다.</p>'}
  <h3>적용 중　${s.fieldBuffs.length}개</h3><div class="expLedger purchasedBuffs">${buffRows()}</div></div>${row(btn('back', '돌아가기', 'hot'))}`,
   )
@@ -2627,7 +2660,7 @@ function settings() {
 ${row(btn('tips','초반 조작 안내 '+(opt.tips?'켜짐':'꺼짐'),'tool'))}
  <details class="combatGuide"><summary>3가지 기본 조작</summary><div class="notice">① M · 마계의 문에서 소환, 빈 자리에 끌어 영입<br>② 아군 위에 놓아 강화, ◆에 놓아 새 각인 전수. 동일 각인 자동 성장<br>③ F · 전투 시작 및 다음 웨이브, 보스 전술에서 표적 확인</div></details>
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
- <div class="notice">첫 병사는 일반~희귀. 쌍둥이는 소환당 12% (붕괴 10%). 첫 병사를 처리하면 무료로 다음 병사가 나옵니다. 두 번째 등급은 일반 40%, 고급 38.46%, 희귀 20%, 전설 1.25%, 신화 0.29%. 안정화의 두 번째는 일반·고급 각 50%. 신화 외에는 동족입니다. 일반~희귀 두 번째는 재료 경험치 50%. 황금 계약서가 희귀에 발동하면 강화 재료로 쓸 때 +1 LV, 쌍생의 인장은 단독 결과에만 별도 적용됩니다.<br>기본 소환 3 MP · 현재 ${drawCost(s)} MP. 소환 병사를 아군 위에 놓거나 강화 목록에서 대상을 선택합니다. 전설·신화, 관심 각인, 진화 준비 병사는 사용 전 확인합니다. 병사가 나오면 단계가 오릅니다. 유물은 중복 없이 즉시 적용됩니다.<br>최대 공명은 성공 여부와 관계없이 한 번만 시도합니다. 다음 라운드에 안정 상태로 돌아가며 남은 MP는 유지됩니다.<br>${R.modeOf(s).name} 기본 승리 보상 (일반전 / 관문 / 보스)<br>누적 1~19웨이브　${R.openingMP(s.mode).join(' / ')} MP<br>20웨이브부터　${R.laterMP.join(' / ')} MP${s.mode === 'normal' ? '<br>20~56웨이브 중 짝수 승리 +3 MP' : ''}<br>다음 지역 진입 +12 MP · 일반전 패배 3 MP · 마지막 보스 0 MP<br>보통 11웨이브 이후 4/5/6명 출전: 승리 훈련 +60/35/15%, 2성 이상 체력 +18/12/6% · 공격 +8/5/3%. 7~8명은 변화 없음.<br>1~2성 전투 EXP는 승리 시 일반 30 · 5의 배수 50 · 10의 배수 100, 패배 시 15입니다. 100마다 +1 LV, 레벨당 기본 체력과 공격력 +1%.<br>병사 몸이나 강화 목록은 강화만, 전장 ◆는 강화와 새 각인 전수입니다. 같은 각인은 자동 성장합니다. 새 슬롯은 진화할 때 열리며 교체할 수 없습니다. 가득 차도 같은 각인은 Lv.3까지 오릅니다. 전투가 35초를 넘으면 양측의 피해가 증가하고 회복이 약해집니다. 우클릭 취소.<br>유물 ${odds(s, 0)[1] / 100}% · 일반 유물 수집 완료 시 1 MP 환급. 3성부터 전투와 강화로 숙련 ×${M.practiceRate(s)} · ${M.milestones(s).join(' / ')} LV에서 특화와 각성을 선택합니다.</div>
+ <div class="notice">첫 병사는 일반~희귀. 쌍둥이는 소환당 12% (붕괴 10%). 첫 병사를 처리하면 무료로 다음 병사가 나옵니다. 두 번째 등급은 일반 40%, 고급 38.46%, 희귀 20%, 전설 1.25%, 신화 0.29%. 안정화의 두 번째는 일반·고급 각 50%. 신화 외에는 동족입니다. 일반~희귀 두 번째는 재료 경험치 50%. 황금 계약서가 희귀에 발동하면 강화 재료로 쓸 때 +1 LV, 쌍생의 인장은 단독 결과에만 별도 적용됩니다.<br>기본 소환 3 MP · 현재 ${drawCost(s)} MP. 소환 병사를 아군 위에 놓거나 강화 목록에서 대상을 선택합니다. 전설·신화, 관심 각인, 진화 준비 병사는 사용 전 확인합니다. 병사가 나오면 단계가 오릅니다. 유물은 중복 없이 즉시 적용됩니다.<br>최대 공명은 성공 여부와 관계없이 한 번만 시도합니다. 다음 라운드에 안정 상태로 돌아가며 남은 MP는 유지됩니다.<br>${R.modeOf(s).name} 기본 승리 보상 (일반전 / 관문 / 보스)<br>누적 1~19웨이브　${R.openingMP(s.mode).join(' / ')} MP<br>20웨이브부터　${R.laterMP.join(' / ')} MP${s.mode === 'normal' ? '<br>20~56 짝수 승리 +3 MP (24·28·32·36은 43·47·51·55로 이월) · 41W부터 상점 -3 MP' : s.mode==='easy'?'<br>12~19W 보상 -3 MP · 21~28W 보상 +3 MP · 21W부터 상점 -2 MP':''}<br>다음 지역 진입 +12 MP · 일반전 패배 3 MP · 마지막 보스 0 MP<br>보통 11웨이브 이후 4/5/6명 출전: 승리 훈련 +60/35/15%, 2성 이상 체력 +18/12/6% · 공격 +8/5/3%. 7~8명은 변화 없음.<br>1~2성 전투 EXP는 승리 시 일반 30 · 5의 배수 50 · 10의 배수 100, 패배 시 15입니다. 100마다 +1 LV, 레벨당 기본 체력과 공격력 +1%.<br>병사 몸이나 강화 목록은 강화만, 전장 ◆는 강화와 새 각인 전수입니다. 같은 각인은 자동 성장합니다. 새 슬롯은 진화할 때 열리며 교체할 수 없습니다. 가득 차도 같은 각인은 Lv.3까지 오릅니다. 전투가 35초를 넘으면 양측의 피해가 증가하고 회복이 약해집니다. 우클릭 취소.<br>유물 ${odds(s, 0)[1] / 100}% · 일반 유물 수집 완료 시 1 MP 환급. 3성부터 전투와 강화로 숙련 ×${M.practiceRate(s)} · ${M.milestones(s).join(' / ')} LV에서 특화와 각성을 선택합니다.</div>
 </details> <table class="odds"><caption>첫 병사 출현 확률 · 유물 적용 전</caption><tr><th>단계</th>${['실패', '유물', ...C.tiers.slice(0,3)].map((x) => '<th>' + x + '</th>').join('')}</tr>${[
       0, 1, 2, 3, 6, 4, 5,
     ]
@@ -2643,7 +2676,7 @@ ${row(btn('tips','초반 조작 안내 '+(opt.tips?'켜짐':'꺼짐'),'tool'))}
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.11 · 전술과 숙련</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.12 · 원정의 흐름</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }

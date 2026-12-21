@@ -1,0 +1,3893 @@
+{
+ "baseline": "a1a24b17def73e5e14a7ee58c503c8a11b699730",
+ "version": "0.9.12",
+ "method": "fixed seeds, no purchased nodes, real run/combat, fixed policies, no human win-rate estimate. Shop policy buys marked affordable assets at late start; replay advice runs only on bosses.",
+ "seedRange": [
+  7101,
+  7104
+ ],
+ "paired": {
+  "normal": {
+   "1-10": {
+    "matchedWaves": 240,
+    "beforeAfter": [
+     {
+      "wins": 240,
+      "medianSeconds": 14.15,
+      "meanDraws": 3.425,
+      "deaths": 15,
+      "promotionOpportunities": 120,
+      "shopBuys": 0
+     },
+     {
+      "wins": 240,
+      "medianSeconds": 14.15,
+      "meanDraws": 3.425,
+      "deaths": 15,
+      "promotionOpportunities": 120,
+      "shopBuys": 0
+     }
+    ]
+   },
+   "15-20": {
+    "matchedWaves": 144,
+    "beforeAfter": [
+     {
+      "wins": 137,
+      "medianSeconds": 27.775,
+      "meanDraws": 3.375,
+      "deaths": 167,
+      "promotionOpportunities": 15,
+      "shopBuys": 0
+     },
+     {
+      "wins": 142,
+      "medianSeconds": 25.9,
+      "meanDraws": 3.375,
+      "deaths": 124,
+      "promotionOpportunities": 15,
+      "shopBuys": 0
+     }
+    ]
+   },
+   "21-40": {
+    "matchedWaves": 340,
+    "beforeAfter": [
+     {
+      "wins": 340,
+      "medianSeconds": 17.275,
+      "meanDraws": 2.2,
+      "deaths": 56,
+      "promotionOpportunities": 38,
+      "shopBuys": 0
+     },
+     {
+      "wins": 340,
+      "medianSeconds": 17.075,
+      "meanDraws": 1.988,
+      "deaths": 47,
+      "promotionOpportunities": 33,
+      "shopBuys": 0
+     }
+    ]
+   },
+   "41-59": {
+    "matchedWaves": 323,
+    "beforeAfter": [
+     {
+      "wins": 323,
+      "medianSeconds": 12.9,
+      "meanDraws": 2.276,
+      "deaths": 36,
+      "promotionOpportunities": 78,
+      "shopBuys": 0
+     },
+     {
+      "wins": 322,
+      "medianSeconds": 15.55,
+      "meanDraws": 2.523,
+      "deaths": 48,
+      "promotionOpportunities": 87,
+      "shopBuys": 0
+     }
+    ]
+   },
+   "45-55": {
+    "matchedWaves": 187,
+    "beforeAfter": [
+     {
+      "wins": 187,
+      "medianSeconds": 12.8,
+      "meanDraws": 2.075,
+      "deaths": 25,
+      "promotionOpportunities": 41,
+      "shopBuys": 0
+     },
+     {
+      "wins": 187,
+      "medianSeconds": 16.05,
+      "meanDraws": 2.273,
+      "deaths": 29,
+      "promotionOpportunities": 55,
+      "shopBuys": 0
+     }
+    ]
+   },
+   "50-50": {
+    "matchedWaves": 17,
+    "beforeAfter": [
+     {
+      "wins": 17,
+      "medianSeconds": 8.8,
+      "meanDraws": 1,
+      "deaths": 0,
+      "promotionOpportunities": 2,
+      "shopBuys": 0
+     },
+     {
+      "wins": 17,
+      "medianSeconds": 11.75,
+      "meanDraws": 1,
+      "deaths": 0,
+      "promotionOpportunities": 2,
+      "shopBuys": 0
+     }
+    ]
+   },
+   "60-60": {
+    "matchedWaves": 17,
+    "beforeAfter": [
+     {
+      "wins": 6,
+      "medianSeconds": 46.65,
+      "meanDraws": 1.059,
+      "deaths": 101,
+      "promotionOpportunities": 3,
+      "shopBuys": 0
+     },
+     {
+      "wins": 7,
+      "medianSeconds": 46,
+      "meanDraws": 1.235,
+      "deaths": 95,
+      "promotionOpportunities": 1,
+      "shopBuys": 0
+     }
+    ]
+   }
+  },
+  "easy": {
+   "1-10": {
+    "matchedWaves": 80,
+    "beforeAfter": [
+     {
+      "wins": 80,
+      "medianSeconds": 5.775,
+      "meanDraws": 4.325,
+      "deaths": 0,
+      "promotionOpportunities": 41,
+      "shopBuys": 0
+     },
+     {
+      "wins": 80,
+      "medianSeconds": 5.775,
+      "meanDraws": 4.325,
+      "deaths": 0,
+      "promotionOpportunities": 41,
+      "shopBuys": 0
+     }
+    ]
+   },
+   "12-19": {
+    "matchedWaves": 64,
+    "beforeAfter": [
+     {
+      "wins": 64,
+      "medianSeconds": 11.65,
+      "meanDraws": 4.547,
+      "deaths": 0,
+      "promotionOpportunities": 19,
+      "shopBuys": 0
+     },
+     {
+      "wins": 64,
+      "medianSeconds": 12.175,
+      "meanDraws": 3.625,
+      "deaths": 1,
+      "promotionOpportunities": 13,
+      "shopBuys": 0
+     }
+    ]
+   },
+   "21-28": {
+    "matchedWaves": 64,
+    "beforeAfter": [
+     {
+      "wins": 64,
+      "medianSeconds": 9.35,
+      "meanDraws": 2.109,
+      "deaths": 0,
+      "promotionOpportunities": 20,
+      "shopBuys": 0
+     },
+     {
+      "wins": 64,
+      "medianSeconds": 9.475,
+      "meanDraws": 3.047,
+      "deaths": 0,
+      "promotionOpportunities": 33,
+      "shopBuys": 0
+     }
+    ]
+   },
+   "30-30": {
+    "matchedWaves": 8,
+    "beforeAfter": [
+     {
+      "wins": 6,
+      "medianSeconds": 28.8,
+      "meanDraws": 1,
+      "deaths": 19,
+      "promotionOpportunities": 2,
+      "shopBuys": 0
+     },
+     {
+      "wins": 7,
+      "medianSeconds": 28.125,
+      "meanDraws": 1,
+      "deaths": 14,
+      "promotionOpportunities": 2,
+      "shopBuys": 0
+     }
+    ]
+   }
+  },
+  "shop": {
+   "1-10": {
+    "matchedWaves": 30,
+    "beforeAfter": [
+     {
+      "wins": 30,
+      "medianSeconds": 13.475,
+      "meanDraws": 3.4,
+      "deaths": 0,
+      "promotionOpportunities": 11,
+      "shopBuys": 0
+     },
+     {
+      "wins": 30,
+      "medianSeconds": 13.475,
+      "meanDraws": 3.4,
+      "deaths": 0,
+      "promotionOpportunities": 11,
+      "shopBuys": 0
+     }
+    ]
+   },
+   "15-20": {
+    "matchedWaves": 18,
+    "beforeAfter": [
+     {
+      "wins": 18,
+      "medianSeconds": 26.9,
+      "meanDraws": 3.333,
+      "deaths": 5,
+      "promotionOpportunities": 1,
+      "shopBuys": 0
+     },
+     {
+      "wins": 18,
+      "medianSeconds": 25.4,
+      "meanDraws": 3.333,
+      "deaths": 3,
+      "promotionOpportunities": 1,
+      "shopBuys": 0
+     }
+    ]
+   },
+   "21-40": {
+    "matchedWaves": 60,
+    "beforeAfter": [
+     {
+      "wins": 60,
+      "medianSeconds": 18.625,
+      "meanDraws": 2,
+      "deaths": 3,
+      "promotionOpportunities": 7,
+      "shopBuys": 0
+     },
+     {
+      "wins": 60,
+      "medianSeconds": 19.4,
+      "meanDraws": 1.8,
+      "deaths": 3,
+      "promotionOpportunities": 11,
+      "shopBuys": 0
+     }
+    ]
+   },
+   "41-59": {
+    "matchedWaves": 57,
+    "beforeAfter": [
+     {
+      "wins": 57,
+      "medianSeconds": 14.6,
+      "meanDraws": 1.702,
+      "deaths": 2,
+      "promotionOpportunities": 13,
+      "shopBuys": 6
+     },
+     {
+      "wins": 57,
+      "medianSeconds": 18.15,
+      "meanDraws": 1.737,
+      "deaths": 7,
+      "promotionOpportunities": 10,
+      "shopBuys": 13
+     }
+    ]
+   },
+   "45-55": {
+    "matchedWaves": 33,
+    "beforeAfter": [
+     {
+      "wins": 33,
+      "medianSeconds": 13.75,
+      "meanDraws": 1.606,
+      "deaths": 2,
+      "promotionOpportunities": 6,
+      "shopBuys": 3
+     },
+     {
+      "wins": 33,
+      "medianSeconds": 18.8,
+      "meanDraws": 1.727,
+      "deaths": 5,
+      "promotionOpportunities": 9,
+      "shopBuys": 5
+     }
+    ]
+   },
+   "50-50": {
+    "matchedWaves": 3,
+    "beforeAfter": [
+     {
+      "wins": 3,
+      "medianSeconds": 8.7,
+      "meanDraws": 1,
+      "deaths": 0,
+      "promotionOpportunities": 2,
+      "shopBuys": 0
+     },
+     {
+      "wins": 3,
+      "medianSeconds": 11.55,
+      "meanDraws": 0.667,
+      "deaths": 0,
+      "promotionOpportunities": 0,
+      "shopBuys": 1
+     }
+    ]
+   },
+   "60-60": {
+    "matchedWaves": 3,
+    "beforeAfter": [
+     {
+      "wins": 1,
+      "medianSeconds": 41.6,
+      "meanDraws": 1.333,
+      "deaths": 23,
+      "promotionOpportunities": 0,
+      "shopBuys": 0
+     },
+     {
+      "wins": 1,
+      "medianSeconds": 42.95,
+      "meanDraws": 1,
+      "deaths": 22,
+      "promotionOpportunities": 1,
+      "shopBuys": 0
+     }
+    ]
+   }
+  }
+ },
+ "runs": {
+  "normal_base": [
+   {
+    "mode": "normal",
+    "cap": 6,
+    "style": "summon",
+    "seed": 7101,
+    "clear": true,
+    "end": 60,
+    "peak": 2,
+    "first2": 5,
+    "first3": 33,
+    "all3": 39,
+    "draw": 162,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 6,
+    "style": "summon",
+    "seed": 7102,
+    "clear": false,
+    "end": 20,
+    "peak": 2,
+    "first2": 6,
+    "first3": null,
+    "all3": null,
+    "draw": 72,
+    "mp": 1,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     20
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 6,
+    "style": "summon",
+    "seed": 7103,
+    "clear": true,
+    "end": 60,
+    "peak": 3,
+    "first2": 6,
+    "first3": 21,
+    "all3": 41,
+    "draw": 159,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 6,
+    "style": "summon",
+    "seed": 7104,
+    "clear": false,
+    "end": 60,
+    "peak": 2,
+    "first2": 4,
+    "first3": 27,
+    "all3": 39,
+    "draw": 153,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7101,
+    "clear": false,
+    "end": 60,
+    "peak": 2,
+    "first2": 6,
+    "first3": 35,
+    "all3": 49,
+    "draw": 162,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7102,
+    "clear": true,
+    "end": 60,
+    "peak": 3,
+    "first2": 7,
+    "first3": 41,
+    "all3": 51,
+    "draw": 169,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7103,
+    "clear": false,
+    "end": 60,
+    "peak": 3,
+    "first2": 6,
+    "first3": 31,
+    "all3": 57,
+    "draw": 159,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7104,
+    "clear": true,
+    "end": 60,
+    "peak": 2,
+    "first2": 7,
+    "first3": 36,
+    "all3": 55,
+    "draw": 153,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "even",
+    "seed": 7101,
+    "clear": false,
+    "end": 60,
+    "peak": 0,
+    "first2": 6,
+    "first3": 29,
+    "all3": 35,
+    "draw": 162,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "even",
+    "seed": 7102,
+    "clear": true,
+    "end": 60,
+    "peak": 1,
+    "first2": 8,
+    "first3": 40,
+    "all3": 41,
+    "draw": 167,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "even",
+    "seed": 7103,
+    "clear": false,
+    "end": 60,
+    "peak": 3,
+    "first2": 6,
+    "first3": 38,
+    "all3": 41,
+    "draw": 159,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "even",
+    "seed": 7104,
+    "clear": false,
+    "end": 60,
+    "peak": 1,
+    "first2": 7,
+    "first3": 37,
+    "all3": 39,
+    "draw": 153,
+    "mp": 1,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "guard",
+    "seed": 7101,
+    "clear": false,
+    "end": 20,
+    "peak": 0,
+    "first2": 4,
+    "first3": null,
+    "all3": null,
+    "draw": 71,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     20
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "guard",
+    "seed": 7102,
+    "clear": false,
+    "end": 20,
+    "peak": 1,
+    "first2": 5,
+    "first3": null,
+    "all3": null,
+    "draw": 70,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     20
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "guard",
+    "seed": 7103,
+    "clear": false,
+    "end": 20,
+    "peak": 3,
+    "first2": 5,
+    "first3": null,
+    "all3": null,
+    "draw": 70,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     20
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "guard",
+    "seed": 7104,
+    "clear": false,
+    "end": 20,
+    "peak": 1,
+    "first2": 4,
+    "first3": null,
+    "all3": null,
+    "draw": 70,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     20
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "arcane",
+    "seed": 7101,
+    "clear": false,
+    "end": 60,
+    "peak": 0,
+    "first2": 2,
+    "first3": 12,
+    "all3": 37,
+    "draw": 161,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "arcane",
+    "seed": 7102,
+    "clear": false,
+    "end": 60,
+    "peak": 1,
+    "first2": 7,
+    "first3": 31,
+    "all3": 46,
+    "draw": 154,
+    "mp": 1,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "arcane",
+    "seed": 7103,
+    "clear": true,
+    "end": 60,
+    "peak": 3,
+    "first2": 3,
+    "first3": 18,
+    "all3": 43,
+    "draw": 159,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "arcane",
+    "seed": 7104,
+    "clear": false,
+    "end": 60,
+    "peak": 1,
+    "first2": 3,
+    "first3": 16,
+    "all3": 41,
+    "draw": 158,
+    "mp": 1,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "blood",
+    "seed": 7101,
+    "clear": false,
+    "end": 60,
+    "peak": 0,
+    "first2": 4,
+    "first3": 20,
+    "all3": 39,
+    "draw": 157,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "blood",
+    "seed": 7102,
+    "clear": false,
+    "end": 60,
+    "peak": 1,
+    "first2": 3,
+    "first3": 16,
+    "all3": 45,
+    "draw": 153,
+    "mp": 1,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "blood",
+    "seed": 7103,
+    "clear": false,
+    "end": 20,
+    "peak": 3,
+    "first2": 5,
+    "first3": null,
+    "all3": null,
+    "draw": 70,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     20
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "blood",
+    "seed": 7104,
+    "clear": false,
+    "end": 20,
+    "peak": 1,
+    "first2": 5,
+    "first3": null,
+    "all3": null,
+    "draw": 70,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     20
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   }
+  ],
+  "normal_new": [
+   {
+    "mode": "normal",
+    "cap": 6,
+    "style": "summon",
+    "seed": 7101,
+    "clear": true,
+    "end": 60,
+    "peak": 2,
+    "first2": 5,
+    "first3": 31,
+    "all3": 41,
+    "draw": 164,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 6,
+    "style": "summon",
+    "seed": 7102,
+    "clear": true,
+    "end": 60,
+    "peak": 2,
+    "first2": 6,
+    "first3": 33,
+    "all3": 43,
+    "draw": 169,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 6,
+    "style": "summon",
+    "seed": 7103,
+    "clear": true,
+    "end": 60,
+    "peak": 3,
+    "first2": 6,
+    "first3": 21,
+    "all3": 42,
+    "draw": 160,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 6,
+    "style": "summon",
+    "seed": 7104,
+    "clear": false,
+    "end": 60,
+    "peak": 2,
+    "first2": 4,
+    "first3": 27,
+    "all3": 41,
+    "draw": 153,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7101,
+    "clear": false,
+    "end": 60,
+    "peak": 2,
+    "first2": 6,
+    "first3": 34,
+    "all3": 48,
+    "draw": 164,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7102,
+    "clear": true,
+    "end": 60,
+    "peak": 2,
+    "first2": 7,
+    "first3": 41,
+    "all3": 51,
+    "draw": 169,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7103,
+    "clear": false,
+    "end": 60,
+    "peak": 3,
+    "first2": 6,
+    "first3": 31,
+    "all3": 57,
+    "draw": 160,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7104,
+    "clear": true,
+    "end": 60,
+    "peak": 2,
+    "first2": 7,
+    "first3": 39,
+    "all3": 55,
+    "draw": 153,
+    "mp": 2,
+    "life": 2,
+    "fieldBuffs": 0,
+    "losses": [
+     58
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "even",
+    "seed": 7101,
+    "clear": false,
+    "end": 60,
+    "peak": 0,
+    "first2": 6,
+    "first3": 29,
+    "all3": 35,
+    "draw": 164,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "even",
+    "seed": 7102,
+    "clear": true,
+    "end": 60,
+    "peak": 1,
+    "first2": 8,
+    "first3": 41,
+    "all3": 43,
+    "draw": 167,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "even",
+    "seed": 7103,
+    "clear": false,
+    "end": 60,
+    "peak": 3,
+    "first2": 6,
+    "first3": 36,
+    "all3": 41,
+    "draw": 159,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "even",
+    "seed": 7104,
+    "clear": false,
+    "end": 60,
+    "peak": 1,
+    "first2": 7,
+    "first3": 33,
+    "all3": 39,
+    "draw": 153,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "guard",
+    "seed": 7101,
+    "clear": false,
+    "end": 60,
+    "peak": 0,
+    "first2": 4,
+    "first3": 22,
+    "all3": 41,
+    "draw": 152,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "guard",
+    "seed": 7102,
+    "clear": true,
+    "end": 60,
+    "peak": 1,
+    "first2": 5,
+    "first3": 21,
+    "all3": 45,
+    "draw": 152,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "guard",
+    "seed": 7103,
+    "clear": false,
+    "end": 20,
+    "peak": 3,
+    "first2": 5,
+    "first3": null,
+    "all3": null,
+    "draw": 70,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     20
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "guard",
+    "seed": 7104,
+    "clear": false,
+    "end": 60,
+    "peak": 1,
+    "first2": 4,
+    "first3": 26,
+    "all3": 43,
+    "draw": 153,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "arcane",
+    "seed": 7101,
+    "clear": false,
+    "end": 60,
+    "peak": 0,
+    "first2": 2,
+    "first3": 12,
+    "all3": 39,
+    "draw": 164,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "arcane",
+    "seed": 7102,
+    "clear": false,
+    "end": 60,
+    "peak": 1,
+    "first2": 7,
+    "first3": 31,
+    "all3": 47,
+    "draw": 153,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "arcane",
+    "seed": 7103,
+    "clear": true,
+    "end": 60,
+    "peak": 3,
+    "first2": 3,
+    "first3": 18,
+    "all3": 46,
+    "draw": 159,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "arcane",
+    "seed": 7104,
+    "clear": false,
+    "end": 60,
+    "peak": 1,
+    "first2": 3,
+    "first3": 16,
+    "all3": 41,
+    "draw": 157,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "blood",
+    "seed": 7101,
+    "clear": false,
+    "end": 60,
+    "peak": 0,
+    "first2": 4,
+    "first3": 20,
+    "all3": 41,
+    "draw": 160,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "blood",
+    "seed": 7102,
+    "clear": true,
+    "end": 60,
+    "peak": 1,
+    "first2": 3,
+    "first3": 16,
+    "all3": 45,
+    "draw": 152,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "blood",
+    "seed": 7103,
+    "clear": false,
+    "end": 20,
+    "peak": 3,
+    "first2": 5,
+    "first3": null,
+    "all3": null,
+    "draw": 70,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     20
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "blood",
+    "seed": 7104,
+    "clear": false,
+    "end": 60,
+    "peak": 1,
+    "first2": 5,
+    "first3": 27,
+    "all3": 41,
+    "draw": 153,
+    "mp": 2,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     60
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   }
+  ],
+  "easy_base": [
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "even",
+    "seed": 7101,
+    "clear": true,
+    "end": 30,
+    "peak": 0,
+    "first2": 6,
+    "first3": 18,
+    "all3": 20,
+    "draw": 113,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "even",
+    "seed": 7102,
+    "clear": true,
+    "end": 30,
+    "peak": 1,
+    "first2": 7,
+    "first3": 20,
+    "all3": 23,
+    "draw": 113,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "even",
+    "seed": 7103,
+    "clear": true,
+    "end": 30,
+    "peak": 3,
+    "first2": 6,
+    "first3": 24,
+    "all3": 26,
+    "draw": 114,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "even",
+    "seed": 7104,
+    "clear": true,
+    "end": 30,
+    "peak": 1,
+    "first2": 6,
+    "first3": 20,
+    "all3": 21,
+    "draw": 117,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7101,
+    "clear": true,
+    "end": 30,
+    "peak": 2,
+    "first2": 5,
+    "first3": 20,
+    "all3": null,
+    "draw": 113,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7102,
+    "clear": false,
+    "end": 30,
+    "peak": 2,
+    "first2": 6,
+    "first3": 21,
+    "all3": null,
+    "draw": 113,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     30
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7103,
+    "clear": true,
+    "end": 30,
+    "peak": 3,
+    "first2": 5,
+    "first3": 19,
+    "all3": null,
+    "draw": 121,
+    "mp": 0,
+    "life": 2,
+    "fieldBuffs": 0,
+    "losses": [
+     29
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7104,
+    "clear": false,
+    "end": 30,
+    "peak": 2,
+    "first2": 4,
+    "first3": 16,
+    "all3": null,
+    "draw": 117,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     30
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   }
+  ],
+  "easy_new": [
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "even",
+    "seed": 7101,
+    "clear": true,
+    "end": 30,
+    "peak": 0,
+    "first2": 6,
+    "first3": 18,
+    "all3": 21,
+    "draw": 113,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "even",
+    "seed": 7102,
+    "clear": true,
+    "end": 30,
+    "peak": 1,
+    "first2": 7,
+    "first3": 21,
+    "all3": 26,
+    "draw": 113,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "even",
+    "seed": 7103,
+    "clear": true,
+    "end": 30,
+    "peak": 3,
+    "first2": 6,
+    "first3": 22,
+    "all3": 26,
+    "draw": 117,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "even",
+    "seed": 7104,
+    "clear": true,
+    "end": 30,
+    "peak": 1,
+    "first2": 6,
+    "first3": 20,
+    "all3": 21,
+    "draw": 117,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7101,
+    "clear": true,
+    "end": 30,
+    "peak": 2,
+    "first2": 5,
+    "first3": 21,
+    "all3": 29,
+    "draw": 113,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7102,
+    "clear": false,
+    "end": 30,
+    "peak": 2,
+    "first2": 6,
+    "first3": 27,
+    "all3": null,
+    "draw": 113,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [
+     30
+    ],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7103,
+    "clear": true,
+    "end": 30,
+    "peak": 3,
+    "first2": 5,
+    "first3": 21,
+    "all3": null,
+    "draw": 121,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   },
+   {
+    "mode": "easy",
+    "cap": 8,
+    "style": "summon",
+    "seed": 7104,
+    "clear": true,
+    "end": 30,
+    "peak": 2,
+    "first2": 4,
+    "first3": 17,
+    "all3": null,
+    "draw": 117,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 0,
+    "losses": [],
+    "lateBuys": 0,
+    "lateSpent": 0
+   }
+  ],
+  "shop_base": [
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "shop",
+    "seed": 7101,
+    "clear": false,
+    "end": 60,
+    "peak": 0,
+    "first2": 6,
+    "first3": 31,
+    "all3": 38,
+    "draw": 147,
+    "mp": 1,
+    "life": 3,
+    "fieldBuffs": 2,
+    "losses": [
+     60
+    ],
+    "lateBuys": 2,
+    "lateSpent": 22
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "shop",
+    "seed": 7102,
+    "clear": true,
+    "end": 60,
+    "peak": 1,
+    "first2": 7,
+    "first3": 35,
+    "all3": 45,
+    "draw": 142,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 2,
+    "losses": [],
+    "lateBuys": 2,
+    "lateSpent": 21
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "shop",
+    "seed": 7103,
+    "clear": false,
+    "end": 60,
+    "peak": 3,
+    "first2": 6,
+    "first3": 33,
+    "all3": 46,
+    "draw": 142,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 2,
+    "losses": [
+     60
+    ],
+    "lateBuys": 2,
+    "lateSpent": 21
+   }
+  ],
+  "shop_new": [
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "shop",
+    "seed": 7101,
+    "clear": false,
+    "end": 60,
+    "peak": 0,
+    "first2": 6,
+    "first3": 31,
+    "all3": 39,
+    "draw": 137,
+    "mp": 1,
+    "life": 3,
+    "fieldBuffs": 6,
+    "losses": [
+     60
+    ],
+    "lateBuys": 6,
+    "lateSpent": 43
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "shop",
+    "seed": 7102,
+    "clear": true,
+    "end": 60,
+    "peak": 1,
+    "first2": 7,
+    "first3": 36,
+    "all3": 46,
+    "draw": 141,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 4,
+    "losses": [],
+    "lateBuys": 4,
+    "lateSpent": 24
+   },
+   {
+    "mode": "normal",
+    "cap": 8,
+    "style": "shop",
+    "seed": 7103,
+    "clear": false,
+    "end": 60,
+    "peak": 3,
+    "first2": 6,
+    "first3": 33,
+    "all3": 48,
+    "draw": 142,
+    "mp": 0,
+    "life": 3,
+    "fieldBuffs": 3,
+    "losses": [
+     60
+    ],
+    "lateBuys": 3,
+    "lateSpent": 21
+   }
+  ]
+ },
+ "tactics": [
+  {
+   "style": "even",
+   "seed": 7101,
+   "clear": true,
+   "end": 60,
+   "life": 3,
+   "changes": 1,
+   "marks": [
+    {
+     "r": 60,
+     "first": [
+      6,
+      4
+     ],
+     "seal": [
+      6,
+      4
+     ]
+    }
+   ],
+   "last": 44.35
+  },
+  {
+   "style": "even",
+   "seed": 7102,
+   "clear": true,
+   "end": 60,
+   "life": 3,
+   "changes": 2,
+   "marks": [
+    {
+     "r": 20,
+     "first": [
+      3,
+      2
+     ],
+     "seal": [
+      0,
+      0
+     ]
+    },
+    {
+     "r": 50,
+     "first": [
+      2,
+      2
+     ],
+     "seal": [
+      0,
+      0
+     ]
+    }
+   ],
+   "last": 22.8
+  },
+  {
+   "style": "even",
+   "seed": 7103,
+   "clear": false,
+   "end": 60,
+   "life": 3,
+   "changes": 1,
+   "marks": [
+    {
+     "r": 60,
+     "first": [
+      6,
+      4
+     ],
+     "seal": [
+      6,
+      4
+     ]
+    }
+   ],
+   "last": 45.65
+  },
+  {
+   "style": "even",
+   "seed": 7104,
+   "clear": false,
+   "end": 60,
+   "life": 3,
+   "changes": 3,
+   "marks": [
+    {
+     "r": 40,
+     "first": [
+      2,
+      2
+     ],
+     "seal": [
+      0,
+      0
+     ]
+    },
+    {
+     "r": 45,
+     "first": [
+      1,
+      1
+     ],
+     "seal": [
+      0,
+      0
+     ]
+    },
+    {
+     "r": 60,
+     "first": [
+      6,
+      4
+     ],
+     "seal": [
+      6,
+      4
+     ]
+    }
+   ],
+   "last": 47.95
+  },
+  {
+   "style": "guard",
+   "seed": 7101,
+   "clear": true,
+   "end": 60,
+   "life": 3,
+   "changes": 1,
+   "marks": [
+    {
+     "r": 60,
+     "first": [
+      6,
+      4
+     ],
+     "seal": [
+      6,
+      4
+     ]
+    }
+   ],
+   "last": 50.45
+  },
+  {
+   "style": "guard",
+   "seed": 7102,
+   "clear": true,
+   "end": 60,
+   "life": 3,
+   "changes": 2,
+   "marks": [
+    {
+     "r": 20,
+     "first": [
+      3,
+      2
+     ],
+     "seal": [
+      0,
+      0
+     ]
+    },
+    {
+     "r": 50,
+     "first": [
+      2,
+      2
+     ],
+     "seal": [
+      0,
+      0
+     ]
+    }
+   ],
+   "last": 27.6
+  },
+  {
+   "style": "guard",
+   "seed": 7103,
+   "clear": false,
+   "end": 20,
+   "life": 3,
+   "changes": 0,
+   "marks": [],
+   "last": 60
+  },
+  {
+   "style": "guard",
+   "seed": 7104,
+   "clear": false,
+   "end": 60,
+   "life": 3,
+   "changes": 3,
+   "marks": [
+    {
+     "r": 40,
+     "first": [
+      2,
+      2
+     ],
+     "seal": [
+      0,
+      0
+     ]
+    },
+    {
+     "r": 45,
+     "first": [
+      1,
+      1
+     ],
+     "seal": [
+      0,
+      0
+     ]
+    },
+    {
+     "r": 60,
+     "first": [
+      6,
+      4
+     ],
+     "seal": [
+      6,
+      4
+     ]
+    }
+   ],
+   "last": 49.4
+  }
+ ],
+ "gates": {
+  "base": {
+   "safe": [
+    19.82,
+    4.64
+   ],
+   "deep": [
+    20.52,
+    4.8
+   ]
+  },
+  "candidate": {
+   "safe": [
+    19.78,
+    4.52
+   ],
+   "deep": [
+    20.36,
+    4.6
+   ]
+  },
+  "runsPerPolicy": 5000,
+  "assumption": "normal, wins guaranteed, spends all MP; no extra paid shop rolls or boss reward effects"
+ },
+ "browserBalance": [
+  {
+   "wave": 1,
+   "won": true,
+   "life": 3,
+   "draw": 5,
+   "stars": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "time": 3.55
+  },
+  {
+   "wave": 2,
+   "won": true,
+   "life": 3,
+   "draw": 8,
+   "stars": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 4.85
+  },
+  {
+   "wave": 3,
+   "won": true,
+   "life": 3,
+   "draw": 11,
+   "stars": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 6.1
+  },
+  {
+   "wave": 4,
+   "won": true,
+   "life": 3,
+   "draw": 14,
+   "stars": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 10.45
+  },
+  {
+   "wave": 5,
+   "won": true,
+   "life": 3,
+   "draw": 17,
+   "stars": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 22.1
+  },
+  {
+   "wave": 6,
+   "won": true,
+   "life": 3,
+   "draw": 22,
+   "stars": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 24.45
+  },
+  {
+   "wave": 7,
+   "won": true,
+   "life": 3,
+   "draw": 25,
+   "stars": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 19.1
+  },
+  {
+   "wave": 8,
+   "won": true,
+   "life": 3,
+   "draw": 28,
+   "stars": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 14.3
+  },
+  {
+   "wave": 9,
+   "won": true,
+   "life": 3,
+   "draw": 31,
+   "stars": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 18.1
+  },
+  {
+   "wave": 10,
+   "won": true,
+   "life": 3,
+   "draw": 34,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 11.9
+  },
+  {
+   "wave": 11,
+   "won": true,
+   "life": 3,
+   "draw": 41,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 10
+  },
+  {
+   "wave": 12,
+   "won": true,
+   "life": 3,
+   "draw": 44,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 14.3
+  },
+  {
+   "wave": 13,
+   "won": true,
+   "life": 3,
+   "draw": 47,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 12.55
+  },
+  {
+   "wave": 14,
+   "won": true,
+   "life": 3,
+   "draw": 50,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 22.7
+  },
+  {
+   "wave": 15,
+   "won": true,
+   "life": 3,
+   "draw": 53,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 16.5
+  },
+  {
+   "wave": 16,
+   "won": true,
+   "life": 3,
+   "draw": 59,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 21.25
+  },
+  {
+   "wave": 17,
+   "won": true,
+   "life": 3,
+   "draw": 62,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 22.65
+  },
+  {
+   "wave": 18,
+   "won": true,
+   "life": 3,
+   "draw": 65,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 18.5
+  },
+  {
+   "wave": 19,
+   "won": true,
+   "life": 3,
+   "draw": 69,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 22.6
+  },
+  {
+   "wave": 20,
+   "won": true,
+   "life": 3,
+   "draw": 72,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 26.55
+  },
+  {
+   "wave": 21,
+   "won": true,
+   "life": 3,
+   "draw": 80,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 8.65
+  },
+  {
+   "wave": 22,
+   "won": true,
+   "life": 3,
+   "draw": 82,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 10.1
+  },
+  {
+   "wave": 23,
+   "won": true,
+   "life": 3,
+   "draw": 84,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 12.8
+  },
+  {
+   "wave": 24,
+   "won": true,
+   "life": 3,
+   "draw": 85,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 8.7
+  },
+  {
+   "wave": 25,
+   "won": true,
+   "life": 3,
+   "draw": 88,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 14.45
+  },
+  {
+   "wave": 26,
+   "won": true,
+   "life": 3,
+   "draw": 90,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 17.75
+  },
+  {
+   "wave": 27,
+   "won": true,
+   "life": 3,
+   "draw": 92,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 20.7
+  },
+  {
+   "wave": 28,
+   "won": true,
+   "life": 3,
+   "draw": 94,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 14.65
+  },
+  {
+   "wave": 29,
+   "won": true,
+   "life": 3,
+   "draw": 95,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 22.7
+  },
+  {
+   "wave": 30,
+   "won": true,
+   "life": 3,
+   "draw": 96,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 8
+  },
+  {
+   "wave": 31,
+   "won": true,
+   "life": 3,
+   "draw": 101,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 8.1
+  },
+  {
+   "wave": 32,
+   "won": true,
+   "life": 3,
+   "draw": 102,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 6.2
+  },
+  {
+   "wave": 33,
+   "won": true,
+   "life": 3,
+   "draw": 103,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 12.6
+  },
+  {
+   "wave": 34,
+   "won": true,
+   "life": 3,
+   "draw": 105,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 16.55
+  },
+  {
+   "wave": 35,
+   "won": true,
+   "life": 3,
+   "draw": 107,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 12.85
+  },
+  {
+   "wave": 36,
+   "won": true,
+   "life": 3,
+   "draw": 109,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 10.6
+  },
+  {
+   "wave": 37,
+   "won": true,
+   "life": 3,
+   "draw": 111,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 14.15
+  },
+  {
+   "wave": 38,
+   "won": true,
+   "life": 3,
+   "draw": 112,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 13.25
+  },
+  {
+   "wave": 39,
+   "won": true,
+   "life": 3,
+   "draw": 114,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 17.2
+  },
+  {
+   "wave": 40,
+   "won": true,
+   "life": 3,
+   "draw": 116,
+   "stars": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 23.7
+  },
+  {
+   "wave": 41,
+   "won": true,
+   "life": 3,
+   "draw": 124,
+   "stars": [
+    3,
+    3,
+    2,
+    3,
+    2,
+    2,
+    2,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 7.05
+  },
+  {
+   "wave": 42,
+   "won": true,
+   "life": 3,
+   "draw": 125,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    2,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 7
+  },
+  {
+   "wave": 43,
+   "won": true,
+   "life": 3,
+   "draw": 128,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 9.15
+  },
+  {
+   "wave": 44,
+   "won": true,
+   "life": 3,
+   "draw": 131,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 11.95
+  },
+  {
+   "wave": 45,
+   "won": true,
+   "life": 3,
+   "draw": 134,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 11.1
+  },
+  {
+   "wave": 46,
+   "won": true,
+   "life": 3,
+   "draw": 137,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 11.8
+  },
+  {
+   "wave": 47,
+   "won": true,
+   "life": 3,
+   "draw": 139,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 16.45
+  },
+  {
+   "wave": 48,
+   "won": true,
+   "life": 3,
+   "draw": 141,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 19.2
+  },
+  {
+   "wave": 49,
+   "won": true,
+   "life": 3,
+   "draw": 144,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 21.9
+  },
+  {
+   "wave": 50,
+   "won": true,
+   "life": 3,
+   "draw": 145,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 7.05
+  },
+  {
+   "wave": 51,
+   "won": true,
+   "life": 3,
+   "draw": 149,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 8.35
+  },
+  {
+   "wave": 52,
+   "won": true,
+   "life": 3,
+   "draw": 152,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 9.65
+  },
+  {
+   "wave": 53,
+   "won": true,
+   "life": 3,
+   "draw": 154,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 7.05
+  },
+  {
+   "wave": 54,
+   "won": true,
+   "life": 3,
+   "draw": 155,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 11.95
+  },
+  {
+   "wave": 55,
+   "won": true,
+   "life": 3,
+   "draw": 158,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 13.35
+  },
+  {
+   "wave": 56,
+   "won": true,
+   "life": 3,
+   "draw": 161,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 12.4
+  },
+  {
+   "wave": 57,
+   "won": true,
+   "life": 3,
+   "draw": 163,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 13.45
+  },
+  {
+   "wave": 58,
+   "won": true,
+   "life": 3,
+   "draw": 165,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 12.35
+  },
+  {
+   "wave": 59,
+   "won": true,
+   "life": 3,
+   "draw": 166,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 20.45
+  },
+  {
+   "wave": 60,
+   "won": true,
+   "life": 3,
+   "draw": 167,
+   "stars": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "time": 25.9
+  },
+  {
+   "mode": "normal",
+   "seed": 7102,
+   "battles": 60,
+   "wins": 60,
+   "draws": 167,
+   "feeds": 119,
+   "clear": true,
+   "life": 3,
+   "errors": []
+  }
+ ],
+ "browserNote": "One uninterrupted seeded run in Chromium using UI clicks only after initial state; preview candidate before compact hover/drag changes (identical combat/economy); combat skipped, sound/FX disabled. Separate real replay and UI regression tests cover other portions.",
+ "browserShop": [
+  {
+   "width": 1600,
+   "height": 900,
+   "mode": "normal",
+   "wave": 40,
+   "discount": 0,
+   "price": 4,
+   "afterMP": 16
+  },
+  {
+   "width": 1600,
+   "height": 900,
+   "mode": "normal",
+   "wave": 41,
+   "discount": 3,
+   "price": 3,
+   "afterMP": 17
+  },
+  {
+   "width": 1600,
+   "height": 900,
+   "mode": "easy",
+   "wave": 20,
+   "discount": 0,
+   "price": 4,
+   "afterMP": 16
+  },
+  {
+   "width": 1600,
+   "height": 900,
+   "mode": "easy",
+   "wave": 21,
+   "discount": 2,
+   "price": 3,
+   "afterMP": 17
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "mode": "normal",
+   "wave": 40,
+   "discount": 0,
+   "price": 4,
+   "afterMP": 16
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "mode": "normal",
+   "wave": 41,
+   "discount": 3,
+   "price": 3,
+   "afterMP": 17
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "mode": "easy",
+   "wave": 20,
+   "discount": 0,
+   "price": 4,
+   "afterMP": 16
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "mode": "easy",
+   "wave": 21,
+   "discount": 2,
+   "price": 3,
+   "afterMP": 17
+  }
+ ],
+ "browserFixed60": [
+  {
+   "move": false,
+   "win": false,
+   "opening": {
+    "name": "왕관 붕괴",
+    "hint": "주변 3×3에 3명 이하로 분산",
+    "marked": 6,
+    "hit": 3,
+    "damage": 185
+   },
+   "seal": {
+    "wave": 60,
+    "marked": 6,
+    "targets": 6,
+    "damage": 557,
+    "ward": 30
+   },
+   "dead": 8,
+   "audioStarts": 24
+  },
+  {
+   "move": true,
+   "win": true,
+   "opening": {
+    "name": "왕관 붕괴",
+    "hint": "주변 3×3에 3명 이하로 분산",
+    "marked": 4,
+    "hit": 3,
+    "damage": 118
+   },
+   "seal": {
+    "wave": 60,
+    "marked": 4,
+    "targets": 4,
+    "damage": 317,
+    "ward": 20
+   },
+   "dead": 2,
+   "audioStarts": 24
+  }
+ ],
+ "initialRegression": {
+  "seed": 7001,
+  "originalFixedSummonPathWin": false,
+  "withOneAdvicePerBossWin": true,
+  "topGradeSeen": 0,
+  "reason": "same old seed after redistributed reward, fixed no-advice policy no longer clears; tactical play remains possible"
+ },
+ "browserCompact": [
+  {
+   "width": 1600,
+   "height": 900,
+   "hover": {
+    "x": 862,
+    "y": 553.984375,
+    "width": 138,
+    "height": 159.125
+   },
+   "drag": {
+    "x": 867,
+    "y": 508,
+    "width": 141.390625,
+    "height": 158.78125
+   },
+   "stats": [
+    "체력\n501 → 508",
+    "공격\n16",
+    "방어\n30"
+   ],
+   "level": [
+    1,
+    2
+   ],
+   "errors": 0
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "hover": {
+    "x": 689.6000366210938,
+    "y": 443.1875,
+    "width": 110.39996337890625,
+    "height": 127.29998779296875
+   },
+   "drag": {
+    "x": 693.5875244140625,
+    "y": 406.3999938964844,
+    "width": 113.11248779296875,
+    "height": 127.02499389648438
+   },
+   "stats": [
+    "체력\n501 → 508",
+    "공격\n16",
+    "방어\n30"
+   ],
+   "level": [
+    1,
+    2
+   ],
+   "errors": 0
+  }
+ ],
+ "unitTests": {
+  "total": 148,
+  "pass": 148,
+  "fail": 0,
+  "initialFixedSeedRegression": true,
+  "correctedTestUsesActualTactic": true
+ }
+}

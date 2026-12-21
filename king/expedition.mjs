@@ -196,8 +196,10 @@ export function chooseRelic(s, index) {
   delete b.draft
   return id
 }
+// Existing buffs remain permanent within this expedition, at an affordable late price.
+export const lateDiscount = s => s.mode==='normal'&&s.r>=41 ? 3 : s.mode==='easy'&&s.r>=21 ? 2 : 0
 export const priceFor = (s, id) =>
-  fieldBuffs[id][1] - (s.sale === id ? 2 : 0) - Number(s.nodes?.includes('trade') || false)
+  Math.max(3,fieldBuffs[id][1] - (s.sale === id ? 2 : 0) - Number(s.nodes?.includes('trade') || false) - lateDiscount(s))
 export function equip(s, i) {
   const id = s.shop[i]
   if (

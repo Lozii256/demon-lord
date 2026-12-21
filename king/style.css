@@ -6538,7 +6538,7 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 .statRoll .down {color:#ff9d91}
 
 /* The battlefield stays visible while inspecting a soldier. */
-#field #quick.miniStats {position:absolute;width:max-content;max-width:210px;min-width:138px;height:auto;max-height:none;display:grid;gap:4px;background:#0f131ef5;border:1px solid #566174;border-top:3px solid var(--grade);color:#fafcff;padding:10px 12px;font-size:16px;border-radius:6px;pointer-events:none;line-height:1.2;z-index:29;box-shadow:0 5px 15px #09142742}
+#field :is(#quick,#hoverStats).miniStats {position:absolute;width:max-content;max-width:210px;min-width:138px;height:auto;max-height:none;display:grid;gap:4px;background:#0f131ef5;border:1px solid #566174;border-top:3px solid var(--grade);color:#fafcff;padding:10px 12px;font-size:16px;border-radius:6px;pointer-events:none;line-height:1.2;z-index:29;box-shadow:0 5px 15px #09142742}
 .miniStats strong,.miniStats>div {color:var(--grade)}
 .miniStats>span {display:flex;align-items:center;gap:6px;color:#d7dfec}
 .miniStats>span b {margin-left:auto;color:white}
@@ -6626,10 +6626,6 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 .realmDetail button {min-width:175px}
 #nodePane .stoneRewards {margin:6px 0}
 #nodePane .stoneRewards span {padding:4px}
-#carry .carryMarks {display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-bottom:6px;max-width:425px;white-space:normal}
-#carry .carryMarks div {padding:6px 9px;background:#19233b;border-left:3px solid #72d4ca;color:#bdd3df;font-size:14px;line-height:1.35}
-#carry .carryMarks div+div {border-color:#f3c875}
-#carry .carryMarks b {display:block;color:#fff;font-size:15px;white-space:normal}
 @media(max-width:850px){.realmMap .talent,.realmMap .talent:hover{font-size:12px}.realmMap .talent span{width:40px;height:40px}.realmHeart{padding:4px}.realmHeart img{width:38px;height:38px}.realmDetail{font-size:14px}}
 #nodePane .realmDetail .hot {border:1px solid #ffdf91;background:linear-gradient(#ffdf91,#daa24a);color:#291904;font-weight:800;border-radius:8px;padding:10px;cursor:pointer}
 #nodePane .realmDetail .hot:disabled {background:#172238;border-color:#465772;color:#ccd5e8;cursor:default;opacity:1}
@@ -6712,3 +6708,22 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 .tacticPreview b{color:#ffdda2}
 .tacticPreview span{color:#dac1ff}
 .drillBadge{font-style:normal;color:#a7efd2;font-size:19px;line-height:1;padding:0 3px}
+
+/* Preparation uses the same compact stat card for hover and click. */
+#screen:not(.playing) #field .actor[data-soldier]:hover .actorLabel {visibility:hidden}
+#screen:not(.playing) #party button[data-soldier]:hover:after {display:none}
+#carry > div:has(.dragCompact) {padding:8px 11px;max-width:260px;min-width:165px;background:#101522f5;border:1px solid #65758b;box-shadow:0 4px 12px #10152066;line-height:1.26;font-size:16px}
+#carry .dragCompact {display:grid;gap:5px;white-space:normal}
+#carry .dragCompact>strong {color:var(--grade);font-size:17px}
+#carry .dragLevel {color:#f2d086;font-weight:700;font-variant-numeric:tabular-nums}
+#carry .dragStats {display:grid;gap:2px;color:#e0e6f2;font-size:16px}
+#carry .dragStats>div {display:flex;align-items:center;justify-content:space-between;gap:9px}
+#carry .dragStats span {display:flex;align-items:center;gap:5px}
+#carry .dragStats img {position:static;width:18px;height:18px;filter:none}
+#carry .dragStats b {color:#fff;white-space:nowrap}
+#carry .dragStats i {color:#a6b6ca;font-style:normal}
+#carry .dragStats .up {color:#81f4bc}
+#carry .dragStats .down {color:#ff9d91}
+#carry .dragProgress {color:#acbcd3;font-size:13px}
+#carry .dragMark {color:#a0e4d3;font-size:13px}
+#carry .dragMark:empty {display:none}

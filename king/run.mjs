@@ -28,7 +28,7 @@ import { rng } from '../game.mjs'
 import { dress, enemies, branches } from './roster.mjs'
 import { fight } from '../battle.mjs'
 
-import { modes, limit, profile, stageEnd, challenge, compactTraining } from './march.mjs'
+import { modes, limit, profile, stageEnd, challenge, compactTraining, enemyTempo } from './march.mjs'
 export { modes, limit, modeOf, stageNo, waveNo, stageEnd } from './march.mjs'
 export function learn(s, i) {
   const trade = s.nodes.includes('trade')
@@ -78,13 +78,13 @@ export function stage(s) {
   if (r % 5 === 0) s.enemy = raid({ ...s, r })
   for (const e of s.enemy) {
     if (e.champion) {
-      e.power = e.power.map((n, i) => n * (s.mode === 'easy' && s.r === 30 && i === 1 ? 1.18 : challenge(s)))
+      e.power = e.power.map((n, i) => n * (s.mode === 'easy' && s.r === 30 && i === 1 ? 1.18 : challenge(s)) * enemyTempo(s,true)[i])
       continue
     }
     e.title = enemies[e.k]
     e.pressure = e.pressure.map(
       (n, i) =>
-        n * challenge(s) * escort[r] * (i === 1 && r >= 11 ? (r < 15 ? 0.94 : r >= 16 ? 0.94 : 1) : 1),
+        n * challenge(s) * escort[r] * enemyTempo(s,false)[i] * (i === 1 && r >= 11 ? (r < 15 ? 0.94 : r >= 16 ? 0.94 : 1) : 1),
     )
   }
   regional(
@@ -420,14 +420,22 @@ export function start(s, record = true) {
 // Milestones are exclusive: the boss replaces the gate bonus. Stage clearance stacks.
 export const openingMP = mode => mode === 'normal' ? [9,15,21] : [12,18,24]
 export const laterMP = [3,6,9]
+// Keep the same guaranteed full-run MP budget and opening draws. Move eight
+// easy and four normal paid draws to later rounds, not new rarity rolls.
+export function rewardShift(mode,r){
+  if(mode==='easy')return r>=12&&r<=19?-3:r>=21&&r<=28?3:0
+  if(mode==='normal'){
+    const old=r>=20&&r<=56&&r%2===0&&!([24,28,32,36].includes(r))
+    return old||[43,47,51,55].includes(r)?3:0
+  }
+  return 0
+}
 export function rewardMP(s, win) {
   if (!win) return s.r % 5 === 0 ? 0 : 3
   if (s.r === limit(s)) return 0
   const tier = s.r % 10 === 0 ? 2 : s.r % 5 === 0 ? 1 : 0
   const base = s.r < 20 ? openingMP(s.mode) : laterMP
-  // Return the 19 deferred draws on even normal waves from 20 to 56.
-  const deferred = s.mode === 'normal' && s.r >= 20 && s.r <= 56 && s.r % 2 === 0
-  return base[tier] + (stageEnd(s) ? 12 : 0) + (deferred ? 3 : 0)
+  return base[tier] + (stageEnd(s) ? 12 : 0) + rewardShift(s.mode,s.r)
 }
 export function rewards(s, win = true) {
   const kind = win ? loot(s) : 'none'
