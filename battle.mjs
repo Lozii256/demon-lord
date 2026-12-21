@@ -1284,7 +1284,7 @@ export function fight(s, record = false) {
       }
       if(a.lineage && a.origin===3 && a.pool>=a.max*0.08){
         a.pool-=a.max*0.08
-        area(a,b,2,a.lineage===6?1.1:0.7,0,'진홍 혈폭',true)
+        area(a,b,2,a.lineage===6?1.1:0.9,0,'진홍 혈폭',true)
         if(a.lineage===6)for(const x of nearby(groups[0],a,2))if(x.hp>0)heal(a,x,x.max*0.04,false,false,'진홍 혈폭')
         emit('종족 연계',a,b,0,{source:'진홍 혈폭'})
       }
@@ -1687,6 +1687,7 @@ export function fight(s, record = false) {
         b.killer = a
         b.cause = kind
       }
+      if(a.king && a.origin===3 && kind==='진홍 혈폭' && actual>0)heal(a,a,actual*0.30,true,false,kind)
       if (!passive) {
         if (a.king && actual) {
           if (a.traits['피의 광란'] && a.hp < a.max) {
