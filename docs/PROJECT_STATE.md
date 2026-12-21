@@ -1,6 +1,6 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신: 2026-12-22 (KST) · v0.12.25 공격형 사제·데몬 조정 및 실측 완료. 미배포. 이전 v0.12.24가 비교 기준. 공개판 유지.
+갱신: 2026-12-22 (KST) · v0.12.25 사제 전직 안내 개선. 개선안 C 적용 보류, 쉬움 보상 실험 종료. 미배포. 이전 v0.12.24가 비교 기준. 공개판 유지.
 
 | 구분 | 확인한 상태 |
 |---|---|
@@ -8,19 +8,25 @@
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
 | 현재 작업 기준 | `codex/demon-lord-v0.12.25` — 최신 v0.12.24의 10ea2e0에서 분기한 개발 후보, 공개판 아님 |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.24` / `10ea2e0d4ada509bc0928299b25fe256c48f9034` |
-| 실제 게임 소스 기준 | v0.12.25 REQ-51~53. 공격 전직 이외의 v0.12.24 구현 및 기존 공개판 보존 |
-| 현재 HEAD 조회 | `git ls-remote --heads origin` 및 `git fetch origin refs/heads/codex/demon-lord-v0.12.25:refs/remotes/origin/codex/demon-lord-v0.12.25`. 실측 게임 소스 9473273f29f156457c976a900b81b69a03d13d04 + 검증 문서 커밋 |
+| 실제 게임 소스 기준 | v0.12.25 전투 9473273, 사제 안내 47ce12f, 검증 환경 e227375. 공개판 보존 |
+| 현재 HEAD 조회 | `git ls-remote --heads origin` 및 `git fetch origin refs/heads/codex/demon-lord-v0.12.25:refs/remotes/origin/codex/demon-lord-v0.12.25`. 실측 게임 47ce12fc00bfe6d35f95406b97d21dab5c40c459 + 테스트 환경 및 검증 문서 커밋 |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,507,679 bytes, SHA256 30779b342ef1554b3e2cb122c51afe83c7d2a95b85a5c3e01e826bb2ef8b33b0) |
+| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,510,172 bytes, SHA256 71a356ab9290cd0918f2f91040ba5c651dcccc149abe2a631c9e2b66468a51f6) |
 | 과거 v0.12.22 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
-| 검수 상태 | 개발 guard 50878488202 통과. 로컬 193+25 PASS. 94전과 2,600판 비교. 기존 미완료 및 출시 차단은 유지 |
+| 검수 상태 | 개발 guard 50889424036 통과. GitHub 193+25건 및 자동 브라우저 전직 검증 11건 통과. 직접 PC 원정 및 출시 차단 유지 |
 
 
-## 현재 우선순위와 재개 지점 · 2026-12-22 KST
+## 최신 재개 지점 · 2026-12-22 KST · REQ-95~100
+
+- [사제 추가 검증 보고서](validation/v0.12.25/priest-review/README.md). 승인된 1→2성 사제 전직 안내를 구현했다. 첫 브라우저 테스트에서 실행 환경의 한글 글꼴 누락을 발견해 e227375에서 보완한 뒤 재검증했다. 최종 기록 커밋 확인은 `git log -1 --format=%H -- docs/validation/v0.12.25/priest-review/README.md`로 한다.
+- 개선안 C는 맹독·연쇄 승급 손해와 역병 다수전 손실로 적용 조건을 충족하지 못했다. REQ-96 BLOCKED. 쉬움 20R 패배 보상은 시험만 끝냈다. 사제 피해 ×0.34와 패배 경험치 15, 보스 그대로다. 활성 100개 중 72개 검증, 미완료 28개. 다음 검토는 평타·주력기·각인·지속 피해 분리이며 새 설계·수치 적용은 승인 전 보류한다.
+- 다음 PC 검증은 REQ-90에 따라 기존 시드 1·3과 새 원정에서 전직 판단, 20·30R, 저장·스킵·리플레이를 관찰한다. 전직 화면 자동 검증과 사람의 플레이를 구분한다. 로컬 Chromium 본체 및 npm 오프라인 의존성 제약은 남아 있다. REQ-91~93 순서와 기존 미완료 유지.
+
+## 이전 우선순위 기록 · 2026-12-22 KST · REQ-87~94
 
 - 최신 개발 `codex/demon-lord-v0.12.25`, 분석 기준 76a6755e82e36857894cbfc223c6a2129b8a48ba, 게임 9473273. 이번 결과 커밋은 `git log -1 --format=%H -- docs/validation/v0.12.25/priority-1/README.md`로 확인한다. 개발·공개 게임과 기존 기획 불변.
 - 1순위 REQ-87~89·94는 [원인 분석과 보완안 제시](validation/v0.12.25/priority-1/README.md)까지 검증했다. 쉬움 단순 19/100, 치유 부재 시 사제 1명 확보 정책 74/100. 2·3성 평타 ×0.56·그 외 조정 피해 ×0.20 후보는 승급 직후 역전을 없앴지만 단순 완주 20/100이다. 수치와 화면 변경은 미승인이다. 앞으로 문제를 보고할 때는 구체적 개선안과 근거, 부작용, 채택 기준을 함께 제시한다.

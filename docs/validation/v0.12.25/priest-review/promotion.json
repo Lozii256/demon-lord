@@ -1,0 +1,1404 @@
+{
+  "version": "0.12.25",
+  "browser": "159.0.8154.58",
+  "sha256": "71a356ab9290cd0918f2f91040ba5c651dcccc149abe2a631c9e2b66468a51f6",
+  "cases": [
+    {
+      "name": "1280-0",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "seed": 29,
+      "source": "사제",
+      "pick": 0,
+      "input": "keyboard",
+      "roles": [
+        "공격 · 약화",
+        "치유 · 보호"
+      ],
+      "gains": [
+        "체력 182 → 258 · 공격 21 → 32 · 공격 피해 ×1 → ×0.34",
+        "체력 182 → 289 · 공격 21 → 32 · 공격 피해 ×1"
+      ],
+      "counts": [
+        "치유 전직 사제 0명"
+      ],
+      "korean": true,
+      "layout": {
+        "width": 1280,
+        "height": 720,
+        "rects": [
+          {
+            "cls": "priestCount",
+            "bounds": [
+              784,
+              85,
+              942,
+              115
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole curse",
+            "bounds": [
+              350,
+              424,
+              619,
+              444
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              350,
+              468,
+              619,
+              489
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              350,
+              491,
+              619,
+              512
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              350,
+              518,
+              619,
+              563
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              350,
+              574,
+              619,
+              613
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole heal",
+            "bounds": [
+              661,
+              424,
+              930,
+              444
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              661,
+              468,
+              930,
+              489
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              661,
+              491,
+              930,
+              512
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              661,
+              518,
+              930,
+              563
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              661,
+              574,
+              930,
+              613
+            ],
+            "overflow": 0
+          }
+        ]
+      },
+      "saved": {
+        "job": 1,
+        "title": "이단심문관",
+        "lv": 2
+      },
+      "reloaded": {
+        "job": 1,
+        "title": "이단심문관",
+        "lv": 2
+      }
+    },
+    {
+      "name": "1280-1",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "seed": 29,
+      "source": "세라핌",
+      "pick": 1,
+      "input": "keyboard",
+      "roles": [
+        "공격 · 약화",
+        "치유 · 보호"
+      ],
+      "gains": [
+        "체력 336 → 449 · 공격 38 → 57 · 공격 피해 ×1 → ×0.34",
+        "체력 336 → 502 · 공격 38 → 57 · 공격 피해 ×1"
+      ],
+      "counts": [
+        "치유 전직 사제 1명"
+      ],
+      "korean": true,
+      "layout": {
+        "width": 1280,
+        "height": 720,
+        "rects": [
+          {
+            "cls": "priestCount",
+            "bounds": [
+              784,
+              83,
+              942,
+              113
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole curse",
+            "bounds": [
+              352,
+              424,
+              617,
+              444
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              352,
+              468,
+              617,
+              489
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              352,
+              491,
+              617,
+              512
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              352,
+              518,
+              617,
+              563
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              352,
+              574,
+              617,
+              613
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole heal",
+            "bounds": [
+              663,
+              424,
+              928,
+              444
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              663,
+              468,
+              928,
+              489
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              663,
+              491,
+              928,
+              512
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              663,
+              518,
+              928,
+              563
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              663,
+              574,
+              928,
+              613
+            ],
+            "overflow": 0
+          }
+        ]
+      },
+      "saved": {
+        "job": 2,
+        "title": "아크엔젤",
+        "lv": 2
+      },
+      "reloaded": {
+        "job": 2,
+        "title": "아크엔젤",
+        "lv": 2
+      }
+    },
+    {
+      "name": "1600-0",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "seed": 29,
+      "source": "사제",
+      "pick": 0,
+      "input": "click",
+      "roles": [
+        "공격 · 약화",
+        "치유 · 보호"
+      ],
+      "gains": [
+        "체력 182 → 258 · 공격 21 → 32 · 공격 피해 ×1 → ×0.34",
+        "체력 182 → 289 · 공격 21 → 32 · 공격 피해 ×1"
+      ],
+      "counts": [
+        "치유 전직 사제 0명"
+      ],
+      "korean": true,
+      "layout": {
+        "width": 1600,
+        "height": 900,
+        "rects": [
+          {
+            "cls": "priestCount",
+            "bounds": [
+              981,
+              106,
+              1177,
+              144
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole curse",
+            "bounds": [
+              437,
+              529,
+              774,
+              555
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              437,
+              586,
+              774,
+              612
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              437,
+              614,
+              774,
+              640
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              437,
+              648,
+              774,
+              703
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              437,
+              717,
+              774,
+              767
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole heal",
+            "bounds": [
+              826,
+              529,
+              1163,
+              555
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              826,
+              586,
+              1163,
+              612
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              826,
+              614,
+              1163,
+              640
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              826,
+              648,
+              1163,
+              703
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              826,
+              717,
+              1163,
+              767
+            ],
+            "overflow": 0
+          }
+        ]
+      },
+      "saved": {
+        "job": 1,
+        "title": "이단심문관",
+        "lv": 2
+      },
+      "reloaded": {
+        "job": 1,
+        "title": "이단심문관",
+        "lv": 2
+      }
+    },
+    {
+      "name": "1600-1",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "seed": 29,
+      "source": "세라핌",
+      "pick": 1,
+      "input": "click",
+      "roles": [
+        "공격 · 약화",
+        "치유 · 보호"
+      ],
+      "gains": [
+        "체력 336 → 449 · 공격 38 → 57 · 공격 피해 ×1 → ×0.34",
+        "체력 336 → 502 · 공격 38 → 57 · 공격 피해 ×1"
+      ],
+      "counts": [
+        "치유 전직 사제 1명"
+      ],
+      "korean": true,
+      "layout": {
+        "width": 1600,
+        "height": 900,
+        "rects": [
+          {
+            "cls": "priestCount",
+            "bounds": [
+              981,
+              103,
+              1177,
+              141
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole curse",
+            "bounds": [
+              440,
+              529,
+              771,
+              555
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              440,
+              586,
+              771,
+              612
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              440,
+              614,
+              771,
+              640
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              440,
+              648,
+              771,
+              703
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              440,
+              717,
+              771,
+              767
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole heal",
+            "bounds": [
+              829,
+              529,
+              1160,
+              555
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              829,
+              586,
+              1160,
+              612
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              829,
+              614,
+              1160,
+              640
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              829,
+              648,
+              1160,
+              703
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              829,
+              717,
+              1160,
+              767
+            ],
+            "overflow": 0
+          }
+        ]
+      },
+      "saved": {
+        "job": 2,
+        "title": "아크엔젤",
+        "lv": 2
+      },
+      "reloaded": {
+        "job": 2,
+        "title": "아크엔젤",
+        "lv": 2
+      }
+    },
+    {
+      "name": "two-healers",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "seed": 29,
+      "source": "사제",
+      "pick": 0,
+      "input": "click",
+      "roles": [
+        "공격 · 약화",
+        "치유 · 보호"
+      ],
+      "gains": [
+        "체력 215 → 304 · 공격 23 → 35 · 공격 피해 ×1 → ×0.34",
+        "체력 215 → 340 · 공격 23 → 35 · 공격 피해 ×1"
+      ],
+      "counts": [
+        "치유 전직 사제 2명"
+      ],
+      "korean": true,
+      "layout": {
+        "width": 1600,
+        "height": 900,
+        "rects": [
+          {
+            "cls": "priestCount",
+            "bounds": [
+              981,
+              106,
+              1177,
+              144
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole curse",
+            "bounds": [
+              437,
+              529,
+              774,
+              555
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              437,
+              586,
+              774,
+              612
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              437,
+              614,
+              774,
+              640
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              437,
+              648,
+              774,
+              703
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              437,
+              717,
+              774,
+              767
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole heal",
+            "bounds": [
+              826,
+              529,
+              1163,
+              555
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              826,
+              586,
+              1163,
+              612
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              826,
+              614,
+              1163,
+              640
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              826,
+              648,
+              1163,
+              703
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              826,
+              717,
+              1163,
+              767
+            ],
+            "overflow": 0
+          }
+        ]
+      },
+      "saved": {
+        "job": 1,
+        "title": "이단심문관",
+        "lv": 2
+      },
+      "reloaded": {
+        "job": 1,
+        "title": "이단심문관",
+        "lv": 2
+      }
+    },
+    {
+      "name": "other-origin",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "seed": 29,
+      "source": "스켈레톤",
+      "pick": 1,
+      "input": "click",
+      "roles": [],
+      "gains": [
+        "체력 455 → 805 · 공격 17 → 27 · 방어 30 → 42",
+        "체력 455 → 258 · 공격 17 → 39 · 방어 30 → 5 · 사거리 0.9 → 4"
+      ],
+      "counts": [],
+      "saved": {
+        "job": 2,
+        "title": "스켈레톤 메이지",
+        "lv": 2
+      },
+      "reloaded": {
+        "job": 2,
+        "title": "스켈레톤 메이지",
+        "lv": 2
+      }
+    },
+    {
+      "name": "third-star",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "seed": 29,
+      "source": "이단심문관",
+      "pick": 0,
+      "input": "click",
+      "roles": [],
+      "gains": [
+        "체력 357 → 359 · 공격 44 → 45",
+        "체력 357 → 359 · 공격 44 → 45"
+      ],
+      "counts": [],
+      "saved": {
+        "job": 3,
+        "title": "처형관",
+        "lv": 3
+      },
+      "reloaded": {
+        "job": 3,
+        "title": "처형관",
+        "lv": 3
+      }
+    },
+    {
+      "name": "390-0",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "seed": 29,
+      "source": "사제",
+      "pick": 0,
+      "input": "tap",
+      "roles": [
+        "공격 · 약화",
+        "치유 · 보호"
+      ],
+      "gains": [
+        "체력 182 → 258 · 공격 21 → 32 · 공격 피해 ×1 → ×0.34",
+        "체력 182 → 289 · 공격 21 → 32 · 공격 피해 ×1"
+      ],
+      "counts": [
+        "치유 전직 사제 0명"
+      ],
+      "korean": true,
+      "layout": {
+        "width": 390,
+        "height": 844,
+        "rects": [
+          {
+            "cls": "priestCount",
+            "bounds": [
+              21,
+              44,
+              196,
+              77
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole curse",
+            "bounds": [
+              33,
+              289,
+              357,
+              313
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              33,
+              339,
+              357,
+              363
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              33,
+              364,
+              357,
+              388
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              33,
+              395,
+              357,
+              444
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              33,
+              457,
+              357,
+              505
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole heal",
+            "bounds": [
+              33,
+              674,
+              357,
+              697
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              33,
+              724,
+              357,
+              747
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              33,
+              749,
+              357,
+              772
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              33,
+              779,
+              357,
+              824
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              33,
+              836,
+              357,
+              884
+            ],
+            "overflow": 0
+          }
+        ]
+      },
+      "saved": {
+        "job": 1,
+        "title": "이단심문관",
+        "lv": 2
+      },
+      "reloaded": {
+        "job": 1,
+        "title": "이단심문관",
+        "lv": 2
+      }
+    },
+    {
+      "name": "390-1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "seed": 29,
+      "source": "세라핌",
+      "pick": 1,
+      "input": "tap",
+      "roles": [
+        "공격 · 약화",
+        "치유 · 보호"
+      ],
+      "gains": [
+        "체력 336 → 449 · 공격 38 → 57 · 공격 피해 ×1 → ×0.34",
+        "체력 336 → 502 · 공격 38 → 57 · 공격 피해 ×1"
+      ],
+      "counts": [
+        "치유 전직 사제 1명"
+      ],
+      "korean": true,
+      "layout": {
+        "width": 390,
+        "height": 844,
+        "rects": [
+          {
+            "cls": "priestCount",
+            "bounds": [
+              21,
+              44,
+              196,
+              77
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole curse",
+            "bounds": [
+              36,
+              312,
+              354,
+              335
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              36,
+              362,
+              354,
+              385
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              36,
+              387,
+              354,
+              410
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              36,
+              417,
+              354,
+              467
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              36,
+              479,
+              354,
+              527
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole heal",
+            "bounds": [
+              36,
+              702,
+              354,
+              725
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              36,
+              752,
+              354,
+              775
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              36,
+              777,
+              354,
+              800
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              36,
+              807,
+              354,
+              852
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              36,
+              864,
+              354,
+              912
+            ],
+            "overflow": 0
+          }
+        ]
+      },
+      "saved": {
+        "job": 2,
+        "title": "아크엔젤",
+        "lv": 2
+      },
+      "reloaded": {
+        "job": 2,
+        "title": "아크엔젤",
+        "lv": 2
+      }
+    },
+    {
+      "name": "844-0",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "seed": 29,
+      "source": "사제",
+      "pick": 0,
+      "input": "tap",
+      "roles": [
+        "공격 · 약화",
+        "치유 · 보호"
+      ],
+      "gains": [
+        "체력 182 → 258 · 공격 21 → 32 · 공격 피해 ×1 → ×0.34",
+        "체력 182 → 289 · 공격 21 → 32 · 공격 피해 ×1"
+      ],
+      "counts": [
+        "치유 전직 사제 0명"
+      ],
+      "korean": true,
+      "layout": {
+        "width": 844,
+        "height": 390,
+        "rects": [
+          {
+            "cls": "priestCount",
+            "bounds": [
+              603,
+              28,
+              799,
+              65
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole curse",
+            "bounds": [
+              59,
+              319,
+              396,
+              345
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              59,
+              375,
+              396,
+              401
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              59,
+              403,
+              396,
+              429
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              59,
+              437,
+              396,
+              493
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              59,
+              507,
+              396,
+              561
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole heal",
+            "bounds": [
+              448,
+              319,
+              785,
+              345
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              448,
+              375,
+              785,
+              401
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              448,
+              403,
+              785,
+              429
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              448,
+              437,
+              785,
+              493
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              448,
+              507,
+              785,
+              561
+            ],
+            "overflow": 0
+          }
+        ]
+      },
+      "saved": {
+        "job": 1,
+        "title": "이단심문관",
+        "lv": 2
+      },
+      "reloaded": {
+        "job": 1,
+        "title": "이단심문관",
+        "lv": 2
+      }
+    },
+    {
+      "name": "844-1",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "seed": 29,
+      "source": "세라핌",
+      "pick": 1,
+      "input": "tap",
+      "roles": [
+        "공격 · 약화",
+        "치유 · 보호"
+      ],
+      "gains": [
+        "체력 336 → 449 · 공격 38 → 57 · 공격 피해 ×1 → ×0.34",
+        "체력 336 → 502 · 공격 38 → 57 · 공격 피해 ×1"
+      ],
+      "counts": [
+        "치유 전직 사제 1명"
+      ],
+      "korean": true,
+      "layout": {
+        "width": 844,
+        "height": 390,
+        "rects": [
+          {
+            "cls": "priestCount",
+            "bounds": [
+              603,
+              28,
+              799,
+              65
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole curse",
+            "bounds": [
+              62,
+              322,
+              393,
+              348
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              62,
+              378,
+              393,
+              404
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              62,
+              406,
+              393,
+              432
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              62,
+              440,
+              393,
+              496
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              62,
+              510,
+              393,
+              564
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "priestRole heal",
+            "bounds": [
+              451,
+              322,
+              782,
+              348
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              451,
+              378,
+              782,
+              404
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "",
+            "bounds": [
+              451,
+              406,
+              782,
+              432
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "gain",
+            "bounds": [
+              451,
+              440,
+              782,
+              496
+            ],
+            "overflow": 0
+          },
+          {
+            "cls": "hot",
+            "bounds": [
+              451,
+              510,
+              782,
+              564
+            ],
+            "overflow": 0
+          }
+        ]
+      },
+      "saved": {
+        "job": 2,
+        "title": "아크엔젤",
+        "lv": 2
+      },
+      "reloaded": {
+        "job": 2,
+        "title": "아크엔젤",
+        "lv": 2
+      }
+    }
+  ],
+  "errors": [],
+  "pass": true
+}
