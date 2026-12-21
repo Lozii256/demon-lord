@@ -6845,3 +6845,100 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #right .bloodGuide summary{cursor:pointer;color:#ffda84}
 #right .bloodGuide p{font-size:15px;word-break:keep-all}
 #right .bloodGuide .lit{color:#79edc3}
+
+#mobileBar{display:none}
+.phone body{overflow:auto;background:#0a1121;overscroll-behavior-x:none}
+.phone body button{touch-action:manipulation}
+.phone #screen{position:relative;inset:auto;transform:none!important;display:flex;flex-direction:column;width:100%;height:auto;min-height:100dvh;padding:calc(100px + env(safe-area-inset-top)) 0 env(safe-area-inset-bottom);overflow:visible}
+.phone #screen>header,.phone #screen>footer,.phone #screen #field>#go,.phone #screen #right>.icon,.phone #screen #quick{display:none!important}
+.phone #screen>main{display:flex;flex-direction:column;align-items:center;position:static;width:100%;height:auto;overflow:visible;gap:0}
+.phone #screen #field{order:-1;zoom:var(--mField);width:1144px;height:714px;flex:none;margin:0}
+.phone #screen .side{zoom:var(--mScale);width:456px;flex:none;height:714px;position:relative;overflow:auto}
+.phone #screen .side .gate{touch-action:manipulation}
+.phone #screen .side kbd{display:none}
+.phone #screen .side .card{touch-action:manipulation;cursor:pointer}
+.phone #screen .side.drawn .rosterActions button,.phone #screen .side.sheet button{min-height:48px}
+.phone #screen #right{display:none}
+.phone #screen #right:has(.panel){display:block;position:fixed;inset:0;z-index:80;background:#030a1bcc;width:auto;height:auto;overflow:auto;padding:12px}
+.phone #screen #right .panel{position:relative;inset:auto;width:min(100%,480px);margin:auto;max-height:90dvh}
+.phone #screen #right .panel .head{position:sticky;top:0;z-index:2;background:#263752}
+.phone #screen #right .panel .head:after{content:"닫기 ×";font-size:14px}
+.phone #screen #veil.show{position:fixed;inset:0;z-index:300;overflow:auto;align-items:safe center;justify-items:safe center}
+.phone #screen #veil .window{max-height:none;flex:none;overflow:auto}
+.phone #screen #toast{position:fixed;z-index:420;max-width:94vw;width:max-content;top:auto;bottom:12px;font-size:15px;white-space:normal}
+.phone #mobileBar{display:block;position:fixed;top:0;left:0;right:0;background:#10192c;z-index:55;border-bottom:1px solid #b08c55;padding:calc(6px + env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) 8px max(9px,env(safe-area-inset-left));font-size:14px}
+.mStatus,.mRow,.mTitle,.mDirection,.mTarget{display:flex;align-items:center;gap:6px}
+.mStatus,.mTitle,.mDirection{justify-content:space-between}
+.mStatus{min-height:28px;color:#ffdd8c;font-weight:bold}
+.mStatus span:first-of-type{color:#ff9c99}
+.mStatus span:last-child{color:#84ebdf}
+.mRow{margin-top:6px}
+#mobileBar button,#mobilePanel button{display:flex;align-items:center;justify-content:center;flex:1;background:linear-gradient(#2a405e,#1a2943);border:1px solid #526988;border-radius:9px;min-height:44px;font-size:15px;font-weight:bold;padding:5px;color:#fff6db}
+#mobileBar .gold,#mobilePanel .gold{color:#271922;background:linear-gradient(#ffe19b,#e6a950);border-color:#ffe7a3}
+#mobilePanel{width:min(96vw,480px);border:1px solid #a68e63;border-radius:16px;background:#101b31;color:#fff2d0;max-height:95dvh;padding:12px;overscroll-behavior:contain}
+#mobilePanel::backdrop{background:#030916cf}
+.mTitle{font-size:19px}
+#mobilePanel .mTitle button{flex:0 0 60px}
+#mobilePanel p,.mDirection{font-size:14px;color:#c4d6ed;margin:8px 0}
+.mDirection{color:#fcd380}
+.mGrid,.mMenu{display:grid;gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.mMenu{margin-top:12px;grid-template-columns:repeat(3,1fr)}
+#mobilePanel .mGrid button{flex-direction:column;min-width:0;height:clamp(52px,10dvh,78px);overflow:hidden}
+#mobilePanel .mGrid span{font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+#mobilePanel .mGrid .empty{border:1px dashed #60888e;background:#11263a;color:#71d7c5}
+#mobilePanel .mGrid .chosen{border:2px solid #ffc759;background:#503649}
+#mobilePanel .pixel{height:36px;width:36px;object-fit:contain;image-rendering:pixelated}
+.mTarget{font-size:14px;border-top:1px solid #34475d;padding:8px 0}
+.mTarget span{flex:1}
+.mTarget small{display:block;color:#ffcf68}
+#mobilePanel .mTarget button{flex:0 0 52px}
+#mobilePanel>.gold{width:100%;margin-bottom:10px}
+.phone[data-phase=sheet] #screen #field,.phone[data-phase=offer] #screen #field{display:none}
+.phone[data-phase=sheet] #screen{padding-top:calc(46px + env(safe-area-inset-top))}
+.phone[data-phase=result] #screen #field{zoom:1;width:100%;height:auto;overflow:visible;background:none}
+.phone[data-phase=result] #screen #field>:not(#summons),.phone[data-phase=result] #screen .side{display:none!important}
+.phone[data-phase=result] #screen #field #summons{display:flex;position:relative;inset:auto;width:100%;height:auto;align-items:flex-start;padding:4px;zoom:var(--mDialog);overflow:visible}
+.phone[data-phase=result] #screen #results{max-height:none;height:auto;overflow:visible}
+.phone.widePhone #screen>main{flex-direction:row;align-items:flex-start;justify-content:center}
+.phone.widePhone #screen #field{position:sticky;top:98px}
+.phone.widePhone[data-phase=offer] #screen #field,.phone.widePhone[data-phase=sheet] #screen #field{display:block}
+.phone.widePhone #mobileBar{display:flex;gap:18px;align-items:center}
+.phone.widePhone .mStatus{flex:1}
+.phone.widePhone .mRow{margin:0;flex:1.15}
+.phone.widePhone #screen{padding-top:calc(62px + env(safe-area-inset-top))}
+.phone.widePhone #screen #field{top:62px}
+.phone.widePhone #mobilePanel{width:min(96vw,660px)}
+.phone.widePhone #mobilePanel .mGrid button{height:45px;flex-direction:row}
+.phone.widePhone #mobilePanel .mGrid .pixel{width:28px;height:28px}
+.phone #screen #skillGuide{overflow:auto}
+.phone #screen #skillGuide header,.phone #screen #skillGuide footer{display:flex}
+.phone #screen #handDialog,.phone #nodePane{max-width:96vw;max-height:95dvh;overflow:auto}
+
+.phone[data-phase=result] #screen #field #summons{flex-direction:column;align-items:center;justify-content:flex-start;gap:12px}
+.phone[data-phase=result] #screen #field #summons>*{flex:none;max-width:100%;width:510px;margin:0;overflow:auto}
+.phone[data-phase=result] #screen #field #results{padding:16px 10px}
+.phone #results .resultHeading,.phone #results .rewardStrip,.phone #results .row,.phone #veil .window .row{flex-wrap:wrap;gap:6px}
+.phone #results button,.phone #veil .window button{min-height:54px}
+.phone #veil .window:has(.expShop,.relicDraw,.diceChoice){width:480px;min-width:0;padding:16px}
+.phone #veil .expCards{grid-template-columns:minmax(0,1fr);width:auto;gap:9px}
+.phone #veil .expCards :is(.relic,.boon){padding:10px;gap:4px}
+.phone #veil .expCards button{width:100%}
+.phone #veil .expShop .purchasedBuffs,.phone #veil .expShop{width:auto;max-width:100%}
+.phone #veil .window .close{position:sticky;float:right;top:0;z-index:5}
+.phone #handDialog{padding:14px}
+.phone #handDialog .powers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.phone #handDialog .powers button{width:100%;min-width:0;min-height:60px;font-size:15px}
+.phone #handDialog .powers button strong{display:block;font-size:18px}
+.phone #screen #field #hint{display:none}
+.phone #screen .side.sheet #tray{overflow-y:auto}
+.phone #screen .side.drawn .rosterActions button,.phone #screen .side.sheet button{min-height:55px}
+.phone #mobilePanel .mTarget .pixel{flex-shrink:0}
+.phone #mobileBar .mRow button{white-space:nowrap}
+@media(max-width:360px){.phone #mobileBar button,.phone .mStatus{font-size:13px}}
+.tapHelp,.phone .pcHelp{display:none}.phone .tapHelp{display:inline}
+
+.phone #veil .window:has(.soundLevels){width:470px;min-width:0;padding:14px}
+.phone #veil .soundLevels{flex-direction:column;gap:6px}
+.phone #veil .soundLevels label{min-height:44px}
+.phone #veil .soundLevels input{height:40px}
+.phone #veil .window:has(.soundLevels) .odds{width:100%;min-width:0;font-size:16px}

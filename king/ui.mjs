@@ -41,6 +41,7 @@ const arena = $('#field'),
   veil = $('#veil')
 road($('#road'))
 function fit() {
+  mobileLayout()
   $('#screen').style.transform =
     'translate(-50%,-50%) scale(' + Math.min(innerWidth / 1600, innerHeight / 900) + ')'
 }
@@ -1114,7 +1115,7 @@ function bindDrag(b, u) {
   const i = u.id
   b.ondragstart = () => false
   b.onpointerdown = (e) => {
-    if (played || e.button !== 0 || drag || sideBack || !R.idle(s)) return
+    if (phoneMode() || played || e.button !== 0 || drag || sideBack || !R.idle(s)) return
     b.setPointerCapture(e.pointerId)
     const [x, y] = point(e)
     drag = { i, b, x, y, left:parseFloat(b.style.left), top:parseFloat(b.style.top), id: e.pointerId }
@@ -1709,6 +1710,7 @@ document.addEventListener(
     if (carrying && e.target.closest('#nodePane')) return
     const src = e.target.closest('[data-pick]')
     if (src) {
+      if(phoneMode())return
       e.preventDefault()
       grab(+src.dataset.pick, e)
     } else if (carrying) {
@@ -2441,11 +2443,11 @@ function settings() {
    )
    .join('')}</div>
 ${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolling),btn('tips','초반 조작 안내 '+(opt.tips?'켜짐':'꺼짐'),'tool'))}
- <details class="combatGuide"><summary>3가지 기본 조작</summary><div class="notice">① M · 주사위에서 소환, 빈 자리에 끌어 영입<br>② 아군 위에 놓아 강화, ◆에 놓아 새 각인 전수. 동일 각인 자동 성장<br>③ F · 전투 시작 및 다음 웨이브, 보스 전술에서 표적 확인</div></details>
+ <details class="combatGuide"><summary>3가지 기본 조작</summary><div class="notice"><span class="pcHelp">① M · 주사위에서 소환, 빈 자리에 끌어 영입<br>② 아군 위에 놓아 강화, ◆에 놓아 새 각인 전수. 동일 각인 자동 성장<br>③ F · 전투 시작 및 다음 웨이브, 보스 전술에서 표적 확인</span><span class="tapHelp">① 굴리기로 병사 소환 · 위치 지정으로 영입<br>② 강화 · 전수에서 대상을 선택하고 확정<br>③ 배치에서 병사와 목적지를 차례로 탭</span></div></details>
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">주사위 6개 · 한 번에 행동력 1. 기본 소환 40% · 유물 6% · 골드 14% · 꽝 40%. 꽝마다 다음 소환 확률이 10%p씩 올라 최대 80%가 됩니다. 보상을 받으면 40%로 돌아갑니다. 유물 효과와 재굴림은 표시 확률에 포함되지 않습니다.<br> 한 쌍은 꽝. 두 쌍은 보석이 딱 한 개면 골드 +1, 나머지는 꽝. 같은 병사 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 짝의 계약은 병사 한 쌍 + 보석 한 쌍만 일반 병사로 구제. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.11 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.12 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -3708,10 +3710,141 @@ else if (s.pending) get(s.pending).g === 4 && get(s.pending).lv < 3 ? actions.ev
 
 if (interrupted) toast('중단된 전투를 같은 편성으로 계산해 결과를 확정했습니다.')
 
-mountHover(()=>s,()=>!!(carrying||drag?.active||veil.className||document.querySelector('dialog[open]')))
+mountHover(()=>s,()=>!!(phoneMode()||carrying||drag?.active||veil.className||document.querySelector('dialog[open]')))
 
 function gateRisk(){
   return s.diceMode && ['easy','normal'].includes(s.mode) && s.r<R.limit(s)
     ? '패배 시 하트 1개 소모 · 0개가 되면 원정 종료'
     : '패배 시 원정 종료'
 }
+
+// Mobile controls use the same run, placement and review actions as the desktop.
+function phoneMode(){
+ return innerWidth<=760 || (matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0) && Math.min(innerWidth,innerHeight)<1050 || innerHeight<=510&&innerWidth<=1024
+}
+function mobileLayout(){
+ const root=document.documentElement, wide=innerWidth>innerHeight&&innerWidth>=640
+ root.classList.toggle('phone',phoneMode())
+ root.classList.toggle('widePhone',wide)
+ if(!phoneMode())return
+ const w=document.documentElement.clientWidth, side=wide?Math.min(390,w*.38):Math.min(w,500)
+ root.style.setProperty('--mSide',side+'px')
+ root.style.setProperty('--mScale',side/456)
+ root.style.setProperty('--mField',(wide?w-side:w)/1144)
+ root.style.setProperty('--mDialog',Math.min(1,(w-16)/530))
+}
+function attachPhone(){
+ const bar=document.createElement('div'), box=document.createElement('dialog')
+ bar.id='mobileBar';box.id='mobilePanel'
+ document.body.append(bar,box)
+ const mb=(id,label,cls='',off=false)=>'<button type="button" class="'+cls+'" data-mobile="'+id+'" '+(off?'disabled':'')+'>'+label+'</button>'
+ let origin=0, mode='',last='',previous='',raf
+ const dismiss=()=>{box.close();origin=0;mode=''}
+ const show=(title,body)=>{
+  box.innerHTML='<div class="mTitle"><strong>'+title+'</strong>'+mb('close','닫기')+'</div>'+body
+  if(!box.open)box.showModal()
+ }
+ function grid(id=0,join=false){
+  origin=id;mode=join?'join':'move'
+  const from=get(id)
+  const caption=join?'새 병사를 놓을 빈칸을 탭하세요':from?from.title+' · 빈칸은 이동, 아군은 자리 교환':'옮길 병사를 먼저 탭하세요'
+  const tiles=slots.map(p=>{
+   const u=s.army.find(x=>x.pos===p)
+   return mb('cell:'+p,u?face(u)+'<span>'+u.title+'</span>':'<b>＋</b>',u?(u.id===id?'chosen':'occupied'):'empty',join?!!u:!id&&!u)
+  }).join('')
+  show(join?'영입 위치 선택':'전열 배치','<p role="status">'+caption+'</p><div class="mDirection">후열<span>전열　→ 적군</span></div><div class="mGrid">'+tiles+'</div>'+(from?'<div class="mRow">'+mb('detail:'+id,'능력 · 스킬')+mb('move','선택 해제')+'</div>':''))
+ }
+ function material(){
+  const card=s.offer?.[0]
+  if(!card||rolling||review)return
+  mode='feed'
+  show(card.title+' 활용','<p>강화할 아군을 탭하면 변경 내용을 먼저 확인할 수 있어요.</p>'+
+   (R.free(s)?mb('join','빈칸에 영입','gold'):'')+sorted().map(u=>{
+    const normal=R.estimate(s,u.id,card.id,false)
+    const inherit=R.estimate(s,u.id,card.id,true)
+    const plan=planMarks(u,card.mark)
+    return '<div class="mTarget">'+face(u)+'<span>'+u.title+'<small>'+stars(u)+'</small></span>'+mb('feed:'+u.id,'강화','',!normal)+(plan.changed&&inherit?mb('inherit:'+u.id,'전수','gold'):'')+'</div>'
+   }).join(''))
+ }
+ function menu(){
+  mode='menu'
+  show('원정 메뉴','<div class="mMenu">'+[['panel:0','아군'],['panel:1','적군'],['panel:2','조합'],['panel:3','전투 기록'],['panel:4','적 배치'],['shop','상점'],['ledger','유물'],['stoneGuide','마석 · 노드'],['automation','빠른 강화'],['book','도감'],['difficulty','난이도'],['settings','설정']].map(([k,l])=>mb(k,l)).join('')+'</div>')
+ }
+ function use(key){
+  const [k,arg]=key.split(':'),n=Number(arg)
+  if(k==='close')return dismiss()
+  if(k==='cell'){
+   const u=s.army.find(x=>x.pos===n)
+   if(mode==='join'){
+    if(!s.offer||!R.free(s)||u)return
+    const a=R.recruit(s,0)
+    if(a){dismiss();R.move(s,a.id,n);afterPick(a,a.title+' 배치')}
+    return
+   }
+   if(!R.idle(s))return dismiss()
+   if(!origin||origin===u?.id)return grid(origin?0:u?.id)
+   if(R.move(s,origin,n)){dismiss();commit();toast(u?'위치 교환 완료':'이동 완료')}
+   return
+  }
+  if(k==='move'){clearUnit();return grid()}
+  if(k==='join')return grid(0,true)
+  if(k==='use')return material()
+  if(k==='menu')return menu()
+  dismiss()
+  if(k==='detail'){unit(n);$('.side').scrollIntoView({block:'center'});return}
+  if(k==='feed'||k==='inherit'){if(s.offer)confirmFeed(n,s.offer[0].id,k==='inherit');return}
+  if(k==='roll'){clearUnit();return summon()}
+  if(k==='go')return go.click()
+  if(k==='back'){if(selected)clearUnit();if(panel>=0)panels(panel);return}
+  if(k==='book')return $('.library').click()
+  if(k==='panel')return panels(n)
+  if(k==='shop'||k==='settings')return $('#'+k).click()
+  document.querySelector('[data-act="'+key+'"]')?.click()
+ }
+ function refresh(){
+  raf=0
+  if(!phoneMode()){if(box.open)dismiss();const v=veil.querySelector('.window');if(v)v.style.zoom='';return}
+  const result=!!$('#results')&&!summons.hidden
+  const sheet=$('.side').classList.contains('sheet')
+  const stage=result?'result':played?'play':talk?'talk':sheet?'sheet':s.offer?'offer':s.dice||rolling?'roll':'prep'
+  const key=[stage,s.r,s.mp,s.gold,s.life,s.hand,selected,panel,!!s.pending,paused,opt.speed,!!veil.className].join('/')
+  if(key!==last){
+   last=key
+   const blocked=sheet||rolling||!!s.dice||!!s.pending
+   const status='<div class="mStatus"><b>'+R.modeOf(s).name+'　'+s.r+' / '+R.limit(s)+'</b><span>♥ '+s.life+'</span><span>⚡ '+s.mp+'</span><span>'+s.gold+' G</span><span>손 '+(s.hand||0)+'%</span></div>'
+   let buttons=played?mb('go',paused?'계속':'정지')+mb('speed','× '+opt.speed)+mb('skipBattle','전투 스킵','gold'):result?mb('next',s.phase==='end'?'원정 결과':'다음으로','gold'):stage==='offer'?mb('join','위치 지정','',!R.free(s))+mb('use','강화 · 전수','gold'):talk?mb('skipTalk','대화 건너뛰기'):blocked?'':mb('move','배치')+mb('roll','⚄ 굴리기','gold',s.mp<1)+mb('go','전투')+mb('menu','메뉴')
+   bar.innerHTML=status+(buttons?'<div class="mRow">'+buttons+'</div>':'')
+   document.documentElement.dataset.phase=stage
+   if(stage!==previous){
+    if(stage==='sheet'||stage==='offer')window.scrollTo(0,0)
+    if(['sheet','offer','roll'].includes(stage))$('.side').scrollTop=0
+    if(['prep','play','result','talk'].includes(stage))window.scrollTo(0,0)
+    previous=stage
+   }
+  }
+  const win=veil.querySelector('.window')
+  if(win&&veil.className){
+   const z=Math.min(1,(document.documentElement.clientWidth-16)/Math.max(win.offsetWidth,1))
+   if(Math.abs((parseFloat(win.style.zoom)||1)-z)>.005)win.style.zoom=z
+  }
+ }
+ function request(){if(!raf)raf=requestAnimationFrame(refresh)}
+ new MutationObserver(request).observe($('#screen'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','inert','class']})
+ window.addEventListener('resize',()=>{last='';request()})
+ document.addEventListener('click',e=>{
+  if(!phoneMode())return
+  const button=e.target.closest('button')
+  if(!button||button.disabled)return
+  const key=button.dataset.mobile
+  if(key){e.stopImmediatePropagation();use(key);request();return}
+  if(button.hasAttribute('data-pick')){e.stopImmediatePropagation();material();return}
+  const act=button.dataset.act||''
+  if(act==='join:0'&&s.offer){e.stopImmediatePropagation();grid(0,true);return}
+  if(act.startsWith('unit:')&&!played&&!sideBack&&!talk&&!s.offer&&R.idle(s)&&!selected){
+   e.stopImmediatePropagation();if(panel>=0)panels(panel);grid(+act.split(':')[1])
+  }
+ },true)
+ box.addEventListener('click',e=>{if(e.target===box&&e.clientY<box.getBoundingClientRect().top)dismiss()})
+ refresh()
+}
+attachPhone()
