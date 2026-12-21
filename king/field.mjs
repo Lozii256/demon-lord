@@ -194,7 +194,7 @@ export function report(b) {
 
 // Keep each sprite and HP bar readable even where the perspective road compresses rows.
 // Store offsets only on playback snapshots. Never move a combatant or change hit testing.
-export function project(frames, bosses, column, w, h) {
+export function project(frames, bosses, column, w, h, melee = null) {
   const bound = (n, min, max) => Math.max(min, Math.min(max, n))
   let previous = new Map()
   for (const { units } of frames) {
@@ -218,8 +218,11 @@ export function project(frames, bosses, column, w, h) {
           const extra = bosses.has(a.id) || bosses.has(b.id) ? 27 : a.giant || b.giant ? 13 : 0
           const dx = a.px - b.px,
             dy = a.py - b.py
-          if (Math.abs(dx) >= 68 + extra || Math.abs(dy) >= 70 + extra) continue
-          const d = Math.hypot(dx / (68 + extra), dy / (70 + extra))
+          // Only allied melee silhouettes may share space during playback.
+          const tight = !extra && a.side === b.side && melee?.has(a.id) && melee.has(b.id)
+          const width = tight ? 54 : 68 + extra, height = tight ? 55 : 70 + extra
+          if (Math.abs(dx) >= width || Math.abs(dy) >= height) continue
+          const d = Math.hypot(dx / width, dy / height)
           if (d >= 0.999) continue
           const factor = d ? ((1 - d) * 0.5) / d : 0
           const x = d ? dx * factor : 43,

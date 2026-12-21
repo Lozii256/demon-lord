@@ -55,6 +55,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
     column,
     field.clientWidth,
     field.clientHeight,
+    new Set(clip.initial.filter(u=>u.range<2).map(u=>u.id)),
   )
   const coords = (u) =>
     u.px != null
