@@ -3,7 +3,7 @@ import {stageEnd} from './march.mjs'
 export function gateCharge(s){
  if(!s.diceMode || s.handWave===s.r)return
  s.handWave=s.r
- const amount=s.mode==='easy'&&(s.r===20||s.r===30)?100:stageEnd(s)?25:s.r%10===0?15:s.r%5===0?10:0
+ const amount=s.mode==='easy'&&(s.r===20||s.r===30)?50:stageEnd(s)?25:s.r%10===0?15:s.r%5===0?10:0
  s.hand=Math.min(100,(s.hand||0)+amount)
 }
 

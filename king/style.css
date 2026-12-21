@@ -6959,3 +6959,9 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #mobilePanel .mGrid button{position:relative} .risk13{position:absolute;top:0;right:0;font:bold 12px/18px sans-serif;padding:0 4px;background:#8f1636;color:white;border-radius:5px;z-index:2}
 
 .march button.lockedHard:disabled{opacity:1;cursor:not-allowed;background:#1e2234;color:#b6bfd3;border:1px dashed #b69256}
+
+#screen #field #handMeter{top:12px}
+#screen #field .round{margin-top:55px}
+#screen #field #spoils{top:158px;padding:4px 14px;line-height:24px;height:36px;box-sizing:border-box}
+#screen #field #threat:not([hidden]),#screen #field #boss{top:158px}
+#screen #field #bondGoal:not(:empty){top:202px}

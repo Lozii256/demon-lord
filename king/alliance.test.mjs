@@ -41,8 +41,8 @@ test('easy casting counter is stronger on 20R only and shown in the choice',()=>
   assert.ok(choices({casting:true,breakDamage:damage})[0][2].includes(want+'%'))
  }
 })
-test('easy 20R fully charges once without changing other modes',()=>{
- for(const [mode,want] of [['easy',100],['normal',25],['hard',15]]){
+test('easy 20R adds 50 points once without changing other modes',()=>{
+ for(const [mode,want] of [['easy',50],['normal',25],['hard',15]]){
   const s={mode,diceMode:true,r:20,hand:0}
   gateCharge(s)
   assert.equal(s.hand,want)
@@ -51,8 +51,8 @@ test('easy 20R fully charges once without changing other modes',()=>{
   assert.equal(s.hand,0)
  }
 })
-test('easy final charges the hand exactly once without changing normal',()=>{
- for (const [mode,want] of [['easy',100],['normal',15],['hard',25]]) {
+test('easy final adds 50 points to the hand exactly once without changing normal',()=>{
+ for (const [mode,want] of [['easy',50],['normal',15],['hard',25]]) {
   const s={mode,diceMode:true,r:30,hand:0}
   gateCharge(s)
   assert.equal(s.hand,want)

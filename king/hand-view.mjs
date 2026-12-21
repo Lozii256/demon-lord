@@ -27,7 +27,7 @@ style.textContent=`
 .handImpact .voidPalm path:nth-child(3){fill:var(--a)}
 .handImpact:before,.handImpact:after{content:"";position:absolute;width:56vmin;aspect-ratio:1;border-radius:50%;border:5px double var(--a);box-shadow:0 0 36px var(--b),inset 0 0 30px var(--b);animation:handRing .52s .24s both}
 .handImpact:after{animation-delay:.29s;border-width:1px}
-.handImpact .seal{position:absolute;width:73vmin;color:#ffdb9d;filter:drop-shadow(0 0 9px #fb5b14);animation:sealSnap .38s both}
+.handImpact .handSigil{aspect-ratio:1;height:73vmin;position:absolute;width:73vmin;color:#ffdb9d;filter:drop-shadow(0 0 9px #fb5b14);animation:sealSnap .38s both}
 @keyframes sealSnap{0%{opacity:0;transform:scale(1.25)}59%{opacity:1;transform:scale(.9) rotate(18deg)}68%{filter:brightness(3)}100%{opacity:0;transform:scale(1.3) rotate(12deg)}}
 @keyframes handRing{from{opacity:0;transform:scale(.3)}12%{opacity:1}to{transform:scale(3);opacity:0}}
 @keyframes shatter{from{transform:rotate(var(--r)) scale(0)}to{transform:rotate(var(--r)) translateX(43vw);opacity:0}}
@@ -51,7 +51,9 @@ export function promptHand(c,commit){
  const d=document.createElement('dialog')
  d.id='handDialog'
  d.setAttribute('aria-label','마왕의 손')
- d.innerHTML='<div class="eye">'+eye+'</div><h2>마왕의 손 · '+c.reason+'</h2><p>아군 생존 '+c.alive+' / '+c.total+'　·　남은 적 체력 '+Math.ceil(c.hp).toLocaleString('ko-KR')+'</p><div class="powers">'+choices(c).map(([key,name,detail])=>'<button data-power="'+key+'"><strong>'+name+'</strong>'+detail+'</button>').join('')+'</div>'
+ const powers=choices(c)
+ if(!c.casting)powers.unshift(powers.splice(1,1)[0])
+ d.innerHTML='<div class="eye">'+eye+'</div><h2>마왕의 손 · '+c.reason+'</h2><p>아군 생존 '+c.alive+' / '+c.total+'　·　남은 적 체력 '+Math.ceil(c.hp).toLocaleString('ko-KR')+'</p><div class="powers">'+powers.map(([key,name,detail])=>'<button data-power="'+key+'"><strong>'+name+'</strong>'+detail+'</button>').join('')+'</div>'
  d.oncancel=e=>e.preventDefault()
  d.onkeydown=e=>e.stopPropagation()
  d.onclick=e=>{
@@ -68,7 +70,7 @@ export function handImpact(key,shatter,sound){
  const f=document.createElement('div')
  f.className='handImpact'
  f.dataset.cue=key
- const seal='<svg class="seal" viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="2"><circle r="96"/><circle r="86" stroke-dasharray="2 5"/><path d="M0 -85L74 42H-74Z M0 85L74 -42H-74Z"/><circle r="46"/></svg>'
+ const seal='<svg class="handSigil" viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="2"><circle r="96"/><circle r="86" stroke-dasharray="2 5"/><path d="M0 -85L74 42H-74Z M0 85L74 -42H-74Z"/><circle r="46"/></svg>'
  f.innerHTML=palm+(shatter?seal+Array.from({length:26},(_,i)=>'<i style="--r:'+i*13.85+'deg;width:'+(3+i%7)+'vw"></i>').join(''):'')
  document.body.append(f)
  setTimeout(()=>{if(f.isConnected)sound(shatter?'handShatter':'handStrike')},240)
