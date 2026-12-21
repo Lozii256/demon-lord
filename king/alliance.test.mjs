@@ -33,7 +33,24 @@ test('easy and normal dice gates cost one life, and the last wave still requires
  }
 })
 
-import {gateCharge} from './hand.mjs'
+import {gateCharge,breakDamage,choices} from './hand.mjs'
+test('easy casting counter is stronger on 20R only and shown in the choice',()=>{
+ for(const [mode,r,want] of [['easy',10,15],['easy',20,55],['easy',30,15],['normal',20,45],['hard',20,10]]){
+  const damage=breakDamage({mode,r,diceMode:true})
+  assert.equal(damage,want)
+  assert.ok(choices({casting:true,breakDamage:damage})[0][2].includes(want+'%'))
+ }
+})
+test('easy 20R fully charges once without changing other modes',()=>{
+ for(const [mode,want] of [['easy',100],['normal',25],['hard',15]]){
+  const s={mode,diceMode:true,r:20,hand:0}
+  gateCharge(s)
+  assert.equal(s.hand,want)
+  s.hand=0
+  gateCharge(s)
+  assert.equal(s.hand,0)
+ }
+})
 test('easy final charges the hand exactly once without changing normal',()=>{
  for (const [mode,want] of [['easy',100],['normal',15],['hard',25]]) {
   const s={mode,diceMode:true,r:30,hand:0}

@@ -11,7 +11,7 @@ const countUse = (u, k, group = 'marks') => {
 import { united, compactTraining } from './king/march.mjs'
 import { applyMarks } from './king/imprint.mjs'
 import { kinship, limits, combatLevel } from './king/gate.mjs'
-import {handController} from './king/hand.mjs'
+import {handController,breakDamage} from './king/hand.mjs'
 import { openingPlan, openingTick, pattern, sealRule, sealIds } from './king/raids.mjs'
 import { prepare, orders, frontline } from './king/tactics.mjs'
 import { technique } from './king/skills.mjs'
@@ -238,7 +238,7 @@ export function formation(s) {
     for (const enemy of foes) if (enemy.champion) enemy.atk = Math.round(enemy.atk * 0.85)
   }
   if (s.portal && s.diceMode && s.mode === 'easy' && s.r>15) {
-    const scale = s.r===20 ? 1.05 : s.r===30 ? 0.765 : 0.90
+    const scale = s.r===20 ? 1.24 : s.r===30 ? 0.815 : 0.90
     for (const u of foes) {
       u.atk = Math.round(u.atk * scale)
       u.hp = u.max = Math.round(u.max * scale)
@@ -1549,7 +1549,7 @@ export function fight(s, record = false) {
           }
         }
       }
-      if(kind==='마왕의 파멸')n=Math.ceil(b.max*(s.diceMode && s.mode==='normal' ? .45 : s.diceMode && s.mode==='easy' ? .15 : .10))
+      if(kind==='마왕의 파멸')n=Math.ceil(b.max*(breakDamage(s)/100))
       const absorbed = Math.min(n, b.shield)
       if (record && absorbed && s.version === 72) emit('보호막 흡수', b, b, absorbed)
       if (record && absorbed && b.wards) {
