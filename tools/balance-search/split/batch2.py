@@ -28,7 +28,9 @@ def jobs():
                 [('screen',OLD+['replay']),('runs',TASKS)]}
     choice=PLAN['selected']
     assert stage=='holdout' and choice in OPTIONS and choice.startswith('s')
-    return {n+'-'+k:(n,[k]) for n in ['current','p13',choice] for k in TASKS+['trace','new']}
+    names=['current','p13',choice,*PLAN.get('comparison',[])]
+    assert len(set(names))==len(names) and all(n in OPTIONS for n in names)
+    return {n+'-'+k:(n,[k]) for n in names for k in TASKS+['trace','new']}
 
 def execute(job,root):
     name,tasks=jobs()[job]

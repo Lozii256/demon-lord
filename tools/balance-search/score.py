@@ -31,8 +31,9 @@ def check_plan(root,stage):
         require(saved['selected'] in OPTIONS and saved['selected'].startswith('p'), '검증 후보 오류')
     return saved
 
-def campaigns(root,stage,name):
-    settings=PLAN[stage]
+def campaigns(root,stage,name,settings=None):
+    if settings is None:
+        settings=PLAN[stage]
     data={}
     for task in POLICIES+BUILDS:
         rows=read_jsonl(root/stage/name/(task+'.jsonl'))
