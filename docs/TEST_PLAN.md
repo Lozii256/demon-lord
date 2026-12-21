@@ -70,3 +70,9 @@
 - 기준 ec435adb7a51064484f5e8e79fe0f69f0b72adf0, 실행 dd45e509bdab500df939ad4cdc091a031af31324. REQ-44~46. [Actions 50863983662](https://github.com/Lozii256/demon-lord/actions/runs/50863983662) 40×50 + merge 성공. 시드/원정 종료/0노드·pact 없음/목표·실제 편성 검사 포함. artifact 17465800527 로컬 SHA256 일치, 전체 6개 표 동일, 각 조합 seed1 실제 재실행 20/20 전체 JSON 일치.
 - 독립 검수 composition_review: 20종 목표 열거 및 실제 행동 경로/보존, 적 사망 지표 수정 후 실행. 전투 통계 down의 한계(귀환 이후 재사망)와 고정 편성 선택·성장 혼입 명시. [상세 결과](validation/v0.12.23/composition-2000/README.md).
 - Development guard 50863983496 2/2 성공(회귀 및 실제 브라우저 QA/빌드), 게임 원본 차이 없음. 역대 자동탐색 node --test 실패 이력 별도 REQ-37 유지. 이 검증은 PC 전체 사람 플레이 및 출시 승인 아님. 공개판 보존.
+
+
+## 검증 영수증 — 2026-12-22 KST v0.12.24
+- 기준 7b771ed6e9c105db6e98dbd420708335524a1ca3, 실측 후보 a19ff425d2f4e458212c89df6ecd84d40d5a7ecb. REQ-47~50, [실측·재현 및 원시 artifact SHA](validation/v0.12.24/README.md). 독립 balance_review: 전체 149 형태, 치유 적용, 모든 모드 보스 범위 검토. 신규 4개 테스트 PASS.
+- Guard 50868466381 성공 2/2 jobs, npm test 및 최신 명시 테스트 PASS; standalone 7,505,615 bytes / v0.12.24, 브라우저 PC 실제 숫자 42/42, 오류 0, 저장 이전 true, 돌격, 마왕의 손 및 기존 layout/8인 검사 PASS. 역사 전체 node --test 미해결 REQ-37 별도 유지.
+- Pilot 50867577975 성공 1200판; Final 50868466394 성공 2600판; ZIP 검증 및 로컬 26판 전체 JSON exact. 20/40R 목표 35~45% 충족. 전체 승률 변화/잔존 편차·이전 목표 차이 기록. 실제 사람 플레이 및 노드 성장 미검증, 사용자 배포 요청 없음.
