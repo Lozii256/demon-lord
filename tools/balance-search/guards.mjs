@@ -80,7 +80,15 @@ function testFight(seed, g, field, phase, job, abs, record) {
 
 export function* guards(split) {
   assert.ok(Object.hasOwn(plans, split), 'train, check, holdout, fresh 중 하나를 지정하세요.')
-  const plan = plans[split]
+  yield* scenarios(plans[split])
+}
+
+export function* independentGuards(seeds){
+  assert.ok(seeds.length>0 && new Set(seeds).size===seeds.length && seeds.every(Number.isSafeInteger))
+  yield* scenarios({seeds,grades,fields})
+}
+
+function* scenarios(plan){
   for (const seed of plan.seeds) for (const g of plan.grades) {
     const [two, three] = limits[g]
     const phases = [

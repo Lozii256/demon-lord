@@ -26,10 +26,16 @@ export function factor(a,kind,original,p){
 let active=false
 export async function install(name){
   assert.ok(Object.hasOwn(options,name),'후보 이름 오류')
+  return installPair(options[name],options[name],name==='current')
+}
+
+export async function installPair(two,three,unmodified=false){
+  for(const p of [two,three])for(const k of ['basic','skill','proc','plaguePoison'])
+    assert.ok(Number.isFinite(p[k])&&p[k]>0&&p[k]<=1)
   assert.ok(!active,'후보별 별도 프로세스가 필요합니다')
   active=true
-  const config=options[name]
-  if(name==='current')return
+  const config={two,three}
+  if(unmodified)return
   const engine=new URL('../../battle.mjs',import.meta.url).href
   const marker='export const damageFactor = (a,kind) => a.offensiveDamage && !externalHits.has(kind) ? a.offensiveDamage : 1'
   let found=false
@@ -40,12 +46,13 @@ export async function install(name){
     assert.equal(code.split(marker).length,2,'전투 엔진 변경. 배율 실험 재검토 필요')
     found=true
     const original=marker.replace('export const damageFactor','const originalDamageFactor')
-    const replacement=original+'\nconst probeFactor='+factor.toString()+'\nconst coefficients='+JSON.stringify(config)+'\nexport const damageFactor=(a,kind)=>probeFactor(a,kind,originalDamageFactor(a,kind),coefficients)'
+    const replacement=original+'\nconst probeFactor='+factor.toString()+'\nconst coefficients='+JSON.stringify(config)+'\nexport const damageFactor=(a,kind)=>probeFactor(a,kind,originalDamageFactor(a,kind),a.job===1?coefficients.two:coefficients.three)'
     return {...mod,source:code.replace(marker,()=>replacement)}
   }})
   const {damageFactor}=await import(engine)
   assert.ok(found,'배율 적용 전에 엔진이 로드됨')
   const u={origin:2,job:1,g:0,king:true,side:0,offensiveDamage:.34}
-  assert.deepEqual(['평타','직격','중독','마왕의 파멸'].map(k=>damageFactor(u,k)),[config.basic,config.skill,config.proc,1])
-  assert.equal(damageFactor({...u,job:4},'중독'),config.plaguePoison)
+  for(const [job,p] of [[1,two],[3,three]])assert.deepEqual(
+    ['평타','직격','중독','마왕의 파멸'].map(k=>damageFactor({...u,job},k)),[p.basic,p.skill,p.proc,1])
+  assert.equal(damageFactor({...u,job:4},'중독'),three.plaguePoison)
 }
