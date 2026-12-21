@@ -14,8 +14,16 @@ export const utilityNodes = [
   ['trade', '상인 협약', 1, '상품 4개 · 각각 1 골드 할인'],
   ['manual', '전투 교본', 3, '특화·각성 14 / 32 / 54 · 쉬움 13 / 25 / 36'],
 ].map(([id, name, cost, effect]) => ({ id, name, cost, effect }))
-export const coreNodes = [...trainingNodes, ...utilityNodes]
-export const allNodes = [...coreNodes, ...pactNodes]
+const advanced = [
+ ['luck2','행운 강화','luck','일반 병사 고급 승급 확률 1% → 3%'],
+ ['ink2','각인 보급','ink','세 쌍으로 병사 소환 시 재료 레벨 +1'],
+ ['hunt2','유물 추적','hunt','상점 유물 등장 확률 30% → 35%'],
+ ['refund2','행동 회복','refund','꽝 행동력 환급 확률 12% → 15%'],
+ ['trade2','보석 감정','trade','주사위 골드 보상 시 20% 확률로 1골드 추가'],
+ ['manual2','정예 교본','manual','고급 이상 병사 소환 시 10% 확률로 재료 레벨 +1'],
+].map(([id,name,requires,effect])=>({id,name,requires,effect,cost:3}))
+export const coreNodes = [...trainingNodes, ...utilityNodes,...advanced]
+export const allNodes = [...trainingNodes,...utilityNodes,...pactNodes,...advanced]
 const retiredCost = 25
 export const has = (s, id) => s?.nodes?.includes(id) ?? false
 function rank(s, track) {

@@ -6965,3 +6965,29 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #screen #field #spoils{top:158px;padding:4px 14px;line-height:24px;height:36px;box-sizing:border-box}
 #screen #field #threat:not([hidden]),#screen #field #boss{top:158px}
 #screen #field #bondGoal:not(:empty){top:202px}
+
+#field .actor .risk.openingRisk{width:auto;min-width:38px;height:23px;border-radius:7px;font-size:14px;padding:0 3px;left:-4px}
+#nodePane .realmHeart{left:13%}
+#nodePane .realmMap .talent:not(.lit) img{filter:grayscale(1);opacity:.58}
+#nodePane .realmMap .talent.open img{filter:none;opacity:.85}
+#nodePane .realmMap .talent:not(.lit) span{box-shadow:none;outline:none}
+#nodePane .realmMap .talent[aria-pressed=true] span{outline:2px dashed #a6c7fa;outline-offset:3px}
+#nodePane .realmMap line:not(.lit){stroke:#53617a;stroke-dasharray:4 5}
+#nodePane .oaths .view17{border:2px dashed #a6c7fa;background:#253958;color:white}
+#nodePane .oaths .equipped17{background:#13504c;color:#93ffde;border-color:#65f1cd}
+.legend17{font-size:15px;color:#c8dbf0;margin:8px 0}
+#nodePane .realmDetail{min-height:62px}
+#nodePane .realmMap .talent{white-space:nowrap;min-width:0}
+.phone #nodePane{padding:12px;overflow:auto}
+.phone #nodePane .realmMap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto;gap:6px;padding:7px 0}
+.phone #nodePane .realmMap>:is(svg,.realmHeart){display:none}
+.phone #nodePane .realmMap .talent{position:static;transform:none;width:100%;padding:4px 0;font-size:clamp(10px,3vw,13px)}
+.phone #nodePane .realmHead,.phone #nodePane .stoneRewards{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.phone #nodePane .realmHead span{display:none}
+.phone #nodePane .realmHead button,.phone #nodePane .oaths button{font-size:14px;min-width:0;white-space:normal;padding:5px}
+.phone #nodePane .pactMap{grid-template-columns:1fr}
+.phone #nodePane .realmDetail{display:grid;gap:6px;font-size:14px}
+.phone #nodePane .realmDetail button{width:100%}
+.phone #nodePane .legend17,.phone #nodePane .oathInfo{font-size:13px}
+.phone #nodePane h2{font-size:18px}
+.phone #nodePane .oathInfo div{flex-wrap:wrap;padding:4px 0}

@@ -8,7 +8,7 @@ export const names=[...families,'유물']
 export function shopRelic(s){
  const r=rng(s.seed,s.r,8653)
  if(s.relicBought===s.r)return null
- return r(100)<(s.nodes.includes('hunt')?30:25)?pickRelic('shop',r):null
+ return r(100)<(s.nodes.includes('hunt2')?35:s.nodes.includes('hunt')?30:25)?pickRelic('shop',r):null
 }
 export function buy(s){
  const id=shopRelic(s)
@@ -122,7 +122,7 @@ export function evaluate(s){
  if(pattern==='411'&&owns('quartet'))grade=2
  if(pattern==='321'&&owns('leap'))grade=1
  const rand=rng(s.seed,s.draw,8691)
- if(grade===0&&s.nodes.includes('luck')&&rand(100)<1)grade=1
+ if(grade===0&&s.nodes.includes('luck')&&rand(100)<(s.nodes.includes('luck2')?3:1))grade=1
  if(grade===0&&owns('crest'+choices[0])&&rng(s.seed,s.draw,8901)(100)<40)grade=1
  if(pattern==='51'&&rand(100)<(s.dice.used||s.dice.wild?12:50))grade=3
  if(pattern==='6'||grade===3)grade=rand(100)<18?4:3
@@ -143,13 +143,13 @@ export function settleDice(s,i){
   if(pattern==='222')s.splitWave=s.r
  }
  if(gold){
-  s.gold+=gold
+  s.gold+=gold+Number(s.nodes.includes("trade2")&&rng(s.seed,s.draw,8750)(100)<20)
  }else if(i===-1){
   s.hand=Math.min(100,(s.hand||0)+5)
   s.misses++;s.waveMisses++
   if(s.artifacts.includes('mercy'))s.gold++
   if(s.artifacts.includes('rescue')&&s.rescueWave!==s.r){s.mp++;s.rescueWave=s.r}
-  else if(s.nodes.includes('refund')&&random(100)<12)s.mp++
+  else if(s.nodes.includes('refund')&&random(100)<(s.nodes.includes('refund2')?15:12))s.mp++
  }else if(i===5){
   const id=pickRelic(pattern[0],random)
   receive(s,id);s.itemDraws++
@@ -161,7 +161,8 @@ export function settleDice(s,i){
   u.mark=rollMark(s.seed,s.draw)
   const extra=bonus+Number(s.artifacts.includes('seal'+i)&&+pattern[0]>=3)
    +2*Number(grade>=1&&s.artifacts.includes('forge'))+5*Number(+pattern[0]>=5&&s.artifacts.includes('greed'))
-  if(extra)u.bonusLV=extra
+  const training=extra+Number(pattern==='222'&&s.nodes.includes('ink2'))+Number(grade>=1&&s.nodes.includes('manual2')&&rng(s.seed,s.draw,8751)(100)<10)
+  if(training)u.bonusLV=training
   s.offer=[u];s.found[grade]++
  }
  return true

@@ -114,7 +114,8 @@ const level = (u) =>
       : '숙련 ' + points(u.practice) + ' / ' + M.target(s, u)
     : levelProgress(u)
 const points = (n) => Number((n || 0).toFixed(5))
-const exactLV = (u) => points(u.abs + (u.xp || 0) / 100)
+const exactLV = (u) => Math.floor(u.abs)
+const gainedEXP=(a,b)=>(b.abs-a.abs)*100+(b.xp||0)-(a.xp||0)
 const leftLV = (u) => points(Math.max(0, R.goal(u) - exactLV(u)))
 function bonus(a, b) {
   const q = R.trainingGain(s, b, a)
@@ -124,8 +125,8 @@ function bonus(a, b) {
 function amount(a, next) {
   if (!next) return '불가'
   const diff =
-    a.lv === 3 ? points((next.practice || 0) - (a.practice || 0)) : points(exactLV(next) - exactLV(a))
-  return diff ? '+' + diff + (a.lv === 3 ? ' 숙련' : ' LV') : '전수만'
+    a.lv === 3 ? points((next.practice || 0) - (a.practice || 0)) : gainedEXP(a,next)
+  return diff ? '+' + diff + (a.lv === 3 ? ' 숙련' : ' EXP') : '전수만'
 }
 function swapCost(b, a, card = s.offer[0]) {
   const { exp, lost } = R.transfer(s, b, a, card)
@@ -154,7 +155,7 @@ function meter(u, next = u) {
   const label = study
     ? '숙련 ' + points(u.practice) + ' / ' + goal
     : levelProgress(u, goal) + (u.abs >= goal ? '' : '　·　' + (u.xp || 0) + ' / 100 EXP')
-  return `<span class="xpBlock"><span class="xpCaption">${label}${value(next) > value(u) ? '<b>+' + points(value(next) - value(u)) + (study ? ' 숙련' : ' LV') + '</b>' : ''}</span><span class="xpGauge" style="--slots:${Math.min(24, goal - start)}"><i style="width:${pct}%"></i><i class="forecast" style="width:${extra}%"></i></span></span>`
+  return `<span class="xpBlock"><span class="xpCaption">${label}${value(next) > value(u) ? '<b>+' + (study?points(value(next)-value(u))+' 숙련':gainedEXP(u,next)+' EXP') + '</b>' : ''}</span><span class="xpGauge" style="--slots:${Math.min(24, goal - start)}"><i style="width:${pct}%"></i><i class="forecast" style="width:${extra}%"></i></span></span>`
 }
 const lockLabel = (u) => (u.locked ? '보호 중' : '')
 const unitLabel = (u) => C.tiers[u.g] + ' ' + u.title + ' · ' + level(u) + (lockLabel(u) ? ' · 보호 중' : '')
@@ -282,7 +283,7 @@ function numbers(a) {
       ['공격력', a.atk],
       ['방어력', a.def],
       ['사거리', a.range],
-      ['공격 간격', +a.interval.toFixed(2) + '초'],
+      ['속성', C.elements[a.el]!=null?element(a):'없음'],
       ['이동 속도', a.speed],
     ]
       .map(([k, v]) => '<div><span>' + k + '</span><b>' + v + '</b></div>')
@@ -306,10 +307,10 @@ function delta(a, b, after = s.army) {
       ['공격', 'atk'],
       ['방어', 'def'],
       ['사거리', 'range'],
-      ['간격', 'interval'],
+      ['속성', 'el'],
     ]
       .filter(([, k]) => x[k] !== y[k])
-      .map(([n, k]) => n + ' ' + +x[k].toFixed(2) + ' → ' + +y[k].toFixed(2))
+      .map(([n, k]) => k==='el'? '속성 '+element(a)+' → '+element(b):n + ' ' + +x[k].toFixed(2) + ' → ' + +y[k].toFixed(2))
       .join(' · ') || '기본 능력치 유지'
   )
 }
@@ -400,20 +401,20 @@ function nodeStatus(n) {
 import {pacts,activePact,pactRank} from './pacts.mjs'
 let pactTab=false,selectedPact=0
 const branchesMap = [
- [49,50,'sword'],[63,50,'sword'],[77,50,'sword'],[91,50,'sword'],
- [12,18,'dark'],[34,18,'scroll'],[56,18,'map'],
- [12,82,'gem'],[34,82,'bag'],[56,82,'book'],
+ [33,50,'sword'],[51,50,'sword'],[69,50,'sword'],[87,50,'sword'],
+ [9,17,'dark'],[42,17,'scroll'],[75,17,'map'],[9,83,'gem'],[42,83,'bag'],[75,83,'book'],
+ [24,17,'dark'],[57,17,'scroll'],[90,17,'map'],[24,83,'gem'],[57,83,'bag'],[90,83,'book'],
 ]
 function pactMap(){
  const p=pacts[selectedPact],rank=pactRank(s,p.id),on=activePact(s)===p
  const count=s.army.filter(u=>p.accept(u,s.army,s)).length
- const choices=pacts.map((o,i)=>btn('pickPact:'+i,ico(o.icon,24)+o.name+'<small>'+(o===activePact(s)?'장착 · ':'')+pactRank(s,o.id)+' / 4</small>',i===selectedPact?'hot':'tool')).join('')
+ const choices=pacts.map((o,i)=>btn('pickPact:'+i,ico(o.icon,24)+o.name+'<small>'+(o===activePact(s)?'장착 · ':'')+pactRank(s,o.id)+' / 4</small>',o===activePact(s)?'equipped17':i===selectedPact?'view17':'tool')).join('')
  const steps=p.effects.map((e,i)=>{
- const j=R.coreNodes.length+4*selectedPact+i,n=R.allNodes[j]
- return '<div class="'+(i<rank?'owned':'')+'">'+(i+1)+' · '+e+btn('learn:'+j,i<rank?'✓ 보유':i>rank?'잠김':n.cost+'개 해금','hot',!R.canLearn(s,j)||!!played)+'</div>'
+ const j=R.allNodes.findIndex(node=>node.id===p.id+'-'+(i+1)),n=R.allNodes[j]
+ return '<div class="'+(i<rank?'owned':'')+'">'+(i+1)+' · '+e.replace(/공격 간격 −(\d+)%/,'공격 주기 $1% 단축')+btn('learn:'+j,i<rank?'✓ 보유':i>rank?'잠김':s.stones<n.cost?'마석 '+n.cost+'개 필요':n.cost+' 마석 해금','hot',!R.canLearn(s,j)||!!played)+'</div>'
  }).join('')
- return `<div class="pactMap"><div class="oaths">${choices}</div>
- <div class="oathInfo"><div><strong>${p.name}</strong> · ${p.condition} · ${count}명 적용 가능 ${btn('equipPact:'+selectedPact,on?'해제':'장착',on?'tool':'hot',!rank||!!played)}</div>
+ return `<p class="legend17">서약은 한 계열만 장착할 수 있습니다. 마석으로 단계를 열고 편성 조건을 맞추면 효과가 적용됩니다.</p><div class="pactMap"><div class="oaths">${choices}</div>
+ <div class="oathInfo"><div><strong>${p.name}</strong> · ${p.condition} · ${on?count+'명 적용 중':rank?'미장착':'미해금'} ${btn('equipPact:'+selectedPact,on?'해제':'장착',on?'tool':'hot',!rank||!!played)}</div>
  ${steps}<small>${played?'전투 종료 후 변경 가능':'한 번에 한 계열만 적용 · 미장착 상태에서 해금하면 자동 장착'}</small></div></div>`
 }
 
@@ -427,24 +428,25 @@ function nodeMap() {
   R.coreNodes.forEach((n,i)=>{
     const [x,y,icon]=branchesMap[i]
     const parent=R.allNodes.findIndex(p=>p.id===n.requires)
-    const [fromX,fromY]=branchesMap[parent]||[34,50]
+    const [fromX,fromY]=branchesMap[parent]||[13,50]
     const owned=R.has(s,n.id)
-    const state=owned?'lit':R.canLearn(s,i)?'open':n.requires&&!R.has(s,n.requires)?'locked':'short'
+    const state=owned?'lit':R.canLearn(s,R.allNodes.indexOf(n))?'open':n.requires&&!R.has(s,n.requires)?'locked':'short'
     const name=i<4?'훈련 '+['Ⅰ','Ⅱ','Ⅲ','Ⅳ'][i]:n.name
     links.push(`<line class="${state}" x1="${fromX}" y1="${fromY}" x2="${x}" y2="${y}"/>`)
     buttons.push(`<button class="talent ${state}" data-act="inspectNode:${i}" style="left:${x}%;top:${y}%" aria-pressed="${i===selectedNode}" aria-label="${n.name} · ${nodeStatus(n)}">
       <span>${ico(icon,30)}<b>${owned?'✓':n.cost}</b></span>${name}</button>`)
   })
-  return `<div class="realmMap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${links.join('')}</svg>
+  return `<p class="legend17">훈련 ${R.coreNodes.filter(n=>R.has(s,n.id)).length} / ${R.coreNodes.length} 해금　·　회색 미해금　·　금색 해금 가능</p><div class="realmMap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${links.join('')}</svg>
     <div class="realmHeart">${ico('king',52)}</div>${buttons.join('')}</div>`
 }
 function nodeDetail(){
-  const n=R.allNodes[selectedNode]
+  if(selectedNode<0)return '<div class="realmDetail">훈련을 선택하면 효과와 해금 비용을 볼 수 있어요. 숫자는 필요한 마석, ✓는 해금 완료입니다.</div>'
+  const n=R.coreNodes[selectedNode]
   const parent=R.allNodes.find(p=>p.id===n.requires)
   const status=parent&&!R.has(s,parent.id)?parent.name+' 필요':nodeStatus(n)
   return `<div class="realmDetail" aria-live="polite"><div><strong>${n.name}</strong> · ${n.effect}
     <small>${selectedNode<4?'훈련 적립 '+s.trainingCredit+' / 100 · 100마다 강화 재료 +1 LV':'원정이 끝나도 유지 · 종료 후 무료 초기화 가능'}</small></div>
-    ${btn('learn:'+selectedNode,status,'hot',!R.canLearn(s,selectedNode)||!!played)}</div>`
+    ${btn('learn:'+R.allNodes.indexOf(n),status,'hot',!R.canLearn(s,R.allNodes.indexOf(n))||!!played)}</div>`
 }
 function stoneGuide() {
   if (!nodePane.open) {
@@ -454,8 +456,8 @@ function stoneGuide() {
   }
   if (!nodePane.open) {
     pactTab=false
-    const available=R.coreNodes.findIndex((n,i)=>R.canLearn(s,i))
-    selectedNode=available<0?0:available
+    selectedNode=-1
+    selectedPact=Math.max(0,pacts.indexOf(activePact(s)))
   }
   nodePane.innerHTML = `<h2>${ico('stone',32)} 군단의 별자리 <b>마석 ${s.stones}개</b></h2>
   <div class="realmHead"><span>출전 ${s.army.length} / 8명 · 승리 훈련 +${R.drillBonus(s)}%</span>
@@ -466,7 +468,7 @@ function stoneGuide() {
 
  ${s.phase === 'end' && s.nodes.length ? btn('refundNodes', '전체 초기화', 'tool') : ''} ${btn('closeNodes', '돌아가기', 'tool')}`
   if (!nodePane.open) nodePane.showModal()
-  nodePane.querySelector('[data-act=closeNodes]').focus()
+  nodePane.querySelector('[data-act=closeNodes]').focus({preventScroll:true})
 }
 nodePane.onclose = () => {
   if (refreshOffer && !s.pending && !talk && !played && promptPractice()) {
@@ -856,7 +858,7 @@ function miniStatsContent(u,v,current=null) {
     <span>${ico('heart',18)} 체력 <b>${current ? current.hp+'/'+current.max : v.hp}</b></span>
     <span>${ico('sword',18)} 공격 <b>${v.atk}</b></span>
     <span>${ico('helm',18)} 방어 <b>${v.def}</b></span>
-    <span>${ico('spark',18)} 간격 <b>${+v.interval.toFixed(2)}초</b></span>`
+    <span>${ico(signs[u.el],18)} 속성 <b>${C.elements[u.el]}</b></span>`
 }
 function hoverUnit(node) {
   const old=$('#hoverStats')
@@ -1039,12 +1041,12 @@ function updateRisk() {
       if(!actor)continue
       actor.querySelectorAll('.risk').forEach(n=>n.remove())
       const first=plan.ids.includes(u.id), index=sealed.indexOf(u.id)
-      if(first)actor.insertAdjacentHTML('beforeend','<span class="risk openingRisk" title="'+plan.name+' 표적" aria-hidden="true">'+'1'+'</span>')
+      if(first)actor.insertAdjacentHTML('beforeend','<span class="risk openingRisk" title="'+plan.name+' 표적" aria-hidden="true">'+'표적'+'</span>')
       if(index>=0)actor.insertAdjacentHTML('beforeend',sealBadge(index))
       actor.setAttribute('aria-label',unitLabel(u)+(first?' · 첫 기술 표적':'')+(index>=0?' · 낙인':''))
     }
     const status=$('#bondGoal')
-    const label='① '+plan.name+' '+plan.ids.length+'명'+(seal?' · '+(sealed.length?'② 낙인 '+sealed.length+'명':'낙인 회피'):'')
+    const label='첫 기술 · '+plan.name+' '+plan.ids.length+'명'+(seal?' · '+(sealed.length?'② 낙인 '+sealed.length+'명':'낙인 회피'):'')
     status.innerHTML=btn('tactic',label+'　전술 ›','tacticBtn',!R.idle(s),'첫 기술 / 낙인 배치 미리보기')
     status.title=plan.hint+(seal?' · '+seal.hint:'')
     return
@@ -1200,9 +1202,10 @@ function dragStats(u,card,inherit,next) {
     carrying.statId = u.id
     const old = stats(u), after=stats(next)
     const rows=[['체력','max'],['공격','atk'],['방어','def']]
-    if(old.interval!==after.interval)rows.push(['간격','interval'])
+    if(u.el!==next.el)rows.push(['속성','el'])
     carrying.statText = '<div class="dragStats">' + rows.map(([name,k]) => {
-      const format=n=>k==='interval'?+n.toFixed(2)+'초':n
+      if(k==='el')return '<div>속성 '+element(u)+' → '+element(next)+'</div>'
+      const format=n=>n
       const changed=after[k]!==old[k], better=k==='interval'?after[k]<old[k]:after[k]>old[k]
       return '<div><span>'+ico(dragIcons[k],18)+' '+name+'</span><b>'+format(old[k])+
         (changed?' <i>→</i> <strong class="'+(better?'up':'down')+'">'+format(after[k])+'</strong>':'')+'</b></div>'
@@ -1495,6 +1498,7 @@ function diceChoice(){
   '</div>',null)
 }
 function takeDice(i){
+ const previousGold=s.gold
  const outcome=s.dice && D.evaluate(s)
  const failedPair=outcome?.pattern==='2211'
  const repeatId=s.dice?.repeatId
@@ -1522,7 +1526,7 @@ function takeDice(i){
   }else sound(u.g)
   return autoTrain(repeatId)
  }
- if(outcome?.gold)return toast('두 쌍 + 보석 한 개 · 골드 +1')
+ if(outcome?.gold)return toast('두 쌍 + 보석 한 개 · 골드 +'+(s.gold-previousGold))
  if(i===5||!opt.fx)sound(i===5?'relic':'miss')
  toast(i===5?'유물 수집 완료 · 골드 획득':(failedPair?'꽝 · 두 쌍':'꽝 · 한 쌍')+'　마왕의 손 '+s.hand+'%')
 }
@@ -2456,9 +2460,9 @@ function settings() {
 ${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolling),btn('tips','초반 조작 안내 '+(opt.tips?'켜짐':'꺼짐'),'tool'))}
  <details class="combatGuide"><summary>3가지 기본 조작</summary><div class="notice"><span class="pcHelp">① M · 주사위에서 소환, 빈 자리에 끌어 영입<br>② 아군 위에 놓아 강화, ◆에 놓아 새 각인 전수. 동일 각인 자동 성장<br>③ F · 전투 시작 및 다음 웨이브, 보스 전술에서 표적 확인</span><span class="tapHelp">① 굴리기로 병사 소환 · 위치 지정으로 영입<br>② 강화 · 전수에서 대상을 선택하고 확정<br>③ 배치에서 병사와 목적지를 차례로 탭</span></div></details>
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
- <div class="notice">주사위 6개 · 한 번에 행동력 1. 기본 소환 40% · 유물 6% · 골드 14% · 꽝 40%. 꽝마다 다음 소환 확률이 10%p씩 올라 최대 80%가 됩니다. 보상을 받으면 40%로 돌아갑니다. 유물 효과와 재굴림은 표시 확률에 포함되지 않습니다.<br> 한 쌍은 꽝. 두 쌍은 보석이 딱 한 개면 골드 +1, 나머지는 꽝. 같은 병사 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 짝의 계약은 병사 한 쌍 + 보석 한 쌍만 일반 병사로 구제. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
+ <div class="notice">주사위 6개 · 한 번에 행동력 1. 기본 소환 40% · 유물 6% · 골드 14% · 꽝 40%. 꽝마다 다음 소환 확률이 10%p씩 올라 최대 80%가 됩니다. 보상을 받으면 40%로 돌아갑니다. 유물 효과와 재굴림은 표시 확률에 포함되지 않습니다.<br> 한 쌍은 꽝. 두 쌍은 보석이 딱 한 개면 골드 +1, 나머지는 꽝. 같은 병사 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 짝의 계약은 병사 한 쌍 + 보석 한 쌍만 일반 병사로 구제. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt2')?35:s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.16 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.17 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -3199,8 +3203,8 @@ function decision(b) {
     )
   const [title, text, ...opts] = R.describeStory(s)
   modal(
-    title,
-    `<p>“${text}”</p><div class="expCards storyChoice">${[0, 1].map((i) => `<button class="boon" data-act="response:${i}">${ico(i ? 'helm' : 'heart', 50)}<strong>${opts[i * 2]}</strong><span>${opts[i * 2 + 1]}</span></button>`).join('')}</div>`,
+    '지역 이벤트 · '+title,
+    `<p>지역 3~4번째 전투 승리 시 한 번 등장합니다. 보상 하나를 선택하세요.</p><p>“${text}”</p><div class="expCards storyChoice">${[0, 1].map((i) => `<button class="boon" data-act="response:${i}">${ico(i ? 'helm' : 'heart', 50)}<strong>${opts[i * 2]}</strong><span>${opts[i * 2 + 1]}</span></button>`).join('')}</div>`,
   )
 }
 function next() {
@@ -3580,6 +3584,7 @@ const actions = {
     for (const node of nodePane.querySelectorAll('.talent'))
       node.setAttribute('aria-pressed',String(node.dataset.act==='inspectNode:'+i))
     nodePane.querySelector('.realmDetail').outerHTML=nodeDetail()
+    if(phoneMode())nodePane.querySelector('.realmDetail').scrollIntoView({block:'nearest'})
   },
   refundNodes() {
     if (s.phase !== 'end') return
@@ -3777,10 +3782,10 @@ function attachPhone(){
   const caption=join?'새 병사를 놓을 빈칸을 탭하세요':from?from.title+' · 빈칸은 이동, 아군은 자리 교환':'옮길 병사를 먼저 탭하세요'
   const tiles=slots.map(p=>{
    const u=s.army.find(x=>x.pos===p)
-   const risk=u?Array.from(actors.get(u.id)?.querySelectorAll('.risk')||[],b=>b.classList.contains('openingRisk')?'①':b.classList.contains('covered')?b.textContent:b.title?'낙인':b.textContent==='!'?'위험':'낙인').join(' '):''
+   const risk=u?Array.from(actors.get(u.id)?.querySelectorAll('.risk')||[],b=>b.classList.contains('openingRisk')?'표적':b.classList.contains('covered')?b.textContent:b.title?'낙인':b.textContent==='!'?'위험':'낙인').join(' '):''
    return mb('cell:'+p,u?(risk?'<em class="risk13">'+risk+'</em>':'')+face(u)+'<span>'+u.title+'</span>':'<b>＋</b>',u?(u.id===id?'chosen':'occupied'):'empty',join?!!u:!id&&!u)
   }).join('')
-  show(join?'영입 위치 선택':'전열 배치','<p role="status">'+(done?done+' · ':'')+caption+'</p><div class="mDirection">후열 '+(opener(s.enemy)?'① 첫 기술 표적':'')+'<span>전열　→ 적군</span></div><div class="mGrid">'+tiles+'</div>'+(from?'<div class="mRow">'+mb('detail:'+id,'능력 · 스킬')+mb('move','선택 해제')+'</div>':''))
+  show(join?'영입 위치 선택':'전열 배치','<p role="status">'+(done?done+' · ':'')+caption+'</p><div class="mDirection">후열 '+(opener(s.enemy)?'표적 = 보스 첫 기술':'')+'<span>전열　→ 적군</span></div><div class="mGrid">'+tiles+'</div>'+(from?'<div class="mRow">'+mb('detail:'+id,'능력 · 스킬')+mb('move','선택 해제')+'</div>':''))
  }
  function material(){
   const card=s.offer?.[0]
