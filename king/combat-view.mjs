@@ -32,9 +32,7 @@ export function combatView(clip, arena, rows, sound) {
         el: document.createElement('b'),
         start: e.t,
         sum: 0,
-        hits: 0,
         critical: false,
-        reflected: true,
       }
       cards.set(key, card)
       const node = card.el
@@ -45,14 +43,15 @@ export function combatView(clip, arena, rows, sound) {
         const bounds = arena.getBoundingClientRect()
         const scale = bounds.width / arena.clientWidth || 1
         layout = new Map([...actors.values()].filter(u=>!u.hidden).map(u=>{
-          const r = u.querySelector('.actorLabel').getBoundingClientRect()
+          const r = (u.querySelector('.actorLabel') || u.querySelector('.health') || u).getBoundingClientRect()
           return [u,{x:(r.left-bounds.left)/scale, right:(r.right-bounds.left)/scale,
             y:(r.top-bounds.top)/scale, bottom:(r.bottom-bounds.top)/scale}]
         }))
       }
-      const jitter = ((e.t*13 + Number(e.b)*7)%25)-12
+      // Keep opposing numbers on the outside of the shared melee front.
+      const side = target.classList.contains('foe') ? 1 : -1
       const x = Math.max(54, Math.min(arena.clientWidth-54,
-        parseFloat(target.style.left)*arena.clientWidth/100 + (damage?-16:26) + jitter))
+        parseFloat(target.style.left)*arena.clientWidth/100 + side*(damage?22:54)))
       // A lethal blow may arrive after the victim has been hidden for this frame.
       let y = (layout.get(target)?.y ?? (parseFloat(target.style.top)*arena.clientHeight/100-122)) - 20
       const plates = [...layout].filter(([u])=>u!==target).map(([,r])=>r)
@@ -74,19 +73,12 @@ export function combatView(clip, arena, rows, sound) {
       arena.append(node)
     }
     card.sum += e.value
-    card.hits++
-    card.reflected &&= e.source === '가시 반사'
     if (e.critical && !card.critical) {
       card.critical = true
       card.el.classList.add('strongHit')
       if (damage) sound('hit')
     }
-    card.el.textContent = (damage ? (card.reflected ? '반사 ' : card.critical ? '✦ ' : '−') : '+') + card.sum
-    if (card.hits > 1) {
-      const caption = document.createElement('small')
-      caption.textContent = card.hits + '회'
-      card.el.append(caption)
-    }
+    card.el.textContent = (damage ? '−' : '+') + card.sum
   }
   return (prev, n, speed, actors) => {
     layout = null

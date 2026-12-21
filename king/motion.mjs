@@ -9,7 +9,7 @@ import { boardSize, combatLane as lane, project } from './field.mjs'
 import { pose, cue } from './pixels.mjs'
 // Coordinates, victims and timing come from the recorded fight, including delayed and missed hits.
 const center = 'translate(-50%,-50%) '
-const ranged = (u) => !u.owner && [1, 5, 7, 9, 10, 13, 14].includes(u.k)
+const ranged = (u) => !u.owner && (u.range >= 2 || [1, 5, 7, 9, 10, 13, 14].includes(u.k))
 const magic = (u) => [7, 9, 10, 14].includes(u.k)
 const travelTicks = 5
 const extraBolts = new Set([
@@ -55,54 +55,68 @@ const castName = {
   '지면 강타': '대지 파쇄',
   '새끼 거미': '추격대 호출',
 }
+// The presentation follows the deployed positions up to the first charge.
+// Afterwards the front is fixed, even if its last melee opponent dies.
+function stageBattle(clip, board, column) {
+  const {width:w, height:h} = board
+  const opening = clip.initial.map(u => ({...u}))
+  project([{units:opening}], new Set(opening.filter(u=>u.champion).map(u=>u.id)), column, w, h)
+  const positions = new Map(opening.map(u=>[u.id,u]))
+  const mid = w/2, road = h*.685
+  const goals = new Map()
+  for (const side of [0,1]) {
+    const fighters = opening.filter(u=>+u.side===side && !ranged(u)).sort((a,b)=>a.py-b.py || a.px-b.px)
+    const gap = Math.min(38, h*.215 / Math.max(1,fighters.length-1))
+    fighters.forEach((a,i)=>{
+      // Offset adjacent shoulders slightly so the front can overlap without
+      // hiding an entire second file. Never reassign a surviving fighter.
+      const offset = fighters.length===1 ? 22 : (i%2 ? 29 : 15)
+      goals.set(a.id, [mid+(side?1:-1)*offset,road+(i-(fighters.length-1)/2)*gap])
+    })
+  }
+  const contact = new Map()
+  for (const e of clip.events) if (e.kind==='공격' && goals.has(e.a)) {
+    for (const id of [e.a,e.b]) if (!contact.has(id)) contact.set(id,e.t)
+  }
+  const paths = new Map()
+  for (const [t,{units}] of clip.frames.entries()) for (const u of units) {
+    let path = paths.get(u.id)
+    if (!path) {
+      const base = positions.get(u.id)
+      const sx = base?.px ?? (column(u.x-.5)*w/100)
+      const sy = base?.py ?? (lane(u.y-.5)*h/100)
+      const goal = goals.get(u.id) || (ranged(base||u) ? [sx,sy] :
+        [mid+(u.side?20:-20), Math.max(road-68,Math.min(road+68,sy))])
+      const [x,y] = goal
+      const travel = Math.ceil(Math.hypot(x-sx,y-sy)/16)
+      const ticks = Math.max(1,Math.min(23,travel,(contact.get(u.id)??Infinity)-t-3))
+      path = {sx,sy,x,y,ticks,elapsed:0}
+      paths.set(u.id,path)
+    } else if (!u.stun && !u.frozen && !u.root) path.elapsed++
+    const p = Math.min(1,path.elapsed/path.ticks)
+    const amount = p*p*(3-2*p)
+    u.px = p===1 ? path.x : path.sx+(path.x-path.sx)*amount
+    u.py = p===1 ? path.y : path.sy+(path.y-path.sy)*amount
+  }
+  if (clip.rigged) {
+    trackFeet(clip.frames)
+    // Preserve exact stationary coordinates after the weighted average.
+    for (const {units} of clip.frames) for (const u of units) {
+      const p = paths.get(u.id)
+      if (Math.abs(u.px-p.x)<1e-6 && Math.abs(u.py-p.y)<1e-6) {
+        u.px = p.x
+        u.py = p.y
+      }
+    }
+  }
+}
 export function timeline(clip, field, actors, column, sound, start = 0, showSkills = true) {
   const board = clip.board = boardSize(field)
   const seenBonds=new Set()
   const markFx=showSkills ? markEffects() : null
   const byTick = (clip.log = Array.from(clip.frames, () => []))
-  project(
-    clip.frames,
-    new Set(clip.initial.filter((u) => u.champion).map((u) => u.id)),
-    column,
-    board.width,
-    board.height,
-    new Set(clip.initial.filter(u=>u.range<2).map(u=>u.id)),
-  )
-  // Keep projected anchors stable as neighbours enter and leave the front.
-  const anchors=new Map(clip.frames[0].units.map(u=>[u.id,[u.px,u.py]]))
-  const stationary=new Set(clip.initial.filter(u=>u.range>=2).map(u=>u.id))
-  for(const frame of clip.frames)for(const u of frame.units){
-    if(stationary.has(u.id)&&anchors.has(u.id))[u.px,u.py]=anchors.get(u.id)
-  }
-  // Settle into staggered ranks instead of orbiting a shared opponent.
-  const ranks=new Map()
-  for(const side of [0,1]){
-    const line=clip.frames[0].units.filter(u=>+u.side===side&&!stationary.has(u.id))
-      .sort((a,b)=>a.y-b.y||Math.abs(a.x-5)-Math.abs(b.x-5))
-    const rows=Math.min(4,line.length)
-    line.forEach((a,i)=>{
-      const row=Math.floor(i*rows/line.length)
-      const back=i>0 && Math.floor((i-1)*rows/line.length)===row
-      ranks.set(a.id,{x:board.width/2+(side?1:-1)*(back?108:47),y:board.height*.682+(row-(rows-1)/2)*56+(back?9:0)})
-    })
-  }
-  const progress=new Map()
-  for(const {units} of clip.frames){
-    const opposed=units.some(u=>u.side&&ranks.has(u.id))&&units.some(u=>!u.side&&ranks.has(u.id))
-    for(const a of units){
-      const post=ranks.get(a.id)
-      if(!post)continue
-      const distance=Math.abs(a.x-5)
-      const goal=opposed?Math.min(1,Math.max(0,(1.55-distance)/.95)):0
-      const last=progress.get(a.id)||0
-      const t=last+Math.max(-.12,Math.min(.13,goal-last))
-      a.px+=(post.x-a.px)*t
-      a.py+=(post.y-a.py)*t
-      progress.set(a.id,t)
-    }
-  }
-  if (clip.rigged) trackFeet(clip.frames)
-  const coords = (u) =>
+  stageBattle(clip, board, column)
+  const rawCoords = (u) =>
     u.px != null
       ? [u.px, u.py]
       : [
@@ -119,13 +133,15 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
   for (const f of clip.frames) for (const u of f.units) if (!units.has(u.id)) units.set(u.id, u)
   const at = (id, n) =>
     clip.frames[n]?.units.find((u) => u.id === id) || clip.frames[n - 1]?.units.find((u) => u.id === id)
-  const warnings = new Map(),
+  // Area effects follow the displayed impact point, including signature spells.
+  const coords = (u) => rawCoords(u.kind === '범위' ? at(u.b,u.t) || u : u)
+  const warnings = new Set(),
     bosses = new Set(clip.initial.filter((u) => u.champion).map((u) => u.id)),
     awoken = new Set()
   let warned = clip.events.some(e=>e.kind==='보스 경고') ? 23 : -100
   for (const e of clip.events) {
     if (bosses.has(e.a) && (regionalSkills.has(e.kind) || castName[e.kind]) && e.t - warned > 24) {
-      warnings.set(Math.max(1, e.t - 20), castName[e.kind] || e.kind)
+      warnings.add(Math.max(1, e.t - 20))
       warned = e.t
     }
     byTick[e.t]?.push(e)
@@ -133,7 +149,6 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
   }
   const ink = showSkills ? signatures(byTick, party) : null
   const paintSkills = ink?.schedule.size ? inkLayer(field, ink.schedule, at, coords, actors) : null
-  const labels = new Map()
   const flashes = new Set()
   const volleys = new Map()
   let nextVolley = -1
@@ -315,15 +330,6 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
         node.remove()
       return node
     }
-    const rise = (c, x, y, label) =>
-      fx(
-        c,
-        x,
-        y,
-        [{ transform: center }, { transform: center + 'translateY(-38px)', opacity: 0 }],
-        760,
-        label,
-      )
     const pulse = [
       { transform: center + 'scale(.65)' },
       { transform: center + 'scale(1.05)', opacity: 1, offset: 0.42 },
@@ -346,7 +352,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             { opacity: 0, transform: center },
           ],
           speed === 1 ? 1050 : 1400,
-          '⚠ ' + warnings.get(t) + ' 준비',
+          '⚠ 보스 공격 준비',
         )
       }
       for (const e of byTick[t] || []) {
@@ -368,7 +374,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             sound('bossWindup')
             if(showSkills)source.classList.add('royalCharge')
             field.querySelector('.omen')?.remove()
-            const banner=fx('omen',board.width*.5,0,pulse,1350,'⚠ '+e.source+' · '+e.label+' '+e.value+'명')
+            const banner=fx('omen',board.width*.5,0,pulse,1350,'⚠ 보스 공격 준비')
             banner.dataset.skill=e.source
             for(const id of e.ids)actors.get(id)?.classList.add('frontLock')
             continue
@@ -411,45 +417,32 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
               const image=actors.get(id)?.querySelector('img')
               image?.animate([{filter:'brightness(1.7) contrast(1.12)'},{filter:'none'}],{duration:duration(165)})
             }
-            if(victim.stun && e.stun)rise('stunLabel',vx,vy-82,'기절')
           }
           continue
         }
         if(k==='급습 예고'){
           if(showSkills)fx('bullseye',tx,ty,pulse,640)
-          rise('perkName',tx,ty-48,'급습 표적')
           continue
         }
         if(k==='호위 성공' || k==='호위 돌파'){
           const blocked=k==='호위 성공'
           if(showSkills)fx(blocked?'guardBell':'thornRing',blocked?x:tx,blocked?y:ty,pulse,520)
-          rise('perkName',tx,ty-54,blocked?'호위 성공':'급습 · 추격 주의')
           sound(blocked?'guard':'slash')
           continue
         }
-        if(k==='재공격 예고'){
-          rise('perkName',board.width*.5,board.height*.39,'밀집 표적 · '+e.value+'초 뒤 2차 공격')
-          continue
-        }
-        if(k==='재포격 준비'){
-          rise('perkName',board.width*.5,board.height*.39,'최전열 밀집 · 5초 뒤 재포격')
-          continue
-        }
+        if(k==='재공격 예고' || k==='재포격 준비') continue
         if(k==='공세 전환'){
-          rise('perkName',board.width*.5,board.height*.39,'적 공세 전환 · 회복 ↓ 공격 ↑')
           sound('omen')
           continue
         }
         if (showSkills && k==='왕관 흡수') {
           fx('guardBell',tx,ty,pulse,620)
-          rise('perkName',tx,ty-35,k)
         }
         if (showSkills && k==='박쥐 추격') fx('thornRing',tx,ty,pulse,380)
         if(k==='종족 연계'){
           if(showSkills && !seenBonds.has(e.source)){
             seenBonds.add(e.source)
             fx('guardBell',tx,ty,pulse,500)
-            rise('perkName',tx,Math.max(36,ty-46),e.source)
           }
           continue
         }
@@ -472,14 +465,11 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           ].includes(k)
         ) {
           fx('guardBell', tx, ty, pulse, 690)
-          rise('perkName', tx, ty - 35, k)
           sound('cast')
         }
-        if (['폭주', '광전사', '화염 확산', '전염'].includes(k)) rise('perkName', tx, ty - 20, k)
         if (k === '왕실 포격') {
           fx('burst', tx, ty, pulse, 480).style.setProperty('--tint','#ff983b')
           if (clip.cannonTick !== t) {
-            rise('perkName',x,y-20,k)
             sound('cast')
             clip.cannonTick = t
           }
@@ -497,7 +487,6 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             )
           if (['자폭', '그림자 추격', '반격 바늘', '메아리 돌', '수호'].includes(e.source)) {
             fx(e.source === '자폭' ? 'eruption' : 'glint', tx, ty, pulse, 480)
-            rise('perkName', tx, ty - 24, e.source)
           }
         }
         if (k === '흡수' && e.value >= 35) fx('bloodWave', tx, ty, pulse, 380)
@@ -506,19 +495,25 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             img = source.querySelector('img')
           if (!clip.rigged) stance(party.get(e.a) || a, img, dir, duration(330))
           if (!ranged(a)) sound(a.k === 8 ? 'heavy' : 'hit')
+          // A surviving backliner stays at its post. Bridge a distant strike
+          // with a tapered slash on the impact tick, without moving either unit.
+          const length = Math.hypot(tx-x,ty-y)
+          if (showSkills && !ranged(a) && length > 105) {
+            const rotation = 'rotate('+Math.atan2(ty-y,tx-x)+'rad) '
+            const trail = fx('ray', x, y, [
+              { transform:rotation+'scaleY(1)', opacity:.85 },
+              { transform:rotation+'scaleY(.1)', opacity:0 },
+            ], 185)
+            trail.style.width = length+'px'
+            trail.style.clipPath = 'polygon(0% 50%,85% 0,100% 50%,85% 100%)'
+            trail.style.background = 'linear-gradient(to right,transparent,'+tint(a)+',white)'
+          }
         }
         if(showSkills && volleys.has(e) && t>=nextVolley){
           const hits=volleys.get(e)
           const targets=hits.map(h=>at(h.b,t)).filter(Boolean)
           if(targets.length>=3){
             nextVolley=t+Math.ceil(16*speed)
-            const mid=targets.reduce((n,u)=>n+u.px,0)/targets.length
-            const top=Math.min(...targets.map(u=>u.py))-208
-            const burst=fx('volleyCount',Math.max(100,Math.min(mid,board.width-100)),Math.max(116,top),
-              [{transform:center+'scale(.72)',opacity:0},{transform:center+'scale(1.12)',opacity:1,offset:.14},
-               {transform:center,opacity:1,offset:.72},{transform:center+'translateY(-12px)',opacity:0}],820,
-              e.source+' · '+targets.length+'명 적중')
-            burst.dataset.tick=t
             sound('volley')
           }
         }
@@ -526,6 +521,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
         if (k === '범위' && ink?.replaced.has(e)) continue
         if (k === '범위') {
           const [cx, cy] = coords(e)
+          const [rawX, rawY] = rawCoords(e)
           if (showSkills && e.source==='잔류 화살비') {
             for (let i=-2;i<=2;i++) fx('rainBolt',cx+i*23,cy-12+(i%2)*10,
               [{transform:'translate(22px,-85px)'},{transform:'translate(0,0)',opacity:1,offset:0.72},{opacity:0}],320+i*24)
@@ -539,7 +535,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             Array.from({ length: 48 }, (_, i) => {
               const theta = (i * Math.PI) / 24
               return coords({ x: e.x + Math.cos(theta) * e.value, y: e.y + Math.sin(theta) * e.value })
-                .map((v) => v + 'px')
+                .map((v,i) => (v + (i ? cy-rawY : cx-rawX)) + 'px')
                 .join(' ')
             }).join(',') +
             ')'
@@ -685,7 +681,6 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
         if (k === '회복' || k === '흡수') {
           if (e.critical) {
             fx('rescue', tx, ty, pulse, 840)
-            rise('rescueLabel', tx, ty - 38, '긴급 치유')
           } else {
             if (k === '흡수' && !a.side) fx('drainPulse', tx, ty, pulse, 300)
             if (k === '회복') fx('healCross', tx, ty, pulse, 370, '✚')
@@ -712,16 +707,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           if (!awoken.has(e.a)) {
             awoken.add(e.a)
             const sourceUnit = party.get(e.a)
-            if ((clip.accentUntil ?? -1) >= t && field.querySelector('.salute')) {
-              const card = field.querySelector('.salute')
-              const label = card.querySelector('strong')
-              const count = (card.extra = (card.extra || 0) + 1)
-              if (count === 1) {
-                label.style.fontSize = '21px'
-                label.textContent += ' · ' + k
-              }
-              card.querySelector('small').textContent = '✦ 군단 각성　' + (count + 1) + '명'
-            } else {
+            if ((clip.accentUntil ?? -1) < t) {
               salute(field, sourceUnit, e.a, fx, sound)
               clip.accentUntil = t + 18
               clip.stop = Math.max(clip.stop, 65)
@@ -796,23 +782,6 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           }
           if (k === '군기 집결' || k === '광폭화') fx('warCry', x, y, pulse, 690)
           if (!clip.rigged && !a.side && showSkills && !ranged(a)) cue(source.querySelector('img'), k, speed)
-          const old = labels.get(e.a)
-          if (!ultimate && !a.side && !talent && speed >= 1.5) continue
-          if (
-            k !== '새끼 거미' &&
-            (ultimate ||
-              (a.side && bosses.has(e.a)) ||
-              (!old?.node.isConnected && (a.side || talent || !old || t - old.t > 10 * speed)))
-          ) {
-            old?.node.remove()
-            const node = rise(
-              ultimate ? 'spellName bigSkill' : 'spellName',
-              Math.max(73, Math.min(board.width - 73, x)),
-              y - 13,
-              (ultimate ? '✦ ' : '') + (castName[k] || k),
-            )
-            labels.set(e.a, { node, t })
-          }
         }
       }
     }

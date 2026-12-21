@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { boardSize } from './field.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -7,7 +8,7 @@ import cards from './art/portraits.mjs'
 test('all four recruitment grades of each family have native-size plates',()=>{
   assert.equal(new Set(cards).size,20)
   for(const url of cards) {
-    const png=Buffer.from(url.split(',')[1],'base64')
+    const png=url.startsWith('file:')?readFileSync(new URL(url)):Buffer.from(url.split(',')[1],'base64')
     assert.ok(png.readUInt32BE(16)>=180)
     assert.equal(png.readUInt32BE(16),png.readUInt32BE(20))
   }

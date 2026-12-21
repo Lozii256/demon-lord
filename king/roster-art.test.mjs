@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { dress, branches } from './roster.mjs'
@@ -13,7 +14,7 @@ test('all five families have four distinct grades and seven reachable jobs per g
     for(const u of [start,...middle,...finals]){
       const id=skin(u)
       ;[u.title,id,pixel(id),pixel(id,5)].forEach((v,i)=>seen[i].add(v))
-      for(let n=0;n<9;n++) assert.ok(pixel(id,n).startsWith('data:image/png;base64,'))
+      for(let n=0;n<9;n++) assert.ok(pixel(id,n).startsWith('data:image/png;base64,') || (pixel(id,n).startsWith('file:') && existsSync(new URL(pixel(id,n)))))
     }
   }
   for(const set of seen) assert.equal(set.size,140)

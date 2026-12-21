@@ -9,7 +9,7 @@ const palette = {
 const center='translate(-50%,-50%) '
 export function markEffects() {
   const cooldown=new Map()
-  let lastLabel=-30, lastSound=-30, caption, labelPriority=0
+  let lastSound=-30
   return (e,x,y,tx,ty,fx,speed,sound)=>{
     const name=e.source
     const style=palette[name]
@@ -45,8 +45,6 @@ export function markEffects() {
       ],240)
       dash.style.background=color
     }
-    const chain = e.chain || (name==='전염' ? '중독 → 전염' : name==='약점 포착' ? '치명타 → 약점 포착' : '')
-    const priority = chain ? 2 : ['과충전','최후의 발악','마력 역류'].includes(name) ? 1 : 0
     if(e.chain && speed<3 && e.t-lastSound>14*speed){
       const halo=fx('comboHalo',tx,ty,[
         {transform:center+'scale(.4)',opacity:1},
@@ -55,15 +53,6 @@ export function markEffects() {
       halo.style.color=color
       sound('cast')
       lastSound=e.t
-    }
-    if(speed<3 && (e.t-lastLabel>=14*speed || priority>labelPriority)){
-      caption?.remove()
-      caption=fx(chain?'markCaption chain':'markCaption',tx,Math.max(32,ty-74),[
-        {transform:center},{transform:center+'translateY(-6px)',offset:.7},{transform:center+'translateY(-16px)',opacity:0}
-      ],chain?940:690,chain||name)
-      caption.style.color=color
-      lastLabel=e.t
-      labelPriority=priority
     }
     if(e.t-lastSound>14*speed&&['과충전','전염','최후의 발악'].includes(name)){
       sound(name==='최후의 발악'?'heavy':'cast')

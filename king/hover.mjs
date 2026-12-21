@@ -32,7 +32,7 @@ function details(el,s){
  if(el.matches('.owned')){
   const id=s.artifacts[Array.from(el.parentNode.querySelectorAll('.owned')).indexOf(el)]
   const r=relics[id]
-  if(r)return [r[0]+' · '+grades[r[3]],r[2],/^crest[0-4]$/.test(id)?bannerHint(s,+id.at(-1)):'클릭하면 보유 유물 확인']
+  if(r)return [r[0]+' · '+grades[r[3]],r[2],/^crest[0-4]$/.test(id)?bannerHint(s,+id.at(-1)):'']
  }
  if(el.matches('.bagGrid .empty'))return ['빈 유물 칸','최대 5개 장착 · 중복은 자동 판매']
  if(el.matches('#summons .card')&&s.offer){

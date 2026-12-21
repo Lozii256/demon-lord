@@ -1,5 +1,4 @@
-import { school, learned } from './mastery.mjs'
-import { sprite } from './pixels.mjs'
+import { school } from './mastery.mjs'
 
 const crest = {
   guard: ['#65ddff', 'M1 8H5V12H9V8H13V22L10 29L7 32L4 29L1 22Z', 'M2 10L7 7L12 10V22L7 29L2 22Z'],
@@ -42,17 +41,7 @@ function stance(a, el, dir, ms) {
   animate(-7, -17, -11, 1.12)
 }
 function salute(field, u, id, fx, sound) {
-  const card = document.createElement('div')
-  field.querySelector('.salute')?.remove()
-  card.className = 'vfx salute'
-  const skill = learned(u)[2][0],
-    side = school(u)
-  card.style.setProperty('--ink', crest[side][0])
-  card.innerHTML = `${sprite(u)}<div><small>✦ 각성　${u.title}</small><strong>${skill}</strong></div>`
-  field.append(card)
-  card.onanimationend = (e) => {
-    if (e.target === card) card.remove()
-  }
+  const side = school(u)
   const unit = field.querySelector('.actor[data-id="' + id + '"]')
   if (unit) {
     unit.animate(

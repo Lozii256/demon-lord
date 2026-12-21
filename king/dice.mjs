@@ -16,7 +16,8 @@ export function buy(s){
  s.gold-=relics[id][1];s.relicBought=s.r;return receive(s,id)
 }
 const streak=s=>Math.max(0,Math.min(4,Math.trunc(s.missStreak)||0))
-export const summonChance=s=>40+10*streak(s)
+export const summonBonus=s=>10*streak(s)
+export const summonChance=s=>40+summonBonus(s)
 
 // Sample conditional on the base prize. Ignore modifiers here so that a
 // contract still rescues gem pairs. For 3+3, count an available soldier first.

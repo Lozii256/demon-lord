@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Demon Lord · v0.12.21-r3</title>
+    <title>Demon Lord · v0.12.22</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -11,6 +11,7 @@
       <header>
         <h1 class="logo"><i data-icon="king" data-w="55"></i>Demon <b>Lord</b></h1>
         <button class="tool" id="difficulty" data-act="difficulty" title="난이도 선택 · 새 원정"></button>
+        <button type="button" class="tool library" aria-label="도감"><i data-icon="book" data-w="25"></i>도감</button>
         <span class="spacer"></span>
         <div class="row lives" id="hearts"></div>
         <button class="money tool" id="stoneBank" data-act="stoneGuide" title="마석과 노드 보기"></button>
@@ -21,7 +22,7 @@
         <section class="side">
           <button class="gate panel" aria-label="악마의 주사위 열기">
             <div class="head">악마의 주사위</div>
-            <div class="gateArt"><span class="cardBack" hidden></span><div id="diceBoard" style="display:block;width:340px;padding:0;flex:none"></div><strong>주사위 굴리기　<kbd>M</kbd></strong></div>
+            <div class="gateArt"><span class="cardBack" hidden></span><div id="diceBoard" style="display:block;width:340px;padding:0;flex:none"></div><strong>주사위 굴리기 <kbd>M</kbd></strong></div>
             <div id="gateCost"></div>
           </button>
           <div id="choices" hidden></div>
@@ -31,7 +32,6 @@
             <div class="head"><i data-icon="bag"></i>유물</div>
             <div class="bagGrid"></div>
           </div>
-          <button class="panel library row"><i data-icon="book"></i>마왕군 도감</button>
         </section>
         <section id="field">
           <div class="centerLine18" aria-hidden="true"></div><canvas id="road" aria-hidden="true"></canvas>
