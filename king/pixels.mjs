@@ -28,7 +28,7 @@ const heights = [
   [[70,70,70,71,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,71,70,70,70,70],[71,71,71,64,61,63,63,59,70,70,70,62,54,56,56,56,61,58,62,54,69,69,69,62,71,70,70,70]],
   [[74,74,74,74,74,74,73,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,75,75,75,74],[46,51,51,51,47,52,52,50,47,52,52,51,45,48,48,47,41,45,45,44,48,49,48,49,56,60,61,57]]
 ]
-function sizeFor(id,n=0) {
+export function sizeFor(id,n=0) {
   const index=(id-allyId)%140
   const origin=Math.floor(index/28)
   const attack=Number(n===5 && !!idleSheets[origin])
@@ -87,9 +87,26 @@ const palette = {
 }
 for (const k in palette) palette[k] = palette[k].split(' ').map((x) => '#' + x)
 const cache = new Map()
-export function pixel(id, pose = 0) {
+// Mythics are drawn procedurally, so there is no separate recruitment plate.
+// Double the contour resolution before scaling the portrait, preserving flat fills.
+function enlarge(ink,ctx) {
+  const {width:w,height:h}=ink
+  const out=ctx.createImageData(w*2,h*2)
+  const a=new Uint32Array(ink.data.buffer), b=new Uint32Array(out.data.buffer)
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
+    const i=y*w+x, k=y*w*4+x*2, e=a[i]
+    const up=y?a[i-w]:e, l=x?a[i-1]:e, r=x+1<w?a[i+1]:e, down=y+1<h?a[i+w]:e
+    const edge=up!==down && l!==r
+    b[k]=edge&&l===up?l:e
+    b[k+1]=edge&&r===up?r:e
+    b[k+w*2]=edge&&l===down?l:e
+    b[k+w*2+1]=edge&&r===down?r:e
+  }
+  return out
+}
+export function pixel(id, pose = 0, portrait = false) {
   if (id >= allyId) return artwork(id, pose)
-  const key = id * 16 + pose
+  const key = portrait ? -1-id : id * 128 + pose
   if (cache.has(key)) return cache.get(key)
   const awakened = id >= 100
   const crest = id >= 200
@@ -165,27 +182,49 @@ export function pixel(id, pose = 0) {
   const wind = pose === 4,
     attack = pose === 5,
     hit = pose === 6,
-    fallen = pose >= 7
-  const stride = pose === 2 ? 3 : pose === 3 ? -2 : run || low ? 2 : 0
+    fallen = pose === 7 || pose === 8
+  // 0..8 are also used by cards and the death sequence. Combat adds two
+  // stride lengths and separate physical and magic action sequences.
+  const walking = pose >= 9 && pose <= 40,
+    cycle = walking ? (pose - 9) * Math.PI / 8 : 0,
+    amplitude = walking ? (pose < 25 ? .5 : 1) : 0,
+    swing = Math.sin(cycle) * amplitude,
+    step = pose > 40 ? pose - (pose > 72 ? 72 : 40) : 0,
+    casting = pose > 72
+  const segment = step < 8 ? 0 : step < 12 ? 1 : step < 16 ? 2 : step < 23 ? 3 : 4
+  const positions = [0, 8, 12, 16, 23, 32]
+  const blend = (step - positions[segment]) / (positions[segment + 1] - positions[segment])
+  function joint(rest, ready, arc, strike, follow) {
+    if (!step) return rest
+    const keys = [rest, ready, arc, strike, follow, rest]
+    return Math.round(keys[segment] + (keys[segment + 1] - keys[segment]) * blend)
+  }
+  const stride = pose === 2 ? 3 : pose === 3 ? -2 : (run || low ? 2 : 0) + Math.round(5 * swing)
   const dy =
     (kneel ? 3 : low ? 2 : air ? -2 : 0) +
     (pose === 1 || pose === 3 ? 1 : wind ? (arch ? 3 : -2) : attack ? 1 : fallen ? (pose === 7 ? 7 : 15) : 0)
   const dx = air && pose === 2 ? 2 : air && pose === 3 ? -1 : hit ? -3 : attack ? 3 : wind ? -2 : run ? 1 : 0
-  const flick = pose === 1 ? 2 : wind ? 3 : 0
+  const flick = pose === 1 ? 2 : wind ? 3 : joint(0, 2, 3, 0, -2) + Math.round(swing * 2)
   if (!air)
     for (const side of [-1, 1]) {
       const x = 21 + side * (5 + stride + (wide ? 2 : 0)),
-        y = (pose === 2 && side === 1) || (pose === 3 && side === -1) ? 39 : 41
+        lift = Math.round(4 * Math.max(0, side * Math.cos(cycle)) * amplitude),
+        y = (pose === 2 && side === 1) || (pose === 3 && side === -1) ? 39 : 41 - lift
       line(D, 20, 31, x, y)
-      plate(x - 3, 33, 7, 9, A)
+      if (walking) {
+        const hip = 21 + side * (wide ? 6 : 4)
+        const knee = Math.round((hip + x + lift) / 2)
+        plate(knee - 3, 32 - (lift >> 1), 7, 7, A)
+      }
+      plate(x - 3, 33 - lift, 7, 9, A)
       plate(x - 3, y - 2, 10, 6, N)
       box(x - 2, y, 6, 1, M[1])
-      box(x - 2, 36, 5, 2, C[2])
+      box(x - 2, 36 - lift, 5, 2, C[2])
     }
   X = dx
   Y = dy
   // Capes, wings and off-hand silhouettes
-  const hem = air ? 41 : 38
+  const hem = air ? 41 + Math.round(2 * amplitude * Math.cos(cycle)) : 38
   if (!is(back, 'tail', 'ribs', 'quiver', 'chains')) {
     poly(C[0], 19, 20, 12, 24, 5, hem - 4, 2, hem, 15, hem - 1, 19, hem - 5, 29, hem, 27, 24)
     poly(C[1], 15, 24, 11, hem - 5, 4, hem - 1, 12, hem - 2, 19, 29)
@@ -364,14 +403,18 @@ export function pixel(id, pose = 0) {
     line(D, x - 2 * u, y - 2 * v, x + 2 * u, y + 2 * v)
     line(G[2], x - 2 * u, y - 2 * v - 1, x + 2 * u, y + 2 * v - 1)
   }
-  const wx = wind ? 27 : attack ? 32 : 33,
-    wy = wind ? 18 : attack ? 26 : 29
+  const pump = Math.round(2 * swing)
+  const wx = wind ? 27 : attack ? 32 : joint(33, 29, 31, 35, 33) - pump,
+    wy = wind ? 18 : attack ? 26 : (casting ? joint(29, 23, 22, 25, 27) : joint(29, 21, 20, 26, 31)) + pump
+  if (step && !arch) {
+    for (let i = -2; i <= 2; i++) line(Math.abs(i) === 2 ? D : A[2], 28, 27 + i, wx, wy + i)
+  }
   if (arch) {
     const cross = is(weapon, 'ballista', 'siege'),
       tall = is(weapon, 'longbow', 'thorn', 'wingbow', 'tempest') ? 16 : 12
-    const bend = wind ? 7 : attack ? 1 : 4,
-      bx = attack ? 33 : 31,
-      by = wind ? 21 : attack ? 23 : 26
+    const bend = wind ? 7 : attack ? 1 : joint(4, 7, 7, 1, 3),
+      bx = attack ? 33 : joint(31, 32, 33, 33, 30) - pump,
+      by = wind ? 21 : attack ? 23 : joint(26, 22, 22, 22, 23) + pump
     if (cross) {
       plate(bx - 14, by - 2, 24, 6, N)
       plate(bx - 7, by - 5, 9, 4, M)
@@ -388,14 +431,19 @@ export function pixel(id, pose = 0) {
       if (is(weapon, 'wingbow', 'tempest'))
         line(W[3], bx + 5, by + side * 5, bx + 10, ty - side * 4, bx + 9, ty)
     }
-    line(G[2], bx - bend * 2, by, 42, by)
-    poly(L, 43, by, 39, by - 2, 39, by + 2)
-    plate(bx - bend * 2 - 3, by, 6, 5, A)
+    if (step < 16 || step >= 29) {
+      const tip = joint(43, 39, 39, 45, 40)
+      line(G[2], bx - bend * 2, by, tip - 1, by)
+      poly(L, tip, by, tip - 4, by - 2, tip - 4, by + 2)
+    }
+    const grip = step ? joint(23, 18, 18, 17, 16) : bx - bend * 2
+    plate(grip - 3, by, 6, 5, A)
   } else if (is(weapon, 'sword', 'saber', 'dagger', 'twin', 'runeblade', 'cleaver', 'claw', 'lance')) {
-    if (weapon === 'twin') blade(11, 27, 0, 14, W)
-    const tx = wind ? 15 : attack ? 44 : weapon === 'lance' ? 38 : 43,
-      ty = wind ? 2 : attack ? 28 : weapon === 'dagger' ? 20 : weapon === 'lance' ? 1 : 10
-    if (weapon === 'lance') line(G[1], wx - 3, 41, tx, ty)
+    if (weapon === 'twin') blade(11 + pump, 27 - pump, joint(0, 7, 5, 2, 0), joint(14, 8, 11, 16, 17), W)
+    const lance = weapon === 'lance'
+    const tx = wind ? 15 : attack ? 44 : joint(lance ? 38 : 43, lance ? 29 : 17, 36, 46, 44) - pump,
+      ty = wind ? 2 : attack ? 28 : joint(weapon === 'dagger' ? 20 : lance ? 1 : 10, 4, 2, 24, 37) + (lance ? 0 : pump)
+    if (lance) line(G[1], joint(wx - 3, 29, 27, 10, 13), joint(41, 40, 37, 30, 22), tx, ty)
     if (weapon === 'claw') {
       for (let t = 0; t < 3; t++) line(W[3], wx + t * 2, wy, tx, t * 4 + 15)
     } else {
@@ -405,10 +453,13 @@ export function pixel(id, pose = 0) {
       if (weapon === 'runeblade') gem(wx, wy - 4, C)
     }
   } else {
-    const tx = wind ? 21 : attack ? 40 : 36,
-      ty = wind ? 4 : attack ? 21 : stance === 'high' ? 8 : 13
-    line(D, wx - 2, 39, wx, wy, tx, ty)
-    line(G[2], wx - 1, 39, wx + 1, wy, tx + 1, ty)
+    const top = stance === 'high' ? 8 : 13
+    const tx = wind ? 21 : attack ? 40 : (casting ? joint(36, 31, 35, 39, 38) : joint(36, 19, 34, 39, 38)) - pump,
+      ty = wind ? 4 : attack ? 21 : (casting ? joint(top, 8, 9, 16, 13) : joint(top, 8, 8, 23, 34)) + pump
+    const buttX = !step ? wx - 2 : joint(31, 34, 29, 23, 22),
+      buttY = casting ? joint(39, 35, 36, 37, 39) : joint(39, 35, 34, 34, 27)
+    line(D, buttX, buttY, wx, wy, tx, ty)
+    line(G[2], buttX + 1, buttY, wx + 1, wy, tx + 1, ty)
     if (is(weapon, 'hammer', 'mace', 'club', 'warhammer', 'maw')) {
       const w = weapon === 'warhammer' ? 18 : weapon === 'club' ? 7 : 13
       plate(tx - (w >> 1), ty - 4, w, 11, weapon === 'club' ? G : A)
@@ -457,6 +508,9 @@ export function pixel(id, pose = 0) {
     }
   }
   if (!arch) plate(wx - 3, wy - 1, 7, 6, A)
+  // The off-hand counters the sword arm. Move the shield and grip together.
+  X += joint(0, 3, 2, -1, -2) + pump
+  Y += joint(0, -3, -3, -1, 1) - pump
   plate(10, 27, 7, 7, A)
   if (is(back, 'royal', 'kite', 'tower', 'aegis', 'tome')) {
     const x = wind ? 16 : 12,
@@ -513,8 +567,8 @@ export function pixel(id, pose = 0) {
     for (const dir of [-1, 1]) {
       for (let j = 0; j < 7; j++) {
         const x = 23 + dir * (13 + j)
-        box(x, 20 - j + (pose % 2), 2, 7, G[1])
-        box(x, 20 - j + (pose % 2), 2, 3, G[3])
+        box(x, 20 - j + (pose < 9 ? pose % 2 : 0), 2, 7, G[1])
+        box(x, 20 - j + (pose < 9 ? pose % 2 : 0), 2, 3, G[3])
         box(x, 27 - j, 2, 3, C[2])
       }
     }
@@ -524,7 +578,11 @@ export function pixel(id, pose = 0) {
   const flat = bits.slice()
   for (let i = 48; i < bits.length - 48; i++)
     if (!flat[i] && (flat[i + 1] || flat[i - 1] || flat[i + 48] || flat[i - 48])) bits[i] = code(D)
-  ctx.putImageData(ink, 0, 0)
+  if (portrait) {
+    const large=enlarge(enlarge(enlarge(ink,ctx),ctx),ctx)
+    canvas.width=canvas.height=large.width
+    ctx.putImageData(large,0,0)
+  } else ctx.putImageData(ink, 0, 0)
   const uri = canvas.toDataURL()
   cache.set(key, uri)
   return uri

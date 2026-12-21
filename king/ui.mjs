@@ -20,7 +20,9 @@ import { united, compactTraining } from './march.mjs'
 
 import { artifacts as legacyCatalog, diceCatalog, fieldBuffs, affinityText } from './expedition.mjs'
 import { capacityOf, marks, slots as markSlots, planMarks, sockets, levelOf, effectText } from './imprint.mjs'
-import { sprite, pose, animateIdle, skin, pixel } from './pixels.mjs'
+import portraits from './art/portraits.mjs'
+import { choreograph } from './choreo.mjs'
+import { sprite, animateIdle, skin, pixel } from './pixels.mjs'
 import { lane, project, road, colors as gradeColors, map as enemyMap, report } from './field.mjs'
 import { limits, kinship } from './gate.mjs'
 import { bosses, sealRule, sealIds, sealSummary, sealAdvice, sealPower } from './raids.mjs'
@@ -1332,7 +1334,7 @@ function summonEntrance(u, duration) {
   scene.style.setProperty('--entrance', duration + 'ms')
   scene.innerHTML = `<div class="summonCrest">
     <div class="gateLight"></div>
-    <div class="summonHero">${sprite(u)}</div>
+    <div class="summonHero">${recruitArt(u)}</div>
     ${mythic ? '<i class="doorLeaf"></i><i class="doorLeaf rightLeaf"></i>' : ''}
   </div><div class="summonTitle"><small>◆　${C.tiers[u.g]}　◆</small>${u.title}</div>`
   arena.append(scene)
@@ -1794,12 +1796,18 @@ function compareCard(card) {
   tray.innerHTML = rows.length ? '<div class="compareHead">'+crest('spark',22)+' 특별 강화</div><div class="chanceList">'+rows.sort((a,b)=>b.priority-a.priority).map(r=>r.html).join('')+'</div>' : ''
   syncSelection()
 }
+function recruitArt(u) {
+  // Use the original grade plate only for a matching recruit, never a promotion.
+  if (u.job || u.origin==null) return sprite(u)
+  const src = u.g===4 ? pixel(skin(u),0,true) : portraits[u.origin*4+(u.g??0)]
+  return src ? '<img alt="" draggable="false" class="pixel portraitHD" src="'+src+'">' : sprite(u)
+}
 function portalSoldier(u) {
 
   return `<span class="portrait unit95">
 
     <span class="rank95">${rankPlate(u)}</span><em class="element95">${element(u)}</em>
-    <span class="walk95">${sprite(u)}</span>
+    <span class="walk95">${recruitArt(u)}</span>
 
   </span>`
 }
@@ -2380,7 +2388,7 @@ ${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolli
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">주사위 6개 · 한 번에 행동력 1. 기본 소환 40% · 유물 6% · 골드 14% · 꽝 40%. 꽝마다 다음 소환 확률이 10%p씩 올라 최대 80%가 됩니다. 보상을 받으면 40%로 돌아갑니다. 유물 효과와 재굴림은 표시 확률에 포함되지 않습니다.<br> 한 쌍은 꽝. 두 쌍은 보석이 딱 한 개면 골드 +1, 나머지는 꽝. 같은 병사 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 짝의 계약은 병사 한 쌍 + 보석 한 쌍만 일반 병사로 구제. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt2')?35:s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.20 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.21 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2584,6 +2592,7 @@ function battle(afterIntro = false, defer = false) {
 }
 function playClip(record, afterIntro, replay, seek = 0) {
   arena.querySelector('.growthCall')?.remove()
+  clip?.dispose?.()
   clip = {
     replay,
     streak: 0,
@@ -2641,15 +2650,19 @@ function playClip(record, afterIntro, replay, seek = 0) {
   )
   $('#shop').hidden = true
   clip.readout = combatView(clip, arena, tray, sound)
-  clip.visual = timeline(clip, arena, actors, column, sound, seek, opt.fx && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  clip.rigged = true
+  clip.visual = timeline(clip, arena, actors, column, sound, seek, opt.fx && !reduced)
+  choreograph(clip, actors, opt.fx && !reduced, reduced)
   tick = seek
   drawFrame(seek)
+  clip.perform(seek)
   if (seek) {
     clip.readout(0, seek, opt.speed, new Map())
     clip.slow = 480
     clip.solo = clip.frames[seek].units.filter((u) => icons.has(u.id)).length <= 1
     clip.firstFall = clip.events.some((e) => e.t <= seek && e.kind === '사망' && icons.has(e.b))
-    clip.visual(seek, seek, opt.speed)
+    clip.visual(seek, seek, pace())
   }
   entry = afterIntro || seek ? 0 : boss ? 880 : 610
   if (!afterIntro && !seek)
@@ -2761,7 +2774,7 @@ function drawFrame(n) {
   const boss = clip.initial.find((x) => x.champion)
   if (boss) updateBoss(live.get(boss.id) || { ...boss, hp: 0 })
   if (!prev) return
-  clip.visual(prev.t, n, opt.speed)
+  clip.visual(prev.t, n, pace())
   clip.readout(prev.t, n, opt.speed, actors)
   for (let t = prev.t + 1; t <= n; t++)
     for (const e of clip.log[t]) {
@@ -2849,6 +2862,7 @@ function intervene(skip){
  entry=0
  tick=c.at
  if(frame!==clip.frames[tick])drawFrame(tick)
+  clip.perform(tick)
  s.handWindow={skip,at:c.at}
  save()
  sound('bossWindup')
@@ -2884,12 +2898,7 @@ function loop(now) {
   clock = now
   if (entry > 0) {
     entry -= dt
-    for (const u of clip.initial)
-      if (u.side)
-        pose(
-          actors.get(u.id).querySelector('img'),
-          entry > 525 || !u.champion ? 2 + (Math.floor(entry / 95) & 1) : 0,
-        )
+    clip.perform(0,0,Math.max(0,entry))
     anim = requestAnimationFrame(loop)
     return
   }
@@ -2909,10 +2918,12 @@ function loop(now) {
   }
   const n = Math.min(Math.floor(tick), clip.frames.length - 1)
   if (frame !== clip.frames[n]) drawFrame(n)
-  if (n < clip.frames.length - 1) clip.glide(clip.stop > 0 ? 0 : tick-n)
+  const fraction=clip.stop>0 || n===clip.frames.length-1 ? 0 : tick-n
+  if (n < clip.frames.length - 1) clip.glide(fraction)
+  clip.perform(n,fraction)
   if (n === clip.frames.length - 1 && clip.stop <= 0) {
     if (tick - n > 8) return endBattle()
-    clip.visual(n, Math.floor(tick), opt.speed)
+    clip.visual(n, Math.floor(tick), pace())
   }
   anim = requestAnimationFrame(loop)
 }
@@ -2932,6 +2943,7 @@ function pause() {
 function endBattle() {
   if (!played||document.querySelector('#handDialog')) return
   if(!clip.win&&availableCrisis())return intervene(true)
+  clip.dispose?.()
   document.querySelector('.handImpact')?.remove()
   cancelAnimationFrame(anim)
   $$('.vfx,.float,.bolt').forEach((x) => x.remove())
@@ -3776,6 +3788,7 @@ function showStrike(e){
  const u=get(e.a),target=actors.get(e.b)
  if(!u||!target||matchMedia('(prefers-reduced-motion: reduce)').matches)return
  const school=e.kind==='회복'?'support':M.school(u)
+ if(school==='arrow'||school==='blade'||school==='guard')return
  const level=Math.min(3,Math.max(1,u.lv||1))
  const locks=clip.strikeTimes??=new Map()
  if(e.t-(locks.get(u.id)??-100)<(opt.speed>=3?14:8)||arena.querySelectorAll('.strike13').length>=6)return
@@ -3798,14 +3811,8 @@ function showStrike(e){
   return '<path transform="'+tr+'" fill="'+(i===level-1?'#fff':ink)+'" fill-rule="evenodd" stroke="'+ink+'" stroke-width="2" d="'+shape+'"/>'
  }).join('')
  node.innerHTML='<svg viewBox="0 0 100 100" width="100%" style="overflow:visible">'+(level===3?'<circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="18 7"/>':'')+copies+'</svg>'
- const sprite=actors.get(e.a)?.querySelector('img')
- if(sprite&&level>1&&pace()<3){
-  const d=level*3
-  const move={blade:[d,-2],arrow:[-d,0],guard:[d,4],blood:[d,-d],spell:[0,-d],support:[0,-d/2]}[school]
-  sprite.animate([{translate:'0 0'},{translate:move[0]+'px '+move[1]+'px',offset:.32},{translate:'0 0'}],{duration:270/Math.sqrt(pace()),easing:'ease-out',composite:'add'})
- }
  target.append(node)
- const travel=school==='arrow'?'translateX(-60px)':school==='guard'?'translateY(-24px)':'rotate('+angle+'deg)'
+ const travel='rotate('+angle+'deg)'
  const fx=node.animate([{transform:travel+' scale(.4)',opacity:.15},{transform:'scale(1)',opacity:.96,offset:.34},{transform:(school==='support'?'translateY(-36px) ':'')+'scale(1.36)',opacity:0}],{duration:Math.max(190,420/Math.sqrt(opt.speed)),easing:'ease-out'})
  fx.onfinish=fx.oncancel=()=>node.remove()
 }

@@ -1,3 +1,4 @@
+import { trackFeet } from './choreo.mjs'
 import {markEffects} from './mark-effects.mjs'
 import { signatures, inkLayer } from './signatures.mjs'
 import { salute, stance } from './spectacle.mjs'
@@ -10,6 +11,15 @@ import { pose, cue } from './pixels.mjs'
 const center = 'translate(-50%,-50%) '
 const ranged = (u) => !u.owner && [1, 5, 7, 9, 10, 13, 14].includes(u.k)
 const magic = (u) => [7, 9, 10, 14].includes(u.k)
+const travelTicks = 5
+const extraBolts = new Set([
+  '다중 사격', '관통', '관통 사격', '왕의 종말', '전장 저격', '쾌속 연사',
+  '마력 창', '일식', '연쇄 화염', '화살비', '달빛 화살', '집중 사격',
+  '정밀 저격', '약점 사격', '마력탄', '빙하 파동', '황혼 구체', '이중 사격',
+])
+const supports = /회복|치료|치유|기도|구원|성역|축복|보호|방패 대형|결계|성벽|방벽|불사|수호|부활/
+const foeSkills = new Set(['치료', '화염', '브레스', '폭탄', '도약', '관통', '맹독', '기절', '강타'])
+const tint = (a) => ['#ff914a', '#89e6ff', '#baff58', '#ff496e', '#be87ff'][a.el] || '#ffb750'
 const regionalSkills = new Set([
   '낙인 폭발',
   '성채 기도',
@@ -90,6 +100,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
       progress.set(a.id,t)
     }
   }
+  if (clip.rigged) trackFeet(clip.frames)
   const coords = (u) =>
     u.px != null
       ? [u.px, u.py]
@@ -102,7 +113,8 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
     dead = new Map(),
     strike = new Map(),
     hurt = new Map(),
-    flights = []
+    flights = [],
+    charges = []
   for (const f of clip.frames) for (const u of f.units) if (!units.has(u.id)) units.set(u.id, u)
   const at = (id, n) =>
     clip.frames[n]?.units.find((u) => u.id === id) || clip.frames[n - 1]?.units.find((u) => u.id === id)
@@ -149,86 +161,149 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
     field.append(node)
     return node
   }
-  function projectile(a, b, e, rain = false) {
-    const start = at(a.id, Math.max(0, e.t - 5)) || a
-    const [x, y] = coords(start),
-      [tx, ty] = coords(b)
+  // A single strike may generate several log entries (attack, skill, area and
+  // individual damage rolls). Resolve them once, before the first replay frame.
+  const actions = clip.actionCues = new Map()
+  const prepare = new Map(), release = new Map()
+  function schedule(map, key, item) {
+    if (!map.has(key)) map.set(key, [])
+    map.get(key).push(item)
+  }
+  for (const tick of byTick) {
+    const casts = new Map()
+    for (const event of tick) {
+      const a = units.get(event.a)
+      if (!a) continue
+      const k = event.kind
+      const attack = k === '공격'
+      const bolt = k === '피해' && ranged(a) && extraBolts.has(event.source)
+      const skill = event.mastery || party.get(event.a)?.kit?.includes(k) ||
+        regionalSkills.has(k) || castName[k] || (a.side && foeSkills.has(k)) ||
+        k === '보스 강타' || k === '연속 베기' || k === '휠윈드'
+      if (!attack && !bolt && !skill) continue
+      const group = casts.get(a.id) || { a, shots: new Map() }
+      if (attack) group.attack = event
+      if (skill && (!group.spell || event.mastery)) group.spell = event
+      if (ranged(a) && (attack || bolt) && !ink?.replaced.has(event)) {
+        // Pierce/multi-hit on the same body still reads as a single arrival.
+        if (bolt || !group.shots.has(event.b)) group.shots.set(event.b, event)
+      }
+      casts.set(a.id, group)
+    }
+    for (const { a, shots, attack, spell } of casts.values()) {
+      const entry = spell || attack || shots.values().next().value
+      if (!entry) continue
+      const hit = entry.t
+      const kind = spell?.kind || attack?.kind || entry.source
+      const support = supports.test(kind)
+      const remote = ranged(a)
+      const shot = Math.max(0, hit - (remote ? travelTicks : 0))
+      const first = Math.max(0, shot - 4)
+      const action = {
+        start: first, release: shot, end: shot + 4, hit,
+        target: attack?.b ?? entry.b, kind, ranged: remote, skill: !!spell,
+      }
+      schedule(actions, a.id, action)
+      if (remote && spell && !attack && !shots.size && !support && spell.a !== spell.b &&
+          !ink?.replaced.has(spell) && !regionalSkills.has(kind) && !castName[kind]) {
+        shots.set(spell.b, spell)
+      }
+      const cueData = { a, shots, action, support }
+      schedule(release, shot, cueData)
+      if (showSkills && spell && !a.owner && !bosses.has(a.id) && first < shot)
+        schedule(prepare, first, cueData)
+    }
+  }
+  function charge({ a, action, support }) {
+    const color = support ? '#ffe985' : a.origin === 3 ? '#ff5678' : magic(a) ? tint(a)
+      : ranged(a) ? '#8dffd8' : '#ffb368'
+    const node = particle('castRing', 0, 0)
+    node.style.cssText += ';width:62px;height:62px;box-sizing:border-box;border:3px double ' +
+      color + ';border-radius:50%;box-shadow:inset 0 0 8px ' + color +
+      ';background:repeating-conic-gradient(' + color + ' 0 5deg,transparent 6deg 45deg);' +
+      'mask-image:radial-gradient(transparent 45%,black 47%);pointer-events:none'
+    charges.push({ node, id:a.id, action })
+  }
+  function projectile(a, b, e, releaseAt) {
+    const start = at(a.id, releaseAt) || a
+    const [x, y] = coords(start), [tx, ty] = coords(b)
+    const rain = e.source === '화살비'
     const piercing = ['관통', '관통 사격', '왕의 종말'].includes(e.source)
     const node = particle(rain ? 'arrow' : magic(a) ? 'orb' : piercing ? 'arrow through' : 'arrow', 0, 0)
     const archer = party.get(a.id)
     if (archer?.origin === 1 && !magic(a) && slots(archer).includes(0)) node.classList.add('fury')
-    if (magic(a))
-      node.style.setProperty(
-        '--tint',
-        ['#ff914a', '#89e6ff', '#baff58', '#ff496e', '#be87ff'][a.el] || '#ff653b',
-      )
+    if (magic(a)) {
+      node.style.setProperty('--tint', tint(a))
+      node.style.background = 'radial-gradient(circle at 65% 47%,white 10%,var(--tint) 90%)'
+    }
+    // Match the leading hand rather than letting arrows emerge from the face.
+    const dir = tx === x ? (a.side ? -1 : 1) : Math.sign(tx - x)
+    const offset = Math.min(Math.abs(tx-x)*.24, magic(a) ? 19 : 26)
     flights.push({
       node,
-      x: rain ? tx + 65 : x,
-      y: rain ? ty - 235 : y - 35,
-      tx,
-      ty: ty - 32,
-      end: e.t,
-      piercing,
+      x: rain ? tx - dir*58 : x + dir*offset,
+      y: rain ? ty - 215 : y - 34 - (start.lift || 0),
+      tx, ty: ty - 32 - (b.lift || 0),
+      arc: !showSkills || rain || piercing ? 0 : Math.min(magic(a) ? 32 : 16, Math.abs(tx-x)*.06),
+      releaseAt, end:e.t, piercing,
     })
   }
-  function windup(t) {
-    const launched = new Set()
-    for (const e of byTick[t] || []) {
-      const a = units.get(e.a),
-        b = at(e.b, t)
-      if (!a) continue
-      if (e.kind === '공격' || e.kind === '연속 베기' || e.kind === '휠윈드') strike.set(e.a, t)
-      if (!b || !ranged(a) || ink?.replaced.has(e)) continue
-      if (
-        e.kind === '공격' ||
-        (e.kind === '피해' &&
-          [
-            '다중 사격',
-            '관통',
-            '관통 사격',
-            '왕의 종말',
-            '전장 저격',
-            '쾌속 연사',
-            '마력 창',
-            '일식',
-            '연쇄 화염',
-            '화살비',
-          ].includes(e.source))
-      ) {
-        const key = e.a + '/' + e.b + '/' + (e.source || '')
-        if (!launched.has(key)) projectile(a, b, e, e.source === '화살비')
-        launched.add(key)
+  function windup(t, replay = false) {
+    for (const cast of prepare.get(t) || []) charge(cast)
+    for (const { a, action, shots } of release.get(t) || []) {
+      if (!replay && action.ranged) sound(magic(a) ? 'cast' : 'bow')
+      for (const e of shots.values()) {
+        const target = at(e.b, e.t)
+        if (target) projectile(a, target, e, t)
       }
     }
+    if (!clip.rigged)
+      for (const e of byTick[t + travelTicks] || []) {
+        if (e.kind === '공격' || e.kind === '연속 베기' || e.kind === '휠윈드')
+          strike.set(e.a, e.t)
+      }
   }
-  for (let t = start + 1; t <= start + 5; t++) windup(t)
-  // Render between recorded ticks. Only draw() dispatches combat events.
+  // Rebuild only in-flight cues on a seek. No historical sound or damage.
+  for (let t = Math.max(0,start - travelTicks - 1); t <= start; t++) windup(t, true)
+  // Projectiles and cast glyphs share the battle clock, including pauses and speed changes.
   function moveFlights(n) {
+    for (let i = charges.length - 1; i >= 0; i--) {
+      const { node, id, action } = charges[i]
+      const frame = Math.floor(n)
+      const a = at(id, frame)
+      if (!a || n >= action.release + 2 || dead.get(id) <= n) {
+        node.remove()
+        charges.splice(i,1)
+        continue
+      }
+      const next = at(id, frame+1) || a
+      const x = a.px + (next.px-a.px)*(n-frame)
+      const y = a.py + (next.py-a.py)*(n-frame)
+      const p = Math.min(1,(n-action.start)/(action.release-action.start))
+      node.style.opacity = String((.22+.62*p)*Math.min(1,(action.release+2-n)/2))
+      node.style.transform = 'translate('+x+'px,'+(y-3)+'px) '+center+
+        'scaleY(.34) rotate('+(p*95)+'deg) scale('+(.5+p*.55)+')'
+    }
     for (let i = flights.length - 1; i >= 0; i--) {
-      const { node, x, y, tx, ty, end, piercing } = flights[i]
-      if (Math.floor(n) > end + (piercing ? 1 : 0)) {
+      const { node, x, y, tx, ty, arc, releaseAt, end, piercing } = flights[i]
+      if (n >= end + (piercing ? 1.4 : .65)) {
         node.remove()
         flights.splice(i, 1)
         continue
       }
-      const f = Math.min(piercing ? 1.1 : 1, 1 - (end - n) / 5)
-      node.style.transform =
-        'translate(' +
-        (x + (tx - x) * f) +
-        'px,' +
-        (y + (ty - y) * f) +
-        'px) ' +
-        center +
-        'rotate(' +
-        Math.atan2(ty - y, tx - x) +
-        'rad)'
+      const p = Math.min(piercing ? 1.12 : 1, (n-releaseAt)/Math.max(1,end-releaseAt))
+      const dx=tx-x, dy=ty-y
+      const angle=Math.atan2(dy-4*arc*(1-2*p),dx)
+      node.style.opacity = String(Math.min(1,(end+(piercing?1.4:.65)-n)*1.5))
+      node.style.transform = 'translate('+(x+dx*p)+'px,'+(y+dy*p-4*arc*p*(1-p))+'px) '+
+        center+'rotate('+angle+'rad)'
     }
   }
+  moveFlights(start)
   clip.glide = fraction => {
     for (const {el,dx,dy,lift,nextLift} of clip.steps)
       el.style.translate = (dx*fraction)+'px '+(dy*fraction-lift-(nextLift-lift)*fraction)+'px'
-    if (fraction && flights.length) moveFlights(clip.stepTick + fraction)
+    if (fraction && (flights.length || charges.length)) moveFlights(clip.stepTick + fraction)
   }
   return function draw(prev, n, speed) {
     paintSkills?.(n)
@@ -254,7 +329,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
       { transform: center + 'scale(1)', opacity: 0 },
     ]
     for (let t = prev + 1; t <= n; t++) {
-      windup(t + 5)
+      windup(t)
       if (warnings.has(t)) {
         field.querySelector('.omen')?.remove()
         sound('omen')
@@ -303,7 +378,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           const type=e.fx
           sound('bossImpact-'+type)
           if(showSkills){
-            stance(party.get(e.a)||a,source.querySelector('img'),-1,duration(320))
+            if (!clip.rigged) stance(party.get(e.a)||a,source.querySelector('img'),-1,duration(320))
             fx('bossShock',x,y,pulse,460).dataset.fx=type
           }
           for(const id of e.ids){
@@ -428,8 +503,8 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
         if (k === '공격') {
           const dir = tx===x ? (a.side?-1:1) : Math.sign(tx-x),
             img = source.querySelector('img')
-          stance(party.get(e.a) || a, img, dir, duration(330))
-          sound(ranged(a) ? (magic(a) ? 'cast' : 'bow') : a.k === 8 ? 'heavy' : 'hit')
+          if (!clip.rigged) stance(party.get(e.a) || a, img, dir, duration(330))
+          if (!ranged(a)) sound(a.k === 8 ? 'heavy' : 'hit')
         }
         if(showSkills && volleys.has(e) && t>=nextVolley){
           const hits=volleys.get(e)
@@ -719,7 +794,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             sound('heavy')
           }
           if (k === '군기 집결' || k === '광폭화') fx('warCry', x, y, pulse, 690)
-          if (!a.side) cue(source.querySelector('img'), k, speed)
+          if (!clip.rigged && !a.side && showSkills && !ranged(a)) cue(source.querySelector('img'), k, speed)
           const old = labels.get(e.a)
           if (!ultimate && !a.side && !talent && speed >= 1.5) continue
           if (
@@ -770,7 +845,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
       const moving = u.walk
       const recent = n - hurt.get(id) < 2
       el.classList.toggle('wounded', recent)
-      pose(
+      if (!clip.rigged) pose(
         img,
         diff >= 0 && diff < 3
           ? 5
