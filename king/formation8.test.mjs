@@ -55,26 +55,49 @@ test('Reassigning the ring keeps soldiers in reach planted while newcomers close
   }
 })
 
-test('Boss opening locks the deployed front, strikes once and respects prevention',async()=>{
+test('Distinct boss opening targets are locked, replay agrees, protection is respected',async()=>{
   const R=await import('./run.mjs')
-  const {encounter}=await import('../campaign.mjs')
-  const {profile}=await import('./march.mjs')
-  for(const r of [5,10,20,30,40,50,60]){
+  const {openingPlan,openingTick}=await import('./raids.mjs')
+  const names=new Set()
+  for(const r of [5,10,15,20,25,30,35,40,45,50,55,60]){
     const s=R.fresh(11)
-    s.r=r;s.enemy=encounter({...s,r:profile(s)});R.stage(s)
+    s.r=r;R.stage(s)
     s.army.forEach((u,i)=>u.pos=[3,12,23,32][i])
+    const plan=openingPlan(s.enemy,formation(s).filter(u=>!u.side))
+    assert.ok(plan,r)
+    names.add(plan.name)
     const b=fight(s,true)
-    const events=b.events.filter(e=>['전열 경고','전열 강타'].includes(e.kind))
-    assert.deepEqual(events.map(e=>e.t),[1,17])
-    for(const e of events)assert.deepEqual(e.ids,[s.army[0].id,s.army[2].id])
+    const ev=b.events.filter(e=>['보스 경고','보스 강타'].includes(e.kind))
+    assert.deepEqual(ev.map(e=>e.t),[1,openingTick],r)
+    for(const e of ev){
+      assert.deepEqual(e.locked,plan.ids,r)
+      assert.equal(e.fx,plan.fx)
+      assert.ok(e.ids.every(id=>plan.ids.includes(id)))
+    }
     assert.deepEqual(b.stats,fight(s).stats)
-    if(r===10){
-      assert.equal(b.frames[17].units.filter(u=>u.stun&&!u.side).length,2)
+    if(r===5){
+      assert.deepEqual(plan.ids,[s.army[0].id,s.army[2].id])
+      assert.equal(b.frames[openingTick].units.filter(u=>u.stun&&!u.side).length,2)
       s.fieldBuffs=['charm']
       const saved=fight(s,true)
-      assert.equal(saved.frames[17].units.filter(u=>u.stun&&!u.side).length,1)
+      assert.equal(saved.frames[openingTick].units.filter(u=>u.stun&&!u.side).length,1)
     }
   }
+  assert.equal(names.size,10)
+})
+test('Opening shape changes reward a deliberate deployment without retargeting',async()=>{
+ const {openingPlan}=await import('./raids.mjs')
+ const plan=(id,positions)=>openingPlan([{champion:id}],positions.map((pos,i)=>({pos,id:i+1,range:i<2?1:4,max:100+i})))
+ assert.equal(plan(5,[3,13,23,33]).ids.length,4)
+ assert.equal(plan(5,[3,12,21,30]).ids.length,1)
+ assert.equal(plan(10,[0,1,2,3]).ids.length,4)
+ assert.equal(plan(10,[0,11,22,33]).ids.length,1)
+ for(const id of [15,20,22,26]){
+  assert.ok(plan(id,[0,1,10,11]).ids.length>plan(id,[0,3,30,33]).ids.length)
+ }
+ assert.equal(plan(25,[0,1,10,11,22,33]).ids.length,2)
+ const prepared=plan(23,[0,1])
+ assert.ok(prepared.power<plan(23,[0,33]).power)
 })
 
 test('Existing clone slots, darkness and crown empower the bearer without adding opening actors',async()=>{

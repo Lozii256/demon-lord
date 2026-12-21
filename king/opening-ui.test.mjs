@@ -3,6 +3,8 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import * as R from './run.mjs'
 import {encounter} from '../campaign.mjs'
+import {formation,fight} from '../battle.mjs'
+import {openingPlan,openingTick} from './raids.mjs'
 const br=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium'})
 try{
  const page=await br.newPage({viewport:{width:1600,height:900}})
@@ -12,14 +14,19 @@ try{
  await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:html}))
  await page.goto('http://localhost:3150/')
  const shot=async n=>{if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/opening'+n+'.png'})}
- for(const r of [9,5,10,20]){
+ for(const r of [9,5,10,15,20,25,30,35,40,45,50,55,60]){
    const s=R.fresh(11,{},0,r===9?'easy':'normal')
-   s.r=r;s.enemy=encounter(s);R.stage(s)
+   s.r=r;R.stage(s)
    const positions=[3,11,21,13,23,31,33,43]
    s.army=positions.map((pos,i)=>({...s.army[i%4],pos,id:i+1,mark:i===0?13:1}))
    s.artifacts=['shade']
    await page.evaluate(s=>localStorage.setItem('demon-lord-099-preview',JSON.stringify({s,opt:{fx:true,speed:1,sound:false}})),s)
    await page.reload()
+   const plan=openingPlan(s.enemy,formation(s).filter(u=>!u.side))
+   if(plan){
+     assert.equal(await page.locator('.openingRisk').count(),plan.ids.length)
+     assert.deepEqual(await page.locator('.actor:has(.openingRisk)').evaluateAll(ns=>ns.map(n=>+n.dataset.id).sort((a,b)=>a-b)),[...plan.ids].sort((a,b)=>a-b))
+   }
    if(r===9) await shot('prep')
    const delta=await page.evaluate(()=>{
      const coords=()=>Object.fromEntries([...document.querySelectorAll('#field .actor[data-soldier]')].map(el=>{
@@ -36,16 +43,19 @@ try{
    if(r===9)await shot('start')
    assert.equal(delta.length,8)
    assert.ok(Math.max(...delta)<1)
-   if(r!==9){
+   if(plan){
      await page.waitForSelector('.frontLock')
-     const warning=await page.innerText('.omen')
-     await page.waitForSelector('.bossShock')
-     console.log(r,warning,await page.locator('.stunLabel').count())
-     assert.equal(await page.locator('.stunLabel').count(),5)
+     const warning=await page.locator('.omen[data-skill]').innerText()
+     assert.ok(warning.includes(plan.name))
+     assert.equal(await page.locator('.frontLock').count(),plan.ids.length)
+     await page.waitForSelector('.bossShock[data-fx="'+plan.fx+'"]')
+     const impact=fight(s,true).events.find(e=>e.kind==='보스 강타')
+     assert.equal(impact.t,openingTick)
+     console.log(r,warning,plan.fx)
      await shot('slam'+r)
      assert.equal(await page.locator('.frontLock').count(),0)
    }
-   await page.click('[data-act=skipBattle]')
+   await page.evaluate(()=>document.querySelector('[data-act=skipBattle]')?.click())
    await page.waitForSelector('#results')
  }
  assert.deepEqual(errors,[])

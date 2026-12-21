@@ -11,7 +11,7 @@ const countUse = (u, k, group = 'marks') => {
 import { united } from './king/march.mjs'
 import { applyMarks } from './king/imprint.mjs'
 import { kinship, limits, combatLevel } from './king/gate.mjs'
-import { opener, pattern, sealRule, sealIds } from './king/raids.mjs'
+import { openingPlan, openingTick, pattern, sealRule, sealIds } from './king/raids.mjs'
 import { prepare, orders, frontline } from './king/tactics.mjs'
 import { technique } from './king/skills.mjs'
 import { counts, tier, paths, innate, thresholds } from './campaign.mjs'
@@ -236,10 +236,11 @@ export function fight(s, record = false) {
   const initial = formation(s),
     roll = rng(s.seed, s.r, 51),
     markRoll = rng(s.seed, s.r, 853)
-  const openingSkill = s.portal && opener(s.enemy)
-  const commander = openingSkill && initial.find(u=>u.side && u.champion)
-  const front = openingSkill ? Math.max(...initial.filter(u=>!u.side).map(u=>u.x)) : 0
-  const targets = openingSkill ? initial.filter(u=>!u.side && u.x===front) : []
+  const bossPlan = s.portal && openingPlan(s.enemy,initial.filter(u=>!u.side))
+  const commander = bossPlan && initial.find(u=>u.side && u.champion)
+  const targets = commander ? bossPlan.ids.map(id=>initial.find(u=>u.id===id)) : []
+  // Let the opening impact read clearly before the recurring skills begin.
+  if(commander) commander.skill=Math.max(commander.skill,40)
   const seal = initial.find(u => u.side && u.seal)?.seal
   const sealReport = seal && { wave:s.r, marked: seal.length, targets: 0, damage: 0 }
   const theme = s.enemy[0]?.squad
@@ -443,15 +444,17 @@ export function fight(s, record = false) {
         if (o.t === t && !o.targets.includes(b.id)) o.targets.push(b.id)
       }
     }
-    if (commander && commander.hp > 0 && (t===1 || t===17)) {
+    if (commander && (t===1 || t===openingTick)) {
       const victims=targets.filter(u=>u.hp>0)
-      if (victims.length) {
-        const impact=t===17
-        emit(impact?'전열 강타':'전열 경고',commander,commander,victims.length,
-          {source:openingSkill,ids:victims.map(u=>u.id)})
-        if (impact) {
-          countUse(commander,openingSkill,'skills')
-          for(const u of victims) hit(commander,u,0.65,0.4,openingSkill)
+      const impact=t===openingTick
+      const able=commander.hp>0 && victims.length>0
+      if (able || impact) {
+        emit(impact?(able?'보스 강타':'보스 취소'):'보스 경고',commander,commander,able?victims.length:0,
+          {source:bossPlan.name,ids:able?victims.map(u=>u.id):[],locked:bossPlan.ids,shape:bossPlan.shape,
+            label:bossPlan.label,fx:bossPlan.fx,stun:bossPlan.stun})
+        if (impact && able) {
+          countUse(commander,bossPlan.name,'skills')
+          for(const u of victims) hit(commander,u,bossPlan.power,bossPlan.stun,bossPlan.name)
         }
       }
     }

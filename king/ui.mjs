@@ -1,4 +1,4 @@
-import { opener } from './raids.mjs'
+import { opener, openingPlan, openingTick } from './raids.mjs'
 import { guide, skillIcon } from './skill-guide.mjs'
 import { exposed, escort, advice, secondSalvo, royalFront, raidTarget, lateHint } from './counters.mjs'
 import { squads } from './squads.mjs'
@@ -541,6 +541,7 @@ function resources() {
   const boss = s.enemy.find((e) => e.champion)
   $('#spoils').hidden = !boss || !R.idle(s)
   if (!$('#spoils').hidden) $('#spoils').innerHTML = rewardLine() + '　상세 ›'
+  $('#bondGoal').title = ''
   $('#bondGoal').textContent = boss ? boss.pattern + '　·　' + (formationGoal() || '패배 시 원정 종료') : ''
   $('#difficulty').textContent = `난이도　${R.modeOf(s).name} ▾`
   $('#difficulty').disabled = s.phase !== 'prep'
@@ -558,7 +559,7 @@ function resources() {
     warning.setAttribute('aria-label', theme.name + ' · ' + theme.threat + ' · 적군 정보')
     if (actors.size) updateRisk()
   } else warning.replaceChildren()
-  if (!theme && actors.size && (sealRule(s) || royalFront(s,s.army).length)) updateRisk()
+  if (!theme && actors.size && (opener(s.enemy) || sealRule(s) || royalFront(s,s.army).length)) updateRisk()
   const note = boss
     ? (s.r % 10 ? '호위대 · ' : '영웅 · ') + boss.title
     : ['', '마계 국경', '왕국 성채', '왕실 수도'][region] + ' · 관문까지 ' + (5 - (s.r % 5)) + '회'
@@ -957,7 +958,8 @@ function closest(x, y) {
   return cell
 }
 function enemyHint(u) {
-  if (u.champion && opener(s.enemy)) return opener(s.enemy)+' · 시작 시 맨 앞 열 전체 0.4초 기절 · '+u.pattern
+  const rule=u.champion && opener(s.enemy)
+  if (rule) return rule.name+' · '+openingTick/20+'초 · '+rule.hint+' · '+u.pattern
   if (u.command===3 && royalFront(s,s.army).length) return '3초 후 최전열 포격 · 3명 이상이면 5초 뒤 재포격 · 처치 시 취소'
   return u.pattern || foeInfo[u.k]
 }
@@ -970,11 +972,24 @@ function updateRisk() {
   const seal=sealRule(s)
   const key = seal?.shape || s.enemy[0]?.squad
   if (s.phase !== 'prep') return
-  const skill = opener(s.enemy)
-  if (skill && !seal && s.army.length) {
-    const edge = Math.max(...s.army.map(u=>u.pos%10))
-    const count = s.army.filter(u=>u.pos%10===edge).length
-    $('#bondGoal').textContent = skill+' · 맨 앞 열 '+count+'명 기절 · 방어병을 앞으로'
+  if (opener(s.enemy)) {
+    const team=formation(s).filter(u=>!u.side)
+    const plan=openingPlan(s.enemy,team)
+    if(!plan)return
+    const sealed=sealIds(team,seal)
+    for(const u of team){
+      const actor=actors.get(u.id)
+      if(!actor)continue
+      actor.querySelectorAll('.risk').forEach(n=>n.remove())
+      const first=plan.ids.includes(u.id), index=sealed.indexOf(u.id)
+      if(first)actor.insertAdjacentHTML('beforeend','<span class="risk openingRisk" title="'+plan.name+' 표적" aria-hidden="true">'+(seal?'1':'!')+'</span>')
+      if(index>=0)actor.insertAdjacentHTML('beforeend',sealBadge(index))
+      actor.setAttribute('aria-label',unitLabel(u)+(first?' · 첫 기술 표적':'')+(index>=0?' · 낙인':''))
+    }
+    const status=$('#bondGoal')
+    status.textContent=plan.name+' · '+plan.ids.length+'명 · '+(seal?(sealed.length?'낙인 '+sealed.length+'명':'낙인 회피'):plan.hint)
+    status.title=plan.hint+(seal?' · '+seal.hint:'')
+    return
   }
   if (s.r <= 10) return
   const front = royalFront(s,s.army)
@@ -2519,7 +2534,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.17 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.18 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2654,7 +2669,7 @@ function bossPreview() {
   const kind = R.loot(s)
   modal(
     boss.title + ' · 보상 미리보기',
-    `<div class="previewBox">${sealRule(s)?'<p>'+sealRule(s).hint+' · 두 번째 기술에 '+(s.r===60?'표적마다 공격력 112% 피해 · 생존 표적당 보스 보호막 5% (최대 30%) · 타락 시 별도 18%':'앞에서부터 공격력 120% → 185% → 250% → 315% 관통 피해')+'</p>':''}<p>${boss.pattern} · 패배 시 남은 생명과 관계없이 원정 종료</p><div>${rewardLine()}</div>
+    `<div class="previewBox">${sealRule(s)?'<p>'+sealRule(s).hint+' · 두 번째 기술에 '+(s.r===60?'표적마다 공격력 112% 피해 · 생존 표적당 보스 보호막 5% (최대 30%) · 타락 시 별도 18%':'앞에서부터 공격력 120% → 185% → 250% → 315% 관통 피해')+'</p>':''}<p>${enemyHint(boss)} · 패배 시 남은 생명과 관계없이 원정 종료</p><div>${rewardLine()}</div>
  <p>마석은 보스전 승리 시 지급됩니다. ${{ chance: '추가로 ' + R.dropRate(s) + '% 확률로 유물 1개를 획득합니다.', guaranteed: '남은 유물 중 최대 세 가지를 제시합니다. 하나를 선택하세요.', complete: '모든 유물을 보유하고 있습니다.' }[kind]}</p>
  <p>${formationGoal()}</p><p>유물은 이번 원정 동안 자동 적용되며 마석은 다음 원정에도 남습니다.</p>
  ${btn('back', '준비 계속', 'hot')}</div>`,

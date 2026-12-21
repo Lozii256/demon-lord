@@ -24,8 +24,12 @@ try{
   assert(!await p.isVisible('#road'))
   await p.click('#go')
   if(await p.isVisible('[data-act=deferStudy]'))await p.click('[data-act=deferStudy]')
-  await p.waitForSelector('.volleyCount')
-  const [tick,label]=await p.locator('.volleyCount').first().evaluate(n=>[+n.dataset.tick,n.textContent])
+  // Capture both values in one browser evaluation: the flash is short at 3x.
+  const flash=await p.waitForFunction(()=>{
+    const n=document.querySelector('.volleyCount')
+    return n&&[+n.dataset.tick,n.textContent]
+  })
+  const [tick,label]=await flash.jsonValue()
   const byCaster=new Map()
   for(const e of b.events){
    if(e.t!==tick||e.kind!=='피해'||!e.value||!s.army.some(u=>u.id===e.a))continue

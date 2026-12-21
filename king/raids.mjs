@@ -160,11 +160,55 @@ export function sealAdvice(wave,count) {
     '보스 보호막 +'+sealShield(count)+'% · 주변 3×3에 3명 이하'
 }
 
-// A single opening volley locks the leading column before anyone moves.
-export function opener(enemy) {
-  const boss=enemy.find(u=>u.champion)
-  if(!boss || (enemy.length!==1 && boss.champion!==5)) return null
-  return ({5:'군기 충격파',10:'사냥꾼의 화살비',20:'황금 대지진',22:'심판의 빛',24:'은빛 낙뢰',25:'왕좌의 분노',26:'왕관 붕괴'})[boss.champion] || '왕실 강습'
+// Opening attacks use locked deployment cells (not changing combat positions).
+// The same plan is used by the preparation UI, engine and recorded replay.
+export const openingTick=23
+const openingRules = {
+  5:  {name:'군기 충격파',shape:'front',label:'최전열',hint:'방어병 한 명을 맨 앞으로',power:.65,stun:.4,fx:'wave'},
+  10: {name:'사냥꾼의 화살비',shape:'row',label:'집중 사격',hint:'같은 가로줄에 병사를 몰아두지 않기',power:.72,stun:.2,fx:'arrow'},
+  15: {name:'화염 폭격',shape:'rear',label:'후열 폭격',hint:'후열 병사 사이 간격 벌리기',power:.65,stun:0,fx:'fire'},
+  20: {name:'황금 대지진',shape:'frontBlast',label:'전열 지진',hint:'전열을 분산하고 방어병을 앞에',power:.68,stun:.4,fx:'quake'},
+  21: {name:'성벽의 반격',shape:'front',label:'최전열',hint:'방어병 한 명을 맨 앞으로',power:.55,stun:.35,fx:'wave'},
+  22: {name:'심판의 빛',shape:'rear',label:'후열 심판',hint:'후열을 흩어 배치하기',power:.60,stun:0,fx:'light'},
+  23: {name:'처형의 표식',shape:'isolated',label:'고립 처형',hint:'약한 병사 옆에 근접 호위 배치',power:1.05,stun:.25,fx:'axe'},
+  24: {name:'은빛 낙뢰',shape:'row',label:'집중 낙뢰',hint:'같은 가로줄을 비워 관통 피해 줄이기',power:.65,stun:.25,fx:'light'},
+  25: {name:'왕좌의 분노',shape:'flank',label:'양쪽 측면',hint:'양끝에는 생존력 높은 병사 배치',power:.65,stun:.25,fx:'fire'},
+  26: {name:'왕관 붕괴',shape:'cluster',label:'밀집 붕괴',hint:'주변 3×3에 3명 이하로 분산',power:.65,stun:.4,fx:'void'},
+}
+export const opener=enemy=>openingRules[enemy.find(u=>u.champion)?.champion] || null
+const col=u=>u.pos%10, row=u=>Math.floor(u.pos/10)
+const adjacent=(a,b)=>Math.abs(col(a)-col(b))<=1 && Math.abs(row(a)-row(b))<=1
+export function openingPlan(enemy, team) {
+  const rule=opener(enemy)
+  if(!rule || !team.length) return null
+  const units=team.slice().sort((a,b)=>a.pos-b.pos||a.id-b.id)
+  const edge=Math.max(...units.map(col)), back=Math.min(...units.map(col))
+  const near=u=>units.filter(v=>adjacent(u,v))
+  const pick=groups=>groups.reduce((a,b)=>b.length>a.length?b:a,[])
+  let targets, power=rule.power
+  switch(rule.shape){
+    case 'front': targets=units.filter(u=>col(u)===edge); break
+    case 'row': targets=pick(units.map(u=>units.filter(v=>row(v)===row(u)))); break
+    case 'rear': targets=pick(units.filter(u=>col(u)===back).map(near)); break
+    case 'frontBlast': targets=pick(units.filter(u=>col(u)===edge).map(near)); break
+    case 'cluster': targets=pick(units.map(near)); break
+    case 'flank': {
+      const top=Math.min(...units.map(row)), bottom=Math.max(...units.map(row))
+      // One soldier on each exposed flank. A single-row army has one flank target.
+      targets=[units.filter(u=>row(u)===top).at(-1)]
+      if(top!==bottom)targets.push(units.filter(u=>row(u)===bottom).at(-1))
+      break
+    }
+    case 'isolated': {
+      const guards=u=>near(u).filter(v=>v!==u && v.range<2)
+      const victim=units.slice().sort((a,b)=>guards(a).length-guards(b).length ||
+        (a.max??0)-(b.max??0)||a.pos-b.pos)[0]
+      targets=[victim]
+      if(guards(victim).length)power*=.55
+      break
+    }
+  }
+  return {...rule,power,ids:targets.map(u=>u.id)}
 }
 export function pattern(a, foes, kin, t, { area, hit, proc, zones, line, heal }) {
   const target = foes.reduce((x, y) => (x.x < y.x ? x : y))

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {simulate} from './simulate.mjs'
 import {move,start} from './run.mjs'
-import {sealSummary} from './raids.mjs'
+import {sealSummary,openingPlan} from './raids.mjs'
+import {formation} from '../battle.mjs'
 
 const states = {}
 simulate(7001,'summon',4,s=>{
@@ -27,7 +28,7 @@ try {
     await p.reload()
     await p.waitForSelector('.actor[data-soldier]')
     if(layout==='drag'){
-      assert.equal(await p.locator('.actor .risk').count(),3)
+      assert.equal(await p.locator('.actor .risk:not(.openingRisk)').count(),3)
       for(const [cell,dy] of [[11,-55],[21,55]]){
         const id=s.army.find(u=>u.pos===cell).id
         const box=await p.locator('.actor[data-soldier="'+id+'"]').boundingBox()
@@ -37,8 +38,10 @@ try {
       }
       await p.waitForFunction(()=>document.querySelector('#bondGoal').textContent.includes('낙인 회피'))
     }
+    const plan=openingPlan(s.enemy,formation(s).filter(u=>!u.side))
+    assert.deepEqual(await p.locator('.actor:has(.openingRisk)').evaluateAll(ns=>ns.map(n=>+n.dataset.id).sort((a,b)=>a-b)),[...plan.ids].sort((a,b)=>a-b))
     const b=start(s,true)
-    assert.equal(await p.locator('.actor .risk').count(),b.sealReport.marked)
+    assert.equal(await p.locator('.actor .risk:not(.openingRisk)').count(),b.sealReport.marked)
     await p.click('#go')
     if(await p.isVisible('[data-act=deferStudy]')) await act('deferStudy')
     await act('skipTalk')

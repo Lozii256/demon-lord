@@ -74,7 +74,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
   const warnings = new Map(),
     bosses = new Set(clip.initial.filter((u) => u.champion).map((u) => u.id)),
     awoken = new Set()
-  let warned = clip.events.some(e=>e.kind==='전열 경고') ? 16 : -100
+  let warned = clip.events.some(e=>e.kind==='보스 경고') ? 23 : -100
   for (const e of clip.events) {
     if (bosses.has(e.a) && (regionalSkills.has(e.kind) || castName[e.kind]) && e.t - warned > 24) {
       warnings.set(Math.max(1, e.t - 20), castName[e.kind] || e.kind)
@@ -251,48 +251,52 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           y = ay - 34,
           ty = by - 34
         const k = e.kind
-        if (k==='전열 경고' || k==='전열 강타') {
-          const slam=k==='전열 강타'
-          if(!slam) {
+        if (['보스 경고','보스 강타','보스 취소'].includes(k)) {
+          const warning=k==='보스 경고'
+          if(warning) {
             sound('omen')
-            if(showSkills) source.classList.add('royalCharge')
-            fx('omen',field.clientWidth*.5,0,pulse,1100,'⚠ '+e.source+' · 전열 '+e.value+'명')
-          } else {
-            source.classList.remove('royalCharge')
-            sound('heavy')
+            if(showSkills)source.classList.add('royalCharge')
+            field.querySelector('.omen')?.remove()
+            const banner=fx('omen',field.clientWidth*.5,0,pulse,1350,'⚠ '+e.source+' · '+e.label+' '+e.value+'명')
+            banner.dataset.skill=e.source
+            for(const id of e.ids)actors.get(id)?.classList.add('frontLock')
+            continue
+          }
+          source.classList.remove('royalCharge')
+          for(const id of e.locked)actors.get(id)?.classList.remove('frontLock')
+          if(k==='보스 취소')continue
+          const type=e.fx
+          sound(({arrow:'bow',wave:'heavy',quake:'blast',light:'cast',fire:'ember',axe:'slash',void:'void'})[type]||'heavy')
+          if(showSkills){
             stance(party.get(e.a)||a,source.querySelector('img'),-1,duration(320))
-            fx('bossShock',x,y,pulse,460)
+            fx('bossShock',x,y,pulse,460).dataset.fx=type
           }
           for(const id of e.ids){
-            const actor=actors.get(id)
-            if(!actor)continue
-            if(!slam) {
-              actor.classList.add('frontLock')
-              continue
-            }
-            actor.classList.remove('frontLock')
             const victim=at(id,t)||units.get(id)
+            if(!victim)continue
             const [vx,vy]=coords(victim)
-            if(showSkills && e.source==='군기 충격파'){
+            if(showSkills && ['wave','arrow'].includes(type)){
               const angle=Math.atan2(vy-y-24,vx-x)
-              const line=fx('royalWave',x,y,[
-                {transform:'rotate('+angle+'rad) scaleX(.1)'},
-                {transform:'rotate('+angle+'rad) scaleX(1)',opacity:1,offset:.28},
+              const beam=fx(type==='arrow'?'royalVolley':'royalWave',x,y,[
+                {transform:'rotate('+angle+'rad) scaleX(.05)'},
+                {transform:'rotate('+angle+'rad) scaleX(1)',opacity:1,offset:.26},
                 {transform:'rotate('+angle+'rad) scaleX(1)',opacity:0}
-              ],370)
-              line.style.width=Math.hypot(vx-x,vy-y-24)+'px'
-            }
-            if(showSkills && e.source!=='군기 충격파'){
-              const arrow=e.source==='사냥꾼의 화살비'
-              const beam=fx(arrow?'royalRain':'royalStrike',vx,vy-12,[
-                {transform:'translate(-50%,-100%) scaleY(.2)',opacity:0},
-                {transform:'translate(-50%,-100%) scaleY(1)',opacity:1,offset:.18},
-                {transform:'translate(-50%,-100%) scaleY(.8)',opacity:0}
-              ],420)
+              ],430)
+              beam.style.width=Math.hypot(vx-x,vy-y-24)+'px'
               beam.dataset.victim=id
+            } else if(showSkills){
+              const cls=({quake:'royalCrack',fire:'royalFlame',light:'royalStrike',axe:'royalAxe',void:'royalVoid'})[type]
+              if(cls){
+                const beam=fx(cls,vx,vy-12,[
+                  {transform:center+'scale(.25)',opacity:0},
+                  {transform:center+'scale(1)',opacity:1,offset:.22},
+                  {transform:center+'scale(1.18)',opacity:0}
+                ],570)
+                beam.dataset.victim=id
+              }
             }
-            fx('bossShock',vx,vy-10,pulse,510)
-            if(victim.stun)rise('stunLabel',vx,vy-82,'기절')
+            if(showSkills)fx('bossShock',vx,vy-10,pulse,520).dataset.fx=type
+            if(victim.stun && e.stun)rise('stunLabel',vx,vy-82,'기절')
           }
           continue
         }
