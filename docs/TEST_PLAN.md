@@ -107,3 +107,8 @@
 - Node v24.24.0에서 실제 node build.mjs PASS: 7,507,679 bytes, SHA256 30779b342ef1554b3e2cb122c51afe83c7d2a95b85a5c3e01e826bb2ef8b33b0(직전 검증 빌드와 동일). npm ci --offline ENOTCACHED(playwright-core 1.66.1). 신규 브라우저/원정/사람 플레이 미실행.
 - 기존 요구 69행 및 역할별 기록 불변. 관리 문서만 수정. 이번 총괄 요구 5행 추가, 그중 브라우저 의존성 준비 1건 BLOCKED. 기존 게임 테스트 및 배포 차단 그대로 유지.
 - 관리 기록 자체 실제 검사: `node tools/check-handoff.mjs` 74행/미완료 23행 exit 0; `--release` 23행 차단 exit 1(예상 정상). `git diff --check` PASS. 구현 변경 범위 없음.
+
+## 2026-12-22 · 총괄 멀티 에이전트 운영 검증 절차 (REQ-75~86)
+- 기준 4da5f462126f0d9b95fa5c24cfafead9ad484667. 사용자 지정 10단계 및 도구 사용 불가 시 대체 절차·보호 조건을 AGENTS에 등록, ID별 문서 수락 기준 대조.
+- 미래 작업의 검증 기록에는 담당 REQ, 에이전트/역할·범위·기준 SHA, 개발 diff, 독립 검수 및 실제 실행 증거와 결과, 실패/재작업/재검증, 마지막 미완료 및 공개 배포 여부를 포함한다. 문서 설정 검증과 실제 게임 시험은 분리하며 신규 게임 테스트를 실행한 것으로 기록하지 않는다.
+- 독립 QA 하위 에이전트 policy_qa 실제 읽기 전용 검수 PASS: 기준 4da5f46, 기존 74개 요구 불변 및 신규 12개 요구 대응, 관리 파일 5개만 변경, git diff --check exit 0, handoff 86행/미완료 23행 exit 0, release guard 기존 23개 차단 exit 1(예상). 별도 게임 실행 없음. 수정 필요사항 없음.
