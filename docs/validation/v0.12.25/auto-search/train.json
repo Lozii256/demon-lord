@@ -1,0 +1,5406 @@
+{
+  "stage": "train",
+  "choice": "p09",
+  "eligible": true,
+  "reports": [
+    {
+      "name": "p09",
+      "params": {
+        "basic": 0.74,
+        "skill": 0.2,
+        "proc": 0.48,
+        "plaguePoison": 0.34
+      },
+      "score": 67.23544851710284,
+      "gaps": {
+        "easy-simple": 30.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 2.8873239436619684,
+        "boss40": 1.0,
+        "share": 4.3370311433602176
+      },
+      "values": {
+        "easy-simple": 30.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 47.88732394366197,
+        "boss40": 46.0,
+        "share": 24.63703114336022
+      },
+      "details": {
+        "composition-wins": 30,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            6,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            3,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            1,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          34,
+          71
+        ],
+        "boss40": [
+          23,
+          50
+        ],
+        "boss60": [
+          8,
+          38
+        ],
+        "simpleClear": {
+          "count": 6,
+          "maxLostOne": 6,
+          "noReversal": 1,
+          "meanReversalsAll": 0.45,
+          "meanReversalsWins": 1.1666666666666667
+        },
+        "fixed": {
+          "priest": 481193,
+          "team": 1953129,
+          "win": 87,
+          "priest_hand_credit": 8373,
+          "team_hand_damage": 117222,
+          "share": 24.63703114336022,
+          "noHandShare": 25.75402784563706
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          2
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          1
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          0
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [],
+        "plague": [
+          600522,
+          606997
+        ],
+        "safe": true
+      }
+    },
+    {
+      "name": "p10",
+      "params": {
+        "basic": 0.74,
+        "skill": 0.2,
+        "proc": 0.62,
+        "plaguePoison": 0.34
+      },
+      "score": 69.11674309667747,
+      "gaps": {
+        "easy-simple": 30.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 2.8873239436619684,
+        "boss40": 1.0,
+        "share": 4.807354788253875
+      },
+      "values": {
+        "easy-simple": 30.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 47.88732394366197,
+        "boss40": 46.0,
+        "share": 25.107354788253875
+      },
+      "details": {
+        "composition-wins": 30,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            6,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            3,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            1,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          34,
+          71
+        ],
+        "boss40": [
+          23,
+          50
+        ],
+        "boss60": [
+          8,
+          38
+        ],
+        "simpleClear": {
+          "count": 6,
+          "maxLostOne": 6,
+          "noReversal": 1,
+          "meanReversalsAll": 0.45,
+          "meanReversalsWins": 1.1666666666666667
+        },
+        "fixed": {
+          "priest": 490548,
+          "team": 1953802,
+          "win": 87,
+          "priest_hand_credit": 16746,
+          "team_hand_damage": 125595,
+          "share": 25.107354788253875,
+          "noHandShare": 25.91621189504252
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          2
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          1
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          0
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [],
+        "plague": [
+          600522,
+          607935
+        ],
+        "safe": true
+      }
+    },
+    {
+      "name": "p07",
+      "params": {
+        "basic": 0.64,
+        "skill": 0.34,
+        "proc": 0.48,
+        "plaguePoison": 0.34
+      },
+      "score": 70.2720971811507,
+      "gaps": {
+        "easy-simple": 30.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 2.8873239436619684,
+        "boss40": 1.0,
+        "share": 5.0961933093721825
+      },
+      "values": {
+        "easy-simple": 30.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 47.88732394366197,
+        "boss40": 46.0,
+        "share": 25.396193309372183
+      },
+      "details": {
+        "composition-wins": 31,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            6,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            3,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            2,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          34,
+          71
+        ],
+        "boss40": [
+          23,
+          50
+        ],
+        "boss60": [
+          6,
+          37
+        ],
+        "simpleClear": {
+          "count": 6,
+          "maxLostOne": 6,
+          "noReversal": 1,
+          "meanReversalsAll": 0.45,
+          "meanReversalsWins": 1.1666666666666667
+        },
+        "fixed": {
+          "priest": 496170,
+          "team": 1953718,
+          "win": 86,
+          "priest_hand_credit": 8373,
+          "team_hand_damage": 117222,
+          "share": 25.396193309372183,
+          "noHandShare": 26.561288453663934
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          2
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          1
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          1
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [],
+        "plague": [
+          600522,
+          652118
+        ],
+        "safe": true
+      }
+    },
+    {
+      "name": "p03",
+      "params": {
+        "basic": 0.56,
+        "skill": 0.34,
+        "proc": 0.48,
+        "plaguePoison": 0.34
+      },
+      "score": 71.04786312107998,
+      "gaps": {
+        "easy-simple": 35.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 4.29577464788732,
+        "boss40": 1.9387755102040813,
+        "share": 3.453328240747144
+      },
+      "values": {
+        "easy-simple": 25.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 49.29577464788732,
+        "boss40": 46.93877551020408,
+        "share": 23.753328240747145
+      },
+      "details": {
+        "composition-wins": 29,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            5,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            2,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            1,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          35,
+          71
+        ],
+        "boss40": [
+          23,
+          49
+        ],
+        "boss60": [
+          7,
+          36
+        ],
+        "simpleClear": {
+          "count": 5,
+          "maxLostOne": 5,
+          "noReversal": 1,
+          "meanReversalsAll": 0.4,
+          "meanReversalsWins": 1.2
+        },
+        "fixed": {
+          "priest": 463631,
+          "team": 1951857,
+          "win": 86,
+          "priest_hand_credit": 8373,
+          "team_hand_damage": 142341,
+          "share": 23.753328240747145,
+          "noHandShare": 25.159103318235374
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          1
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          0
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          0
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [],
+        "plague": [
+          600522,
+          638466
+        ],
+        "safe": true
+      }
+    },
+    {
+      "name": "p08",
+      "params": {
+        "basic": 0.64,
+        "skill": 0.34,
+        "proc": 0.62,
+        "plaguePoison": 0.34
+      },
+      "score": 71.7001051606254,
+      "gaps": {
+        "easy-simple": 30.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 2.8873239436619684,
+        "boss40": 1.0,
+        "share": 5.453195304240857
+      },
+      "values": {
+        "easy-simple": 30.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 47.88732394366197,
+        "boss40": 46.0,
+        "share": 25.753195304240858
+      },
+      "details": {
+        "composition-wins": 31,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            6,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            3,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            2,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          34,
+          71
+        ],
+        "boss40": [
+          23,
+          50
+        ],
+        "boss60": [
+          6,
+          37
+        ],
+        "simpleClear": {
+          "count": 6,
+          "maxLostOne": 6,
+          "noReversal": 1,
+          "meanReversalsAll": 0.45,
+          "meanReversalsWins": 1.1666666666666667
+        },
+        "fixed": {
+          "priest": 503288,
+          "team": 1954274,
+          "win": 87,
+          "priest_hand_credit": 8373,
+          "team_hand_damage": 108849,
+          "share": 25.753195304240858,
+          "noHandShare": 26.818483547150386
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          2
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          1
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          1
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [],
+        "plague": [
+          600522,
+          653056
+        ],
+        "safe": true
+      }
+    },
+    {
+      "name": "p04",
+      "params": {
+        "basic": 0.56,
+        "skill": 0.34,
+        "proc": 0.62,
+        "plaguePoison": 0.34
+      },
+      "score": 72.95398216588424,
+      "gaps": {
+        "easy-simple": 35.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 4.29577464788732,
+        "boss40": 1.9387755102040813,
+        "share": 3.929858001948208
+      },
+      "values": {
+        "easy-simple": 25.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 49.29577464788732,
+        "boss40": 46.93877551020408,
+        "share": 24.22985800194821
+      },
+      "details": {
+        "composition-wins": 30,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            5,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            2,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            2,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          35,
+          71
+        ],
+        "boss40": [
+          23,
+          49
+        ],
+        "boss60": [
+          6,
+          36
+        ],
+        "simpleClear": {
+          "count": 5,
+          "maxLostOne": 5,
+          "noReversal": 1,
+          "meanReversalsAll": 0.4,
+          "meanReversalsWins": 1.2
+        },
+        "fixed": {
+          "priest": 473103,
+          "team": 1952562,
+          "win": 87,
+          "priest_hand_credit": 8373,
+          "team_hand_damage": 125595,
+          "share": 24.22985800194821,
+          "noHandShare": 25.437241066751618
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          1
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          0
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          1
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [],
+        "plague": [
+          600522,
+          639404
+        ],
+        "safe": true
+      }
+    },
+    {
+      "name": "p13",
+      "params": {
+        "basic": 0.86,
+        "skill": 0.2,
+        "proc": 0.48,
+        "plaguePoison": 0.34
+      },
+      "score": 73.9141989197139,
+      "gaps": {
+        "easy-simple": 30.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 2.8873239436619684,
+        "boss40": 0.09803921568627771,
+        "share": 6.232208940091411
+      },
+      "values": {
+        "easy-simple": 30.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 47.88732394366197,
+        "boss40": 45.09803921568628,
+        "share": 26.53220894009141
+      },
+      "details": {
+        "composition-wins": 31,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            6,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            3,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            2,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          34,
+          71
+        ],
+        "boss40": [
+          23,
+          51
+        ],
+        "boss60": [
+          8,
+          39
+        ],
+        "simpleClear": {
+          "count": 6,
+          "maxLostOne": 6,
+          "noReversal": 1,
+          "meanReversalsAll": 0.45,
+          "meanReversalsWins": 1.1666666666666667
+        },
+        "fixed": {
+          "priest": 519195,
+          "team": 1956848,
+          "win": 88,
+          "priest_hand_credit": 8373,
+          "team_hand_damage": 100476,
+          "share": 26.53220894009141,
+          "noHandShare": 27.51722176374132
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          2
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          1
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          1
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [],
+        "plague": [
+          600522,
+          626908
+        ],
+        "safe": true
+      }
+    },
+    {
+      "name": "p14",
+      "params": {
+        "basic": 0.86,
+        "skill": 0.2,
+        "proc": 0.62,
+        "plaguePoison": 0.34
+      },
+      "score": 75.22907869758399,
+      "gaps": {
+        "easy-simple": 30.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 2.8873239436619684,
+        "boss40": 0.09803921568627771,
+        "share": 6.560928884558933
+      },
+      "values": {
+        "easy-simple": 30.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 47.88732394366197,
+        "boss40": 45.09803921568628,
+        "share": 26.860928884558934
+      },
+      "details": {
+        "composition-wins": 31,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            6,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            3,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            2,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          34,
+          71
+        ],
+        "boss40": [
+          23,
+          51
+        ],
+        "boss60": [
+          8,
+          39
+        ],
+        "simpleClear": {
+          "count": 6,
+          "maxLostOne": 6,
+          "noReversal": 1,
+          "meanReversalsAll": 0.5,
+          "meanReversalsWins": 1.1666666666666667
+        },
+        "fixed": {
+          "priest": 525782,
+          "team": 1957423,
+          "win": 88,
+          "priest_hand_credit": 8373,
+          "team_hand_damage": 92103,
+          "share": 26.860928884558934,
+          "noHandShare": 27.73835052430682
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          2
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          1
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          1
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [],
+        "plague": [
+          600522,
+          627846
+        ],
+        "safe": true
+      }
+    },
+    {
+      "name": "p11",
+      "params": {
+        "basic": 0.74,
+        "skill": 0.34,
+        "proc": 0.48,
+        "plaguePoison": 0.34
+      },
+      "score": 76.19897895626198,
+      "gaps": {
+        "easy-simple": 30.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 2.8873239436619684,
+        "boss40": 0.09803921568627771,
+        "share": 6.803403949228436
+      },
+      "values": {
+        "easy-simple": 30.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 47.88732394366197,
+        "boss40": 45.09803921568628,
+        "share": 27.103403949228436
+      },
+      "details": {
+        "composition-wins": 31,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            6,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            3,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            2,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          34,
+          71
+        ],
+        "boss40": [
+          23,
+          51
+        ],
+        "boss60": [
+          8,
+          39
+        ],
+        "simpleClear": {
+          "count": 6,
+          "maxLostOne": 6,
+          "noReversal": 1,
+          "meanReversalsAll": 0.45,
+          "meanReversalsWins": 1.1666666666666667
+        },
+        "fixed": {
+          "priest": 530905,
+          "team": 1958813,
+          "win": 88,
+          "priest_hand_credit": 0,
+          "team_hand_damage": 75357,
+          "share": 27.103403949228436,
+          "noHandShare": 28.187810068299978
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          2
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          1
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          1
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [],
+        "plague": [
+          600522,
+          668893
+        ],
+        "safe": true
+      }
+    },
+    {
+      "name": "p12",
+      "params": {
+        "basic": 0.74,
+        "skill": 0.34,
+        "proc": 0.62,
+        "plaguePoison": 0.34
+      },
+      "score": 77.457125850245,
+      "gaps": {
+        "easy-simple": 30.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 2.8873239436619684,
+        "boss40": 0.09803921568627771,
+        "share": 7.117940672724192
+      },
+      "values": {
+        "easy-simple": 30.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 47.88732394366197,
+        "boss40": 45.09803921568628,
+        "share": 27.417940672724193
+      },
+      "details": {
+        "composition-wins": 32,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            6,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            3,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            2,
+            4
+          ],
+          "four24": [
+            1,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          34,
+          71
+        ],
+        "boss40": [
+          23,
+          51
+        ],
+        "boss60": [
+          7,
+          39
+        ],
+        "simpleClear": {
+          "count": 6,
+          "maxLostOne": 6,
+          "noReversal": 1,
+          "meanReversalsAll": 0.5,
+          "meanReversalsWins": 1.1666666666666667
+        },
+        "fixed": {
+          "priest": 537237,
+          "team": 1959436,
+          "win": 88,
+          "priest_hand_credit": 0,
+          "team_hand_damage": 66984,
+          "share": 27.417940672724193,
+          "noHandShare": 28.388408266101333
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          2
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          1
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          1
+        ],
+        "four24": [
+          0,
+          1
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [],
+        "plague": [
+          600522,
+          669831
+        ],
+        "safe": true
+      }
+    },
+    {
+      "name": "p16",
+      "params": {
+        "basic": 0.86,
+        "skill": 0.34,
+        "proc": 0.62,
+        "plaguePoison": 0.34
+      },
+      "score": 83.69703924215833,
+      "gaps": {
+        "easy-simple": 30.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 1.4788732394366164,
+        "boss40": 0,
+        "share": 9.054541500680429
+      },
+      "values": {
+        "easy-simple": 30.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 46.478873239436616,
+        "boss40": 44.23076923076923,
+        "share": 29.35454150068043
+      },
+      "details": {
+        "composition-wins": 33,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            6,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            3,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            2,
+            4
+          ],
+          "four24": [
+            2,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          33,
+          71
+        ],
+        "boss40": [
+          23,
+          52
+        ],
+        "boss60": [
+          7,
+          40
+        ],
+        "simpleClear": {
+          "count": 6,
+          "maxLostOne": 6,
+          "noReversal": 1,
+          "meanReversalsAll": 0.5,
+          "meanReversalsWins": 1.1666666666666667
+        },
+        "fixed": {
+          "priest": 575718,
+          "team": 1961257,
+          "win": 89,
+          "priest_hand_credit": 0,
+          "team_hand_damage": 58611,
+          "share": 29.35454150068043,
+          "noHandShare": 30.258807996863315
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          2
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          1
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          1
+        ],
+        "four24": [
+          0,
+          2
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [],
+        "plague": [
+          600522,
+          689742
+        ],
+        "safe": true
+      }
+    },
+    {
+      "name": "p15",
+      "params": {
+        "basic": 0.86,
+        "skill": 0.34,
+        "proc": 0.48,
+        "plaguePoison": 0.34
+      },
+      "score": 84.45520071949107,
+      "gaps": {
+        "easy-simple": 30.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 2.8873239436619684,
+        "boss40": 0.09803921568627771,
+        "share": 8.867459390035709
+      },
+      "values": {
+        "easy-simple": 30.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 47.88732394366197,
+        "boss40": 45.09803921568628,
+        "share": 29.16745939003571
+      },
+      "details": {
+        "composition-wins": 32,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            6,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            3,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            2,
+            4
+          ],
+          "four24": [
+            1,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          34,
+          71
+        ],
+        "boss40": [
+          23,
+          51
+        ],
+        "boss60": [
+          7,
+          39
+        ],
+        "simpleClear": {
+          "count": 6,
+          "maxLostOne": 6,
+          "noReversal": 1,
+          "meanReversalsAll": 0.5,
+          "meanReversalsWins": 1.1666666666666667
+        },
+        "fixed": {
+          "priest": 571840,
+          "team": 1960541,
+          "win": 89,
+          "priest_hand_credit": 0,
+          "team_hand_damage": 58611,
+          "share": 29.16745939003571,
+          "noHandShare": 30.06630107312046
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          2
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          1
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          1
+        ],
+        "four24": [
+          0,
+          1
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [],
+        "plague": [
+          600522,
+          688804
+        ],
+        "safe": true
+      }
+    },
+    {
+      "name": "current",
+      "params": {
+        "basic": 0.34,
+        "skill": 0.34,
+        "proc": 0.34,
+        "plaguePoison": 0.34
+      },
+      "score": 63.55559560113467,
+      "gaps": {
+        "easy-simple": 40.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 5.70422535211268,
+        "boss40": 0.8333333333333357,
+        "share": 0.25450922892216354
+      },
+      "values": {
+        "easy-simple": 20.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 50.70422535211268,
+        "boss40": 45.833333333333336,
+        "share": 20.045490771077837
+      },
+      "details": {
+        "composition-wins": 29,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            4,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            2,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            1,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          36,
+          71
+        ],
+        "boss40": [
+          22,
+          48
+        ],
+        "boss60": [
+          7,
+          36
+        ],
+        "simpleClear": {
+          "count": 4,
+          "maxLostOne": 4,
+          "noReversal": 1,
+          "meanReversalsAll": 0.3,
+          "meanReversalsWins": 1
+        },
+        "fixed": {
+          "priest": 389358,
+          "team": 1942372,
+          "win": 82,
+          "priest_hand_credit": 8373,
+          "team_hand_damage": 150714,
+          "share": 20.045490771077837,
+          "noHandShare": 21.264381930033522
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          0
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          0
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          0
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 32,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 32,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [],
+        "plague": [
+          600522,
+          600522
+        ],
+        "safe": false
+      }
+    },
+    {
+      "name": "C",
+      "params": {
+        "basic": 0.56,
+        "skill": 0.2,
+        "proc": 0.2,
+        "plaguePoison": 0.2
+      },
+      "score": 63.7294846865536,
+      "gaps": {
+        "easy-simple": 40.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 4.29577464788732,
+        "boss40": 1.9387755102040813,
+        "share": 0.3737336321155489
+      },
+      "values": {
+        "easy-simple": 20.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 49.29577464788732,
+        "boss40": 46.93877551020408,
+        "share": 20.67373363211555
+      },
+      "details": {
+        "composition-wins": 29,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            4,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            2,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            1,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          35,
+          71
+        ],
+        "boss40": [
+          23,
+          49
+        ],
+        "boss60": [
+          7,
+          36
+        ],
+        "simpleClear": {
+          "count": 4,
+          "maxLostOne": 4,
+          "noReversal": 1,
+          "meanReversalsAll": 0.35,
+          "meanReversalsWins": 1
+        },
+        "fixed": {
+          "priest": 401229,
+          "team": 1940767,
+          "win": 83,
+          "priest_hand_credit": 16746,
+          "team_hand_damage": 167460,
+          "share": 20.67373363211555,
+          "noHandShare": 21.681694145458174
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          0
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          0
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          0
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 4,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 6,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [
+          [
+            "squad17",
+            33002,
+            1,
+            "plague"
+          ],
+          [
+            "squad17",
+            33002,
+            2,
+            "plague"
+          ],
+          [
+            "squad17",
+            33014,
+            3,
+            "plague"
+          ],
+          [
+            "squad17",
+            33026,
+            0,
+            "plague"
+          ],
+          [
+            "squad17",
+            33026,
+            1,
+            "plague"
+          ]
+        ],
+        "plague": [
+          600522,
+          414264
+        ],
+        "safe": false
+      }
+    },
+    {
+      "name": "p01",
+      "params": {
+        "basic": 0.56,
+        "skill": 0.2,
+        "proc": 0.48,
+        "plaguePoison": 0.34
+      },
+      "score": 66.11617045694615,
+      "gaps": {
+        "easy-simple": 40.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 4.29577464788732,
+        "boss40": 1.9387755102040813,
+        "share": 0.970405074713689
+      },
+      "values": {
+        "easy-simple": 20.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 49.29577464788732,
+        "boss40": 46.93877551020408,
+        "share": 21.27040507471369
+      },
+      "details": {
+        "composition-wins": 29,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            4,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            2,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            1,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          35,
+          71
+        ],
+        "boss40": [
+          23,
+          49
+        ],
+        "boss60": [
+          7,
+          36
+        ],
+        "simpleClear": {
+          "count": 4,
+          "maxLostOne": 4,
+          "noReversal": 1,
+          "meanReversalsAll": 0.35,
+          "meanReversalsWins": 1
+        },
+        "fixed": {
+          "priest": 413914,
+          "team": 1945962,
+          "win": 83,
+          "priest_hand_credit": 8373,
+          "team_hand_damage": 150714,
+          "share": 21.27040507471369,
+          "noHandShare": 22.58969234334198
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          0
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          0
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          0
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [
+          [
+            "squad17",
+            33002,
+            1,
+            "plague"
+          ],
+          [
+            "squad17",
+            33026,
+            0,
+            "plague"
+          ]
+        ],
+        "plague": [
+          600522,
+          576570
+        ],
+        "safe": false
+      }
+    },
+    {
+      "name": "p02",
+      "params": {
+        "basic": 0.56,
+        "skill": 0.2,
+        "proc": 0.62,
+        "plaguePoison": 0.34
+      },
+      "score": 66.92100515470943,
+      "gaps": {
+        "easy-simple": 40.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 4.29577464788732,
+        "boss40": 1.9387755102040813,
+        "share": 1.1716137491545062
+      },
+      "values": {
+        "easy-simple": 20.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 49.29577464788732,
+        "boss40": 46.93877551020408,
+        "share": 21.471613749154507
+      },
+      "details": {
+        "composition-wins": 29,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            4,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            2,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            1,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          35,
+          71
+        ],
+        "boss40": [
+          23,
+          49
+        ],
+        "boss60": [
+          7,
+          36
+        ],
+        "simpleClear": {
+          "count": 4,
+          "maxLostOne": 4,
+          "noReversal": 1,
+          "meanReversalsAll": 0.35,
+          "meanReversalsWins": 1
+        },
+        "fixed": {
+          "priest": 418071,
+          "team": 1947087,
+          "win": 83,
+          "priest_hand_credit": 8373,
+          "team_hand_damage": 150714,
+          "share": 21.471613749154507,
+          "noHandShare": 22.806956016372993
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          0
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          0
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          0
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [
+          [
+            "squad17",
+            33002,
+            1,
+            "plague"
+          ],
+          [
+            "squad17",
+            33026,
+            0,
+            "plague"
+          ]
+        ],
+        "plague": [
+          600522,
+          577508
+        ],
+        "safe": false
+      }
+    },
+    {
+      "name": "p05",
+      "params": {
+        "basic": 0.64,
+        "skill": 0.2,
+        "proc": 0.48,
+        "plaguePoison": 0.34
+      },
+      "score": 68.72739488802853,
+      "gaps": {
+        "easy-simple": 35.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 4.29577464788732,
+        "boss40": 1.9387755102040813,
+        "share": 2.8732111824842796
+      },
+      "values": {
+        "easy-simple": 25.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 49.29577464788732,
+        "boss40": 46.93877551020408,
+        "share": 23.17321118248428
+      },
+      "details": {
+        "composition-wins": 29,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            5,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            2,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            1,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          35,
+          71
+        ],
+        "boss40": [
+          23,
+          49
+        ],
+        "boss60": [
+          7,
+          36
+        ],
+        "simpleClear": {
+          "count": 5,
+          "maxLostOne": 5,
+          "noReversal": 1,
+          "meanReversalsAll": 0.4,
+          "meanReversalsWins": 1.2
+        },
+        "fixed": {
+          "priest": 451914,
+          "team": 1950157,
+          "win": 86,
+          "priest_hand_credit": 16746,
+          "team_hand_damage": 142341,
+          "share": 23.17321118248428,
+          "noHandShare": 24.071476300685468
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          1
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          0
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          0
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [
+          [
+            "squad17",
+            33002,
+            1,
+            "plague"
+          ]
+        ],
+        "plague": [
+          600522,
+          590222
+        ],
+        "safe": false
+      }
+    },
+    {
+      "name": "p06",
+      "params": {
+        "basic": 0.64,
+        "skill": 0.2,
+        "proc": 0.62,
+        "plaguePoison": 0.34
+      },
+      "score": 69.38590419678465,
+      "gaps": {
+        "easy-simple": 35.0,
+        "easy-regular": 0.0,
+        "easy-expert": 0.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 10.0,
+        "round-simple": 0,
+        "round-regular": 1.0,
+        "boss20": 4.29577464788732,
+        "boss40": 1.9387755102040813,
+        "share": 3.037838509673314
+      },
+      "values": {
+        "easy-simple": 25.0,
+        "easy-regular": 80.0,
+        "easy-expert": 100.0,
+        "normal-simple": 0.0,
+        "normal-regular": 5.0,
+        "normal-expert": 60.0,
+        "round-simple": 19.0,
+        "round-regular": 34.0,
+        "boss20": 49.29577464788732,
+        "boss40": 46.93877551020408,
+        "share": 23.337838509673315
+      },
+      "details": {
+        "composition-wins": 29,
+        "composition-count": 80,
+        "byGroup": {
+          "easy-simple": [
+            5,
+            20
+          ],
+          "easy-regular": [
+            16,
+            20
+          ],
+          "easy-expert": [
+            20,
+            20
+          ],
+          "normal-simple": [
+            0,
+            20
+          ],
+          "normal-regular": [
+            1,
+            20
+          ],
+          "normal-expert": [
+            12,
+            20
+          ],
+          "six0": [
+            2,
+            4
+          ],
+          "six1": [
+            2,
+            4
+          ],
+          "six2": [
+            0,
+            4
+          ],
+          "six3": [
+            2,
+            4
+          ],
+          "six4": [
+            1,
+            4
+          ],
+          "four01": [
+            2,
+            4
+          ],
+          "four02": [
+            2,
+            4
+          ],
+          "four03": [
+            1,
+            4
+          ],
+          "four04": [
+            0,
+            4
+          ],
+          "four12": [
+            0,
+            4
+          ],
+          "four13": [
+            0,
+            4
+          ],
+          "four14": [
+            3,
+            4
+          ],
+          "four23": [
+            1,
+            4
+          ],
+          "four24": [
+            0,
+            4
+          ],
+          "four34": [
+            1,
+            4
+          ],
+          "mix0": [
+            4,
+            4
+          ],
+          "mix1": [
+            2,
+            4
+          ],
+          "mix2": [
+            1,
+            4
+          ],
+          "mix3": [
+            3,
+            4
+          ],
+          "mix4": [
+            2,
+            4
+          ]
+        },
+        "boss20": [
+          35,
+          71
+        ],
+        "boss40": [
+          23,
+          49
+        ],
+        "boss60": [
+          7,
+          36
+        ],
+        "simpleClear": {
+          "count": 5,
+          "maxLostOne": 5,
+          "noReversal": 1,
+          "meanReversalsAll": 0.4,
+          "meanReversalsWins": 1.2
+        },
+        "fixed": {
+          "priest": 455342,
+          "team": 1951089,
+          "win": 86,
+          "priest_hand_credit": 16746,
+          "team_hand_damage": 142341,
+          "share": 23.337838509673315,
+          "noHandShare": 24.248596266588823
+        }
+      },
+      "changes": {
+        "easy-simple": [
+          0,
+          1
+        ],
+        "easy-regular": [
+          0,
+          0
+        ],
+        "easy-expert": [
+          0,
+          0
+        ],
+        "normal-simple": [
+          0,
+          0
+        ],
+        "normal-regular": [
+          0,
+          0
+        ],
+        "normal-expert": [
+          0,
+          0
+        ],
+        "six0": [
+          0,
+          0
+        ],
+        "six1": [
+          0,
+          0
+        ],
+        "six2": [
+          0,
+          0
+        ],
+        "six3": [
+          0,
+          0
+        ],
+        "six4": [
+          0,
+          0
+        ],
+        "four01": [
+          0,
+          0
+        ],
+        "four02": [
+          0,
+          0
+        ],
+        "four03": [
+          0,
+          0
+        ],
+        "four04": [
+          0,
+          0
+        ],
+        "four12": [
+          0,
+          0
+        ],
+        "four13": [
+          0,
+          0
+        ],
+        "four14": [
+          0,
+          0
+        ],
+        "four23": [
+          0,
+          0
+        ],
+        "four24": [
+          0,
+          0
+        ],
+        "four34": [
+          0,
+          0
+        ],
+        "mix0": [
+          0,
+          0
+        ],
+        "mix1": [
+          0,
+          0
+        ],
+        "mix2": [
+          0,
+          0
+        ],
+        "mix3": [
+          0,
+          0
+        ],
+        "mix4": [
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "drops": {
+          "solo-post2": 0,
+          "solo-judge": 0,
+          "solo-plague": 0,
+          "packed-post2": 0,
+          "packed-judge": 0,
+          "packed-plague": 0
+        },
+        "flipped": [
+          [
+            "squad17",
+            33002,
+            1,
+            "plague"
+          ]
+        ],
+        "plague": [
+          600522,
+          591160
+        ],
+        "safe": false
+      }
+    }
+  ]
+}

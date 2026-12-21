@@ -129,3 +129,13 @@
 - 로컬 Node v24.24.0에서 빌드 및 관련 9건 통과. 로컬 Chromium은 래퍼만 존재해 GitHub에서 브라우저 시험을 수행했다. [첫 실행](https://github.com/Lozii256/demon-lord/actions/runs/50888810976)은 조작을 통과했으나 캡처에 한글이 네모로 나타났다. 개발 검증 환경에 한글 글꼴 설치와 렌더링 검사를 추가하고 [다시 실행](https://github.com/Lozii256/demon-lord/actions/runs/50889424036)했다. GitHub 회귀 193/193 및 25/25 통과, 빌드 7,510,172바이트로 로컬과 SHA-256 일치.
 - [브라우저 원시 결과](validation/v0.12.25/priest-review/promotion.json) 11/11 통과, 오류 0. PC 1280×720 키보드·1600×900 마우스, 모바일 390×844·844×390 터치, 치유 전직 0·1·2명과 다른 종족·3성 비교. 안내가 표시되는 9건에서 한글 글자 구별 및 배율과 역할, 전체 11건에서 저장과 재접속 일치. 캡처 PC·세로·가로 한글 및 선택 버튼 확인. 증거 ZIP 17476263509 CRC 정상, SHA-256 40365c2984cd9e5ae456447eb34bb2fbf3dc8b44d050b1bcea5a72c956b8a00f.
 - 실제 사람이 PC에서 처음부터 완주한 횟수는 0이다. 전직 UI가 실제 선택에 미치는 영향은 미검증. 관리 문서 검사 100행/미완료 28행 통과, 출시 검사는 28개 미완료로 종료 1. 공개판 배포 없음.
+
+## 자동 밸런스 탐색 · 2026-12-22 KST · REQ-101~103
+
+[자동 탐색 및 검증](validation/v0.12.25/auto-search/README.md). 개발 브랜치 `codex/demon-lord-v0.12.25`, 기준 94f561d, 탐색 f47136f, 첫 검증 56fcb0a, 후속 검증 12db3b5. 결과 기록 SHA는 `git log -1 --format=%H -- docs/validation/v0.12.25/auto-search/README.md`에서 확인한다.
+
+- [x] [탐색](https://github.com/Lozii256/demon-lord/actions/runs/50890865959)으로 18조건 원정 3,600판, 전투 11,520건, 재전 1,692건 실행. 전직 하락과 승→패·합계 감소를 우선 점검했다.
+- [x] [p09 검증](https://github.com/Lozii256/demon-lord/actions/runs/50891748430) 43001~43100 원정 5,200판, 전투 1,280건. 17R 시드 41001, 등급 1, 직업 3의 승→패를 기록과 스킵에서 재현했다.
+- [x] [후속 검증](https://github.com/Lozii256/demon-lord/actions/runs/50893255986) p13 고정, 44001~44100 원정 5,200판. 6후보와 현행에 기존·신규 전투 8,960건. p13은 별도 100시드에서 쉬움 단순 32→39승이며 고정 94편성 점유율 26.53%다. 전직·고정 전투는 두 묶음 통과.
+- [x] `node --test tools/balance-search/model.test.mjs` 4건, `python3 -B tools/balance-search/test_score.py` 3건, `python3 -B tools/balance-search/verify.py` 원자료 확인, 별도 Python 검산. [개발 회귀](https://github.com/Lozii256/demon-lord/actions/runs/50893255892) 193+25건, 빌드와 자동 브라우저 통과. 인수인계 형식 정상. 출시 검사 미완료 28건 차단 유지.
+- [ ] 사람 PC 원정·성장 후 노드 및 실제 적용 검증은 별도다. 승인된 추가 밸런스 변경이나 배포는 없다.

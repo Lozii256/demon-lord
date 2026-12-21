@@ -1,0 +1,212 @@
+{
+  "holdout": {
+    "p13": {
+      "drops": {
+        "solo-post2": 0,
+        "solo-judge": 0,
+        "solo-plague": 0,
+        "packed-post2": 0,
+        "packed-judge": 0,
+        "packed-plague": 0
+      },
+      "flipped": [],
+      "plague": [
+        623390,
+        653143
+      ],
+      "safe": true
+    },
+    "p11": {
+      "drops": {
+        "solo-post2": 0,
+        "solo-judge": 0,
+        "solo-plague": 0,
+        "packed-post2": 0,
+        "packed-judge": 0,
+        "packed-plague": 0
+      },
+      "flipped": [
+        [
+          "squad17",
+          41001,
+          0,
+          "judge"
+        ]
+      ],
+      "plague": [
+        623390,
+        691256
+      ],
+      "safe": false
+    },
+    "p12": {
+      "drops": {
+        "solo-post2": 0,
+        "solo-judge": 0,
+        "solo-plague": 0,
+        "packed-post2": 0,
+        "packed-judge": 0,
+        "packed-plague": 0
+      },
+      "flipped": [
+        [
+          "squad17",
+          41001,
+          0,
+          "judge"
+        ]
+      ],
+      "plague": [
+        623390,
+        691969
+      ],
+      "safe": false
+    },
+    "p14": {
+      "drops": {
+        "solo-post2": 0,
+        "solo-judge": 0,
+        "solo-plague": 0,
+        "packed-post2": 0,
+        "packed-judge": 0,
+        "packed-plague": 0
+      },
+      "flipped": [],
+      "plague": [
+        623390,
+        653856
+      ],
+      "safe": true
+    },
+    "p15": {
+      "drops": {
+        "solo-post2": 0,
+        "solo-judge": 0,
+        "solo-plague": 0,
+        "packed-post2": 0,
+        "packed-judge": 0,
+        "packed-plague": 0
+      },
+      "flipped": [],
+      "plague": [
+        623390,
+        711141
+      ],
+      "safe": true
+    },
+    "p16": {
+      "drops": {
+        "solo-post2": 0,
+        "solo-judge": 0,
+        "solo-plague": 0,
+        "packed-post2": 0,
+        "packed-judge": 0,
+        "packed-plague": 0
+      },
+      "flipped": [],
+      "plague": [
+        623390,
+        711854
+      ],
+      "safe": true
+    }
+  },
+  "fresh": {
+    "p13": {
+      "drops": {
+        "solo-post2": 0,
+        "solo-judge": 0,
+        "solo-plague": 0,
+        "packed-post2": 0,
+        "packed-judge": 0,
+        "packed-plague": 0
+      },
+      "flipped": [],
+      "plague": [
+        612364,
+        646007
+      ],
+      "safe": true
+    },
+    "p11": {
+      "drops": {
+        "solo-post2": 0,
+        "solo-judge": 0,
+        "solo-plague": 0,
+        "packed-post2": 0,
+        "packed-judge": 0,
+        "packed-plague": 0
+      },
+      "flipped": [],
+      "plague": [
+        612364,
+        679732
+      ],
+      "safe": true
+    },
+    "p12": {
+      "drops": {
+        "solo-post2": 0,
+        "solo-judge": 0,
+        "solo-plague": 0,
+        "packed-post2": 0,
+        "packed-judge": 0,
+        "packed-plague": 0
+      },
+      "flipped": [],
+      "plague": [
+        612364,
+        679732
+      ],
+      "safe": true
+    },
+    "p14": {
+      "drops": {
+        "solo-post2": 0,
+        "solo-judge": 0,
+        "solo-plague": 0,
+        "packed-post2": 0,
+        "packed-judge": 0,
+        "packed-plague": 0
+      },
+      "flipped": [],
+      "plague": [
+        612364,
+        646007
+      ],
+      "safe": true
+    },
+    "p15": {
+      "drops": {
+        "solo-post2": 0,
+        "solo-judge": 0,
+        "solo-plague": 0,
+        "packed-post2": 0,
+        "packed-judge": 0,
+        "packed-plague": 0
+      },
+      "flipped": [],
+      "plague": [
+        612364,
+        699620
+      ],
+      "safe": true
+    },
+    "p16": {
+      "drops": {
+        "solo-post2": 0,
+        "solo-judge": 0,
+        "solo-plague": 0,
+        "packed-post2": 0,
+        "packed-judge": 0,
+        "packed-plague": 0
+      },
+      "flipped": [],
+      "plague": [
+        612364,
+        699620
+      ],
+      "safe": true
+    }
+  }
+}
