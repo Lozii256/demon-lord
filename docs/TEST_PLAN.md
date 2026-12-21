@@ -56,3 +56,7 @@
 - GitHub Actions 50843536784 npm test 193/193, 추가 16/16, build 7,502,301 bytes. 실제 Chrome Playwright 1× 1600×900 PASS, float 41/41, 숫자-only 41/41, 콘솔/pageerror 0, PNG 3장 [artifact](https://github.com/Lozii256/demon-lord/actions/runs/50843536784/artifacts/17455527490). 로컬 build SHA256 42cf3aa6c529fca3fdc37f40ff1d5af6dc3f453ea2b63d36963cb67c0ebce4ef.
 - 자동 탐색 node --test --test-concurrency=2는 역사 UI 테스트의 play.html 미생성/과거 실행 경로 등으로 FAIL; 기준 concert87 재현 FAIL. 현 guard 목록 209개 모두 PASS. 전체 역사 테스트 정상화 별도 과제.
 - 독립 검수 실제 양방향 후열 추격 3평타 사거리 초과 0, 저장 충돌·쿼터 예외 보완, 게이지 문구/보존 확인. 50+50 최종 seed 정책 동일 기준 쉬움 60%, 노멀 20R 중앙값(클리어 2%). 공개 배포 없음.
+
+## 검증 결과 영수증 — 2026-12-22 KST v0.12.23 600판 봇 비교
+- 기준 5c7ce9e / 실행 SHA b874e9e3f5d8449345cc4dfdcec48769ccb5edfe. [Actions 50848619755](https://github.com/Lozii256/demon-lord/actions/runs/50848619755) 12개 50시드 작업 및 병합 성공. 모드·정책별 1~100 각 100판, 원정 600/600. [artifact](https://github.com/Lozii256/demon-lord/actions/runs/50848619755/artifacts/17456659420) SHA256 791ae5665c22124c6f80186ae1e06681bdaf91b6fe192a224587e33572934925.
+- PASS: 중복/누락/종료 판정/패배 및 역전 일관성 검사, 이전 단순 정책 2×50 결과 전부 일치, 로컬 6×5 실제 엔진 재실행 30/30 원정 전체 필드 일치; 독립 정책 검수 통과(가상 미래 난수 사용 제거 후). [보고서·CSV](validation/v0.12.23/bot-600/README.md). 게임 코드 불변, 이번 검증은 브라우저/사람 플레이 및 릴리스 검증이 아님.

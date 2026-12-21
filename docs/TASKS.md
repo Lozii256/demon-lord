@@ -43,7 +43,7 @@
 | REQ-20261222-35 | VERIFIED | 원거리 위치 고정, 전투 이름/스킬/타격횟수 제거, 숫자-only, 도감 위치, 유물 31종 아이콘, 승리 화면, handSigil 보존 | 전투 UI/effects/도감/유물/결과, 검수 | 기존 시각 UI 동결, 31종 유물 art/presentation tests, 실제 전투 캡처 및 도감 위치; 결과 DOM 동결 |
 | REQ-20261222-36 | VERIFIED | 실측 스크린샷 3장 이상: 피해/회복 숫자, 전열 전멸 후 돌격, handSigil 파멸 차단; 콘솔/pageerror 0 및 숫자 생성/가시 수 비율 | Playwright 테스트, 테스트 결과 | CI 실제 PNG 3개/float 41/41/console+pageerror 0; artifact 17455527490, CI JSON |
 | REQ-20261222-37 | BLOCKED | 각 쉬움30R/노멀60R 50시드 클리어율/도달 중앙값/종료 하트 분포/손 역전 수 및 판당 평균, node --test 전체/빌드 크기·v0.12.23 표기, 6개 수정 상태 보고 | king/balance1223.mjs, build.mjs, package/README, TEST_PLAN | 50+50 및 build 7,502,301 bytes v0.12.23, 209/209 guard PASS; literal all 역사 UI ENOENT FAIL(기준에서도 재현). BLOCKED: 역사 전체 정상화 필요 |
-| REQ-20261222-38 | IN_PROGRESS | v0.12.23 단순/일반/숙련 봇 × 쉬움30R/노멀60R × 동일 100시드(총 600판), 클리어율/탈락 구간 및 실제 전투 패배 분포, 봇 정책·시드 저장 | 검증 전용 정책 및 docs/validation | 기준 5c7ce9e, 게임 코드·수치·배포 변경 금지; 실행 중 |
+| REQ-20261222-38 | VERIFIED | v0.12.23 단순/일반/숙련 봇 × 쉬움30R/노멀60R × 동일 100시드(총 600판), 클리어율/탈락 구간 및 실제 전투 패배 분포, 봇 정책·시드 저장 | 검증 전용 정책 및 docs/validation | 기준 5c7ce9e / 실행 b874e9e. 600/600, 모드·정책별 시드 1~100; 쉬움 66/91/51%, 노멀 2/17/26%; 원본·구간·정책·로컬 30판/이전 단순 100판 일치 검증 [bot-600](validation/v0.12.23/bot-600/README.md). 게임 코드·수치·배포 무변경 |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.

@@ -1,0 +1,985 @@
+{
+  "summary": [
+    {
+      "mode": "easy",
+      "policy": "simple",
+      "runs": 100,
+      "wins": 66,
+      "clear_pct": 66.0,
+      "defeats": 34,
+      "median_reached": 30.0,
+      "median_defeat": 30.0,
+      "mean_reached": 30,
+      "reached_final": 100,
+      "life_0": 0,
+      "life_1": 20,
+      "life_2": 24,
+      "life_3": 56,
+      "loss_events": 79,
+      "hand_spent": 137,
+      "hand_reversed": 58,
+      "relic_purchases": 0,
+      "dice_corrections": 0,
+      "swaps": 17,
+      "top_eliminations": [
+        [
+          30,
+          34
+        ]
+      ],
+      "top_losses": [
+        [
+          20,
+          45
+        ],
+        [
+          30,
+          34
+        ]
+      ],
+      "top_loss_rates": [
+        [
+          20,
+          45,
+          100,
+          45.0
+        ],
+        [
+          30,
+          34,
+          100,
+          34.0
+        ]
+      ]
+    },
+    {
+      "mode": "easy",
+      "policy": "regular",
+      "runs": 100,
+      "wins": 91,
+      "clear_pct": 91.0,
+      "defeats": 9,
+      "median_reached": 30.0,
+      "median_defeat": 30,
+      "mean_reached": 30,
+      "reached_final": 100,
+      "life_0": 0,
+      "life_1": 5,
+      "life_2": 5,
+      "life_3": 90,
+      "loss_events": 18,
+      "hand_spent": 66,
+      "hand_reversed": 48,
+      "relic_purchases": 179,
+      "dice_corrections": 432,
+      "swaps": 18,
+      "top_eliminations": [
+        [
+          30,
+          9
+        ]
+      ],
+      "top_losses": [
+        [
+          30,
+          9
+        ],
+        [
+          20,
+          9
+        ]
+      ],
+      "top_loss_rates": [
+        [
+          20,
+          9,
+          100,
+          9.0
+        ],
+        [
+          30,
+          9,
+          100,
+          9.0
+        ]
+      ]
+    },
+    {
+      "mode": "easy",
+      "policy": "expert",
+      "runs": 100,
+      "wins": 51,
+      "clear_pct": 51.0,
+      "defeats": 49,
+      "median_reached": 30.0,
+      "median_defeat": 30,
+      "mean_reached": 30,
+      "reached_final": 100,
+      "life_0": 0,
+      "life_1": 29,
+      "life_2": 30,
+      "life_3": 41,
+      "loss_events": 103,
+      "hand_spent": 132,
+      "hand_reversed": 29,
+      "relic_purchases": 232,
+      "dice_corrections": 677,
+      "swaps": 496,
+      "top_eliminations": [
+        [
+          30,
+          49
+        ]
+      ],
+      "top_losses": [
+        [
+          20,
+          54
+        ],
+        [
+          30,
+          49
+        ]
+      ],
+      "top_loss_rates": [
+        [
+          20,
+          54,
+          100,
+          54.0
+        ],
+        [
+          30,
+          49,
+          100,
+          49.0
+        ]
+      ]
+    },
+    {
+      "mode": "normal",
+      "policy": "simple",
+      "runs": 100,
+      "wins": 2,
+      "clear_pct": 2.0,
+      "defeats": 98,
+      "median_reached": 20.0,
+      "median_defeat": 20.0,
+      "mean_reached": 25.03,
+      "reached_final": 4,
+      "life_0": 97,
+      "life_1": 3,
+      "life_2": 0,
+      "life_3": 0,
+      "loss_events": 309,
+      "hand_spent": 116,
+      "hand_reversed": 82,
+      "relic_purchases": 0,
+      "dice_corrections": 0,
+      "swaps": 13,
+      "top_eliminations": [
+        [
+          20,
+          31
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          25,
+          15
+        ],
+        [
+          28,
+          5
+        ],
+        [
+          40,
+          5
+        ],
+        [
+          18,
+          4
+        ]
+      ],
+      "top_losses": [
+        [
+          20,
+          68
+        ],
+        [
+          18,
+          61
+        ],
+        [
+          19,
+          61
+        ],
+        [
+          25,
+          24
+        ],
+        [
+          17,
+          22
+        ],
+        [
+          40,
+          14
+        ]
+      ],
+      "top_loss_rates": [
+        [
+          40,
+          14,
+          14,
+          100.0
+        ],
+        [
+          20,
+          68,
+          69,
+          98.6
+        ],
+        [
+          19,
+          61,
+          89,
+          68.5
+        ],
+        [
+          18,
+          61,
+          93,
+          65.6
+        ],
+        [
+          25,
+          24,
+          38,
+          63.2
+        ]
+      ]
+    },
+    {
+      "mode": "normal",
+      "policy": "regular",
+      "runs": 100,
+      "wins": 17,
+      "clear_pct": 17.0,
+      "defeats": 83,
+      "median_reached": 43.5,
+      "median_defeat": 40,
+      "mean_reached": 42.41,
+      "reached_final": 39,
+      "life_0": 73,
+      "life_1": 15,
+      "life_2": 10,
+      "life_3": 2,
+      "loss_events": 285,
+      "hand_spent": 182,
+      "hand_reversed": 87,
+      "relic_purchases": 217,
+      "dice_corrections": 344,
+      "swaps": 18,
+      "top_eliminations": [
+        [
+          60,
+          22
+        ],
+        [
+          40,
+          14
+        ],
+        [
+          20,
+          13
+        ],
+        [
+          55,
+          9
+        ],
+        [
+          25,
+          8
+        ],
+        [
+          18,
+          3
+        ]
+      ],
+      "top_losses": [
+        [
+          20,
+          59
+        ],
+        [
+          40,
+          59
+        ],
+        [
+          55,
+          34
+        ],
+        [
+          60,
+          22
+        ],
+        [
+          18,
+          21
+        ],
+        [
+          19,
+          21
+        ]
+      ],
+      "top_loss_rates": [
+        [
+          40,
+          59,
+          64,
+          92.2
+        ],
+        [
+          55,
+          34,
+          48,
+          70.8
+        ],
+        [
+          20,
+          59,
+          91,
+          64.8
+        ],
+        [
+          60,
+          22,
+          39,
+          56.4
+        ],
+        [
+          25,
+          18,
+          77,
+          23.4
+        ]
+      ]
+    },
+    {
+      "mode": "normal",
+      "policy": "expert",
+      "runs": 100,
+      "wins": 26,
+      "clear_pct": 26.0,
+      "defeats": 74,
+      "median_reached": 55.0,
+      "median_defeat": 40.0,
+      "mean_reached": 47.19,
+      "reached_final": 44,
+      "life_0": 65,
+      "life_1": 12,
+      "life_2": 12,
+      "life_3": 11,
+      "loss_events": 275,
+      "hand_spent": 183,
+      "hand_reversed": 70,
+      "relic_purchases": 341,
+      "dice_corrections": 831,
+      "swaps": 568,
+      "top_eliminations": [
+        [
+          40,
+          27
+        ],
+        [
+          60,
+          18
+        ],
+        [
+          55,
+          9
+        ],
+        [
+          20,
+          8
+        ],
+        [
+          28,
+          4
+        ],
+        [
+          25,
+          4
+        ]
+      ],
+      "top_losses": [
+        [
+          20,
+          80
+        ],
+        [
+          40,
+          71
+        ],
+        [
+          25,
+          28
+        ],
+        [
+          55,
+          19
+        ],
+        [
+          60,
+          18
+        ],
+        [
+          18,
+          17
+        ]
+      ],
+      "top_loss_rates": [
+        [
+          40,
+          71,
+          81,
+          87.7
+        ],
+        [
+          20,
+          80,
+          99,
+          80.8
+        ],
+        [
+          60,
+          18,
+          44,
+          40.9
+        ],
+        [
+          55,
+          19,
+          54,
+          35.2
+        ],
+        [
+          25,
+          28,
+          91,
+          30.8
+        ]
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "mode": "easy",
+      "policy": "simple",
+      "start": 1,
+      "end": 10,
+      "entered": 100,
+      "attempts": 1000,
+      "losses": 0,
+      "terminal_losses": 0,
+      "loss_pct": 0.0
+    },
+    {
+      "mode": "easy",
+      "policy": "simple",
+      "start": 11,
+      "end": 20,
+      "entered": 100,
+      "attempts": 1000,
+      "losses": 45,
+      "terminal_losses": 0,
+      "loss_pct": 4.5
+    },
+    {
+      "mode": "easy",
+      "policy": "simple",
+      "start": 21,
+      "end": 29,
+      "entered": 100,
+      "attempts": 900,
+      "losses": 0,
+      "terminal_losses": 0,
+      "loss_pct": 0.0
+    },
+    {
+      "mode": "easy",
+      "policy": "simple",
+      "start": 30,
+      "end": 30,
+      "entered": 100,
+      "attempts": 100,
+      "losses": 34,
+      "terminal_losses": 34,
+      "loss_pct": 34.0
+    },
+    {
+      "mode": "easy",
+      "policy": "regular",
+      "start": 1,
+      "end": 10,
+      "entered": 100,
+      "attempts": 1000,
+      "losses": 0,
+      "terminal_losses": 0,
+      "loss_pct": 0.0
+    },
+    {
+      "mode": "easy",
+      "policy": "regular",
+      "start": 11,
+      "end": 20,
+      "entered": 100,
+      "attempts": 1000,
+      "losses": 9,
+      "terminal_losses": 0,
+      "loss_pct": 0.9
+    },
+    {
+      "mode": "easy",
+      "policy": "regular",
+      "start": 21,
+      "end": 29,
+      "entered": 100,
+      "attempts": 900,
+      "losses": 0,
+      "terminal_losses": 0,
+      "loss_pct": 0.0
+    },
+    {
+      "mode": "easy",
+      "policy": "regular",
+      "start": 30,
+      "end": 30,
+      "entered": 100,
+      "attempts": 100,
+      "losses": 9,
+      "terminal_losses": 9,
+      "loss_pct": 9.0
+    },
+    {
+      "mode": "easy",
+      "policy": "expert",
+      "start": 1,
+      "end": 10,
+      "entered": 100,
+      "attempts": 1000,
+      "losses": 0,
+      "terminal_losses": 0,
+      "loss_pct": 0.0
+    },
+    {
+      "mode": "easy",
+      "policy": "expert",
+      "start": 11,
+      "end": 20,
+      "entered": 100,
+      "attempts": 1000,
+      "losses": 54,
+      "terminal_losses": 0,
+      "loss_pct": 5.4
+    },
+    {
+      "mode": "easy",
+      "policy": "expert",
+      "start": 21,
+      "end": 29,
+      "entered": 100,
+      "attempts": 900,
+      "losses": 0,
+      "terminal_losses": 0,
+      "loss_pct": 0.0
+    },
+    {
+      "mode": "easy",
+      "policy": "expert",
+      "start": 30,
+      "end": 30,
+      "entered": 100,
+      "attempts": 100,
+      "losses": 49,
+      "terminal_losses": 49,
+      "loss_pct": 49.0
+    },
+    {
+      "mode": "normal",
+      "policy": "simple",
+      "start": 1,
+      "end": 10,
+      "entered": 100,
+      "attempts": 1000,
+      "losses": 6,
+      "terminal_losses": 0,
+      "loss_pct": 0.6
+    },
+    {
+      "mode": "normal",
+      "policy": "simple",
+      "start": 11,
+      "end": 15,
+      "entered": 100,
+      "attempts": 495,
+      "losses": 19,
+      "terminal_losses": 4,
+      "loss_pct": 3.84
+    },
+    {
+      "mode": "normal",
+      "policy": "simple",
+      "start": 16,
+      "end": 20,
+      "entered": 96,
+      "attempts": 441,
+      "losses": 219,
+      "terminal_losses": 58,
+      "loss_pct": 49.66
+    },
+    {
+      "mode": "normal",
+      "policy": "simple",
+      "start": 21,
+      "end": 25,
+      "entered": 38,
+      "attempts": 190,
+      "losses": 25,
+      "terminal_losses": 15,
+      "loss_pct": 13.16
+    },
+    {
+      "mode": "normal",
+      "policy": "simple",
+      "start": 26,
+      "end": 30,
+      "entered": 23,
+      "attempts": 95,
+      "losses": 17,
+      "terminal_losses": 9,
+      "loss_pct": 17.89
+    },
+    {
+      "mode": "normal",
+      "policy": "simple",
+      "start": 31,
+      "end": 40,
+      "entered": 14,
+      "attempts": 140,
+      "losses": 14,
+      "terminal_losses": 5,
+      "loss_pct": 10.0
+    },
+    {
+      "mode": "normal",
+      "policy": "simple",
+      "start": 41,
+      "end": 50,
+      "entered": 9,
+      "attempts": 87,
+      "losses": 3,
+      "terminal_losses": 2,
+      "loss_pct": 3.45
+    },
+    {
+      "mode": "normal",
+      "policy": "simple",
+      "start": 51,
+      "end": 59,
+      "entered": 7,
+      "attempts": 51,
+      "losses": 4,
+      "terminal_losses": 3,
+      "loss_pct": 7.84
+    },
+    {
+      "mode": "normal",
+      "policy": "simple",
+      "start": 60,
+      "end": 60,
+      "entered": 4,
+      "attempts": 4,
+      "losses": 2,
+      "terminal_losses": 2,
+      "loss_pct": 50.0
+    },
+    {
+      "mode": "normal",
+      "policy": "regular",
+      "start": 1,
+      "end": 10,
+      "entered": 100,
+      "attempts": 1000,
+      "losses": 14,
+      "terminal_losses": 0,
+      "loss_pct": 1.4
+    },
+    {
+      "mode": "normal",
+      "policy": "regular",
+      "start": 11,
+      "end": 15,
+      "entered": 100,
+      "attempts": 487,
+      "losses": 15,
+      "terminal_losses": 6,
+      "loss_pct": 3.08
+    },
+    {
+      "mode": "normal",
+      "policy": "regular",
+      "start": 16,
+      "end": 20,
+      "entered": 94,
+      "attempts": 464,
+      "losses": 103,
+      "terminal_losses": 16,
+      "loss_pct": 22.2
+    },
+    {
+      "mode": "normal",
+      "policy": "regular",
+      "start": 21,
+      "end": 25,
+      "entered": 78,
+      "attempts": 388,
+      "losses": 19,
+      "terminal_losses": 9,
+      "loss_pct": 4.9
+    },
+    {
+      "mode": "normal",
+      "policy": "regular",
+      "start": 26,
+      "end": 30,
+      "entered": 69,
+      "attempts": 332,
+      "losses": 14,
+      "terminal_losses": 5,
+      "loss_pct": 4.22
+    },
+    {
+      "mode": "normal",
+      "policy": "regular",
+      "start": 31,
+      "end": 40,
+      "entered": 64,
+      "attempts": 640,
+      "losses": 59,
+      "terminal_losses": 14,
+      "loss_pct": 9.22
+    },
+    {
+      "mode": "normal",
+      "policy": "regular",
+      "start": 41,
+      "end": 50,
+      "entered": 50,
+      "attempts": 495,
+      "losses": 5,
+      "terminal_losses": 2,
+      "loss_pct": 1.01
+    },
+    {
+      "mode": "normal",
+      "policy": "regular",
+      "start": 51,
+      "end": 59,
+      "entered": 48,
+      "attempts": 396,
+      "losses": 34,
+      "terminal_losses": 9,
+      "loss_pct": 8.59
+    },
+    {
+      "mode": "normal",
+      "policy": "regular",
+      "start": 60,
+      "end": 60,
+      "entered": 39,
+      "attempts": 39,
+      "losses": 22,
+      "terminal_losses": 22,
+      "loss_pct": 56.41
+    },
+    {
+      "mode": "normal",
+      "policy": "expert",
+      "start": 1,
+      "end": 10,
+      "entered": 100,
+      "attempts": 1000,
+      "losses": 0,
+      "terminal_losses": 0,
+      "loss_pct": 0.0
+    },
+    {
+      "mode": "normal",
+      "policy": "expert",
+      "start": 11,
+      "end": 15,
+      "entered": 100,
+      "attempts": 500,
+      "losses": 0,
+      "terminal_losses": 0,
+      "loss_pct": 0.0
+    },
+    {
+      "mode": "normal",
+      "policy": "expert",
+      "start": 16,
+      "end": 20,
+      "entered": 100,
+      "attempts": 499,
+      "losses": 116,
+      "terminal_losses": 9,
+      "loss_pct": 23.25
+    },
+    {
+      "mode": "normal",
+      "policy": "expert",
+      "start": 21,
+      "end": 25,
+      "entered": 91,
+      "attempts": 455,
+      "losses": 29,
+      "terminal_losses": 4,
+      "loss_pct": 6.37
+    },
+    {
+      "mode": "normal",
+      "policy": "expert",
+      "start": 26,
+      "end": 30,
+      "entered": 87,
+      "attempts": 422,
+      "losses": 21,
+      "terminal_losses": 6,
+      "loss_pct": 4.98
+    },
+    {
+      "mode": "normal",
+      "policy": "expert",
+      "start": 31,
+      "end": 40,
+      "entered": 81,
+      "attempts": 810,
+      "losses": 71,
+      "terminal_losses": 27,
+      "loss_pct": 8.77
+    },
+    {
+      "mode": "normal",
+      "policy": "expert",
+      "start": 41,
+      "end": 50,
+      "entered": 54,
+      "attempts": 540,
+      "losses": 0,
+      "terminal_losses": 0,
+      "loss_pct": 0.0
+    },
+    {
+      "mode": "normal",
+      "policy": "expert",
+      "start": 51,
+      "end": 59,
+      "entered": 54,
+      "attempts": 449,
+      "losses": 20,
+      "terminal_losses": 10,
+      "loss_pct": 4.45
+    },
+    {
+      "mode": "normal",
+      "policy": "expert",
+      "start": 60,
+      "end": 60,
+      "entered": 44,
+      "attempts": 44,
+      "losses": 18,
+      "terminal_losses": 18,
+      "loss_pct": 40.91
+    }
+  ],
+  "expert": [
+    {
+      "mode": "easy",
+      "goal": "22202",
+      "runs": 25,
+      "wins": 25,
+      "median": 30,
+      "final_reached": 25,
+      "completed_target": 25
+    },
+    {
+      "mode": "easy",
+      "goal": "40004",
+      "runs": 25,
+      "wins": 5,
+      "median": 30,
+      "final_reached": 25,
+      "completed_target": 24
+    },
+    {
+      "mode": "easy",
+      "goal": "42002",
+      "runs": 25,
+      "wins": 16,
+      "median": 30,
+      "final_reached": 25,
+      "completed_target": 24
+    },
+    {
+      "mode": "easy",
+      "goal": "60002",
+      "runs": 25,
+      "wins": 5,
+      "median": 30,
+      "final_reached": 25,
+      "completed_target": 25
+    },
+    {
+      "mode": "normal",
+      "goal": "22202",
+      "runs": 25,
+      "wins": 21,
+      "median": 60,
+      "final_reached": 21,
+      "completed_target": 25
+    },
+    {
+      "mode": "normal",
+      "goal": "40004",
+      "runs": 25,
+      "wins": 0,
+      "median": 40,
+      "final_reached": 8,
+      "completed_target": 24
+    },
+    {
+      "mode": "normal",
+      "goal": "42002",
+      "runs": 25,
+      "wins": 3,
+      "median": 55,
+      "final_reached": 10,
+      "completed_target": 24
+    },
+    {
+      "mode": "normal",
+      "goal": "60002",
+      "runs": 25,
+      "wins": 2,
+      "median": 40,
+      "final_reached": 5,
+      "completed_target": 22
+    }
+  ],
+  "local_replayed": 30,
+  "prior_simple_matched": 100
+}

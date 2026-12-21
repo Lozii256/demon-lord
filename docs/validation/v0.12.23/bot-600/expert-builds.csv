@@ -1,0 +1,9 @@
+mode,goal,runs,wins,median,final_reached,completed_target
+easy,22202,25,25,30,25,25
+easy,40004,25,5,30,25,24
+easy,42002,25,16,30,25,24
+easy,60002,25,5,30,25,25
+normal,22202,25,21,60,21,25
+normal,40004,25,0,40,8,24
+normal,42002,25,3,55,10,24
+normal,60002,25,2,40,5,22
