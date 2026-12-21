@@ -43,14 +43,16 @@ export function combatView(clip, arena, rows, sound) {
         const bounds = arena.getBoundingClientRect()
         const scale = bounds.width / arena.clientWidth || 1
         layout = new Map([...actors.values()].filter(u=>!u.hidden).map(u=>{
-          const r = (u.querySelector('.actorLabel') || u.querySelector('.health') || u).getBoundingClientRect()
+          const label = u.querySelector('.actorLabel'), health = u.querySelector('.health')
+          const plate = label?.getClientRects().length ? label : health?.getClientRects().length ? health : u
+          const r = plate.getBoundingClientRect()
           return [u,{x:(r.left-bounds.left)/scale, right:(r.right-bounds.left)/scale,
             y:(r.top-bounds.top)/scale, bottom:(r.bottom-bounds.top)/scale}]
         }))
       }
       // Keep opposing numbers on the outside of the shared melee front.
       const side = target.classList.contains('foe') ? 1 : -1
-      const x = Math.max(54, Math.min(arena.clientWidth-54,
+      const x = Math.max(76, Math.min(arena.clientWidth-76,
         parseFloat(target.style.left)*arena.clientWidth/100 + side*(damage?22:54)))
       // A lethal blow may arrive after the victim has been hidden for this frame.
       let y = (layout.get(target)?.y ?? (parseFloat(target.style.top)*arena.clientHeight/100-122)) - 20
@@ -67,7 +69,7 @@ export function combatView(clip, arena, rows, sound) {
           y-=28
       }
       node.style.left = x + 'px'
-      node.style.top = y + 'px'
+      node.style.top = Math.max(78, Math.min(arena.clientHeight-12,y)) + 'px'
       node.dataset.target = e.b
       node.onanimationend = () => node.remove()
       arena.append(node)

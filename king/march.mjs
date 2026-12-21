@@ -32,7 +32,11 @@ export function challenge(s) {
       : s.mode === 'normal'
         ? 0.045 * Math.max(0, (s.r - 40) / 20)
         : 0
-  return previousChallenge(s) * (1 + late + cap * Math.min(1, Math.max(0, (s.r - start) / 16)))
+  // First-region checkpoint for the current dice/frontline rules only.
+  // Ramp into 18–25, then taper back to the established subsequent regions.
+  const checkpoint=s.diceMode&&s.frontline&&s.mode==='normal'?
+    1+.29*Math.max(0,Math.min(1,(s.r-12)/6,(30-s.r)/5)):1
+  return previousChallenge(s) * checkpoint * (1 + late + cap * Math.min(1, Math.max(0, (s.r - start) / 16)))
 }
 function previousChallenge(s) {
   const r = s.r

@@ -55,59 +55,87 @@ const castName = {
   '지면 강타': '대지 파쇄',
   '새끼 거미': '추격대 호출',
 }
-// The presentation follows the deployed positions up to the first charge.
-// Afterwards the front is fixed, even if its last melee opponent dies.
+// Preserve ranged anchors; keep a compact staggered front only while both
+// lines survive. Pursuit uses the recorded movement and actual melee reach.
 export function stageBattle(clip, board, column) {
   const {width:w, height:h} = board
   const opening = clip.initial.map(u => ({...u}))
   project([{units:opening}], new Set(opening.filter(u=>u.champion).map(u=>u.id)), column, w, h)
   const positions = new Map(opening.map(u=>[u.id,u]))
-  const mid = w/2, road = h*.685
-  const goals = new Map()
-  for (const side of [0,1]) {
-    const fighters = opening.filter(u=>+u.side===side && !ranged(u)).sort((a,b)=>a.py-b.py || a.px-b.px)
-    const gap = Math.min(38, h*.215 / Math.max(1,fighters.length-1))
+  const shooter = u => (u.range ?? positions.get(u.id)?.range ?? (ranged(u)?4:1))>=2
+  const mid=w/2, road=h*.685
+  const goals=new Map(), paths=new Map(), anchors=new Map()
+  const bound=(v,lo,hi)=>Math.max(lo,Math.min(hi,v))
+  for(const side of [0,1]){
+    const fighters=opening.filter(u=>+u.side===side&&!shooter(u)).sort((a,b)=>a.py-b.py||a.px-b.px)
+    const gap=Math.min(38,h*.215/Math.max(1,fighters.length-1))
     fighters.forEach((a,i)=>{
-      // Offset adjacent shoulders slightly so the front can overlap without
-      // hiding an entire second file. Never reassign a surviving fighter.
-      const offset = fighters.length===1 ? 22 : (i%2 ? 29 : 15)
-      goals.set(a.id, [mid+(side?1:-1)*offset,road+(i-(fighters.length-1)/2)*gap])
+      const offset=fighters.length===1?22:i%2?29:15
+      // Opposing shoulders are staggered 16px; alternating adjacent ranks
+      // get a further small offset without expanding the central corridor.
+      goals.set(a.id,[mid+(side?1:-1)*offset,road+(i-(fighters.length-1)/2)*gap+(side?8:-8)+(i%2?3:-3)])
     })
   }
-  const contact = new Map()
-  for (const e of clip.events) if (e.kind==='공격' && goals.has(e.a)) {
-    for (const id of [e.a,e.b]) if (!contact.has(id)) contact.set(id,e.t)
+  const contact=new Map()
+  for(const e of clip.events)if(e.kind==='공격'&&goals.has(e.a)){
+    for(const id of [e.a,e.b])if(!contact.has(id))contact.set(id,e.t)
   }
-  const paths = new Map()
-  for (const [t,{units}] of clip.frames.entries()) for (const u of units) {
-    let path = paths.get(u.id)
-    if (!path) {
-      const base = positions.get(u.id)
-      const sx = base?.px ?? (column(u.x-.5)*w/100)
-      const sy = base?.py ?? (lane(u.y-.5)*h/100)
-      const goal = goals.get(u.id) || (ranged(base||u) ? [sx,sy] :
-        [mid+(u.side?20:-20), Math.max(road-68,Math.min(road+68,sy))])
-      const [x,y] = goal
-      const travel = Math.ceil(Math.hypot(x-sx,y-sy)/16)
-      const ticks = Math.max(1,Math.min(23,travel,(contact.get(u.id)??Infinity)-t-3))
-      path = {sx,sy,x,y,ticks,elapsed:0}
-      paths.set(u.id,path)
-    } else if (!u.stun && !u.frozen && !u.root) path.elapsed++
-    const p = Math.min(1,path.elapsed/path.ticks)
-    const amount = p*p*(3-2*p)
-    u.px = p===1 ? path.x : path.sx+(path.x-path.sx)*amount
-    u.py = p===1 ? path.y : path.sy+(path.y-path.sy)*amount
-  }
-  if (clip.rigged) {
-    trackFeet(clip.frames)
-    // Preserve exact stationary coordinates after the weighted average.
-    for (const {units} of clip.frames) for (const u of units) {
-      const p = paths.get(u.id)
-      if (Math.abs(u.px-p.x)<1e-6 && Math.abs(u.py-p.y)<1e-6) {
-        u.px = p.x
-        u.py = p.y
-      }
+  function anchor(u){
+    if(!anchors.has(u.id)){
+      const base=positions.get(u.id)
+      anchors.set(u.id,[base?.px??bound(column(u.x-.5)*w/100,49,w-49),
+        base?.py??bound(lane(u.y-.5)*h/100,.56*h,.81*h)])
     }
+    return anchors.get(u.id)
+  }
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+  for(const [t,{units}] of clip.frames.entries()){
+    const living=units.filter(u=>u.hp==null||u.hp>0)
+    const front=[0,1].map(side=>living.some(u=>+u.side===side&&!shooter(u)))
+    for(const u of units){
+      if(shooter(u)){
+        ;[u.px,u.py]=anchor(u)
+        continue
+      }
+      let path=paths.get(u.id)
+      if(!path){
+        const [sx,sy]=anchor(u)
+        path={px:sx,py:sy,target:null,mode:null,elapsed:0}
+        paths.set(u.id,path)
+      }
+      const enemies=living.filter(v=>+v.side!==+u.side)
+      const target=!front[1-u.side]&&(enemies.find(v=>v.id===u.target)||enemies.sort((a,b)=>distance(u,a)-distance(u,b))[0])
+      if(target){
+        const d=distance(u,target), reach=u.range??positions.get(u.id)?.range??1
+        if(path.mode!=='pursuit'||path.target!==target.id){
+          path={...path,mode:'pursuit',target:target.id,sx:path.px,sy:path.py,d0:d}
+          paths.set(u.id,path)
+        }
+        const [tx,ty]=anchor(target)
+        const offset=54+(u.id%3)*7
+        const gx=bound(tx+(u.side?offset:-offset),49,w-49)
+        const gy=bound(ty+(u.id%3-1)*15,.54*h,.83*h)
+        const p=d<=reach+.001?1:bound((path.d0-d)/Math.max(.001,path.d0-reach),0,1)
+        path.px=path.sx+(gx-path.sx)*p
+        path.py=path.sy+(gy-path.sy)*p
+      }else if(enemies.length){
+        const [gx,gy]=goals.get(u.id)||[mid+(u.side?22:-22),bound(path.py,road-68,road+68)]
+        if(path.mode!=='front'){
+          const ticks=Math.max(1,Math.min(23,Math.ceil(Math.hypot(gx-path.px,gy-path.py)/16),(contact.get(u.id)??Infinity)-t-3))
+          path={...path,mode:'front',sx:path.px,sy:path.py,elapsed:0,ticks}
+          paths.set(u.id,path)
+        }else if(!u.stun&&!u.frozen&&!u.root)path.elapsed++
+        const p=bound(path.elapsed/path.ticks,0,1), amount=p*p*(3-2*p)
+        path.px=path.sx+(gx-path.sx)*amount
+        path.py=path.sy+(gy-path.sy)*amount
+      }
+      u.px=path.px;u.py=path.py
+    }
+  }
+  if(clip.rigged){
+    trackFeet(clip.frames,false)
+    for(const {units} of clip.frames)for(const u of units)if(shooter(u))
+      [u.px,u.py]=anchor(u)
   }
 }
 export function timeline(clip, field, actors, column, sound, start = 0, showSkills = true) {

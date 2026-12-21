@@ -1,3 +1,4 @@
+import {SAVE_KEY as key,readSave,backupHard} from './save-store.mjs'
 import { relicIcon } from './relic-art.mjs'
 import {bonds,skillTier,bodyBonus} from './lineage.mjs'
 import {mountHover} from './hover.mjs'
@@ -51,8 +52,6 @@ function fit() {
 window.addEventListener('resize', fit)
 fit()
 $$('[data-icon]').forEach((x) => (x.outerHTML = ['king','gear','bag'].includes(x.dataset.icon) ? crest(x.dataset.icon,x.dataset.w||28) : ico(x.dataset.icon,x.dataset.w)))
-const oldKey = 'demon-lord-098-dice-v1'
-const key = 'demon-lord-demo-dice-v2'
 const diceRun=(...args)=>{
  const run=Object.assign(R.fresh(...args),{diceMode:true,mp:5,gold:5,hand:0})
  R.frontline(run)
@@ -61,13 +60,18 @@ const diceRun=(...args)=>{
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]
 let s,
   opt = { music: 62, sfx: 78, speed: 1, fx: true, auto: false, sound: true, tips: true },
-  saveFail = false
+  saveFail = false, migrationBlocked = false
 try {
-  const data = JSON.parse(localStorage.getItem(key) || localStorage.getItem('demon-lord-01211-preview-dice-v2') || localStorage.getItem('demon-lord-098-dice-v2') || localStorage.getItem(oldKey))
+  const data = readSave(localStorage)
   if (data?.s?.portal) {
     if(data.s.mode==='hard'){
-      localStorage.setItem(key+'-hard-backup',JSON.stringify(data))
-      s=diceRun(seed(),data.s,0,'normal')
+      try {
+        backupHard(localStorage,data)
+        s=diceRun(seed(),data.s,0,'normal')
+      } catch {
+        s=data.s
+        migrationBlocked=saveFail=true
+      }
     }else s = data.s
     opt = { ...opt, ...data.opt }
   }
@@ -85,6 +89,7 @@ if(s.artifacts.length>5){
  s.legacySale=extra.length
 }
 function save() {
+  if(migrationBlocked){saveFail=true;return false}
   try {
     localStorage.setItem(key, JSON.stringify({ s, opt }))
     saveFail = false
@@ -2369,7 +2374,7 @@ ${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolli
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">한 번에 행동력 1을 사용합니다. 꽝이 나오면 소환 확률이 올라갑니다. 같은 병사나 보석이 세 개 이상 모이면 병사나 유물을 얻습니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.22 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.23 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }

@@ -4,11 +4,13 @@ import * as R from './run.mjs'
 import {formation} from '../battle.mjs'
 for(const mode of ['easy','normal'])test(mode+' first wave meets in the middle with stationary shooters',()=>{
  const s=Object.assign(R.fresh(1,undefined,0,mode),{diceMode:true})
+ const base=structuredClone(s.enemy)
  R.frontline(s)
  const army=structuredClone(s.enemy)
  R.frontline(s)
  assert.deepEqual(s.enemy,army)
- assert.equal(army.length,5)
+ if(mode==='easy')assert.deepEqual(army,base)
+ else assert.equal(army.length,5)
  const initial=formation(s)
  const b=R.start(s,true)
  const units=b.frames.flatMap(x=>x.units)

@@ -1,9 +1,17 @@
 import {stageEnd} from './march.mjs'
 
+export const MISS_CHARGE = 5
+export const EASY_GATE_CHARGE = 100
+export const handChargeRules = () => [
+ '꽝 확정 +'+MISS_CHARGE+'%p · 5R 단위 관문 +10%p',
+ '10R 단위 보스 +15%p · 지역 최종 보스 +25%p',
+ '쉬움 20·30R 진입 +'+EASY_GATE_CHARGE+'%p (우선 적용)',
+ '웨이브 진입 보너스만 가장 높은 항목 1회 · 꽝마다 별도 · 최대 100% · 위기 시 개입'
+]
 export function gateCharge(s){
  if(!s.diceMode || s.handWave===s.r)return
  s.handWave=s.r
- const amount=s.mode==='easy'&&(s.r===20||s.r===30)?50:stageEnd(s)?25:s.r%10===0?15:s.r%5===0?10:0
+ const amount=s.mode==='easy'&&(s.r===20||s.r===30)?EASY_GATE_CHARGE:stageEnd(s)?25:s.r%10===0?15:s.r%5===0?10:0
  s.hand=Math.min(100,(s.hand||0)+amount)
 }
 

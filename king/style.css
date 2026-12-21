@@ -7064,3 +7064,8 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 
 /* Starting the fight leaves the cursor over the central formation. */
 #screen.playing #field .actor .actorLabel {display:none}
+
+/* 70ms at normal playback: silhouette flash, existing body-only micro recoil. */
+#field .actor.hitWhite > .fighterMotion,#field .actor.hitWhite > img{
+  filter:brightness(0) invert(1) drop-shadow(0 0 2px #fff);
+}

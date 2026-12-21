@@ -9,8 +9,8 @@ const mix = (a,b,t) => a+(b-a)*t
 
 // Travel is measured after the front ranks and ranged anchors have settled.
 // The parent and the shadow stay on the floor. Only the body rises on toe-off.
-export function trackFeet(frames) {
-  smoothTracks(frames)
+export function trackFeet(frames, smooth=true) {
+  if(smooth)smoothTracks(frames)
   let last = new Map()
   for (const frame of frames) {
     const current = new Map()
@@ -96,6 +96,7 @@ export function choreograph(clip, actors, fx, reduced=false) {
     return rig
   }
   function clear(rig) {
+    rig.el.classList.remove('hitWhite')
     rig.puppet?.dispose()
     if (!rig.puppet) {
       rig.img.style.translate=''
@@ -129,6 +130,7 @@ export function choreograph(clip, actors, fx, reduced=false) {
       const action = sample(clip.actionCues.get(u.id),time,frozen)
       const hits = hurt.get(u.id)
       const hit = hits?.findLast(t=>t<=time)
+      rig.el.classList.toggle('hitWhite', fx && !reduced && hit!=null && time-hit<1.4)
       const hurtAmount = hit==null || frozen ? 0 : 1-ease((time-hit)/2.8)
       const target = frame.units.find(x=>x.id===action.target)
       const aim = target ? Math.atan2(target.py-u.py,Math.max(60,Math.abs(target.px-u.px))) : 0

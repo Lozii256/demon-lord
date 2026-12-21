@@ -74,6 +74,7 @@ export function frontline(s){
   s.frontline=true
   if(s.phase!=='prep'||s.r>9||s.lineWave===s.r)return
   s.lineWave=s.r
+  if(s.mode==='easy')return
   const troops=s.enemy.filter(e=>!e.champion&&e.pressure)
   const target=(s.r<3?5:s.r<=5?6:7)-Number(s.enemy.some(e=>e.champion))
   if(!troops.length||troops.length>=target)return

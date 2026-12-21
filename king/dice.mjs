@@ -1,5 +1,6 @@
 import {relics,pickRelic,receive} from './dice-relics.mjs'
 export * from './dice-relics.mjs'
+import {MISS_CHARGE} from './hand.mjs'
 import {rng} from '../game.mjs'
 import {undead} from '../campaign.mjs'
 import {dress,myth,families} from './roster.mjs'
@@ -146,7 +147,7 @@ export function settleDice(s,i){
  if(gold){
   s.gold+=gold+Number(s.nodes.includes("trade2")&&rng(s.seed,s.draw,8750)(100)<20)
  }else if(i===-1){
-  s.hand=Math.min(100,(s.hand||0)+5)
+  s.hand=Math.min(100,(s.hand||0)+MISS_CHARGE)
   s.misses++;s.waveMisses++
   if(s.artifacts.includes('mercy'))s.gold++
   if(s.artifacts.includes('rescue')&&s.rescueWave!==s.r){s.mp++;s.rescueWave=s.r}

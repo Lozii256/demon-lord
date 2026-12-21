@@ -1,7 +1,7 @@
-import {choices} from './hand.mjs'
+import {choices,handChargeRules} from './hand.mjs'
 
 const eye='<svg viewBox="0 0 120 60" aria-hidden="true"><path d="M3 30 Q60 -23 117 30 Q60 83 3 30" fill="#ffbf66"/><path d="M60 5 Q40 30 60 55 Q80 30 60 5" fill="#281320"/></svg>'
-const palm='<svg class="voidPalm" viewBox="0 0 360 430" aria-hidden="true"><path stroke="#ffa350" stroke-width="4" fill="#1c102f" d="M109 421L114 349 26 229 10 155 47 176 87 228 52 71 69 28 98 62 128 184 119 32 144 2 163 35 174 170 194 28 220 5 235 45 217 187 262 77 293 64 295 104 253 233 311 172 348 159 328 227 249 349 257 421Z"/><path d="M98 254L175 180 252 254 175 326Z" fill="#4b1834" stroke="#ff9348" stroke-width="6"/><path d="M117 254Q176 191 234 254Q176 316 117 254" fill="#ffe193"/><path d="M175 222Q149 254 175 286Q201 254 175 222" fill="#210e27"/></svg>'
+const palm='<svg shape-rendering="crispEdges" class="voidPalm" viewBox="0 0 360 430" aria-hidden="true"><path stroke="#ffa350" stroke-width="4" fill="#1c102f" d="M109 421L114 349 26 229 10 155 47 176 87 228 52 71 69 28 98 62 128 184 119 32 144 2 163 35 174 170 194 28 220 5 235 45 217 187 262 77 293 64 295 104 253 233 311 172 348 159 328 227 249 349 257 421Z"/><path d="M98 254L175 180 252 254 175 326Z" fill="#4b1834" stroke="#ff9348" stroke-width="6"/><path d="M117 254Q176 191 234 254Q176 316 117 254" fill="#ffe193"/><path d="M175 222Q149 254 175 286Q201 254 175 222" fill="#210e27"/></svg>'
 const style=document.createElement('style')
 style.textContent=`
 #handMeter{display:inline-flex;align-items:center;gap:6px;color:#ffe4be;font-size:17px;font-weight:bold;padding:6px 8px;border-radius:7px;background:linear-gradient(90deg,#733653 var(--fill),#212437 var(--fill));border:1px solid #77546b}
@@ -27,7 +27,7 @@ style.textContent=`
 .handImpact .voidPalm path:nth-child(3){fill:var(--a)}
 .handImpact:before,.handImpact:after{content:"";position:absolute;width:56vmin;aspect-ratio:1;border-radius:50%;border:5px double var(--a);box-shadow:0 0 36px var(--b),inset 0 0 30px var(--b);animation:handRing .52s .24s both}
 .handImpact:after{animation-delay:.29s;border-width:1px}
-.handImpact .handSigil{aspect-ratio:1;height:73vmin;position:absolute;width:73vmin;color:#ffdb9d;filter:drop-shadow(0 0 9px #fb5b14);animation:sealSnap .38s both}
+.handImpact .handSigil{shape-rendering:crispEdges;aspect-ratio:1;height:73vmin;position:absolute;width:73vmin;color:#ffdb9d;filter:drop-shadow(0 0 9px #fb5b14);animation:sealSnap .38s both}
 @keyframes sealSnap{0%{opacity:0;transform:scale(1.25)}59%{opacity:1;transform:scale(.9) rotate(18deg)}68%{filter:brightness(3)}100%{opacity:0;transform:scale(1.3) rotate(12deg)}}
 @keyframes handRing{from{opacity:0;transform:scale(.3)}12%{opacity:1}to{transform:scale(3);opacity:0}}
 @keyframes shatter{from{transform:rotate(var(--r)) scale(0)}to{transform:rotate(var(--r)) translateX(43vw);opacity:0}}
@@ -39,7 +39,7 @@ style.textContent=`
 document.head.append(style)
 const meter=document.createElement('span')
 meter.id='handMeter'
-meter.title='마왕의 손 · 꽝 확정 +5% · 관문 +10% / 보스 +15% / 지역 보스 +25% · 완충 시 위기에 개입'
+meter.title='마왕의 손 · '+handChargeRules().join(' / ')
 document.querySelector('#hearts').before(meter)
 export function gauge(s){
  const amount=s.hand||0

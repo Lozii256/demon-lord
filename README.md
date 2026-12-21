@@ -1,6 +1,6 @@
 # Demon Lord (Working Title)
 
-> **현재 개발 기준: v0.12.22.** 새 작업은 [AGENTS.md](AGENTS.md) 및 [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md)에서 시작한다. 이 README에는 이전 버전의 기록이 남아 있다. 최신 단일 HTML 빌드 안내는 [README-v0.12.22.md](README-v0.12.22.md) 참조.
+> **현재 개발 기준: v0.12.23 (검증 중).** 새 작업은 [AGENTS.md](AGENTS.md) 및 [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md)에서 시작한다. 이 README에는 이전 버전의 기록이 남아 있다. 최신 단일 HTML 빌드 안내는 [README-v0.12.23.md](README-v0.12.23.md) 참조.
 
 ## v0.12.18 중앙 전선
 

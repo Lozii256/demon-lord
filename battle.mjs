@@ -428,6 +428,7 @@ export function fight(s, record = false) {
           k: a.k,
           g: a.g,
           side: a.side,
+          range: a.range,
           x: a.x,
           y: a.y,
           hp: a.hp,
@@ -1000,12 +1001,24 @@ export function fight(s, record = false) {
         ranged = a.range >= 2
       const near = closest(a, foes)
       if (!near) continue
-      if (!s.portal && ranged && D(a, near) < (a.king ? 1.65 : 0.8) && a.flee <= t) {
+      if (!lines && !s.portal && ranged && D(a, near) < (a.king ? 1.65 : 0.8) && a.flee <= t) {
         a.retreat = t + 12
         a.flee = t + 80
       }
-      if (a.retreat > t) {
+      if (!lines && a.retreat > t) {
         if (a.root <= t) moves.push([a, near, -1 / 12])
+        continue
+      }
+      // In frontline mode ranged units never retreat; melee pursue the actual
+      // surviving back line as soon as the opposing frontline is gone.
+      if (lines && !ranged && !lines[1-a.side].length) {
+        const b = a.until > t && a.taunt?.hp > 0 ? a.taunt : near
+        a.target = b
+        const dist = D(a,b)
+        if (a.root <= t && dist > a.range + .001)
+          moves.push([a,b,Math.min(dist-a.range,a.speed*(a.slow>t?.9:1)/20)])
+        a.stuck = 0
+        a.lastDist = dist
         continue
       }
       const free = (b) => (seats.get(b) || 0) < (b.k >= 12 ? 8 : 4)
@@ -1111,7 +1124,7 @@ export function fight(s, record = false) {
       for (let j = 0; j < i; j++) {
         const a = live[i],
           b = live[j]
-        if(lines && (a.range>=2||b.range>=2||a.side!==b.side||lines[0].length&&lines[1].length))continue
+        if(lines)continue
         const pair = a.target?.ring
         const converge = pair && pair === b.target?.ring && pair.has(a) && pair.has(b)
         // At a crowded approach, allies can squeeze past instead of forcing
@@ -1299,7 +1312,7 @@ export function fight(s, record = false) {
         a.contact = b
       }
       const firing=lines&&a.range>=2
-      if (!b || (!firing&&D(a, b) > a.range + 0.001 && !(a.crowded >= 6))) continue
+      if (!b || (!firing&&D(a, b) > a.range + 0.001 && !(a.crowded >= 6 && (!lines || lines[1-a.side].length)))) continue
       if(firing&&t<Math.min(25,Math.max(0,(D(a,b)-a.range)*5)))continue
       if(a.handHaste>t&&a.cooldown>t)a.cooldown--
       if (a.cooldown == null) {

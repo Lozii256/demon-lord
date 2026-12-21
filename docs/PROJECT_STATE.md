@@ -6,15 +6,15 @@
 |---|---|
 | 소스 저장소 | Lozii256/demon-lord |
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
-| 현재 작업 기준 | `codex/demon-lord-v0.12.23` — 개발 작업 전용(WIP), 게임 버전은 아직 v0.12.22 |
+| 현재 작업 기준 | `codex/demon-lord-v0.12.23` — 개발 작업 전용(WIP), 게임 구현 v0.12.23, 검증 중 |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.22` / `cddb0fd6d09981b3930d05983fc2643dface8613` (관리 문서 7e5d02b 및 CI 포함) |
 | 실제 게임 소스 기준 | v0.12.22 / `46f4d35d591a3121731c3c1293bc0153d227054b` — 테스트·관리 문서 외 판정/화면/에셋/저장 동일 |
-| 현재 HEAD 조회 | 원격 `codex/demon-lord-v0.12.23` 최신 커밋을 `git fetch --prune origin; git log -1 --oneline origin/codex/demon-lord-v0.12.23`로 확인. 현재 문서 작성 기준 부모는 cddb0fd; 자체 커밋 SHA는 커밋 후 조회 |
+| 현재 HEAD 조회 | 원격 `codex/demon-lord-v0.12.23` 최신 커밋을 `git fetch --prune origin; git log -1 --oneline origin/codex/demon-lord-v0.12.23`로 확인. 현재 수정 차수 기준 부모는 86c75897ddd108511c2a2622e80a965956137f74; 자체 커밋 SHA는 커밋 후 조회 |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.22.html / SHA256 cbf5ec105b8044e055593591c0adcf3763951ab83d113f28e671e678f2589ac1 |
+| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.23.html (후보; 최신 크기와 SHA는 검증 영수증 참조) |
 | 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, package.json version 0.12.18, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
 | 검수 상태 | 193/193 기존 회귀 + 10/10 최신 별도 테스트, 독립 2/2 타깃 재실행 PASS; 실제 브라우저/환경 제한과 잔여 항목은 TEST_PLAN 및 TASKS에 기록. 출시 완료 아님 |
@@ -31,3 +31,9 @@
 2. GAME_DESIGN.md는 누적 기획 이력, BALANCE.md는 확인된 현재 수치 요약 및 원본 코드 안내, CHANGELOG.md는 변경 기록.
 3. TEST_PLAN.md 및 README-v0.12.22.md의 실행 방법. 필요 시 ROSTER_01219.md·BALANCE_012*.md/.csv·DEV_PROGRESS.md·VALIDATION.md 과거 근거.
 4. 구 버전 규칙으로 되돌리지 않는다. 사용자 확정 지시와 코드가 다르면 차이를 TASKS/CHANGELOG에 기록한다.
+
+## v0.12.23 작업 복원
+- 요구 ID 25~37 등록; 기준 v0.12.22 86c7589, 실제 소스 후보 v0.12.23. 이전 미완료 요구 유지.
+- 숨은 이름표 좌표 폴백, 16px 전열 엇갈림/피격 플래시, 양방향 후열 추격, 쉬움 초반 증원 중단, 쉬움 20·30R 충전 조정, 노멀 13~29R 한시적 보정, 공동 툴팁, 저장 슬롯 마이그레이션.
+- 최종 검증: node build.mjs; npm test; node --test king/presentation.test.mjs king/choreo.test.mjs king/roster-art.test.mjs king/v01223.test.mjs; CHROME=<Chromium 실행파일> node king/v01223-playwright.mjs; node king/balance1223.mjs easy 1 50 / normal 1 50. 결과 확인 전 완료 표시 금지.
+- 공개 v0.12.22 변경 없음.

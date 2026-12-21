@@ -30,7 +30,31 @@ jobs:
         run: npm test
       - name: Latest presentation, mobile coordinates and art tests
         if: success() || failure()
-        run: node --test king/presentation.test.mjs king/choreo.test.mjs king/roster-art.test.mjs
+        run: node --test king/presentation.test.mjs king/choreo.test.mjs king/roster-art.test.mjs king/v01223.test.mjs
       - name: Build standalone game
         if: success() || failure()
         run: node build.mjs
+  live-v01223:
+    if: github.ref_name == 'codex/demon-lord-v0.12.23'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: node build.mjs
+      - name: Actual browser QA and evidence
+        run: |
+          export CHROME="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$CHROME" ]; then
+            npx playwright-core install --with-deps chromium
+            export CHROME="$(node --input-type=module -e "import {chromium} from 'playwright-core'; console.log(chromium.executablePath())")"
+          fi
+          SHOTS=qa-artifact node king/v01223-playwright.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demon-lord-v01223-browser-evidence
+          path: qa-artifact/

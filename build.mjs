@@ -7,7 +7,7 @@ const read = name => fs.readFileSync(file(name),'utf8')
 const b64 = data => Buffer.from(data).toString('base64')
 const imports = {}, scores = {}
 const modules = ['.','king','king/art'].flatMap(dir=>fs.readdirSync(file(dir))
-  .filter(k=>k.endsWith('.mjs')&&!k.endsWith('.test.mjs')&&k!=='build.mjs')
+  .filter(k=>k.endsWith('.mjs')&&!k.endsWith('.test.mjs')&&k!=='build.mjs'&&k!=='balance1223.mjs'&&k!=='v01223-playwright.mjs')
   .map(k=>path.join(dir,k))).sort()
 for(const k of modules) {
   let source=read(k)
@@ -32,6 +32,6 @@ const html=read('king/index.html')
   .replace(/<script type="module" src="ui.mjs"><\/script>/,()=>'<script>window.scores='+JSON.stringify(scores)+'</script><script type="importmap">'+JSON.stringify({imports})+'</script><script type="module">import "dl/king/ui.mjs"</script>')
 if(!html.includes('import "dl/king/ui.mjs"') || !html.includes('<style>')) throw Error('Check HTML entry point')
 fs.mkdirSync(file('dist/'),{recursive:true})
-const dest='dist/Demon-Lord-v0.12.22.html'
+const dest='dist/Demon-Lord-v0.12.23.html'
 fs.writeFileSync(file(dest),html)
 console.log(dest,Buffer.byteLength(html),'bytes')
