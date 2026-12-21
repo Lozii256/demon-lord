@@ -18,7 +18,17 @@ const passive = [
   '갈증 · 추가 흡혈',
   '재생 · 초당 2%',
 ]
+// The final entry of legendary and mythic kits is innate, never a cast.
+export function activeCount(u) {
+  return Math.min(u.lv + Number(u.g === 4), [2, 2, 3, 3, 4][u.g])
+}
 export function kit(u) {
+  const all = fullKit(u)
+  const active = all.slice(0, activeCount(u))
+  if (u.g >= 3) active.push(all.at(-1))
+  return active
+}
+function fullKit(u) {
   const { origin: o, job: j, g } = u
   if (g === 4) return mythical[o]
   if (o === 1 && u.k === 10)

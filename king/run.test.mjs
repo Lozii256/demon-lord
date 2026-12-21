@@ -262,7 +262,7 @@ test('All cards and combat actors use the same active and passive skills', () =>
         s.army = [u]
         const names = skillText(u)
         assert.equal(names.filter((n) => n.startsWith('패시브')).length, +(g >= 3))
-        assert.equal(names.filter((n) => !n.startsWith('패시브')).length, [2, 2, 3, 3, 4][g])
+        assert.equal(names.filter((n) => !n.startsWith('패시브')).length, [[1,2,2],[1,2,2],[1,2,3],[1,2,3],[2,3,4]][g][u.lv-1])
         assert.deepEqual(formation(s)[0].kit, kit(u))
         assert.equal(new Set(kit(u)).size, kit(u).length)
       }
@@ -1614,4 +1614,19 @@ test('The full-life rescue decision offers mana or protection and cannot farm st
   assert.equal(!!s.escort,!!i)
   assert(!R.answer(s,i))
  }
+})
+
+test('Rare skeleton casts each new technique only after the corresponding promotion',()=>{
+  for(const [job,abs,names] of [
+    [0,1,['연속 베기']],
+    [1,11,['검격','방패 강타']],
+    [3,31,['수호 결계','방패 강타','혼절']],
+  ]){
+    const s=R.fresh(11)
+    s.army=[dress({...s.army[0],origin:0,g:2,abs,pos:23},job)]
+    s.enemy=[{id:100,k:6,g:0,lv:1,pos:26,title:'훈련병',pressure:[100000,1]}]
+    const events=fight(s,true).events.filter(e=>e.a===s.army[0].id)
+    for(const name of ['연속 베기','검격','수호 결계','방패 강타','혼절'])
+      assert.equal(events.some(e=>e.kind===name||e.source===name),names.includes(name),job+' '+name)
+  }
 })

@@ -18,7 +18,7 @@ import { bosses, sealRule, sealIds, sealSummary, sealAdvice, sealPower } from '.
 import { soundtrack } from './music.mjs'
 animateIdle()
 import { timeline } from './motion.mjs'
-import { type, summary } from './tactics.mjs'
+import { activeCount, type, summary } from './tactics.mjs'
 import * as R from './run.mjs'
 import * as C from '../campaign.mjs'
 import { formation, spawn } from '../battle.mjs'
@@ -898,7 +898,7 @@ function unit(id) {
     `<li>${ico(icon,26)}<div><b>${name}</b>${period ? '<em>'+(current ? (wait ? '기본 공격 '+wait+'회 남음':'조건 대기') : '기본 공격 '+period+'회')+'</em>':''}<p>${effect}</p></div></li>`).join('')
   const mastery=M.learned(u).map(([name,effect])=>`<li>${ico(skillIcon(name),24)}<div><b>${name}</b><p>${effect}</p></div></li>`).join('')
   panel.innerHTML=`<header>${face(u)}<div>${grade(u)} · ${element(u)}<strong>${named(u)} ${stars(u)}</strong></div>${btn('clear','×','tool')}</header>
-    <section>${u.preStudy?'<small>미리 쌓은 숙련 '+u.preStudy/100+'/14 · 지금 전투력에 반영되고 3성 때 특화에 쓰여요.</small>':''}<h3>보유 스킬</h3><ul>${skills}</ul>
+    <section>${u.preStudy?'<small>미리 쌓은 숙련 '+u.preStudy/100+'/14 · 지금 전투력에 반영되고 3성 때 특화에 쓰여요.</small>':''}<h3>보유 스킬</h3><ul>${skills}</ul>${nextSkill(u)}
     <small>사용 후 표시된 횟수만큼 기본 공격하면 다시 쓸 수 있어요. 한 번에 한 기술만 발동해요.</small>
     ${mastery?'<h3>특화</h3><ul>'+mastery+'</ul>':''}
     <details><summary>각인 ${sockets(u).length}/${capacityOf(u)} · ${markNames(u)}</summary>${imprints(u)}</details></section>
@@ -2297,6 +2297,21 @@ function trialPaths(index = 0) {
   }
 }
 
+function nextSkill(u) {
+  if (u.lv >= 3) return ''
+  const next = {...u, lv:u.lv+1}
+  const gain = activeCount(next) > activeCount(u)
+  return '<small>★' + next.lv + (gain ? ' 승급 시 스킬 1개 추가' : ' 승급 시 주력기 변경') + '</small>'
+}
+function promotionSkills(a,u) {
+  const old = skillText(a), now = skillText(u)
+  const extra = activeCount(u)>activeCount(a)
+  const lines = []
+  if (old[0] !== now[0]) lines.push('주력기 · '+now[0])
+  else if (now[0] === '휠윈드' && u.job === 3) lines.push('강화 · 휠윈드 2연타')
+  if (extra) lines.push('해금 · '+now[activeCount(u)-1])
+  return lines.join('<br>')
+}
 function evolution() {
   const a = get(s.pending)
   if (a.lv === 3) return studyMenu(a.id)
@@ -2307,9 +2322,7 @@ function evolution() {
         '<p>' +
           role(u) +
           '<br><b>' +
-          skillText(u)
-            .filter((x, i) => !i || !skillText(a).includes(x))
-            .join(' · ') +
+          promotionSkills(a,u) +
           '</b>' +
           '</p><div class="gain">' +
           delta(a, u) +
@@ -2489,7 +2502,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.13 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.14 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -3250,7 +3263,7 @@ const actions = {
     const u=s.offer?.[0]
     if (!u || rolling) return
     modal(u.title+' · 보유 스킬',guide(stats(u)).map(({name,period,effect})=>
-      `<p><b>${name}</b>${period?' · 재사용까지 기본 공격 '+period+'회':''}<br>${effect}</p>`).join(''))
+      `<p><b>${name}</b>${period?' · 재사용까지 기본 공격 '+period+'회':''}<br>${effect}</p>`).join('')+nextSkill(u))
   },
   pickFeed,
   studyNow() {
@@ -3409,9 +3422,9 @@ const actions = {
       img.src = pixel(skin(a))
       showGrowth(previous, a, isStudy ? 'study' : 'evolve',from)
       if (!isStudy) {
-        const gained=skillText(a).filter(name=>!skillText(previous).includes(name))
+        const gained=promotionSkills(previous,a).replace('<br>','　')
         const banner=arena.querySelector('.growthCall')
-        if (banner && gained.length) banner.insertAdjacentHTML('beforeend','<div class="learnedSkill">새 기술　'+gained.join(' · ')+'</div>')
+        if (banner && gained.length) banner.insertAdjacentHTML('beforeend','<div class="learnedSkill">'+gained+'</div>')
         if(opt.fx && !matchMedia('(prefers-reduced-motion: reduce)').matches){
           const burst=document.createElement('i')
           burst.className='jobBurst'

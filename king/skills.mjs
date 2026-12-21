@@ -1,3 +1,4 @@
+import { activeCount } from './tactics.mjs'
 import { cluster, focus } from './aim.mjs'
 import { combatLevel, limits } from './gate.mjs'
 export function recovery(u,i) {
@@ -14,7 +15,7 @@ export function technique(
   const { g, lv, job: j, origin: o } = a
   const weak = kin.reduce((p, x) => (p.hp / p.max <= x.hp / x.max ? p : x))
 
-  const limit = [2, 2, 3, 3, 4][g]
+  const limit = activeCount(a)
   const casts = (a.lastCast ??= [])
   const available = []
   for (let i = 0; i < limit; i++) {

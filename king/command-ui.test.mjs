@@ -22,6 +22,18 @@ try{
  const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key)
  const shot=async n=>{if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/'+n+'.png'})}
  const target=page.locator('.actor[data-id="1"]')
+ for (const [job,count] of [[0,1],[1,2],[3,3]]) {
+   const stage=R.fresh(1017,{},0,'normal')
+   stage.army[0]=dress({...stage.army[0],origin:0,g:2,abs:[1,11,31][count-1]},job)
+   await load(stage)
+   await target.click()
+   assert.equal(await page.locator('#skillGuide ul').first().locator('li').count(),count)
+   const info=await page.innerText('#skillGuide')
+   assert.equal(info.includes('방패 강타'),count>=2)
+   assert.equal(info.includes('혼절'),count===3)
+   assert.equal(info.includes('승급 시'),count<3)
+   await act('clear')
+ }
  const s=R.fresh(1017,{},0,'normal')
  s.army[0]=dress({...s.army[0],origin:2,g:4,mark:11,abs:50},3)
  await load(s)
