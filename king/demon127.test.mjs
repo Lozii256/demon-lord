@@ -23,7 +23,7 @@ test('demon base attack is reduced independently of deployment count',()=>{
  assert.equal(stats(2,false)[0].atk,stats(3,false)[0].atk)
 })
 test('hand hints distinguish easy, normal and legacy modes',()=>{
- for(const [c,hit,hp] of [[{easyDice:true},15,75],[{normalDice:true},45,100],[{},10,50]]){
+ for(const [c,hit,hp] of [[{easyDice:true},10,75],[{normalDice:true},40,100],[{},10,50]]){
   const a=choices({...c,casting:true,dead:3})
   assert.ok(a[0][2].includes(hit+'%'))
   assert.ok(a[1][2].includes(hp+'%'))

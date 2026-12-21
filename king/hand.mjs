@@ -9,13 +9,13 @@ export function gateCharge(s){
 
 export function breakDamage(s){
  if(!s.diceMode)return 10
- if(s.mode==='easy')return s.r===20?55:15
- return s.mode==='normal'?45:10
+ if(s.mode==='easy')return s.r===20?40:10
+ return s.mode==='normal'?40:10
 }
 
 export function choices(c){
  return [
-  ['break','파멸',c.casting?'적 전체 최대 체력 '+(c.breakDamage??(c.normalDice?45:c.easyDice?15:10))+'% 피해 · 시전 차단':'적 전체 1.2초 기절 · 3초간 방어력 50% 감소'],
+  ['break','파멸',c.casting?'적 전체 최대 체력 '+(c.breakDamage??(c.normalDice?40:10))+'% 피해 · 시전 차단':'적 전체 1.2초 기절 · 3초간 방어력 50% 감소'],
   c.dead?['raise','귀환','전사자 '+Math.min(c.dead,c.normalDice?3:2)+'명 · 체력 '+(c.normalDice?100:c.easyDice?75:50)+'%로 부활']:['guard','수호','아군 전체 최대 체력 25% 보호막'],
   ['rage','광폭','생존 아군 전체 공격속도 +100% · 3초'],
   ['hold','아끼기','이번 전투 넘기기 · 100% 유지']

@@ -239,7 +239,7 @@ export function formation(s) {
     for (const enemy of foes) if (enemy.champion) enemy.atk = Math.round(enemy.atk * 0.85)
   }
   if (s.portal && s.diceMode && s.mode === 'easy' && s.r>15) {
-    const scale = s.r===20 ? 1.24 : s.r===30 ? 0.815 : 0.90
+    const scale = s.r===20 ? 1.12 : s.r===30 ? 0.79 : 0.90
     for (const u of foes) {
       u.atk = Math.round(u.atk * scale)
       u.hp = u.max = Math.round(u.max * scale)
@@ -249,7 +249,7 @@ export function formation(s) {
   if (s.portal && s.mode === 'normal') {
     const boss = s.r % 10 === 0
     if (s.diceMode && [30,40,50,55,60].includes(s.r)) {
-      const pressure = s.r===60 ? 1.05 : s.r===50 ? 2.25 : s.r===55 ? 2.3 : s.r===40 ? 1.85 : 1.50
+      const pressure = s.r===60 ? 1.05 : s.r===50 ? 2.25 : s.r===55 ? 2.10 : s.r===40 ? 1.85 : 1.50
       for (const u of foes) {
         u.atk = Math.round(u.atk * pressure)
         u.hp = u.max = Math.round(u.max * pressure)
@@ -257,7 +257,7 @@ export function formation(s) {
     }
     for (const u of [...own, ...foes]) {
       // The first region and the 40/60 boss telegraphs retain their original tuning.
-      const late = s.diceMode && u.side && !boss && s.r>20 ? (s.r>40?1.08:1.04) : 1
+      const late = s.diceMode && u.side && !boss && s.r>20 ? (s.r>40?1.08:1.04) : (s.diceMode && u.side && s.r>=16 && s.r<=19 ? 0.96 : 1)
       const stamina = late * (boss ? 1 : 1.18) * (!u.side && s.r >= 10 && u.g <= 2 ? (boss ? 1.20 : 1.12) : 1)
       u.hp = u.max = Math.round(u.max * stamina)
     }

@@ -35,7 +35,7 @@ test('easy and normal dice gates cost one life, and the last wave still requires
 
 import {gateCharge,breakDamage,choices} from './hand.mjs'
 test('easy casting counter is stronger on 20R only and shown in the choice',()=>{
- for(const [mode,r,want] of [['easy',10,15],['easy',20,55],['easy',30,15],['normal',20,45],['hard',20,10]]){
+ for(const [mode,r,want] of [['easy',10,10],['easy',20,40],['easy',30,10],['normal',20,40],['hard',20,10]]){
   const damage=breakDamage({mode,r,diceMode:true})
   assert.equal(damage,want)
   assert.ok(choices({casting:true,breakDamage:damage})[0][2].includes(want+'%'))
