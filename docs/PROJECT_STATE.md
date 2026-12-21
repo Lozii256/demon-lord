@@ -1,29 +1,33 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신: 2026-12-22 (KST) · 개발 관리 규칙 초기 설정. 게임 코드 변경 없음.
+갱신: 2026-12-22 (KST) · 최신 소스 동기화, 기존 요구 이관 및 CI 회귀 복구. **게임 기능/밸런스 변경 및 신규 배포 없음.**
 
 | 구분 | 확인한 상태 |
 |---|---|
 | 소스 저장소 | Lozii256/demon-lord |
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
-| 현재 개발 기준 | codex/demon-lord-v0.12.22 |
-| v0.12.22 기존 소스 커밋 | `46f4d35d591a3121731c3c1293bc0153d227054b` (관리 문서 커밋 이후에도 게임 코드 동일) |
-| 공개 저장소 | Lozii256/last-shelter-play/gh-pages |
-| 공개 커밋 | `60be834f220c49876d2782f1cd49a3c4195de3b4` |
-| 공개 빌드 경로 | `demon-lord/v0.12.22/index.html` |
-| 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (GitHub 경로 확인; 이번 작업에서 브라우저 접속·플레이 미검증) |
+| 현재 작업 기준 | `codex/demon-lord-v0.12.23` — 개발 작업 전용(WIP), 게임 버전은 아직 v0.12.22 |
+| 분기 원본 HEAD | `codex/demon-lord-v0.12.22` / `cddb0fd6d09981b3930d05983fc2643dface8613` (관리 문서 7e5d02b 및 CI 포함) |
+| 실제 게임 소스 기준 | v0.12.22 / `46f4d35d591a3121731c3c1293bc0153d227054b` — 테스트·관리 문서 외 판정/화면/에셋/저장 동일 |
+| 현재 HEAD 조회 | 원격 `codex/demon-lord-v0.12.23` 최신 커밋을 `git fetch --prune origin; git log -1 --oneline origin/codex/demon-lord-v0.12.23`로 확인. 현재 문서 작성 기준 부모는 cddb0fd; 자체 커밋 SHA는 커밋 후 조회 |
+| 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
+| 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
+| 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.22.html (README-v0.12.22.md) |
-| 이전 문서/메타 불일치 | README.md 일부 v0.12.18 및 초기 기획, package.json version 0.12.18, docs/VALIDATION.md v0.8.9, DEV_PROGRESS.md의 과거 dev 브랜치 지시. 최신 기준으로 사용하지 말 것 |
-| 검수 상태 | 이번 변경은 개발 문서/검사 도구 설정이며 새 게임 기능·게임 테스트·실제 플레이 검증을 수행한 것으로 보지 않는다. |
+| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.22.html / SHA256 cbf5ec105b8044e055593591c0adcf3763951ab83d113f28e671e678f2589ac1 |
+| 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
+| 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, package.json version 0.12.18, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
+| 검수 상태 | 193/193 기존 회귀 + 10/10 최신 별도 테스트, 독립 2/2 타깃 재실행 PASS; 실제 브라우저/환경 제한과 잔여 항목은 TEST_PLAN 및 TASKS에 기록. 출시 완료 아님 |
 
-## 다음 작업
-- 새로운 기능 요청은 아직 등록되지 않았다. [TASKS.md](TASKS.md)의 이관 항목과 신규 요청을 분리한다.
-- 최신 개발 브랜치에서 분기하거나 명시적으로 지정한 작업 브랜치에서 수정한다. 새 버전 이후 위 표를 해당 버전에 맞춰 갱신한다. 원격에서 더 높은 숫자 버전이 확인되면 무조건 되돌리지 말고 현재 기준을 검증한다.
-- 사용자와 기존 작업 채팅의 미완료 사항을 확인할 수 있으면 각각 ID로 이관한다. 확인할 수 없는 과거 대화를 AI가 만들어내지 않는다.
+## 다음 작업 (순서)
+1. 최신 원격 브랜치·HEAD를 조회하고 이 문서를 갱신한다. 현재 차수는 v0.12.23 **개발 작업 브랜치**이며 이전 v0.12.22 공개본을 그대로 유지한다. 새 게임 버전은 실제 기능 수정·검증·사용자 배포 지시 전까지 선언하지 않는다.
+2. [TASKS.md](TASKS.md)의 REQ-20261222-21 및 23: 복원 가능한 과거 지시 원문을 보충하고 최신 Chromium/브라우저 환경에서 모바일 세로·가로, PC, 주사위 유물 장착/호버·재굴림, 보스 준비 HUD, 스킵/리플레이/재접속까지 검증. PC는 실제 1R만 확인했으므로 전체 원정으로 간주하지 않는다.
+3. 15~20: 승인된 기존 종족·각인·유물·속성·난이도 규칙 보존. 현재 테스트에 포함된 규칙은 합격했으나 동일 정책/시드 비교 및 실제 체감의 미검증은 유지한다. 속성 수치 원문 확인 없이 변경 금지. 5종족 6인·10개 4+4 각 100판 및 쉬움/보통 목표를 검증할 때 시드·정책·결과를 BALANCE에 기록.
+4. 13~14: 이전 제공 ZIP은 생성 기록과 보고가 존재하며 새로 제작한 것으로 주장하지 않는다. 실제 파일 검증을 수행하게 되면 현재 소스·에셋과 해시/내용을 비교한다.
+5. 확인되지 않은 사항을 PASS로 올리지 않는다. 사용자 신규 요청을 구현 전 고유 ID로 등록한다. `node tools/check-handoff.mjs` 정상 검사, 미완료가 남은 동안 `--release` 실패는 의도된 출시 차단이다.
 
 ## 자료 읽는 순서
 1. 루트 AGENTS.md, 이 문서, TASKS.md.
 2. GAME_DESIGN.md는 누적 기획 이력, BALANCE.md는 확인된 현재 수치 요약 및 원본 코드 안내, CHANGELOG.md는 변경 기록.
-3. TEST_PLAN.md, README-v0.12.22.md, DEVELOPMENT.md의 해당 버전 실행 방법, 필요 시 ROSTER_01219.md·BALANCE_012*.md/.csv·DEV_PROGRESS.md·VALIDATION.md의 과거 근거.
-4. 구 버전 문서의 설정을 무심코 덮어쓰기 금지. 확정된 사용자 지시가 코드와 다르면 차이를 TASKS/CHANGELOG에 남긴다.
+3. TEST_PLAN.md 및 README-v0.12.22.md의 실행 방법. 필요 시 ROSTER_01219.md·BALANCE_012*.md/.csv·DEV_PROGRESS.md·VALIDATION.md 과거 근거.
+4. 구 버전 규칙으로 되돌리지 않는다. 사용자 확정 지시와 코드가 다르면 차이를 TASKS/CHANGELOG에 기록한다.

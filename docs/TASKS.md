@@ -6,9 +6,33 @@
 <!-- ACTIVE_TASKS_START -->
 | ID | 상태 | 사용자 요구 / 완료 조건 | 변경 대상 | 검수·테스트 증거 |
 |---|---|---|---|---|
+| REQ-20261222-01 | VERIFIED | 최신 원격 개발 HEAD 동기화 후 프로젝트 규칙으로 이어서 작업. 원래 소스·공개본·게임 수치 보존 | Git / AGENTS.md / docs/PROJECT_STATE.md | 원격 브랜치 목록 최고 숫자 v0.12.22, HEAD cddb0fd6d09981b3930d05983fc2643dface8613. TLS CA 설정 후 clone/fetch 및 깨끗한 로컬 확인, 해당 HEAD에서 v0.12.23 개발 브랜치 생성. 기존 실제 게임 버전 0.12.22 유지 |
+| REQ-20261222-02 | VERIFIED | 이전 개발 대화 지시 복원 및 미완료 항목 개별 등록. 확인 불가 원문은 지어내지 않음 | docs/TASKS.md | 과거 사용자 요청 및 AI 결과 요약 검색, 현재 코드/문서/CI 대조 후 행별 이관. 확인 범위 외 원문은 REQ-20261222-21로 BLOCKED 처리; 미확인 요구 창작 없음 |
+| REQ-20261222-03 | VERIFIED | 발견된 Development guard 실패 2건 분석·해결. 이전 검증 의도를 유지하고 최신 승인 명칭·종류 수에 맞는 검증으로 정정 | king/run.test.mjs, docs/TEST_PLAN.md | 원본 Actions 50836133697 191/193. ROSTER_01219/roster.mjs 기준 stale assertion 두 건만 고쳐 branch/origin 검증 강화. Node 24.24.0: 독립 타깃 2/2, npm test 193/193, 최신 별도 10/10, 빌드 성공. 별도 검수 에이전트 PASS |
+| REQ-20261222-04 | IMPLEMENTED | 중앙에서 양측 근접 병사가 겹쳐 교전, 궁수 위치 유지. 실제 화면에서 두 진영·원거리 동작 확인 | king/motion.mjs, king/presentation.test.mjs | frontline/presentation 단위 검사 PASS(920/1144); 공개 v0.12.22 쉬움 1R 3.5초 중앙 근접 교전·후열 위치 고정 관찰, 승리 및 2R 진입. 모바일/다양한 편성 미검증 |
+| REQ-20261222-05 | IMPLEMENTED | 전투의 스킬명 표시 제거; 전투 수치/판정은 보존 | king/ui.mjs, king/combat-view.mjs, king/style.css | combat-view.mjs 피해·회복 숫자만 처리 및 style.css 전투 actorLabel 숨김 독립 검수. 공개 1R 0.0/3.5초 화면에서 전장 스킬·병사명 자막 미노출 확인. 다른 기술·모바일 미검증 |
+| REQ-20261222-06 | IMPLEMENTED | 전투의 타격횟수 표시 제거; 피해 수치와 판정은 변경하지 않음 | king/combat-view.mjs, king/ui.mjs, king/style.css | combat-view.mjs 피해/회복 숫자와 피해 기여량만 처리; 공개 1R 3.5초 숫자 피해 유지, 타격횟수 표시 없음. 다른 기술 및 모바일 미검증 |
+| REQ-20261222-07 | BLOCKED | 전투/보스 준비 좌표와 불필요한 안내 문구 제거; UI 원문 정확한 목록은 확인 필요 | king/index.html, king/ui.mjs, king/style.css | 공개 1R 준비/전투 화면 확인: 전투 중 좌표·하단 설명 미노출. 보스 준비 경고의 정확한 원문·다른 라운드·모바일 미확인 |
+| REQ-20261222-08 | VERIFIED | 주사위 UI에는 현재 행동력과 소환 확률 상승분만 표시. 기본 40% 병사, 6% 유물, 14% 골드, 40% 꽝 및 꽝마다 +10%p(최대 +40%p) 유지 | king/dice.mjs, king/ui.mjs, king/presentation.test.mjs | 공개 1R 행동력 5/상승 0% → 첫 확정 꽝 후 4/+10%, 손 +5%; 2R 진입 후 7/+10% 유지. dice.test.mjs 5단계×10,000 시드 및 46,656 족보, presentation 보정 PASS. 모바일 확인 별도 23 |
+| REQ-20261222-09 | BLOCKED | 도감 위치 변경: PC/모바일 조작 가능한 위치에 접근 버튼 유지. 원문상 정확한 위치 세부 지시 회수 필요 | king/index.html, king/ui.mjs | 공개 PC 헤더 도감 버튼 클릭 및 모달 확인, 모바일 준비 상태에서 버튼 생성 코드 확인. 정확한 사용자 위치 원문 및 모바일 터치 미확인 |
+| REQ-20261222-10 | VERIFIED | 도감 명칭 정리, 열리는 화면에 일관된 명칭 표시 | king/index.html, king/ui.mjs | 공개 PC 헤더 도감 버튼 → 도감 모달 열기, 닫기 성공; 코드상 모바일도 동일 library 호출. 모바일 실제 조작은 별도 23 |
+| REQ-20261222-11 | IMPLEMENTED | 유물마다 구별 가능한 고유 아이콘. 기존 유물 ID·효과 유지 | king/relic-art.mjs, king/presentation.test.mjs | presentation.test 고유 SVG 검증 PASS; 공개 2R 상점 희귀 마왕의 손바닥/효과 노출. 실제 획득·장착 슬롯 아이콘·터치 재검증 남음 |
+| REQ-20261222-12 | IMPLEMENTED | 유물 호버 정보 표시. 터치 접근성 포함해 이름·설명 확인 | king/ui.mjs, king/hover.mjs | ui.mjs:633 owned relicSlot/aria-label, hover.mjs:32~36·54·96 이름/등급/설명과 pointerover/focus 연결 독립 코드 검수. 공개 2R 상점 설명 확인, 장착 유물 호버·터치 실동작 미확인 |
+| REQ-20261222-13 | BLOCKED | 소스 ZIP 제공본이 해당 v0.12.22 소스와 일치하는지 확인 | README-v0.12.22.md / 원본 Source.zip | 이전 AI 제공 보고 및 원본 Demon-Lord-v0.12.22-Source.zip 생성 기록 확인. 제공 누락으로 단정하지 않음. 이 차수 ZIP 내부/해시 재검증 미실행 |
+| REQ-20261222-14 | BLOCKED | 원본 이미지·사운드 제공본이 해당 v0.12.22 에셋과 일치하는지 확인 | README-v0.12.22.md / 원본 Assets.zip | 이전 AI 제공 보고 및 Demon-Lord-v0.12.22-Assets.zip 생성 기록 확인. 제공 누락으로 단정하지 않음. 아카이브 내용/해시·실제 청감 미검증 |
+| REQ-20261222-15 | IMPLEMENTED | 기존 구버전 유물 충돌 및 과다 지급 오류 정리; 구 모드·주사위 모드의 판정/저장 호환 재검증 | king/dice.mjs, king/dice-relics.mjs, king/run.mjs, battle.mjs | npm test PASS: 50,000 첫 굴림 표본, 31종·5슬롯·중복/보스 보상, 구 유물 전투 효과 분리(dice echo), 저장 중복 방지. 모든 과거 저장 샘플 및 실제 유물 획득/호버 미검증 |
+| REQ-20261222-16 | IMPLEMENTED | 종족 고유 시너지와 단일 종족 정답화 방지, 동족·혼합 전략의 선택 가치 유지 | king/lineage.mjs, battle.mjs, king/strategy-runs.mjs | npm test 종족 4/6 각 5종족, 깃발 및 지원, 데몬 보정 PASS. 5종족 6인/10가지 4+4 각 100판 공정 실험은 미실행 |
+| REQ-20261222-17 | IMPLEMENTED | 주사위 조작 유물 및 연계: 승인된 재굴림/고정/변환 규칙과 제한 유지 | king/dice.mjs, king/dice-relics.mjs, king/dice.test.mjs | npm test 핀+손바닥+혼돈, 핀+손가락+혼돈, 운명 중첩 차단, 재굴림/저장/환급 PASS. 실제 조작 화면 미확인 |
+| REQ-20261222-18 | IMPLEMENTED | 각인 발동 연출은 실제 판정에 일치하며 과도한 전장 문구 제거와 충돌하지 않도록 확인 | king/mark-effects.mjs, king/effects.mjs, battle.mjs | npm test 각인 조합 7종 기록/스킵 일치, 32 ID, 실제 반응만 조합 라벨 PASS. 공개 1R의 독 조합/전투 화면 확인. 각인별 전체 시각·청감 검증 미완료 |
+| REQ-20261222-19 | BLOCKED | 속성 가치 조정: 기존 사용자가 요청한 우선순위. 확정 변경값 원문 확인 후 동일 조건으로 비교 | king/mark-effects.mjs, battle.mjs, docs/BALANCE.md | 이전 우선순위 확인, 최종 조정값 및 완료 증거 확인 불가. 임의 밸런스 수정 금지 |
+| REQ-20261222-20 | BLOCKED | 보통 60R 난이도 검증: 첫/일반/숙련 목표와 여러 조합의 성과 비교. 기존 승인 수치 유지 | king/strategy-runs.mjs, king/hand-runs.mjs, docs/BALANCE.md | 이전 목표 첫 5~15%, 일반 35~45%, 숙련 70~80% 기록; 최신 실제 플레이/동일 조건 검증 없음. 봇과 사람 결과 구분 |
+| REQ-20261222-21 | BLOCKED | 전체 과거 Codex 지시의 미회수 사항 확인, 정확한 표현·수락 기준 보충 | docs/TASKS.md / 이전 Codex 개발 대화 | 개별 요구는 검색 가능한 과거 사용자 요청 요약과 AI 완료 보고에서만 복원. 전체 원문 미확보; 추가 확인 시 새 ID 이관 |
+| REQ-20261222-22 | VERIFIED | 실제 공개 파일과 로컬 소스 재빌드의 일치 여부 확인, 기존 공개본 보존 | build.mjs, 공개 index.html | 공개 HEAD 60be834, blob 7125a1a, 7,369,856 bytes; 로컬 blob e43f451, 7,497,370 bytes. importmap 39개 개발·감사 모듈 추가만 차이; 공통 64개 동일, UI 도달 63개 동일, 그 39개만 제거한 로컬 HTML과 공개 HTML 바이트 일치 |
+| REQ-20261222-23 | BLOCKED | PC/모바일 4개 화면 및 현 버전 브라우저 회귀, 저장/재접속/전투/유물 조작 검사 | TEST_PLAN C, 실제 공개 게임 | 공개 데스크톱 쉬움 1R 승리/2R 준비, 도감·주사위/보상 확인 성공. 로컬 Chromium 실행 파일 없음(exit 127); 공개 브라우저 터치/뷰포트·전체 원정 미검증. 브라우저 검증 환경 준비 후 이어서 실행 |
+| REQ-20261222-24 | TODO | 관리 인수 누락 방지: README/package version/기획 구버전 표기를 향후 승인된 버전 정책에 맞춰 정리 | README.md, package.json, docs/PROJECT_STATE.md | 현재 package 0.12.18/실게임 0.12.22 불일치 확인. 게임 버전·공개본 무변경이므로 사용자 신규 버전 승인 전 임의 변경 안 함 |
 <!-- ACTIVE_TASKS_END -->
 
-현재 활성 기능 개발 요청 없음. 사용자가 새 기능 또는 수정 지시를 내리면 이 표에 REQ-YYYYMMDD-NN 형식으로 기록한다. 표 본문에만 행을 추가한다. 각 요구는 행 하나; 여러 항목을 한 행에 숨기지 않는다.
+복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.
 
 ## 상태 규칙
 - TODO: 요구 등록, 미착수.
@@ -21,11 +45,12 @@
 - 차수 완료 시 해당 표 행을 아래 완료 이력으로 이전하고 기준/결과 커밋·실행 증거를 남긴다. 취소 이력도 보존한다. 이 문서는 공개 저장소이므로 개인정보/비밀/채팅 원문 전체를 기록하지 않는다.
 
 ## 인수인계 및 확인 필요 (기능 개발 요청 아님)
-- [ ] 기존 Codex 작업 채팅/사용자 지시 중 v0.12.22에 미완료가 있는지 확인. 이 차수에서 그 채팅의 전체 원문은 읽지 않았으므로 미완료 목록을 창작하지 않는다.
-- [ ] 신규 개발에 착수할 때 최신 브랜치가 v0.12.22 이후로 갱신되었는지 확인.
+- [x] 확인 가능한 기존 사용자 지시와 AI 보고 요약을 찾아 위 요구 ID별로 이관했다. 전체 기존 Codex 원문 미회수는 21 참조.
+- [x] 원격 최신 숫자 v0.12.22, HEAD cddb0fd 확인 후 v0.12.23 개발 작업 브랜치에서 이관 진행.
 - [ ] 현 버전의 README/패키지 버전/일부 누적 기획이 서로 다름. 승인된 버전 정책에 맞춰 정리할 경우 별도 요구로 등록. 게임 수치 변경과 혼동하지 않는다.
-- [ ] 최신 테스트 묶음에 presentation/choreo/roster-art 등 있는 신규 테스트가 모두 포함되는지 확인하고, 누락 시 검증 절차에 별도로 포함한다.
-- [ ] 이번 문서 작업에서는 새 전체 플레이/게임 테스트/실제 배포 접속을 실행하지 않았으므로 해당 검증을 인수 완료로 간주하지 않는다.
+- [x] 기존 npm test와 별도로 presentation/choreo/roster-art 10개 실행 및 Development guard 검사 목록 확인.
+- [ ] 공개 1R 플레이와 2R 진입은 확인했지만 전체 원정/모바일/저장 호환 실조작은 23에서 이어서 검증한다.
 
 ## 완료 이력
 - 2026-12-22: 개발 관리 규칙 초기 설정 요청. 게임 기능 변경 없음. 설정 자체는 문서/스크립트 커밋과 재조회로 검증.
+- 2026-12-22: 최신 소스 cddb0fd에서 이관·CI 검수. REQ-20261222-01/02/03/08/10/22 검증 근거는 위 활성 표 및 TEST_PLAN의 차수 영수증 참조. 차수에 미완료가 있어 완료 이력으로 행을 이전하지 않는다.

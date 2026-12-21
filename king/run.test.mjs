@@ -69,9 +69,10 @@ test('Each gate matches its absolute odds, peak always expires, overload cannot 
     assert(fail > 0 && fail < 299)
   }
 })
-test('All 79 forms and 73 names, two-stage overflow, no changes to grade or element', () => {
-  const images = new Set(),
-    names = new Set()
+test('All 149 forms and 144 names, two-stage overflow, no changes to origin, grade or element', () => {
+  const forms = new Set(),
+    names = new Set(),
+    identities = new Set()
   for (let g = 0; g < 5; g++)
     for (const o of g === 4 ? myth : [0, 1, 2, 3, 4]) {
       for (const a of g === 4 ? [0] : [0, 1])
@@ -82,9 +83,11 @@ test('All 79 forms and 73 names, two-stage overflow, no changes to grade or elem
             const u = s.army[0]
             assert.equal(u.el, 2)
             assert.equal(u.g, g)
+            assert.equal(u.origin, o)
             assert(role(u))
             names.add(u.title)
-            images.add(u.title + '-' + u.lv)
+            forms.add(u.title + '-' + u.lv)
+            identities.add([u.origin, u.g, u.job].join(':'))
             const x = fight(s, true)
             assert.equal(x.win, fight(s).win)
             assert(x.stats.every((v) => Number.isFinite(v.damage)))
@@ -97,9 +100,11 @@ test('All 79 forms and 73 names, two-stage overflow, no changes to grade or elem
           assert(!R.draw(s))
           assert.equal(branches(s.army[0]).length, g === 4 ? 1 : 2)
           assert(R.evolve(s, a))
+          assert.equal(s.army[0].job, g === 4 ? 1 : a + 1)
           remember()
           assert.equal(s.pending, 1)
           assert(R.evolve(s, b))
+          assert.equal(s.army[0].job, g === 4 ? 3 : (a + 1) * 2 + 1 + b)
           remember()
           assert.equal(s.army[0].lv, 3)
           assert.equal(s.army[0].abs, lv)
@@ -107,8 +112,12 @@ test('All 79 forms and 73 names, two-stage overflow, no changes to grade or elem
           assert(!R.evolve(s, 0))
         }
     }
-  assert.equal(images.size, 79)
-  assert.equal(names.size, 73)
+  // ROSTER_01219: 5 families × 4 grades × 7 jobs = 140 non-mythic
+  // forms with distinct names; 3 mythic units have 3 forms each and 4
+  // distinct names in total (Morkan's awakened form has a new title).
+  assert.equal(identities.size, 149)
+  assert.equal(forms.size, 149)
+  assert.equal(names.size, 144)
 })
 test('Locked soldiers, deployment and immediate battlefield buffs without any consumables', () => {
   const s = R.fresh(101)
@@ -490,7 +499,11 @@ test('Upgrade preserves current campaign and branch indices, no repeated pressur
   assert.equal(s.mp, 12)
   assert.equal(s.gate, 1)
   assert.equal(s.offer[0].mark, rollMark(1, 1))
-  assert.equal(s.army[1].title, '다크엘프 마법사')
+  // ROSTER_01219 renamed the normal dark elf's job 2, not its branch.
+  assert.equal(s.army[1].title, '다크엘프 메이지')
+  assert.equal(s.army[1].job, 2)
+  assert.equal(s.army[1].lv, 2)
+  assert.equal(s.army[1].k, 10)
   assert.equal(s.army[1].abs, 12)
   const upgraded = structuredClone(s)
   R.upgrade(s)

@@ -38,3 +38,15 @@
 
 ## 검증 결과 영수증 양식 (각 차수)
 날짜/KST · 기준/후보 Git SHA · 요구 ID · 장치/뷰포트 · 실행 명령/시드/난이도/횟수 · PASS/FAIL/BLOCKED · 실제 출력/재현·스크린샷 경로 · 미검증 사유 · 검수자/분리 여부 · 다음 액션. 게임 플레이와 신규 테스트는 이 관리 설정 차수에서는 실행하지 않았다.
+
+## 검증 결과 영수증 — 2026-12-22 (KST) 인수 및 회귀 복구
+- 기준 Git SHA: cddb0fd6d09981b3930d05983fc2643dface8613. 후보 브랜치: codex/demon-lord-v0.12.23 (WIP, 실제 게임 v0.12.22). 변경 범위: `king/run.test.mjs`, 관리 문서. 게임 코드/에셋/저장 키/유닛 ID/수치/공개 저장소 변경 없음.
+- 기존 Development guard Actions [50836133697](https://github.com/Lozii256/demon-lord/actions/runs/50836133697), 기존 HEAD: npm test 191/193 FAIL, presentation/choreo/roster-art 10/10 PASS, 빌드 PASS. 실패: king/run.test.mjs:110(149≠79) 및 :493(다크엘프 메이지≠다크엘프 마법사). ROSTER_01219 및 실제 실행 코드의 최신 확정 명칭 기준으로 검사만 변경; 형태·이름 수/직업·종족 ID·저장·전투 검증 보강.
+- 로컬 Node 24.24.0 / npm 11.21.3: `npm ci --offline` PASS(3 packages, npm의 오래된 http-proxy 설정 및 esbuild install script 안내 경고); `node --test --test-name-pattern='All 149 forms|Upgrade preserves current campaign' king/run.test.mjs` PASS 2/2(7.34초).
+- `npm test` PASS **193/193**, FAIL 0, 222.868초. 주사위 첫 굴림 5개 연속 꽝 단계 × 10,000 seed, 족보 46,656개, 저장 재시작 및 보상 중복 방지, 구 유물 충돌 분리 및 종족 4/6·유물 깃발·각인 전투 검사 포함. 사람 완주율 검증은 아님.
+- `node --test king/presentation.test.mjs king/choreo.test.mjs king/roster-art.test.mjs` PASS **10/10**, FAIL 0, 6.227초. 140개 일반~전설 독립 외형, 저장 명칭, 보정 표시 및 고유 SVG, 중앙 전열/궁수 위치 920·1144 검증.
+- `node build.mjs` PASS. dist/Demon-Lord-v0.12.22.html 7,497,370 bytes, SHA-256 cbf5ec105b8044e055593591c0adcf3763951ab83d113f28e671e678f2589ac1, blob e43f4517c4fd37ba00ff4720a59461d73dc055e1. 공개 경로 blob 7125a1a248acbab3cfaf32d31803733f81dccb33, 7,369,856 bytes, 공개 HEAD 60be834f220c49876d2782f1cd49a3c4195de3b4. 파일 전체를 내려받아 실제 Git blob 해시 일치 확인. JSON importmap 비교: 공통 64개 모듈 모두 일치, 로컬 importmap에만 39개 개발·감사/테스트 모듈. UI 재귀 import 63개 중 누락·차이 0. 로컬 HTML에서 그 39개를 제외한 importmap으로 다시 직렬화하면 공개 HTML과 바이트 단위 동일. 차이는 게임 소스가 아닌 포함 모듈 목록.
+- 독립 검수: 별도 검수 에이전트가 기준 cddb0fd의 diff, ROSTER_01219, 실제 dress/branches, save upgrade 검증을 독립 확인. 동일 타깃 테스트 2/2 PASS(32.8초), 직접 열거 149형태/144명칭/149 ID, 일반 다크엘프 job2/lv2/k10 확인. `git diff --check` 및 handoff 형식 PASS. 과거 보고만으로 검증 완료 처리 금지 권고.
+- 공개 브라우저 실제 PC 화면(1363×936 캡처): 초기 쉬움 1R, 도감 버튼→도감 모달→닫기, 주사위 한 번 꽝 확정으로 행동력 5→4·표시 0→+10%·권능 5%; 전투 0.0/3.5초 화면에서 자막/타격횟수 없이 중앙 근접 교전·후열 고정·피해 숫자 관찰; 1R 승리(+3 행동력/+2 G), 실제 2R 준비(행동력 7·상승 +10%), 상점 희귀 마왕의 손바닥 이름/효과 표시. 유물 장착은 못 함. 게임 콘솔 오류 캡처 없음, 브라우저 확장 metadata 전송 오류는 별도 관찰. 시드 직접 수집하지 않았으며 실제 사람 샘플 1판/1R만 검증. 반복 녹화·다양한 보스·후반/완주 검증 미실행.
+- BLOCKED: 로컬 Playwright chromium.launch(/usr/bin/chromium) 실제 실패: /usr/lib/chromium/chromium 실행 파일 없음(exit 127). 공개 클라우드 브라우저로 데스크톱 확인했으나 로컬 4개 뷰포트/실제 모바일 터치, 유물 획득·장착 호버, 상세 저장/재접속 및 전체 원정·청감은 미검증. 향후 브라우저 환경 설정 후 TEST_PLAN C 재개. 저장/판정 단위 검증과 실제 UI 검증을 혼동하지 않는다.
+- `node tools/check-handoff.mjs` 기록 형식 검증; `--release`는 미완료 요구가 남아 있는 동안 의도적으로 차단됨. 신규 공개 배포 및 실제 밸런스 재실험은 요청/승인 없이 하지 않았다.
