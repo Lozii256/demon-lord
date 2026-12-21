@@ -3,14 +3,14 @@ import {stageEnd} from './march.mjs'
 export function gateCharge(s){
  if(!s.diceMode || s.handWave===s.r)return
  s.handWave=s.r
- const amount=stageEnd(s)?25:s.r%10===0?15:s.r%5===0?10:0
+ const amount=s.mode==='easy'&&s.r===30?100:stageEnd(s)?25:s.r%10===0?15:s.r%5===0?10:0
  s.hand=Math.min(100,(s.hand||0)+amount)
 }
 
 export function choices(c){
  return [
-  ['break','파멸',c.casting?'적 전체 최대 체력 '+(c.normalDice?40:10)+'% 피해 · 시전 차단':'적 전체 1.2초 기절 · 3초간 방어력 50% 감소'],
-  c.dead?['raise','귀환','전사자 '+Math.min(c.dead,c.normalDice?3:2)+'명 · 체력 '+(c.normalDice?100:50)+'%로 부활']:['guard','수호','아군 전체 최대 체력 25% 보호막'],
+  ['break','파멸',c.casting?'적 전체 최대 체력 '+(c.normalDice?45:c.easyDice?15:10)+'% 피해 · 시전 차단':'적 전체 1.2초 기절 · 3초간 방어력 50% 감소'],
+  c.dead?['raise','귀환','전사자 '+Math.min(c.dead,c.normalDice?3:2)+'명 · 체력 '+(c.normalDice?100:c.easyDice?75:50)+'%로 부활']:['guard','수호','아군 전체 최대 체력 25% 보호막'],
   ['rage','광폭','생존 아군 전체 공격속도 +100% · 3초'],
   ['hold','아끼기','이번 전투 넘기기 · 100% 유지']
  ]
@@ -40,7 +40,7 @@ export function handController(s,initial,commander,openingTick){
    const casting=!!(commander?.hp>0&&t<=openingTick&&targets.some(x=>x.hp>0))
    const reason=casting&&t===openingTick?'보스 궁극기 직전':
     front.every(u=>u.hp<=0)?'전열 붕괴':alive*2<=team.length?'아군 절반 이상 전사':null
-   previous={normalDice:s.diceMode&&s.mode==='normal',at:t-1,alive,total:team.length,dead:team.length-alive,
+   previous={easyDice:s.diceMode&&s.mode==='easy',normalDice:s.diceMode&&s.mode==='normal',at:t-1,alive,total:team.length,dead:team.length-alive,
     hp:live.reduce((n,u)=>n+(u.side?u.hp:0),0),casting:casting||pending.some(e=>e.a.side&&e.a.hp>0),reason}
    if(reason)crisis=previous
   },
@@ -54,7 +54,7 @@ export function handController(s,initial,commander,openingTick){
    const key=decision.key
    if(key==='raise'){
     for(const u of team.filter(u=>u.hp<=0).sort((a,b)=>b.max-a.max||a.id-b.id).slice(0,s.diceMode&&s.mode==='normal'?3:2)){
-     u.hp=s.diceMode&&s.mode==='normal'?u.max:Math.ceil(u.max/2)
+     u.hp=s.diceMode&&s.mode==='normal'?u.max:Math.ceil(u.max*(s.diceMode&&s.mode==='easy' ? .75 : .5))
      u.stun=u.retreat=u.root=0
      u.cooldown=t+1
      u.target=null

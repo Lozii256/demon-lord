@@ -191,7 +191,7 @@ export function formation(s) {
       const hp = focus ? [0.10,0,0.08,0,0][u.origin] : 0
       const atk = focus ? [0,0.16,0,0,0][u.origin] : 0
       u.hp = u.max = Math.round(u.max * (1 + aid + hp))
-      u.atk = Math.round(u.atk * (1 + aid + atk - (u.origin===4 ? 0.07 : 0)))
+      u.atk = Math.round(u.atk * (1 + aid + atk - (u.origin===4 ? (sizes[4]>=3 ? 0.35 : 0.07) : 0)))
     }
   }
   if (s.portal && own.length) {
@@ -236,6 +236,13 @@ export function formation(s) {
   }
   if (s.portal && s.mode === 'easy' && s.r === 30 && united(freq)) {
     for (const enemy of foes) if (enemy.champion) enemy.atk = Math.round(enemy.atk * 0.85)
+  }
+  if (s.portal && s.diceMode && s.mode === 'easy' && s.r>15) {
+    const scale = s.r===20 ? 1.05 : s.r===30 ? 0.765 : 0.90
+    for (const u of foes) {
+      u.atk = Math.round(u.atk * scale)
+      u.hp = u.max = Math.round(u.max * scale)
+    }
   }
   // More exchanges in ordinary fights. Preserve boss timing and damage patterns.
   if (s.portal && s.mode === 'normal') {
@@ -1542,7 +1549,7 @@ export function fight(s, record = false) {
           }
         }
       }
-      if(kind==='마왕의 파멸')n=Math.ceil(b.max*(s.diceMode && s.mode==='normal' ? .40 : .10))
+      if(kind==='마왕의 파멸')n=Math.ceil(b.max*(s.diceMode && s.mode==='normal' ? .45 : s.diceMode && s.mode==='easy' ? .15 : .10))
       const absorbed = Math.min(n, b.shield)
       if (record && absorbed && s.version === 72) emit('보호막 흡수', b, b, absorbed)
       if (record && absorbed && b.wards) {

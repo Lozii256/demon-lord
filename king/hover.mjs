@@ -18,7 +18,7 @@ export function synergy(s,kind,i){
  }
  const active=race?at(level):steps.filter(k=>k<=level && !(i===3&&level>=4&&k===2)).map(at).join(' · ')
  const next=level+2
- return [name+' '+n+'명  ·  '+(race?'같은 병종':'같은 속성')+' 적용',active,
+ return [name+' '+n+'명  ·  '+(race?'같은 병종':'같은 속성')+' 적용',active+(race&&i===4&&s.diceMode?'\n데몬 공격력 보정 −7% · 3명부터 전원 −35%'+(n>=3?' (적용 중)':''):''),
    level===6?'최고 단계':next+'명까지 '+(next-n)+'명 더\n'+at(next)]
 }
 const actions={

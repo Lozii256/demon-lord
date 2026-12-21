@@ -9,7 +9,7 @@ import {plan,path,settleDecisions} from './simulate.mjs'
 import assert from 'node:assert/strict'
 // node king/grid126.mjs 100 1 0 1 --active [--random]
 // --profile=first (no --active), --profile=regular --active or --profile=expert --active
-// Last columns: lives entering 60, interventions, reversals, mid reversals, losses in 1-15,16-40,41-60.
+// Last columns: lives entering final, interventions, reversals, mid reversals, losses in 1-15,16-40,41-60, final reversals, losses at 20. Add --easy for 30R.
 // Output: target,seed,last wave,clear,first wave at target. Race order follows origin.
 const profile=process.argv.find(x=>x.startsWith('--profile='))?.split('=')[1]
 const target=process.argv.find(x=>x.startsWith('--target='))?.split('=')[1]??'22202'
@@ -67,10 +67,10 @@ const casual=process.argv.includes('--casual')
 const totals={runs:0,fights:0,lossBefore:0,spent:0,reversed:0,results:[]}
 const seeds=Array.from({length:+process.argv[2]},(_,i)=>i+Number(process.argv[3]))
 for(const seed of seeds){
- const s=Object.assign(R.fresh(seed,{nodes,pact:nodes.length?'legion':null}),{diceMode:true,mp:5,gold:5,hand:0,swaps:0})
+ const s=Object.assign(R.fresh(seed,{mode:process.argv.includes('--easy')?'easy':'normal',nodes,pact:nodes.length?'legion':null}),{diceMode:true,mp:5,gold:5,hand:0,swaps:0})
  let state=seed
  const pick=n=>((state=Math.imul(state,1664525)+1013904223>>>0)%n)
- let bossLife=0,spent=0,reversals=0,mid=0,earlyLoss=0,midLoss=0,lateLoss=0
+ let finalRev=0,gateLoss=0,bossLife=0,spent=0,reversals=0,mid=0,earlyLoss=0,midLoss=0,lateLoss=0
  const changes=[],first=[],snap={},offers=[0,0,0,0,0],taken=[0,0,0,0,0],seen=[]
  const track=()=>{for(const u of s.army)for(let j=2;j<=u.lv;j++)first[j]??=s.r}
  track()
@@ -136,7 +136,7 @@ for(const seed of seeds){
   const counts=pair.map(o=>own.filter(u=>u.origin===o).length)
   bonds.push(counts)
   track();snap[s.r]=[s.army.length,s.army.filter(u=>u.lv>=2).length,s.army.filter(u=>u.lv===3).length,...offers]
-  if(s.r===60)bossLife=s.life
+  if(s.r===R.limit(s))bossLife=s.life
   let result=R.start(s,false)
   assert.ok(result)
   totals.fights++
@@ -147,12 +147,12 @@ for(const seed of seeds){
     assert.ok(choose(s,c,c.casting?'break':c.dead?'raise':'rage'))
     result=R.resumeBattle(s,false)
     spent++
-    if(result.win){reversals++;if(s.r>15&&s.r<=40)mid++}
+    if(result.win){reversals++;if(s.r===R.limit(s))finalRev++;if(s.r>15&&s.r<=40)mid++}
     totals.spent++;totals.reversed+=Number(result.win)
     totals.results.push([seed,s.r,s.handDecision.key,result.win])
    }
   }
-  if(!result.win){if(s.r<=15)earlyLoss++;else if(s.r<=40)midLoss++;else lateLoss++}
+  if(!result.win){if(s.r===20)gateLoss++;if(s.r<=15)earlyLoss++;else if(s.r<=40)midLoss++;else lateLoss++}
   assert.ok(R.settle(s,result))
   settleDecisions(s,'even')
   if(s.incoming)D.resolve(s,-1)
@@ -160,6 +160,6 @@ for(const seed of seeds){
  }
  assert.deepEqual(offers,s.found)
  const complete=random?0:bonds.findIndex(a=>a.every((v,j)=>v===goal[pair[j]]))+1
- console.log([goal.join(''),seed,s.r,+s.history.at(-1).win,complete,bossLife,spent,reversals,mid,earlyLoss,midLoss,lateLoss].join(','))
+ console.log([goal.join(''),seed,s.r,+s.history.at(-1).win,complete,bossLife,spent,reversals,mid,earlyLoss,midLoss,lateLoss,finalRev,gateLoss].join(','))
 }
 }

@@ -21,13 +21,26 @@ test('other races support once at two and upgrade at four, capped at four',()=>{
 })
 
 import {settleRound} from '../campaign.mjs'
-test('normal dice gates cost one life, and the last wave still requires a victory',()=>{
+test('easy and normal dice gates cost one life, and the last wave still requires a victory',()=>{
  for(const [mode,r,life,remaining,phase] of [
+  ['easy',20,3,2,'result'],['easy',25,1,0,'end'],['easy',30,3,2,'end'],
   ['normal',10,3,2,'result'],['normal',55,1,0,'end'],
   ['normal',60,3,2,'end'],['normal',16,2,1,'result'],['hard',10,3,3,'end']
  ]){
   const s=Object.assign(fresh(11),{mode,r,life,diceMode:true,phase:'battle'})
-  settleRound(s,{r,win:false,kills:[]},()=>({mp:1}),60)
+  settleRound(s,{r,win:false,kills:[]},()=>({mp:1}),mode==='easy'?30:60)
   assert.deepEqual([s.life,s.phase,s.history.at(-1).win],[remaining,phase,false])
+ }
+})
+
+import {gateCharge} from './hand.mjs'
+test('easy final charges the hand exactly once without changing normal',()=>{
+ for (const [mode,want] of [['easy',100],['normal',15],['hard',25]]) {
+  const s={mode,diceMode:true,r:30,hand:0}
+  gateCharge(s)
+  assert.equal(s.hand,want)
+  s.hand=0
+  gateCharge(s)
+  assert.equal(s.hand,0)
  }
 })
