@@ -1,6 +1,7 @@
 {
   "stage": "holdout",
   "selected": "p09",
+  "recheck": {"selected": "p13", "first": 44001, "others": ["p11","p12","p14","p15","p16"]},
   "weights": {"win": 1, "boss": 1, "share": 4, "round": 1},
   "basic": [0.56, 0.64, 0.74, 0.86],
   "skill": [0.20, 0.34],

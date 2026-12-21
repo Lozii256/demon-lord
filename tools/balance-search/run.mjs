@@ -5,7 +5,7 @@ const [name,task,start,end]=process.argv.slice(2)
 if(name==='list'){ console.log(JSON.stringify(options));process.exit(0) }
 await install(name)
 const emit=row=>console.log(JSON.stringify({name,...row}))
-if(['train','check','holdout'].includes(task)){
+if(['train','check','holdout','fresh'].includes(task)){
   const {guards}=await import('./guards.mjs')
   for(const row of guards(task))emit(row)
 }else if(task==='replay'){

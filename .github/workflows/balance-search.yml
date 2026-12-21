@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: '24'
       - id: plan
-        run: echo "matrix=$(python3 tools/balance-search/batch.py)" >> "$GITHUB_OUTPUT"
+        run: echo "matrix=$(python3 -B tools/balance-search/cluster.py)" >> "$GITHUB_OUTPUT"
   simulate:
     needs: plan
     runs-on: ubuntu-latest
@@ -33,7 +33,7 @@ jobs:
           node-version: '24'
       - env:
           JOB: ${{ matrix.job }}
-        run: python3 tools/balance-search/batch.py "$JOB" raw
+        run: python3 -B tools/balance-search/cluster.py "$JOB" raw
       - uses: actions/upload-artifact@v4
         with:
           name: sim-${{ matrix.job }}
@@ -52,11 +52,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: cp tools/balance-search/plan.json raw/plan.json
       - name: Validate and score
-        run: |
-          stage=$(python3 -c 'import json; print(json.load(open("raw/plan.json"))["stage"])')
-          python3 -B tools/balance-search/score.py raw "$stage" raw/results.json
+        run: python3 -B tools/balance-search/cluster.py collect raw
       - uses: actions/upload-artifact@v4
         with:
           name: search-data

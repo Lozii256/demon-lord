@@ -70,12 +70,14 @@ def metrics(data):
     return values,aux
 
 def read_guards(root,stage,name):
-    task='check' if stage=='train' else 'holdout'
+    task='check' if stage=='train' else stage
     rows=read_jsonl(root/stage/name/(task+'.jsonl'))
     by_key={(r['field'],r['seed'],r['g'],r['phase']):r for r in rows}
     require(len(rows)==len(by_key)==640 and all(r['name']==name for r in rows),'전투 표본 오류')
     seeds={r['seed'] for r in rows}
     expected={33001,33002,33004,33006,33013,33014,33026,33029} if stage=='train' else {*range(41001,41008),41024}
+    if stage=='fresh':
+        expected=set(range(45001,45009))
     require(seeds==expected,'전투 시드 오류')
     if stage=='train' and name in ('current','C'):
         archive=Path(__file__).resolve().parents[2]/'docs/validation/v0.12.25/priest-review/combat'

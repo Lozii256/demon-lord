@@ -1,4 +1,4 @@
-// 저장소 루트에서 node tools/balance-search/guards.mjs train|check|holdout
+// 저장소 루트에서 node tools/balance-search/guards.mjs train|check|holdout|fresh
 // 후보 배율은 상위 실행기가 설정한다. 전투·승급·피해 판정은 엔진을 그대로 호출한다.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -19,6 +19,7 @@ const plans = {
   train: {seeds: [33002, 33014, 33029], grades: [1, 3], fields: fields.slice(0, 3)},
   check: {seeds: [33001, 33002, 33004, 33006, 33013, 33014, 33026, 33029], grades, fields},
   // 41001부터 처음 만나는 일곱 각인(맹독 포함) + 첫 연쇄. 등급별 네 경우씩 비교.
+  fresh: {seeds: [45001,45002,45003,45004,45005,45006,45007,45008], grades, fields},
   holdout: {seeds: [41001, 41002, 41003, 41004, 41005, 41006, 41007, 41024], grades, fields},
 }
 
@@ -78,7 +79,7 @@ function testFight(seed, g, field, phase, job, abs, record) {
 }
 
 export function* guards(split) {
-  assert.ok(Object.hasOwn(plans, split), 'train, check, holdout 중 하나를 지정하세요.')
+  assert.ok(Object.hasOwn(plans, split), 'train, check, holdout, fresh 중 하나를 지정하세요.')
   const plan = plans[split]
   for (const seed of plan.seeds) for (const g of plan.grades) {
     const [two, three] = limits[g]
