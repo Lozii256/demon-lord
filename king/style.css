@@ -345,9 +345,10 @@ main {
   height: 6px;
   box-shadow: inset 0 2px #ffffff60;
 }
-.actor:hover .health:before {
+.actor .actorLabel {
   position: absolute;
-  content: attr(data-unit);
+  visibility: hidden;
+  font-style: normal;
   bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
@@ -1384,11 +1385,12 @@ img.pixel {
 #field .actor .health:after {
   height: 5px;
 }
-#field .actor:hover .health:before {
+#field .actor:hover .actorLabel {
+  visibility: visible;
   z-index: 6;
 }
-#field .actor.chosen .health:before {
-  display: none;
+#field .actor.chosen .actorLabel {
+  visibility: hidden;
 }
 #screen.playing .actor {
   height: 82px;
@@ -1482,8 +1484,7 @@ img.pixel {
 #party[hidden] {
   display: none !important;
 }
-#hint,
-#toast {
+#hint {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -1501,10 +1502,22 @@ img.pixel {
   left: 57%;
 }
 #toast {
-  z-index: 30;
-  bottom: 103px;
-  border: 1px solid #b0d1eb;
+  position: absolute;
+  top: 244px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 560px;
+  padding: 7px 15px;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
+  background: #0e2448f5;
+  color: #fff8db;
+  border-radius: 7px;
+  border: 1px solid #6889a8;
   box-shadow: 0 4px #10213c;
+  z-index: 30;
+  pointer-events: none;
 }
 #hint:empty,
 #toast:empty {
@@ -1874,15 +1887,6 @@ img.pixel {
 #right .icon:hover:after {
   pointer-events: none;
 }
-#toast {
-  bottom: auto;
-  top: 80px;
-  padding: 7px 15px;
-  font-size: 16px;
-}
-#screen:has(#veil.show) #toast {
-  top: 22px;
-}
 #party button small strong {
   font-size: 12px;
 }
@@ -1917,16 +1921,6 @@ img.pixel {
   #screen .card:after {
     display: none;
   }
-}
-#screen #toast,
-#screen:has(#veil.show) #toast {
-  left: 52%;
-  top: 18px;
-  max-width: 475px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  border-color: #6889a8;
-  font-size: 16px;
 }
 #screen .card .info strong {
   font-size: 20px;
@@ -2132,8 +2126,8 @@ main {
 #field .actor.landing {
   filter: drop-shadow(0 0 7px white);
 }
-#field .actor.landing .health:before {
-  display: none;
+#field .actor.landing .actorLabel {
+  visibility: hidden;
 }
 #field .actor.rise {
   z-index: 5;
@@ -2466,7 +2460,9 @@ main {
 #field.carrying button {
   cursor: grabbing;
 }
-#field.carrying .actor:hover .health:before,
+#field.carrying .actor:hover .actorLabel {
+  visibility: hidden;
+}
 #field.carrying #party button:hover:after {
   display: none;
 }
@@ -4696,11 +4692,6 @@ footer #go {
   font-size: 23px;
   pointer-events: none;
 }
-#screen #toast,
-#screen:has(#veil.show) #toast {
-  left: 46%;
-  max-width: 380px;
-}
 
 /* Keep all deployment targets visible when a seventh or eighth unit joins. */
 .side.sheet #tray:has(.choice:nth-child(7)) {
@@ -5355,7 +5346,10 @@ footer #go {
 
 .watchGrid {display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px auto}
 .watchGrid button{font-size:17px;padding:8px 3px}
-.expCards.storyChoice{grid-template-columns:repeat(2,1fr)}
+.window:has(.storyChoice){width:760px;min-width:0}
+.expCards.storyChoice{grid-template-columns:repeat(2,1fr);width:100%;margin:12px 0 0}
+.expCards.storyChoice .boon{min-height:0;padding:16px 18px;gap:8px}
+.expCards.storyChoice span{min-height:0}
 .expCards .boon b,.tradeWarn{color:#ffda85}
 .tradeWarn{display:block;font-size:15px;line-height:1.25}
 
@@ -5819,7 +5813,7 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #tray .damage:before{content:'⚔ '}
 #tray .heal:before{content:'✚ '}
 #tray .shield:before{content:'⬟ '}
-#field .runningNumber{pointer-events:none;animation:impactLabel .55s ease-out forwards;font-size:22px;color:#fff0b0;-webkit-text-stroke:0;text-shadow:0 2px #1d1427,1px 0 #1d1427,-1px 0 #1d1427,0 -1px #1d1427;z-index:4}
+#field .runningNumber{pointer-events:none;animation:impactLabel .55s ease-out forwards;font-size:22px;color:#fff0b0;-webkit-text-stroke:0;text-shadow:0 2px #1d1427,1px 0 #1d1427,-1px 0 #1d1427,0 -1px #1d1427;z-index:4;background:#101226b3;border-radius:5px;padding:0 4px}
 #field .runningNumber small{font-size:14px;margin-left:4px;color:#fff}
 #field .runningNumber.hurtAlly{color:#ff9785;font-size:18px}
 #field .runningNumber.mend,#field .healCross{color:#8bffd4}
@@ -5857,7 +5851,6 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #tray .combatHead small:first-child:before{content:'⚔ '}
 #tray .combatHead small:nth-child(2):before{content:'✚ '}
 #tray .combatHead small:nth-child(3):before{content:'⬟ '}
-#field .runningNumber{background:#101226b3;border-radius:5px;padding:0 4px}
 .talentGrid .trialSkill{color:#ffdb7e;font-weight:800}
 
 /* Deferred mastery. */

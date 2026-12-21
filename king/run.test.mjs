@@ -1079,12 +1079,19 @@ test('Mid boss relic distribution and first expedition cap', () => {
     assert.equal(s.level,8)
   }
 })
-test('Always available node purchase keeps capacity even mid-battle and does not alter ongoing turns', () => {
+test('Node purchase cannot change an interrupted battle; otherwise capacity is unchanged', () => {
   for (const phase of ['prep', 'battle', 'result', 'end']) {
     const s = R.fresh(6)
     s.stones = 1
     s.phase = phase
     const army = structuredClone(s.army)
+    if (phase === 'battle') {
+      assert(!R.canLearn(s, 0))
+      assert(!R.learn(s, 0))
+      assert.equal(s.stones, 1)
+      assert.deepEqual(s.army, army)
+      continue
+    }
     assert(R.learn(s, 0))
     assert(!R.learn(s, 0))
     assert.equal(s.level, 8)

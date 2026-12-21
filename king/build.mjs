@@ -20,14 +20,12 @@ const scores = Object.fromEntries(
 const bundled = await build({
   absWorkingDir: process.cwd(),
   entryPoints: [process.argv.includes('--lab') ? 'lab.mjs' : 'ui.mjs'],
-  define: { __KING_LAB__: String(process.argv.includes('--lab')) },
   format: 'iife',
   write: false,
   bundle: true,
   minify: true,
 })
 const css = read('style.css', 'utf8').replace(/url\(art\/(.*?)\)/g, (_, key) => 'url(' + art[key] + ')')
-for (const name of Object.keys(art)) delete art[name]
 const html = read('index.html', 'utf8')
   .replace(/<link rel="stylesheet".*?>/, () => '<style>' + css + '</style>')
   .replace(
@@ -35,8 +33,6 @@ const html = read('index.html', 'utf8')
     () =>
       '<script>window.scores=' +
       JSON.stringify(scores) +
-      ';window.art=' +
-      JSON.stringify(art) +
       ';' +
       bundled.outputFiles[0].text.replaceAll('</script', '<\\/script') +
       '</script>',

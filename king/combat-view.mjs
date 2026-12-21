@@ -21,6 +21,7 @@ export function combatView(clip, arena, rows, sound) {
     member[key] += value
     touched.add(member)
   }
+  let layout
   function numbers(e, target, speed, actors) {
     const damage = e.kind === '피해'
     const key = e.b + (damage ? '/d' : '/h')
@@ -38,28 +39,33 @@ export function combatView(clip, arena, rows, sound) {
       cards.set(key, card)
       const node = card.el
       node.className = 'float runningNumber ' + (damage ? (team.has(e.b) ? 'hurtAlly' : 'hurtFoe') : 'mend')
-      const x = Math.max(
-        54,
-        Math.min(
-          arena.clientWidth - 54,
-          (parseFloat(target.style.left) * arena.clientWidth) / 100 + (damage ? -12 : 26),
-        ),
-      )
-      // Float into the closest free space above the victim. Do not cover the next row.
-      const foot = parseFloat(target.style.top)*arena.clientHeight/100
-      let y=foot-86
-      for(const u of actors.values()){
-        if(u.hidden || u===target)continue
-        const dx=parseFloat(u.style.left)*arena.clientWidth/100-x
-        if(Math.abs(dx)>57)continue
-        const other=parseFloat(u.style.top)*arena.clientHeight/100
-        if(other<foot && other>foot-125) y=Math.min(y,other-77)
+      // Use the actual nameplate geometry in arena coordinates, even when hidden.
+      // Read nameplates together once per rendered frame, before inserting labels.
+      if (!layout) {
+        const bounds = arena.getBoundingClientRect()
+        const scale = bounds.width / arena.clientWidth || 1
+        layout = new Map([...actors.values()].filter(u=>!u.hidden).map(u=>{
+          const r = u.querySelector('.actorLabel').getBoundingClientRect()
+          return [u,{x:(r.left-bounds.left)/scale, right:(r.right-bounds.left)/scale,
+            y:(r.top-bounds.top)/scale, bottom:(r.bottom-bounds.top)/scale}]
+        }))
       }
-      y=Math.max(110,y)
+      const jitter = ((e.t*13 + Number(e.b)*7)%25)-12
+      const x = Math.max(54, Math.min(arena.clientWidth-54,
+        parseFloat(target.style.left)*arena.clientWidth/100 + (damage?-16:26) + jitter))
+      // A lethal blow may arrive after the victim has been hidden for this frame.
+      let y = (layout.get(target)?.y ?? (parseFloat(target.style.top)*arena.clientHeight/100-122)) - 20
+      const plates = [...layout].filter(([u])=>u!==target).map(([,r])=>r)
+      // Move above a nearby nameplate rather than through it, including overlapping rows.
+      for(let pass=0;pass<plates.length;pass++){
+        const hit = plates.find(r=>x+55>r.x && x-55<r.right && y+12>r.y && y-42<r.bottom)
+        if(!hit)break
+        y=hit.y-20
+      }
       for(const other of cards.values()){
         if(other===card || !other.el.isConnected)continue
-        if(Math.abs(parseFloat(other.el.style.left)-x)<56 && Math.abs(parseFloat(other.el.style.top)-y)<23)
-          y=Math.max(95,y-25)
+        if(Math.abs(parseFloat(other.el.style.left)-x)<56 && Math.abs(parseFloat(other.el.style.top)-y)<26)
+          y-=28
       }
       node.style.left = x + 'px'
       node.style.top = y + 'px'
@@ -83,6 +89,7 @@ export function combatView(clip, arena, rows, sound) {
     }
   }
   return (prev, n, speed, actors) => {
+    layout = null
     for (let t = prev + 1; t <= n; t++) {
       for (const u of clip.frames[t].units) if (u.owner) owners.set(u.id, u.owner)
       for (const e of clip.log[t]) {

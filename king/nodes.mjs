@@ -45,7 +45,7 @@ export function setPact(s,i){
 }
 export function canLearn(s, i) {
   const n = allNodes[i]
-  return !!(Number.isInteger(i)&&n&&!has(s,n.id)&&s.stones>=n.cost&&(!n.requires||has(s,n.requires)))
+  return !!(s.phase!=='battle'&&Number.isInteger(i)&&n&&!has(s,n.id)&&s.stones>=n.cost&&(!n.requires||has(s,n.requires)))
 }
 export function learn(s, i) {
   if (!canLearn(s, i)) return false

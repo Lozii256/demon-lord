@@ -241,6 +241,7 @@ export function fight(s, record = false) {
   const targets = commander ? bossPlan.ids.map(id=>initial.find(u=>u.id===id)) : []
   // Let the opening impact read clearly before the recurring skills begin.
   if(commander) commander.skill=Math.max(commander.skill,40)
+  const openingReport = bossPlan && {name:bossPlan.name,hint:bossPlan.hint,marked:bossPlan.ids.length,hit:0,damage:0}
   const seal = initial.find(u => u.side && u.seal)?.seal
   const sealReport = seal && { wave:s.r, marked: seal.length, targets: 0, damage: 0 }
   const theme = s.enemy[0]?.squad
@@ -1607,6 +1608,10 @@ export function fight(s, record = false) {
       b.log.taken += actual
       // Direct HP damage only. Exclude shields, overkill and separately shared hits.
       if (sealReport && kind === '낙인 폭발') sealReport.damage += actual
+      if (openingReport && t === openingTick && a===commander && kind===bossPlan.name && actual>0) {
+        openingReport.hit++
+        openingReport.damage+=actual
+      }
       if (kind === '각인') a.log.mark += actual
       if (!passive && a.rune === 4 && b.hp + n <= b.max * 0.3)
         a.log.mark += Math.min(actual, Math.round(n / 6))
@@ -1883,6 +1888,7 @@ export function fight(s, record = false) {
     events,
     opening,
     relics,
+    ...(openingReport ? { openingReport } : {}),
     ...(sealReport ? { sealReport } : {}),
     ...(raidReport ? { raidReport } : {}),
     stats: initial.map((u) => u.log),

@@ -406,10 +406,16 @@ export function evolve(s, index) {
   }
   return u
 }
-export function start(s, record = true) {
+export function beginBattle(s) {
   if (!idle(s) || !s.army.length) return false
   s.phase = 'battle'
-  return fight(s, record)
+  return true
+}
+export function resumeBattle(s, record = true) {
+  return s.phase === 'battle' && fight(s, record)
+}
+export function start(s, record = true) {
+  return beginBattle(s) && resumeBattle(s, record)
 }
 // Milestones are exclusive: the boss replaces the gate bonus. Stage clearance stacks.
 export const openingMP = mode => mode === 'normal' ? [9,15,21] : [12,18,24]
@@ -436,6 +442,7 @@ export function settle(s, b) {
   if (s.phase === 'end') delete s.held
   s.stones += stones
   s.history.at(-1).relics = b.relics || {}
+  if (b.openingReport) s.history.at(-1).openingReport = {...b.openingReport}
   if (b.raidReport) s.history.at(-1).raidReport = {...b.raidReport}
   if (b.sealReport) s.history.at(-1).sealReport = { ...b.sealReport }
   if (b.frames?.length) {

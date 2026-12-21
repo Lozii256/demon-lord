@@ -39,14 +39,13 @@ function fit() {
 window.addEventListener('resize', fit)
 fit()
 $$('[data-icon]').forEach((x) => (x.outerHTML = ico(x.dataset.icon, x.dataset.w)))
-const testing = typeof __KING_LAB__ !== 'undefined' && __KING_LAB__
-const key = testing ? 'king-dev-only' : 'demon-lord-098'
+const key = 'demon-lord-098'
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]
 let s,
   opt = { music: 62, sfx: 78, speed: 1, fx: true, auto: false, sound: true },
   saveFail = false
 try {
-  const data = !testing && JSON.parse(localStorage.getItem(key))
+  const data = JSON.parse(localStorage.getItem(key))
   if (data?.s?.portal) {
     s = data.s
     opt = { ...opt, ...data.opt }
@@ -54,14 +53,15 @@ try {
 } catch {}
 s ??= R.fresh(seed(), undefined, 0, 'easy')
 if (![1,2,3].includes(opt.speed)) opt.speed=1
-if (s.phase === 'battle') s.phase = 'prep'
 R.upgrade(s)
 function save() {
-  if (testing) return
   try {
     localStorage.setItem(key, JSON.stringify({ s, opt }))
+    saveFail = false
+    return true
   } catch {
     saveFail = true
+    return false
   }
 }
 const signs = ['fire', 'ice', 'poison', 'drop', 'dark']
@@ -83,15 +83,17 @@ const crests = [
 ]
 const rankPlate = u => `<span class="rankPlate" style="--rank:${gradeColors[u.g]}"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="${crests[u.g]}"/></svg>${C.tiers[u.g]}</span>`
 const rankFace = u => `<span class="rankFace" style="--rank:${gradeColors[u.g]}">${face(u)}${rankPlate(u)}</span>`
+const levelProgress = (u, goal = R.goal(u)) =>
+  u.abs >= goal ? 'LV ' + u.abs + ' · 진화 조건 ' + goal + ' 달성' : 'LV ' + u.abs + ' / ' + goal
 const level = (u) =>
   u.lv === 3
     ? M.rank(u) === 3
       ? '최종 각성'
       : '숙련 ' + points(u.practice) + ' / ' + M.target(s, u)
-    : 'LV ' + u.abs + ' / ' + R.goal(u)
+    : levelProgress(u)
 const points = (n) => Number((n || 0).toFixed(5))
 const exactLV = (u) => points(u.abs + (u.xp || 0) / 100)
-const leftLV = (u) => points(R.goal(u) - exactLV(u))
+const leftLV = (u) => points(Math.max(0, R.goal(u) - exactLV(u)))
 function bonus(a, b) {
   const q = R.trainingGain(s, b, a)
   if (q.bank) return (q.same?'동족 · ':'')+'숙련 +'+q.bank/100
@@ -129,7 +131,7 @@ function meter(u, next = u) {
   if (full) return '<span class="xpFull">최종 각성 완료</span>'
   const label = study
     ? '숙련 ' + points(u.practice) + ' / ' + goal
-    : 'LV ' + u.abs + ' / ' + goal + '　·　' + (u.xp || 0) + ' / 100 EXP'
+    : levelProgress(u, goal) + (u.abs >= goal ? '' : '　·　' + (u.xp || 0) + ' / 100 EXP')
   return `<span class="xpBlock"><span class="xpCaption">${label}${value(next) > value(u) ? '<b>+' + points(value(next) - value(u)) + (study ? ' 숙련' : ' LV') + '</b>' : ''}</span><span class="xpGauge" style="--slots:${Math.min(24, goal - start)}"><i style="width:${pct}%"></i><i class="forecast" style="width:${extra}%"></i></span></span>`
 }
 const lockLabel = (u) => (u.locked ? '보호 중' : '')
@@ -346,7 +348,7 @@ function addActor(u) {
   a.dataset.act = (u.side ? 'enemy:' : 'unit:') + u.id
   if (!u.side) a.dataset.soldier = u.id
   a.setAttribute('aria-label', u.side ? u.title : unitLabel(u))
-  a.innerHTML = `<i class="health" data-unit="${u.side ? u.title : C.tiers[u.g] + ' · ' + u.title}"><i></i></i>${sprite(u)}<small></small><b class='unitStars'>${u.champion ? '♛' : u.side ? '' : stars(u)}</b>${u.side ? '' : '<span class="pointer" aria-hidden="true"></span>'}`
+  a.innerHTML = `<i class="health" data-unit="${u.side ? u.title : C.tiers[u.g] + ' · ' + u.title}"><i></i><span class="actorLabel">${u.side ? u.title : C.tiers[u.g] + ' · ' + u.title}</span></i>${sprite(u)}<small></small><b class='unitStars'>${u.champion ? '♛' : u.side ? '' : stars(u)}</b>${u.side ? '' : '<span class="pointer" aria-hidden="true"></span>'}`
   if (M.rank(u) === 3) a.insertAdjacentHTML('beforeend', insignia(u))
   actors.set(u.id, a)
   arena.append(a)
@@ -420,7 +422,7 @@ function nodeDetail(){
   const status=parent&&!R.has(s,parent.id)?parent.name+' 필요':nodeStatus(n)
   return `<div class="realmDetail" aria-live="polite"><div><strong>${n.name}</strong> · ${n.effect}
     <small>${selectedNode<4?'훈련 적립 '+s.trainingCredit+' / 100 · 100마다 강화 재료 +1 LV':'원정이 끝나도 유지 · 종료 후 무료 초기화 가능'}</small></div>
-    ${btn('learn:'+selectedNode,status,'hot',!R.canLearn(s,selectedNode))}</div>`
+    ${btn('learn:'+selectedNode,status,'hot',!R.canLearn(s,selectedNode)||!!played)}</div>`
 }
 function stoneGuide() {
   if (!nodePane.open) {
@@ -602,14 +604,16 @@ function resources() {
   $('.bagGrid').innerHTML = bag.join('') + '<div class="empty">◇</div>'.repeat(8 - bag.length)
   $('.gate').classList.toggle('poor', s.mp < drawCost(s) && !s.offer)
   $('.gate').title = s.offer ? '선택 중인 후보 보기' : '소환 · ' + drawCost(s) + ' MP (M)'
-  const peak = s.gate === 3 && !s.offer && s.phase === 'prep' && s.mp >= drawCost(s)
+  const blocked = !!(s.pending || s.offer)
+  const blockReason = '진화/후보 선택을 먼저 완료하세요'
+  const peak = s.gate === 3 && s.phase === 'prep' && (blocked || s.mp >= drawCost(s))
   $('.gate').dataset.phase = s.gate
   $('#gateCost').innerHTML =
     '<b>' +
     states[s.gate] +
     '</b> ' +
-    (s.offer
-      ? '소환 완료'
+    (blocked
+      ? blockReason
       : peak
         ? '소환 방식을 선택하세요'
         : s.mp < drawCost(s)
@@ -622,18 +626,21 @@ function resources() {
             drawCost(s) +
             ' MP')
   $('#choices').hidden = !peak
+  $('#choices').title = blocked ? blockReason : ''
   $('#choices').innerHTML =
     btn(
       'safe',
       '안정화 · 3 MP<small>병사 90% · 유물 ' + odds(s, 3)[1] / 100 + '%</small>',
       'tool',
-      s.mp < drawCost(s),
+      blocked || s.mp < drawCost(s),
+      blocked ? blockReason : '',
     ) +
     btn(
       'deep',
       '심연 · 3 MP<small>희귀 이상 30% · 유물 ' + odds(s, 6)[1] / 100 + '%</small>',
       'tool',
-      s.mp < drawCost(s),
+      blocked || s.mp < drawCost(s),
+      blocked ? blockReason : '',
     )
   $('#settings').title = saveFail ? '저장 불가' : '설정'
 }
@@ -1337,6 +1344,7 @@ function summonEntrance(u, duration) {
 let rolling = false
 function summon(mode, repeatId) {
   if (rolling) return
+  if (mode && (s.offer || s.pending)) return toast('진화/후보 선택을 먼저 완료하세요')
   if (s.offer && !s.pending && !(s.secondEntrance && evolving96)) return offers()
   if (s.pending) return evolution()
   if (!R.idle(s)) return
@@ -2182,7 +2190,11 @@ function transfer(i, id) {
     node.style.setProperty('--grade', gradeColors[card.g])
     node.querySelector('img.pixel').outerHTML = face(card)
     node.querySelector('.unitStars,small').innerHTML = stars(card)
-    node.querySelector('.health')?.setAttribute('data-unit', unitLabel(card))
+    const plate = node.querySelector('.actorLabel')
+    if (plate) {
+      plate.textContent = C.tiers[card.g] + ' · ' + card.title
+      plate.parentElement.dataset.unit = plate.textContent
+    }
     const info = node.querySelector('.railInfo')
     if (info) info.outerHTML = railProgress(card)
     node.setAttribute('aria-label', info ? railLabel(card) : unitLabel(card))
@@ -2241,6 +2253,15 @@ function parkStudy() {
       delete s.queuedEvolution
     }
   }
+}
+function deferStudy(startBattle = false) {
+  parkStudy()
+  studyId = 0
+  close()
+  save()
+  paint()
+  if (s.pending) return evolution()
+  if (startBattle) battle(false, true)
 }
 let studyId = 0,
   sampleIndex = 0
@@ -2302,13 +2323,7 @@ function studyMenu(id = 0) {
  <div class="talentGrid">${options}</div>
  <div class="practiceHint">현재 편성으로 이전 상대와 비교 · 실제 전투와 결과가 달라질 수 있습니다.</div>
  </section></div>`,
-    () => {
-      parkStudy()
-      studyId = 0
-      close()
-      save()
-      paint()
-    },
+    () => deferStudy(),
   )
   if (tests.length) trialPaths(Math.min(sampleIndex, tests.length - 1))
 }
@@ -2533,8 +2548,8 @@ function settings() {
           '</tr>',
       )
       .join('')}</table>
- <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.18 · 군단의 서곡</p>
+ <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.10 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2744,21 +2759,28 @@ function battle(afterIntro = false, defer = false) {
   resetTray()
   if (s.offer && !s.pending && !(s.secondEntrance && evolving96)) return offers()
   if (!s.army.length) return toast('왼쪽 마계의 문에서 아군을 먼저 영입하세요.')
-  if (!testing && !afterIntro && !defer && studies().length) {
+  if (s.pending && get(s.pending)?.lv !== 3) return evolution()
+  if (!afterIntro && !defer && studies().length) {
     const ready = studies()
     return modal('전투 전 특화 · ' + ready.length + '명',
       '<p>특화를 미뤄도 숙련은 유지됩니다.</p><div class="studyList">' +
       ready.map(u => summaryRow(u, M.stepName(u))).join('') + '</div>' +
-      row(btn('deferStudy', '특화 미루고 전투', 'tool'), btn('studyNow', '특화 선택', 'hot')))
+      row(btn('deferStudy', '특화 미루고 전투', 'tool'), btn('studyNow', '특화 선택', 'hot')), () => deferStudy())
   }
   release()
   clearUnit()
   panel = -1
   save()
   const speaker = formation(s).find((a) => a.champion)
-  if (speaker && !afterIntro && !testing) return intro(speaker)
+  if (speaker && !afterIntro) return intro(speaker)
   $('#spoils').hidden = true
-  lastFight = { initial: formation(s), ...R.start(s) }
+  if (!R.beginBattle(s)) return
+  if (!save()) {
+    s.phase = 'prep'
+    resources()
+    return toast('저장 실패 · 저장 공간을 확인한 뒤 전투를 시작하세요')
+  }
+  lastFight = { initial: formation(s), ...R.resumeBattle(s) }
   playClip(lastFight, afterIntro, false)
 }
 function playClip(record, afterIntro, replay, seek = 0) {
@@ -3186,6 +3208,7 @@ function results(tab) {
  <div class="rewardStrip">${rewards}</div>
  ${b.artifact ? prize(b.artifact) : b.loot === 'chance' ? '<p class="lootNote">이번 전투에서는 유물이 나오지 않았습니다.</p>' : b.loot === 'complete' ? '<p class="lootNote">모든 유물 수집 완료</p>' : ''}
  ${remaining && !b.win ? `<p class="remaining">${remaining.title} 잔여 체력 ${remaining.hp} / ${remaining.max}</p>` : ''}
+ ${!b.win && b.openingReport?.damage ? '<div class="sealSummary" role="status">첫 기술 '+b.openingReport.name+' · '+b.openingReport.hit+'명 체력 피해 '+b.openingReport.damage+' · '+b.openingReport.hint+'</div>' : ''}
  ${b.raidReport ? '<div class="sealSummary" role="status">'+raidSummary(b.raidReport)+'</div>':''}
  ${b.sealReport ? '<div class="sealSummary" role="status">' + sealSummary(b) + '</div>' : ''}
  ${!detail ? note : ''}
@@ -3293,8 +3316,7 @@ const actions = {
     studyMenu()
   },
   deferStudy() {
-    close()
-    battle(false, true)
+    deferStudy(true)
   },
   automation,
   chain() {
@@ -3659,6 +3681,12 @@ document.addEventListener('keydown', (e) => {
   if (e.code === 'KeyB') library()
   if (e.code === 'KeyF') go.click()
 })
+const interrupted = s.phase === 'battle'
+if (interrupted) {
+  lastFight = { initial: formation(s), ...R.resumeBattle(s) }
+  R.settle(s, lastFight)
+  save()
+}
 paint()
 if (s.refundedMP) toast('이전 소모품 환불 · +' + s.refundedMP + ' MP')
 delete s.refundedMP
@@ -3666,3 +3694,5 @@ save()
 if (s.phase === 'end' || s.phase === 'result') results(0)
 else if (!s.pending) promptPractice()
 else if (s.pending) get(s.pending).g === 4 && get(s.pending).lv < 3 ? actions.evolve(0) : evolution()
+
+if (interrupted) toast('중단된 전투를 같은 편성으로 계산해 결과를 확정했습니다.')

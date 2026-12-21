@@ -26,6 +26,20 @@ try{
      assert.equal(await page.locator('.openingRisk').count(),plan.ids.length)
      assert.deepEqual(await page.locator('.actor:has(.openingRisk)').evaluateAll(ns=>ns.map(n=>+n.dataset.id).sort((a,b)=>a-b)),[...plan.ids].sort((a,b)=>a-b))
    }
+   // Record both transient states in the same DOM turn. Slow browser clients
+   // can otherwise observe warning text and count markers after the impact.
+   await page.evaluate(()=>{
+     const result=window.__openingAudit={}
+     const observer=new MutationObserver(()=>{
+       const warning=document.querySelector('.omen[data-skill]')
+       const impact=document.querySelector('.bossShock[data-fx]')
+       if(warning&&!result.warning&&document.querySelectorAll('.frontLock').length)
+         result.warning={text:warning.textContent,count:document.querySelectorAll('.frontLock').length}
+       if(impact&&!result.impact)
+         result.impact={fx:impact.dataset.fx,count:document.querySelectorAll('.frontLock').length}
+     })
+     observer.observe(document.querySelector('#field'),{childList:true,subtree:true})
+   })
    if(r===9) await shot('prep')
    const delta=await page.evaluate(()=>{
      const coords=()=>Object.fromEntries([...document.querySelectorAll('#field .actor[data-soldier]')].map(el=>{
@@ -43,16 +57,16 @@ try{
    assert.equal(delta.length,8)
    assert.ok(Math.max(...delta)<1)
    if(plan){
-     await page.waitForSelector('.frontLock')
-     const warning=await page.locator('.omen[data-skill]').innerText()
-     assert.ok(warning.includes(plan.name))
-     assert.equal(await page.locator('.frontLock').count(),plan.ids.length)
-     await page.waitForSelector('.bossShock[data-fx="'+plan.fx+'"]')
+     await page.waitForFunction(()=>window.__openingAudit.warning&&window.__openingAudit.impact)
+     const audit=await page.evaluate(()=>window.__openingAudit)
+     assert.ok(audit.warning.text.includes(plan.name))
+     assert.equal(audit.warning.count,plan.ids.length)
+     assert.equal(audit.impact.fx,plan.fx)
      const impact=fight(s,true).events.find(e=>e.kind==='보스 강타')
      assert.equal(impact.t,openingTick)
-     console.log(r,warning,plan.fx)
+     console.log(r,audit.warning.text,plan.fx)
      await shot('slam'+r)
-     assert.equal(await page.locator('.frontLock').count(),0)
+     assert.equal(audit.impact.count,0)
    }
    await page.evaluate(()=>document.querySelector('[data-act=skipBattle]')?.click())
    await page.waitForSelector('#results')
