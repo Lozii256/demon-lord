@@ -600,7 +600,7 @@ function resources() {
 
   const note = boss
     ? (s.r % 10 ? '호위대 · ' : '영웅 · ') + boss.title
-    : ['', '마계 국경', '왕국 성채', '왕실 수도'][region] + ' · 관문까지 ' + (5 - (s.r % 5)) + '회'
+    : ['', '마계 국경', '왕국 성채', '왕실 수도'][region]
   $('.round>div').innerHTML =
     `<b>${R.stageNo(s)}지역　WAVE ${R.waveNo(s)}<span> / ${R.modeOf(s).size}</span></b><small>${note}</small>`
   updatePopulation()
@@ -721,7 +721,7 @@ function paint() {
       ? '빈 곳에 영입 · 아군 위에 강화'
       : s.r<=3
         ? (s.mp>=drawCost(s)&&R.free(s)?'주사위 (M) · 병사 영입 / 강화':'전투 시작 (F) · 자동 전투')
-        : s.r===6&&s.stones>0?'군단 노드 (N) · 마석으로 능력 해금':''
+        : ''
 
   go.innerHTML = '<i>' + crest('sword',68) + '</i><b>전투 시작</b>'
   if (count && !s.offer) go.querySelector('b').textContent = '특화 ' + count + '명 확인'
@@ -870,7 +870,7 @@ function miniStatsContent(u,v,current=null) {
 function hoverUnit(node) {
   const old=$('#hoverStats')
   // A single readout only; clicks still open the skill sheet. Live battle
-  // retains its name/damage labels and is never paused by mere hovering.
+  // shows health and numeric feedback without hover labels.
   const target=node?.closest('#field .actor[data-soldier],#party button[data-soldier]')
   const id=Number(target?.dataset.soldier)
   const u=get(id), a=actors.get(id)

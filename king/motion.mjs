@@ -57,7 +57,7 @@ const castName = {
 }
 // The presentation follows the deployed positions up to the first charge.
 // Afterwards the front is fixed, even if its last melee opponent dies.
-function stageBattle(clip, board, column) {
+export function stageBattle(clip, board, column) {
   const {width:w, height:h} = board
   const opening = clip.initial.map(u => ({...u}))
   project([{units:opening}], new Set(opening.filter(u=>u.champion).map(u=>u.id)), column, w, h)
@@ -352,7 +352,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             { opacity: 0, transform: center },
           ],
           speed === 1 ? 1050 : 1400,
-          '⚠ 보스 공격 준비',
+          '⚠',
         )
       }
       for (const e of byTick[t] || []) {
@@ -374,7 +374,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             sound('bossWindup')
             if(showSkills)source.classList.add('royalCharge')
             field.querySelector('.omen')?.remove()
-            const banner=fx('omen',board.width*.5,0,pulse,1350,'⚠ 보스 공격 준비')
+            const banner=fx('omen',board.width*.5,0,pulse,1350,'⚠')
             banner.dataset.skill=e.source
             for(const id of e.ids)actors.get(id)?.classList.add('frontLock')
             continue
