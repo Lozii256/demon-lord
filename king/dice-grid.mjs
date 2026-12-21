@@ -183,44 +183,37 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
       }
 
       // 흑요석/나무 주사위 부딪히는 소리
-      function playClack(pitchScale = 1) {
-        const c = ensureCtx();
-        if (!c) return;
-        const now = c.currentTime;
-
-        // 짧은 노이즈 버스트
-        const bufSize = c.sampleRate * 0.045;
-        const buf = c.createBuffer(1, bufSize, c.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < bufSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.25));
+      function playClack(pitchScale=1, strength=1) {
+        const c=ensureCtx()
+        if(!c)return
+        const now=c.currentTime
+        // A hard edge, a hollow body and a short board resonance.
+        const bus=c.createGain()
+        bus.gain.value=strength
+        bus.connect(output)
+        function tap(hz,end,volume,length,type){
+          const osc=c.createOscillator(), env=c.createGain()
+          osc.type=type
+          osc.frequency.setValueAtTime(hz*pitchScale,now)
+          osc.frequency.exponentialRampToValueAtTime(end*pitchScale,now+length*.62)
+          env.gain.setValueAtTime(0,now)
+          env.gain.linearRampToValueAtTime(volume,now+.001)
+          env.gain.exponentialRampToValueAtTime(.0001,now+length)
+          osc.connect(env).connect(bus)
+          osc.start(now);osc.stop(now+length+.002)
         }
-        const noise = c.createBufferSource();
-        noise.buffer = buf;
-
-        const filter = c.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.value = 1100 * pitchScale;
-        filter.Q.value = 2.4;
-
-        const gain = c.createGain();
-        gain.gain.setValueAtTime(0.32, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-
-        noise.connect(filter).connect(gain).connect(output);
-        noise.start(now);
-
-        // 공명 톤
-        const osc = c.createOscillator();
-        const oscGain = c.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(240 * pitchScale, now);
-        osc.frequency.exponentialRampToValueAtTime(110 * pitchScale, now + 0.04);
-        oscGain.gain.setValueAtTime(0.22, now);
-        oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-        osc.connect(oscGain).connect(output);
-        osc.start(now);
-        osc.stop(now + 0.05);
+        tap(326,145,.30,.105,'triangle')
+        tap(862,594,.19,.064,'sine')
+        tap(1940,1440,.095,.033,'sine')
+        const buf=c.createBuffer(1,Math.ceil(c.sampleRate*.038),c.sampleRate)
+        const data=buf.getChannelData(0)
+        for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(data.length*.23))
+        const noise=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain()
+        noise.buffer=buf
+        filter.type='bandpass';filter.frequency.value=1960*pitchScale;filter.Q.value=1.3
+        gain.gain.value=.44
+        noise.connect(filter).connect(gain).connect(bus)
+        noise.start(now)
       }
 
       // 일치할 때 음정이 올라가는 차임
@@ -498,7 +491,9 @@ function play(faces,power,done,moving=[0,1,2,3,4,5],miss=false){
    cube.style.animationDuration=(125+35*power)+'ms'
    spins[i]=setInterval(()=>show(i,Math.floor(Math.random()*6)),70)
  })
- AudioFX.playClack(1.1-.42*power)
+ AudioFX.playClack(1.08-.30*power,1+.14*power)
+ after(54,()=>AudioFX.playClack(1.31,.49))
+ if(moving.length>1)after(135,()=>AudioFX.playClack(.91,.64))
  if(power>.8)triggerShake('shake-light')
  function land(i,slam){
    clearInterval(spins[i])
@@ -509,7 +504,8 @@ function play(faces,power,done,moving=[0,1,2,3,4,5],miss=false){
  }
  function reveal(i){
    land(i,power>.8&&i===0)
-   AudioFX.playClack(.94+i*.08-.22*power)
+   AudioFX.playClack(.94+i*.08-.22*power,.91+.13*power)
+   if(i===0||i===2)after(76,()=>AudioFX.playClack(1.23-i*.09,.34))
    const face=faces[i], group=revealed.get(face)||[]
    group.push(i)
    revealed.set(face,group)
@@ -545,7 +541,7 @@ function play(faces,power,done,moving=[0,1,2,3,4,5],miss=false){
      if(!cube.classList.contains('die-rolling')&&!cube.classList.contains('die-tension'))return
      land(i,i===5&&(tension||power>.8))
    })
-   AudioFX.playClack(1.3-.55*power)
+   AudioFX.playClack(.94-.18*power,skipping ? .8:1.12)
    const groups=colors.map((_,i)=>faces.flatMap((x,j)=>x===i?[j]:[])).filter(g=>g.length>1)
    if(miss){
      dieElements.forEach(cube=>{
@@ -593,6 +589,7 @@ function play(faces,power,done,moving=[0,1,2,3,4,5],miss=false){
 
 return {
  play,
+ quickSound(){AudioFX.playClack(.96,.95)},
  skip(){skipping=true;skipRoll?.()},
  charge(n){bar.style.transform='scaleX('+n+')'},
  show(faces){
