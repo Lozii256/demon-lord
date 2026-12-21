@@ -9,7 +9,7 @@ import { squads } from './squads.mjs'
 import { insignia } from './spectacle.mjs'
 import { comparePaths, branchInfo, samples } from './practice.mjs'
 import { combatView } from './combat-view.mjs'
-import { placements, connections, growthOptions, runeFor } from './opportunities.mjs'
+import { connections, growthOptions, runeFor } from './opportunities.mjs'
 import * as M from './mastery.mjs'
 import { drawCost } from './gate.mjs'
 import { priceFor, specials, royal, lateDiscount } from './expedition.mjs'
@@ -362,7 +362,7 @@ function addActor(u) {
   a.dataset.act = (u.side ? 'enemy:' : 'unit:') + u.id
   if (!u.side) a.dataset.soldier = u.id
   a.setAttribute('aria-label', u.side ? u.title : unitLabel(u))
-  a.innerHTML = `<i class="health" data-unit="${u.side ? u.title : C.tiers[u.g] + ' · ' + u.title}"><i></i><span class="actorLabel">${u.side ? u.title : C.tiers[u.g] + ' · ' + u.title}</span></i>${sprite(u)}<small></small><b class='unitStars'>${u.champion ? '♛' : u.side ? '' : stars(u)}</b>${u.side ? '' : '<span class="pointer" aria-hidden="true"></span>'}`
+  a.innerHTML = `<i class="health" data-unit="${u.side ? u.title : C.tiers[u.g] + ' · ' + u.title}"><i></i><span class="actorLabel">${u.side ? u.title : C.tiers[u.g] + ' · ' + u.title}</span></i>${sprite(u)}<small></small><b class='unitStars'>${u.champion ? '♛' : u.side || u.lv === 1 ? '' : stars(u)}</b>${u.side ? '' : '<span class="pointer" aria-hidden="true"></span>'}`
   if (M.rank(u) === 3) a.insertAdjacentHTML('beforeend', insignia(u))
   actors.set(u.id, a)
   arena.append(a)
@@ -472,8 +472,6 @@ nodePane.onclose = () => {
   if (refreshOffer && s.offer && !s.pending) {
     if (!veil.className) offers()
     else {
-      const card = summons.querySelector('.manaGain')
-      if (card) card.innerHTML = gainLabel(s.offer[0])
       if (tray.classList.contains('compare')) compareCard(s.offer[0])
 
 
@@ -547,12 +545,13 @@ function autoTrain(repeatId) {
 }
 function resources() {
   gauge(s)
+  if ($('#handMeter').parentElement !== $('#field')) $('#field').append($('#handMeter'))
   $('#reserveShelf').innerHTML = R.idle(s) ? heldCard() : ''
-  $('#automation').hidden=false
+  $('#automation').hidden=true
   $('#automation').disabled = (!R.idle(s) || !!played || !!talk || rolling)
   $('#automation').textContent = get(s.quick) && s.autoGrades?.length ? '빠른 강화 ON' : '빠른 강화'
   updateBank()
-  $('#mp').innerHTML = '⚡ '+s.mp+'　<span style="color:#ffcf70">● '+s.gold+' G</span>'
+  $('#mp').innerHTML = '⚡ '+s.mp+'　<span style="color:#ffcf70">● '+s.gold+'</span>'
   $('#hearts').innerHTML =
     ico('heart', 34).repeat(s.life) +
     '<span style="filter:grayscale(1);opacity:.35">' +
@@ -684,7 +683,7 @@ function paint() {
     b.innerHTML =
       face(u) +
       '<small>' +
-      rankPlate(u) + stars(u) +
+      stars(u) +
       '</small>' +
       railProgress(u) +
       (lockLabel(u) ? '<i class="padlock" aria-label="보호 중"></i>' : '')
@@ -1519,6 +1518,7 @@ function resetCarry() {
   $$('.summonSpot,.markDrop').forEach((x) => x.remove())
 }
 function resetTray() {
+  for (const node of icons.values()) node.removeAttribute('data-chance')
   $('#routes').hidden = true
   $('#routes').replaceChildren()
   review = null
@@ -1814,102 +1814,6 @@ function heldCard() {
     '이번 원정에서만 보관 · 행동력 소모 없음 · ' + unitLabel(u),
   )
 }
-function option(action, u, label, info, body, cls) {
-  return `<button data-act="${action}" class="route ${cls}" ${u.id > 0 ? identity(u) : ''}>${rankFace(u)}<span><small>${label}</small><b>${info}</b><span>${body}</span></span><i>›</i></button>`
-}
-function routes(card) {
-  const options = placements(s, card)
-  // Prefer a new bond. Show the cost if no lossless option exists.
-  const p = options.find((x) => x.gains) || options[0]
-  const { grow, stack } = growthOptions(s, card)
-  const buttons = []
-  if (p) {
-    const { out, changes, next } = p
-    const gain = changes.find((c) => c.up)
-    const text = changes
-      .map(
-        (c) =>
-          `<em class="${c.up ? 'gainLink' : 'lossLink'}">${c.up ? '+' : '−'} ${c.name} ${c.before}→${c.after}</em>`,
-      )
-      .join('　')
-    const effect = gain
-      ? gain.bond
-        ? '동일 병종 체력·공격 +' + gain.bond + '%'
-        : affinityText[gain.value][gain.level / 2 - 1]
-      : ''
-    const title = out
-      ? named(out) + ' → LV ' + exactLV(next) + ' · 손실 ' + R.transfer(s, out, card).lost + ' EXP'
-      : '빈자리 영입 · ' + named(card)
-    buttons.push(
-      option(
-        out ? 'directSwap:' + out.id : 'routeJoin',
-        out || card,
-        (out ? '교체 미리보기' : '바로 영입') + (effect ? '　· ' + gain.name + ' ' + effect : ''),
-        title,
-        [promotionText(next), text || '조합 단계 유지'].filter(Boolean).join(' · '),
-        'deploy',
-      ),
-    )
-  }
-  if (grow) {
-    const { u, next, ready } = grow
-    const el = runeFor(u, next, card)
-    const label = ready
-      ? (u.lv === 3 ? M.stepName(u) : el != null ? '3성 진화' : '2성 진화') + ' 가능'
-      : bonus(u, card) || '균등 강화'
-    const info =
-      named(u) +
-      '　' +
-      (u.lv === 3
-        ? '숙련 ' + points(u.practice) + ' → ' + points(next.practice)
-        : 'LV ' + exactLV(u) + ' → ' + exactLV(next))
-    const detail =
-      el != null
-        ? C.elements[el] + ' 룬 · ' + C.runes[el]
-        : ready
-          ? u.lv===3 ? M.choices(u).map(x=>x[0]).join(' / ') : '강화 후 '+(u.g===4?'성급 상승':'직업 선택')
-          : u.lv === 3
-            ? M.stepName(u) + '까지 숙련 ' + points(M.target(s, u) - next.practice)
-            : '진화까지 ' + leftLV(next) + ' LV'
-    const direct = instantTarget(u, card)
-    buttons.push(option('pickFeed:' + u.id + ':' + card.id, u, (direct ? '즉시 강화 · ' : '') + label, info, detail, 'raise'))
-  }
-  if (stack) {
-    const { u } = stack
-    const direct = instantTarget(u, card)
-    buttons.push(
-      option(
-        'pickFeed:' + u.id + ':' + card.id,
-        u,
-        direct ? '각인 즉시 레벨업 · 강화' : '각인 레벨업 · 사용 확인',
-        named(u) + '　' + changeText(u, card),
-        [bonus(u, card), amount(u, R.estimate(s, u.id, card.id,false)), '다른 각인 유지']
-          .filter(Boolean)
-          .join(' · '),
-        'stack',
-      ),
-    )
-  }
-  if (s.r > 20 && stack) buttons.unshift(buttons.pop())
-  const area = $('#routes')
-  area.innerHTML = `<div class="routeHead">${ico('flag', 24)} 편성 선택 <small>다른 아군도 직접 선택 가능</small></div>${buttons.join('')}${heldCard()}`
-  area.hidden = !buttons.length && !s.held
-}
-function gainLabel(card) {
-  const { total, extra, credit } = R.trainingGain(s, card)
-  if (s.mode==='normal' && s.army.some(u=>R.trainingGain(s,card,u).bank))
-    return ico('gem',20)+' 기본 +'+total+' LV · <span>2성은 LV·숙련 분배</span>'
-  if (s.army.length && s.army.every(u=>u.lv===3))
-    return ico('gem',20)+' 기본 숙련 +'+points(total*M.practiceRate(s))+' · <span>동족 ×1.5 · 둘 다 ×2</span>'
-  return (
-    ico('gem', 20) +
-    ' 타종족 +' +
-    total +
-    ' LV　·　<span>' +
-    (R.trainingRate(s) ? '훈련 ' + (extra ? '포함 · ' : '') + credit + '/100' : '동족 ×1.5 · 둘 다 ×2') +
-    '</span>'
-  )
-}
 function instantTarget(u,card) {
   return !!u && card.g<3 && !s.watch?.includes(card.mark) && !R.ready(card)
 }
@@ -1921,32 +1825,34 @@ function pickFeed(id,donor,inherit=false) {
   finishFeed(id,donor,inherit)
 }
 function compareCard(card) {
-  routes(card)
   refreshRail(card)
   tray.classList.add('compare')
-  const mode='<div class="compareHead">강화 대상 <small>몸은 강화 · ◆는 강화 + 전수</small></div>'
-  tray.innerHTML = mode + `<div class="miniParty">${sorted()
-    .map((u) => {
-      const next = R.estimate(s, u.id, card.id,false)
-      const label = amount(u, next)
-      const reason = next && M.canTrain(s, u) ? bonus(u, card) : ''
-      const instant = instantTarget(u, card)
-      const detail = [instant ? '즉시 강화' : '강화 미리보기', unitLabel(u), label, reason, changeText(u, card,false)].filter(Boolean).join(' · ')
-      const tag = next && R.progressReady(s, next)
-        ? (u.lv === 3 ? '특화 가능' : '진화 가능')
-        : reason || 'LV ' + u.abs
-      return `<button class="compareRow ${instant ? 'instantTarget' : ''} ${reason ? 'bonusRow' : ''}" ${identity(u)} data-act="pickFeed:${u.id}:${card.id}" title="${detail}" aria-label="${detail}">${face(u)}<b>${label}</b><small>${tag}</small></button>`
-    })
-    .join('')}</div>`
+  const rows = []
+  for (const u of sorted()) {
+    const node = icons.get(u.id)
+    node?.removeAttribute('data-chance')
+    const next = R.estimate(s,u.id,card.id,false)
+    if (!next) continue
+    const promotion = !R.ready(u) && R.ready(next)
+    const before = levelOf(u,card.mark), after = levelOf(next,card.mark)
+    const stack = before > 0 && after > before
+    if (!promotion && !stack) continue
+    const chance = promotion ? (stack ? 'both' : 'job') : 'mark'
+    const title = [promotion && '전직',stack && (sign(card.mark)+' Lv.'+before+' → '+after)].filter(Boolean).join(' + ')
+    node?.setAttribute('data-chance',chance)
+    rows.push({priority:Number(promotion)*2+Number(stack),html:
+      `<button class="compareRow opportunity ${chance}" ${identity(u)} data-act="pickFeed:${u.id}:${card.id}" aria-label="${u.title} · ${title} · ${instantTarget(u,card)?'즉시 강화':'확인 후 강화'}">${face(u)}<small>${u.title}</small><b>${title}</b></button>`})
+  }
+  tray.innerHTML = rows.length ? '<div class="compareHead">특별 강화</div><div class="chanceList">'+rows.sort((a,b)=>b.priority-a.priority).map(r=>r.html).join('')+'</div>' : ''
   syncSelection()
 }
 function portalSoldier(u) {
-  const tag = '끌어서 배치 · 강화'
+
   return `<span class="portrait unit95">
 
     <span class="rank95">${rankPlate(u)}</span><em class="element95">${element(u)}</em>
     <span class="walk95">${sprite(u)}</span>
-    <span class="tag95">${tag || '끌어서 배치 · 강화'}</span>
+
   </span>`
 }
 function offers(animate = false) {
@@ -1965,18 +1871,13 @@ function offers(animate = false) {
  <div class="rays"><div class="halo"></div></div>
  <button class="card rank${g}" data-pick="0" aria-label="${C.tiers[g]} ${u.title} 집기">
  ${portalSoldier(u)}
- <span class="bio"><b>${named(u)} ${stars(u)}</b><small>${type(u)}</small>
- <span class="abilities">${summary(u)
-   .map((x) => '<span>' + x + '</span>')
-   .join('')}</span></span>
- ${stamp(u.mark, '각인 ' + markSlots(u).length + '/' + capacityOf(u), false, levelOf(u, u.mark))}
- <span class="manaGain">${gainLabel(u)}</span></button>
- ${get(s.quick) ? '<button class="fastHint" data-act="pickFeed:' + s.quick + ':' + u.id + '">빠른 강화 · ' + named(get(s.quick)) + '</button>' : ''}
- <div class="rosterActions">${free ? btn('join:0', '영입', 'hot') : ''}${btn('replace:0', '교체', free?'tool':'hot', !s.army.some(R.fodder))}${btn('reserve', s.held ? '맞바꾸기' : '보관', 'reserveAction', false, s.held ? '보관한 ' + s.held.title + '와 교환' : '병사 한 명을 이번 원정 동안 보관')}${btn('offerSkills','스킬','tool')}${btn('pass', '귀환', 'tool')}</div>
+ <span class="bio"><b>${named(u)}</b><small>${type(u).split(' · ')[0]}</small></span>
+ ${stamp(u.mark, '', false, levelOf(u, u.mark))}</button>
+ <div class="rosterActions">${free ? btn('join:0', '영입', 'hot') : ''}${btn('replace:0', '교체', free?'tool':'hot', !s.army.some(R.fodder))}${btn('reserve', s.held ? '맞바꾸기' : '보관', 'reserveAction', false, s.held ? '보관한 ' + s.held.title + '와 교환' : '병사 한 명을 이번 원정 동안 보관')}${btn('pass', '귀환', 'tool')}</div>
  </div>`
   summons.hidden = false
   go.disabled = true
-  $('#hint').innerText = (s.lastDice && u.id===-10 ? D.evaluate({...s,dice:{faces:s.lastDice}}).pattern.split('').join(' + ')+' · '+C.tiers[g]+'　':'') + (u.bonusLV?'재료 +'+u.bonusLV+' LV':opt.tips&&s.r<=3?'빈 자리 영입 · 아군 위로 강화':'')
+  $('#hint').innerText = ''
   if (!animate || !opt.fx) return
   const el = summons.firstChild
   el.classList.add('appearing')
@@ -2168,7 +2069,7 @@ function transfer(i, id) {
     node.style.setProperty('--ink', inks[card.g])
     node.style.setProperty('--grade', gradeColors[card.g])
     node.querySelector('img.pixel').outerHTML = face(card)
-    node.querySelector('.unitStars,small').innerHTML = stars(card)
+    node.querySelector('.unitStars,small').innerHTML = card.lv===1?'':stars(card)
     const plate = node.querySelector('.actorLabel')
     if (plate) {
       plate.textContent = C.tiers[card.g] + ' · ' + card.title
@@ -2523,12 +2424,12 @@ function settings() {
        `<label>${name}<input type="range" min="0" max="100" step="1" value="${opt[key]}" data-channel="${key}" ${opt.sound ? '' : 'disabled'}><output>${opt[key]}%</output></label>`,
    )
    .join('')}</div>
-${row(btn('tips','초반 조작 안내 '+(opt.tips?'켜짐':'꺼짐'),'tool'))}
+${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolling),btn('tips','초반 조작 안내 '+(opt.tips?'켜짐':'꺼짐'),'tool'))}
  <details class="combatGuide"><summary>3가지 기본 조작</summary><div class="notice">① M · 주사위에서 소환, 빈 자리에 끌어 영입<br>② 아군 위에 놓아 강화, ◆에 놓아 새 각인 전수. 동일 각인 자동 성장<br>③ F · 전투 시작 및 다음 웨이브, 보스 전술에서 표적 확인</div></details>
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">주사위 6개 · 한 번에 행동력 1. 한 쌍은 실패, 두 쌍은 먼저 나온 쌍, 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 두 쌍은 병사 우선. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.11.1 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.11.2 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }

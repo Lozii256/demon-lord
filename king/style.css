@@ -6746,3 +6746,23 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #screen .rt1{color:#74efb6}
 #screen .rt2{color:#d7a1ff}
 #screen .rt3{color:#ffca59}
+/* Focus the recruit tray on changes to the soldier's role or imprint. */
+#screen #tray.compare:empty,#screen .drawn ~ #field #hint:empty{display:none}
+#screen .chanceList{display:grid;gap:5px;max-height:159px;overflow:auto}
+#screen .chanceList .opportunity{width:100%;display:flex;align-items:center;height:48px;padding:2px 7px;gap:5px;border:1px solid #495070;border-left:4px solid #c199fa;background:#202636}
+#screen .chanceList .opportunity:is(.job,.both){border-left-color:#ffcb64}
+#screen .chanceList .opportunity:hover{background:#39425b}
+.chanceList img{width:36px;height:36px}
+.chanceList small{font-size:15px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#screen .chanceList b{margin-left:auto;color:#e1bfff;font-size:15px;white-space:nowrap}
+#screen .chanceList :is(.job,.both) b,.compareHead{color:#ffda88}
+#party button[data-chance]:after{content:'◆';position:absolute;right:1px;top:1px;background:#14172c;color:#d4a3ff;border-radius:50%;padding:2px;font-size:16px;line-height:18px;z-index:5}
+#party button[data-chance=job]:after{content:'↑';color:#ffd173}
+#party button[data-chance=both]:after{content:'↑◆';color:#ffd173}
+#field #handMeter{position:absolute;z-index:8;top:4px;left:1%;width:98%;height:21px;padding:0 9px;box-sizing:border-box;background:linear-gradient(90deg,#854acb var(--fill),#17182bea var(--fill));font-size:14px;border:1px solid #ddba77}
+#field #handMeter.full{background:#ab243e}
+#field #handMeter svg{width:25px}
+#field .round{margin-top:25px}
+#screen .side.drawn .rosterActions{display:flex;gap:7px}
+#screen .side.drawn .rosterActions button{flex:1}
+#field .unitStars:empty,#screen #automation[hidden]{display:none!important}
