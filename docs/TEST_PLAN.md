@@ -139,3 +139,12 @@
 - [x] [후속 검증](https://github.com/Lozii256/demon-lord/actions/runs/50893255986) p13 고정, 44001~44100 원정 5,200판. 6후보와 현행에 기존·신규 전투 8,960건. p13은 별도 100시드에서 쉬움 단순 32→39승이며 고정 94편성 점유율 26.53%다. 전직·고정 전투는 두 묶음 통과.
 - [x] `node --test tools/balance-search/model.test.mjs` 4건, `python3 -B tools/balance-search/test_score.py` 3건, `python3 -B tools/balance-search/verify.py` 원자료 확인, 별도 Python 검산. [개발 회귀](https://github.com/Lozii256/demon-lord/actions/runs/50893255892) 193+25건, 빌드와 자동 브라우저 통과. 인수인계 형식 정상. 출시 검사 미완료 28건 차단 유지.
 - [ ] 사람 PC 원정·성장 후 노드 및 실제 적용 검증은 별도다. 승인된 추가 밸런스 변경이나 배포는 없다.
+
+## 2차 사제 탐색과 쉬움 최종전 · REQ-104~107 · 2026-12-22 KST
+
+[P13 2차 탐색과 30R 원인 분석](validation/v0.12.25/split-search/README.md). `codex/demon-lord-v0.12.25` 기준 5d361d6. 1737cba 최초 실패 후 f8231df 수정 및 탐색, 85b6872 후보 고정과 검증. 결과 기록 SHA는 `git log -1 --format=%H -- docs/validation/v0.12.25/split-search/README.md`로 확인한다.
+
+- [x] 신규 조합 20개, 현행 및 P13을 51001 계열 4,400원정·42,240전·60R 고정 2,068건으로 검증했다. 첫 실행의 단계 인자 누락을 수정하고 결과를 전부 다시 생성했다.
+- [x] 52001~52100에서 4조건 10,400원정, 53001~53016 전투 5,120건을 측정했다. 쉬움 단순 100판에서 현행 25승, P13 33승, s14 32승, s13 31승이다. 독립 전투 검사에서 s14는 통과, s13은 통과했다.
+- [x] 30R 관측 원정 400건의 원본 대조, 현행 손 선택 85쌍의 이벤트 및 3개 대표 사례 대조. `verify2.py`와 별도 검산, 실험 도구 Node 9건, Python 3건, [회귀·브라우저](https://github.com/Lozii256/demon-lord/actions/runs/50897793875) 193+25건과 빌드 통과. 출시 검사 기존 28건 차단 유지.
+- [ ] 사람 플레이와 실제 수치 적용은 별도다. 이번 검증으로 게임 목표 달성을 선언하지 않는다.

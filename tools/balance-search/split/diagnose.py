@@ -82,6 +82,14 @@ def analyze(folder,name,base):
          'layoutChange':paired([r['win'] for r in reached],[r['arranged']['win'] for r in reached]),
          'arranged':battle(reached,'arranged'),
          'unresolved':[r['seed'] for r in fail if not r['arranged']['win'] and not any(r['alternatives'].values())]}
+    # 첫 손 선택을 한 가지로 바꿨을 때 잃는 기존 승리까지 함께 센다.
+    out['replaceHand']={}
+    for key in ('guard','raise','rage','break'):
+        rows_with_option=[r for r in reached if key in r['alternatives']]
+        result=paired([r['win'] for r in rows_with_option],
+                      [r['alternatives'][key] for r in rows_with_option])
+        result['winsTotal']=len(win)+result['gained']-result['lost']
+        out['replaceHand'][key]=result
     for label,group in [('win',win),('loss',fail),('layoutSavedDetail',saved),('layoutLostDetail',lost)]:
         out[label]={'profile':profile(group),'original':battle(group,'final'),'arranged':battle(group,'arranged')}
     return out

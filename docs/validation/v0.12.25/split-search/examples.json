@@ -1,0 +1,425 @@
+{
+  "mode": "easy",
+  "policy": "simple",
+  "name": "current",
+  "round": 30,
+  "examples": [
+    {
+      "seed": 52016,
+      "checkedAgainstTrace": true,
+      "hp": 6394,
+      "atk": 315,
+      "bossHp": 13888,
+      "initial": {
+        "pos": [
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            5,
+            33
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            43
+          ],
+          [
+            8,
+            22
+          ]
+        ],
+        "noHand": {
+          "hand": "hold",
+          "win": false,
+          "phase2": 20,
+          "firstDeath": 20,
+          "firstCause": "추격검",
+          "firstUnit": "이단심문관",
+          "time": 36.7,
+          "left": 0,
+          "allyHpLeft": 0,
+          "bossHpLeft": 2526
+        },
+        "normal": {
+          "hand": "break",
+          "win": false,
+          "phase2": 16.4,
+          "firstDeath": 18.85,
+          "firstCause": "추격검",
+          "firstUnit": "이단심문관",
+          "time": 38.3,
+          "left": 0,
+          "allyHpLeft": 0,
+          "bossHpLeft": 212
+        },
+        "guard": {
+          "hand": "guard",
+          "win": true,
+          "phase2": 20,
+          "firstDeath": 22.45,
+          "firstCause": "추격검",
+          "firstUnit": "이단심문관",
+          "time": 41.1,
+          "left": 1,
+          "allyHpLeft": 149,
+          "bossHpLeft": 0
+        }
+      },
+      "arranged": {
+        "pos": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            3,
+            20
+          ],
+          [
+            4,
+            43
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            7,
+            32
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "noHand": {
+          "hand": "hold",
+          "win": false,
+          "phase2": 20,
+          "firstDeath": 22.45,
+          "firstCause": "추격검",
+          "firstUnit": "이단심문관",
+          "time": 39.6,
+          "left": 0,
+          "allyHpLeft": 0,
+          "bossHpLeft": 606
+        },
+        "normal": {
+          "hand": "break",
+          "win": true,
+          "phase2": 16.4,
+          "firstDeath": 18.85,
+          "firstCause": "추격검",
+          "firstUnit": "이단심문관",
+          "time": 38.45,
+          "left": 1,
+          "allyHpLeft": 125,
+          "bossHpLeft": 0
+        }
+      }
+    },
+    {
+      "seed": 52019,
+      "checkedAgainstTrace": true,
+      "hp": 4742,
+      "atk": 364,
+      "bossHp": 13888,
+      "initial": {
+        "pos": [
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            5,
+            33
+          ],
+          [
+            6,
+            21
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            41
+          ]
+        ],
+        "noHand": {
+          "hand": "hold",
+          "win": false,
+          "phase2": 20,
+          "firstDeath": 17.15,
+          "firstCause": "평타",
+          "firstUnit": "스켈레톤 파이터",
+          "time": 37.1,
+          "left": 0,
+          "allyHpLeft": 0,
+          "bossHpLeft": 683
+        },
+        "normal": {
+          "hand": "break",
+          "win": true,
+          "phase2": 16.4,
+          "firstDeath": 17.15,
+          "firstCause": "평타",
+          "firstUnit": "스켈레톤 파이터",
+          "time": 33.5,
+          "left": 3,
+          "allyHpLeft": 452,
+          "bossHpLeft": 0
+        },
+        "guard": {
+          "hand": "guard",
+          "win": true,
+          "phase2": 20,
+          "firstDeath": 20,
+          "firstCause": "수호",
+          "firstUnit": "스켈레톤 파이터",
+          "time": 35.5,
+          "left": 3,
+          "allyHpLeft": 540,
+          "bossHpLeft": 0
+        }
+      },
+      "arranged": {
+        "pos": [
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            43
+          ],
+          [
+            6,
+            32
+          ],
+          [
+            7,
+            20
+          ],
+          [
+            8,
+            12
+          ]
+        ],
+        "noHand": {
+          "hand": "hold",
+          "win": false,
+          "phase2": 20,
+          "firstDeath": 16.4,
+          "firstCause": "왕관 절단",
+          "firstUnit": "스켈레톤 파이터",
+          "time": 32.15,
+          "left": 0,
+          "allyHpLeft": 0,
+          "bossHpLeft": 2222
+        },
+        "normal": {
+          "hand": "break",
+          "win": false,
+          "phase2": 16.4,
+          "firstDeath": 16.4,
+          "firstCause": "수호",
+          "firstUnit": "스켈레톤 파이터",
+          "time": 30.9,
+          "left": 0,
+          "allyHpLeft": 0,
+          "bossHpLeft": 1431
+        }
+      }
+    },
+    {
+      "seed": 52007,
+      "checkedAgainstTrace": true,
+      "hp": 6083,
+      "atk": 350,
+      "bossHp": 13888,
+      "initial": {
+        "pos": [
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            5,
+            33
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            21
+          ],
+          [
+            8,
+            1
+          ]
+        ],
+        "noHand": {
+          "hand": "hold",
+          "win": false,
+          "phase2": 20,
+          "firstDeath": 20,
+          "firstCause": "추격검",
+          "firstUnit": "다크엘프 아처",
+          "time": 40,
+          "left": 0,
+          "allyHpLeft": 0,
+          "bossHpLeft": 2138
+        },
+        "normal": {
+          "hand": "break",
+          "win": false,
+          "phase2": 16.4,
+          "firstDeath": 18.85,
+          "firstCause": "추격검",
+          "firstUnit": "다크엘프 아처",
+          "time": 40.05,
+          "left": 0,
+          "allyHpLeft": 0,
+          "bossHpLeft": 157
+        },
+        "guard": {
+          "hand": "guard",
+          "win": true,
+          "phase2": 20,
+          "firstDeath": 24.9,
+          "firstCause": "추격검",
+          "firstUnit": "다크엘프 아처",
+          "time": 41.5,
+          "left": 3,
+          "allyHpLeft": 793,
+          "bossHpLeft": 0
+        }
+      },
+      "arranged": {
+        "pos": [
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            43
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            7,
+            20
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "noHand": {
+          "hand": "hold",
+          "win": false,
+          "phase2": 20,
+          "firstDeath": 22.45,
+          "firstCause": "수호",
+          "firstUnit": "스켈레톤 나이트",
+          "time": 41.9,
+          "left": 0,
+          "allyHpLeft": 0,
+          "bossHpLeft": 802
+        },
+        "normal": {
+          "hand": "break",
+          "win": false,
+          "phase2": 16.4,
+          "firstDeath": 18.85,
+          "firstCause": "추격검",
+          "firstUnit": "다크엘프 아처",
+          "time": 40.9,
+          "left": 0,
+          "allyHpLeft": 0,
+          "bossHpLeft": 686
+        }
+      }
+    }
+  ]
+}

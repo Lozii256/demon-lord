@@ -1,0 +1,3818 @@
+{
+  "current": {
+    "name": "current",
+    "all": {
+      "n": 100,
+      "wins": 25,
+      "at20": {
+        "n": 100,
+        "hp": 5440.5,
+        "atk": 292.5,
+        "stars3": 0.0,
+        "abs": 130.0,
+        "xp": 353.0,
+        "priests": 2.0,
+        "priest2": 2.0,
+        "priest3": 0.0,
+        "enemyHP": 15002.0,
+        "enemyAtk": 133.0,
+        "life": 3.0
+      },
+      "at21": {
+        "n": 99,
+        "hp": 5468,
+        "atk": 294,
+        "stars3": 0,
+        "abs": 135,
+        "xp": 358,
+        "priests": 2,
+        "priest2": 2,
+        "priest3": 0,
+        "enemyHP": 3578,
+        "enemyAtk": 159,
+        "life": 2
+      },
+      "at30": {
+        "n": 98,
+        "hp": 6217.5,
+        "atk": 328.5,
+        "stars3": 0.0,
+        "abs": 186.0,
+        "xp": 359.5,
+        "priests": 2.0,
+        "priest2": 1.0,
+        "priest3": 0.0,
+        "enemyHP": 13888.0,
+        "enemyAtk": 119.0,
+        "life": 2.0
+      }
+    },
+    "arrivals": {
+      "n": 98,
+      "wins": 25,
+      "at20": {
+        "n": 98,
+        "hp": 5448.5,
+        "atk": 292.0,
+        "stars3": 0.0,
+        "abs": 130.0,
+        "xp": 351.0,
+        "priests": 2.0,
+        "priest2": 2.0,
+        "priest3": 0.0,
+        "enemyHP": 15002.0,
+        "enemyAtk": 133.0,
+        "life": 3.0
+      },
+      "at21": {
+        "n": 98,
+        "hp": 5468.0,
+        "atk": 294.0,
+        "stars3": 0.0,
+        "abs": 135.0,
+        "xp": 358.0,
+        "priests": 2.0,
+        "priest2": 2.0,
+        "priest3": 0.0,
+        "enemyHP": 3578.0,
+        "enemyAtk": 159.0,
+        "life": 2.0
+      },
+      "at30": {
+        "n": 98,
+        "hp": 6217.5,
+        "atk": 328.5,
+        "stars3": 0.0,
+        "abs": 186.0,
+        "xp": 359.5,
+        "priests": 2.0,
+        "priest2": 1.0,
+        "priest3": 0.0,
+        "enemyHP": 13888.0,
+        "enemyAtk": 119.0,
+        "life": 2.0
+      }
+    },
+    "earlierDeaths": {
+      "29": 1,
+      "20": 1
+    },
+    "per20": {
+      "True": {
+        "n": 27,
+        "wins": 20,
+        "at20": {
+          "n": 27,
+          "hp": 5252,
+          "atk": 288,
+          "stars3": 0,
+          "abs": 138,
+          "xp": 380,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 27,
+          "hp": 5389,
+          "atk": 296,
+          "stars3": 0,
+          "abs": 151,
+          "xp": 358,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 3433,
+          "enemyAtk": 161,
+          "life": 3
+        },
+        "at30": {
+          "n": 27,
+          "hp": 6397,
+          "atk": 332,
+          "stars3": 1,
+          "abs": 203,
+          "xp": 320,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 3
+        }
+      },
+      "False": {
+        "n": 73,
+        "wins": 5,
+        "at20": {
+          "n": 73,
+          "hp": 5441,
+          "atk": 293,
+          "stars3": 0,
+          "abs": 127,
+          "xp": 348,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 72,
+          "hp": 5468.0,
+          "atk": 294.0,
+          "stars3": 0.0,
+          "abs": 130.0,
+          "xp": 357.0,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 3609.5,
+          "enemyAtk": 158.5,
+          "life": 2.0
+        },
+        "at30": {
+          "n": 71,
+          "hp": 6153,
+          "atk": 327,
+          "stars3": 0,
+          "abs": 180,
+          "xp": 372,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 2
+        }
+      }
+    },
+    "per20Reached": {
+      "True": {
+        "n": 27,
+        "wins": 20,
+        "at20": {
+          "n": 27,
+          "hp": 5252,
+          "atk": 288,
+          "stars3": 0,
+          "abs": 138,
+          "xp": 380,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 27,
+          "hp": 5389,
+          "atk": 296,
+          "stars3": 0,
+          "abs": 151,
+          "xp": 358,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 3433,
+          "enemyAtk": 161,
+          "life": 3
+        },
+        "at30": {
+          "n": 27,
+          "hp": 6397,
+          "atk": 332,
+          "stars3": 1,
+          "abs": 203,
+          "xp": 320,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 3
+        }
+      },
+      "False": {
+        "n": 71,
+        "wins": 5,
+        "at20": {
+          "n": 71,
+          "hp": 5456,
+          "atk": 293,
+          "stars3": 0,
+          "abs": 127,
+          "xp": 348,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 71,
+          "hp": 5468,
+          "atk": 294,
+          "stars3": 0,
+          "abs": 130,
+          "xp": 358,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 3612,
+          "enemyAtk": 158,
+          "life": 2
+        },
+        "at30": {
+          "n": 71,
+          "hp": 6153,
+          "atk": 327,
+          "stars3": 0,
+          "abs": 180,
+          "xp": 372,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 2
+        }
+      }
+    },
+    "byStars3": {
+      "0": [
+        8,
+        68
+      ],
+      "1": [
+        4,
+        10
+      ],
+      "2": [
+        2,
+        5
+      ],
+      "3": [
+        1,
+        2
+      ],
+      "4": [
+        1,
+        2
+      ],
+      "6": [
+        0,
+        1
+      ],
+      "7": [
+        2,
+        2
+      ],
+      "8": [
+        7,
+        8
+      ]
+    },
+    "byPriests": {
+      "1": [
+        15,
+        45
+      ],
+      "2": [
+        9,
+        43
+      ],
+      "3": [
+        1,
+        10
+      ]
+    },
+    "beforeHand": 13,
+    "beforeHandArranged": 14,
+    "handSaved": 12,
+    "alternativeWins": {
+      "guard": 8
+    },
+    "alternativesAvailable": {
+      "guard": 73,
+      "rage": 73,
+      "hold": 73
+    },
+    "anyAlternative": [
+      52007,
+      52016,
+      52025,
+      52037,
+      52061,
+      52073,
+      52092,
+      52099
+    ],
+    "layoutSaved": [
+      52016,
+      52037,
+      52056,
+      52082,
+      52099
+    ],
+    "layoutLost": [
+      52019,
+      52036,
+      52069,
+      52074,
+      52088,
+      52095
+    ],
+    "layoutChange": {
+      "count": 98,
+      "lost": 6,
+      "gained": 5,
+      "p": 1
+    },
+    "arranged": {
+      "n": 98,
+      "wins": 24,
+      "wipe": 74,
+      "timeout": 0,
+      "bossAlive": 74,
+      "frontWipe": 86,
+      "hand": {
+        "break": 84,
+        "none": 14
+      },
+      "firstCause": {
+        "왕관 절단": 32,
+        "추격검": 48,
+        "평타": 13,
+        "타락 참격": 3,
+        "수호": 2
+      },
+      "median": {
+        "front": 3.0,
+        "firstDeath": 20.0,
+        "time": 39.6,
+        "damage": 12133.5,
+        "enemyDamage": 6682.0,
+        "heal": 479.5,
+        "enemyHeal": 0.0,
+        "enemyHpLeft": 1754.5,
+        "bossHpLeft": 1754.5,
+        "enemyLeft": 1.0,
+        "handDamage": 1389.0
+      }
+    },
+    "unresolved": [
+      52001,
+      52002,
+      52003,
+      52004,
+      52005,
+      52006,
+      52008,
+      52009,
+      52012,
+      52013,
+      52015,
+      52017,
+      52018,
+      52020,
+      52021,
+      52022,
+      52023,
+      52024,
+      52026,
+      52027,
+      52028,
+      52029,
+      52033,
+      52034,
+      52038,
+      52041,
+      52042,
+      52043,
+      52045,
+      52047,
+      52048,
+      52049,
+      52052,
+      52053,
+      52054,
+      52055,
+      52057,
+      52058,
+      52059,
+      52060,
+      52062,
+      52063,
+      52065,
+      52066,
+      52068,
+      52070,
+      52071,
+      52072,
+      52075,
+      52077,
+      52078,
+      52080,
+      52081,
+      52083,
+      52084,
+      52085,
+      52086,
+      52090,
+      52091,
+      52093,
+      52094,
+      52096,
+      52097
+    ],
+    "replaceHand": {
+      "guard": {
+        "count": 85,
+        "lost": 3,
+        "gained": 8,
+        "p": 0.2265625,
+        "winsTotal": 30
+      },
+      "raise": {
+        "count": 0,
+        "lost": 0,
+        "gained": 0,
+        "p": 1,
+        "winsTotal": 25
+      },
+      "rage": {
+        "count": 85,
+        "lost": 8,
+        "gained": 0,
+        "p": 0.0078125,
+        "winsTotal": 17
+      },
+      "break": {
+        "count": 0,
+        "lost": 0,
+        "gained": 0,
+        "p": 1,
+        "winsTotal": 25
+      }
+    },
+    "win": {
+      "profile": {
+        "n": 25,
+        "wins": 25,
+        "at20": {
+          "n": 25,
+          "hp": 5063,
+          "atk": 294,
+          "stars3": 0,
+          "abs": 139,
+          "xp": 386,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 25,
+          "hp": 5187,
+          "atk": 301,
+          "stars3": 0,
+          "abs": 147,
+          "xp": 366,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 3433,
+          "enemyAtk": 163,
+          "life": 3
+        },
+        "at30": {
+          "n": 25,
+          "hp": 6188,
+          "atk": 346,
+          "stars3": 2,
+          "abs": 203,
+          "xp": 292,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 1,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 3
+        }
+      },
+      "original": {
+        "n": 25,
+        "wins": 25,
+        "wipe": 0,
+        "timeout": 0,
+        "bossAlive": 0,
+        "frontWipe": 8,
+        "hand": {
+          "none": 13,
+          "break": 12
+        },
+        "firstCause": {
+          "타락 참격": 1,
+          "추격검": 18,
+          "평타": 4,
+          "왕관 절단": 2
+        },
+        "median": {
+          "front": 4,
+          "firstDeath": 20,
+          "time": 35.4,
+          "damage": 13888,
+          "enemyDamage": 5892,
+          "heal": 867,
+          "enemyHeal": 0,
+          "enemyHpLeft": 0,
+          "bossHpLeft": 0,
+          "enemyLeft": 0,
+          "handDamage": 0
+        }
+      },
+      "arranged": {
+        "n": 25,
+        "wins": 19,
+        "wipe": 6,
+        "timeout": 0,
+        "bossAlive": 6,
+        "frontWipe": 13,
+        "hand": {
+          "none": 13,
+          "break": 12
+        },
+        "firstCause": {
+          "평타": 5,
+          "추격검": 16,
+          "수호": 1,
+          "타락 참격": 2,
+          "왕관 절단": 1
+        },
+        "median": {
+          "front": 3,
+          "firstDeath": 20,
+          "time": 35.6,
+          "damage": 13888,
+          "enemyDamage": 6436,
+          "heal": 658,
+          "enemyHeal": 0,
+          "enemyHpLeft": 0,
+          "bossHpLeft": 0,
+          "enemyLeft": 0,
+          "handDamage": 0
+        }
+      }
+    },
+    "loss": {
+      "profile": {
+        "n": 73,
+        "wins": 0,
+        "at20": {
+          "n": 73,
+          "hp": 5560,
+          "atk": 290,
+          "stars3": 0,
+          "abs": 127,
+          "xp": 346,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 73,
+          "hp": 5620,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 131,
+          "xp": 358,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 3612,
+          "enemyAtk": 158,
+          "life": 2
+        },
+        "at30": {
+          "n": 73,
+          "hp": 6313,
+          "atk": 325,
+          "stars3": 0,
+          "abs": 180,
+          "xp": 372,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 2
+        }
+      },
+      "original": {
+        "n": 73,
+        "wins": 0,
+        "wipe": 73,
+        "timeout": 0,
+        "bossAlive": 73,
+        "frontWipe": 73,
+        "hand": {
+          "break": 73
+        },
+        "firstCause": {
+          "왕관 절단": 28,
+          "추격검": 28,
+          "평타": 14,
+          "타락 참격": 2,
+          "수호": 1
+        },
+        "median": {
+          "front": 5,
+          "firstDeath": 20,
+          "time": 39.75,
+          "damage": 10885,
+          "enemyDamage": 6885,
+          "heal": 410,
+          "enemyHeal": 0,
+          "enemyHpLeft": 3003,
+          "bossHpLeft": 3003,
+          "enemyLeft": 1,
+          "handDamage": 1389
+        }
+      },
+      "arranged": {
+        "n": 73,
+        "wins": 5,
+        "wipe": 68,
+        "timeout": 0,
+        "bossAlive": 68,
+        "frontWipe": 73,
+        "hand": {
+          "break": 72,
+          "none": 1
+        },
+        "firstCause": {
+          "왕관 절단": 31,
+          "추격검": 32,
+          "평타": 8,
+          "타락 참격": 1,
+          "수호": 1
+        },
+        "median": {
+          "front": 3,
+          "firstDeath": 20,
+          "time": 39.7,
+          "damage": 10903,
+          "enemyDamage": 6747,
+          "heal": 406,
+          "enemyHeal": 0,
+          "enemyHpLeft": 2985,
+          "bossHpLeft": 2985,
+          "enemyLeft": 1,
+          "handDamage": 1389
+        }
+      }
+    },
+    "layoutSavedDetail": {
+      "profile": {
+        "n": 5,
+        "wins": 0,
+        "at20": {
+          "n": 5,
+          "hp": 5764,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 132,
+          "xp": 356,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 5,
+          "hp": 5894,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 138,
+          "xp": 363,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 3568,
+          "enemyAtk": 168,
+          "life": 2
+        },
+        "at30": {
+          "n": 5,
+          "hp": 6645,
+          "atk": 326,
+          "stars3": 0,
+          "abs": 194,
+          "xp": 319,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 3
+        }
+      },
+      "original": {
+        "n": 5,
+        "wins": 0,
+        "wipe": 5,
+        "timeout": 0,
+        "bossAlive": 5,
+        "frontWipe": 5,
+        "hand": {
+          "break": 5
+        },
+        "firstCause": {
+          "추격검": 4,
+          "평타": 1
+        },
+        "median": {
+          "front": 5,
+          "firstDeath": 19.1,
+          "time": 39.6,
+          "damage": 13449,
+          "enemyDamage": 7313,
+          "heal": 470,
+          "enemyHeal": 0,
+          "enemyHpLeft": 439,
+          "bossHpLeft": 439,
+          "enemyLeft": 1,
+          "handDamage": 1389
+        }
+      },
+      "arranged": {
+        "n": 5,
+        "wins": 5,
+        "wipe": 0,
+        "timeout": 0,
+        "bossAlive": 0,
+        "frontWipe": 5,
+        "hand": {
+          "break": 4,
+          "none": 1
+        },
+        "firstCause": {
+          "추격검": 2,
+          "평타": 2,
+          "왕관 절단": 1
+        },
+        "median": {
+          "front": 3,
+          "firstDeath": 18.85,
+          "time": 39.8,
+          "damage": 13888,
+          "enemyDamage": 7198,
+          "heal": 469,
+          "enemyHeal": 0,
+          "enemyHpLeft": 0,
+          "bossHpLeft": 0,
+          "enemyLeft": 0,
+          "handDamage": 1389
+        }
+      }
+    },
+    "layoutLostDetail": {
+      "profile": {
+        "n": 6,
+        "wins": 6,
+        "at20": {
+          "n": 6,
+          "hp": 4958.0,
+          "atk": 299.5,
+          "stars3": 0.0,
+          "abs": 131.0,
+          "xp": 330.0,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 15002.0,
+          "enemyAtk": 133.0,
+          "life": 3.0
+        },
+        "at21": {
+          "n": 6,
+          "hp": 5038.5,
+          "atk": 301.0,
+          "stars3": 0.0,
+          "abs": 139.5,
+          "xp": 334.0,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 3736.0,
+          "enemyAtk": 161.0,
+          "life": 2.0
+        },
+        "at30": {
+          "n": 6,
+          "hp": 5865.0,
+          "atk": 344.0,
+          "stars3": 0.5,
+          "abs": 188.0,
+          "xp": 356.5,
+          "priests": 2.0,
+          "priest2": 1.5,
+          "priest3": 0.0,
+          "enemyHP": 13888.0,
+          "enemyAtk": 119.0,
+          "life": 2.5
+        }
+      },
+      "original": {
+        "n": 6,
+        "wins": 6,
+        "wipe": 0,
+        "timeout": 0,
+        "bossAlive": 0,
+        "frontWipe": 6,
+        "hand": {
+          "break": 5,
+          "none": 1
+        },
+        "firstCause": {
+          "평타": 1,
+          "왕관 절단": 1,
+          "추격검": 4
+        },
+        "median": {
+          "front": 4.0,
+          "firstDeath": 19.425,
+          "time": 38.2,
+          "damage": 13888.0,
+          "enemyDamage": 7231.5,
+          "heal": 899.5,
+          "enemyHeal": 0.0,
+          "enemyHpLeft": 0.0,
+          "bossHpLeft": 0.0,
+          "enemyLeft": 0.0,
+          "handDamage": 1389.0
+        }
+      },
+      "arranged": {
+        "n": 6,
+        "wins": 0,
+        "wipe": 6,
+        "timeout": 0,
+        "bossAlive": 6,
+        "frontWipe": 6,
+        "hand": {
+          "break": 6
+        },
+        "firstCause": {
+          "수호": 1,
+          "추격검": 5
+        },
+        "median": {
+          "front": 3.0,
+          "firstDeath": 18.85,
+          "time": 40.7,
+          "damage": 13572.0,
+          "enemyDamage": 7287.0,
+          "heal": 594.0,
+          "enemyHeal": 0.0,
+          "enemyHpLeft": 316.0,
+          "bossHpLeft": 316.0,
+          "enemyLeft": 1.0,
+          "handDamage": 1389.0
+        }
+      }
+    },
+    "paired": {
+      "current": {
+        "count": 100,
+        "lost": 0,
+        "gained": 0,
+        "p": 1
+      },
+      "p13": {
+        "count": 100,
+        "lost": 8,
+        "gained": 0,
+        "p": 0.0078125
+      },
+      "s14": {
+        "count": 100,
+        "lost": 7,
+        "gained": 0,
+        "p": 0.015625
+      },
+      "s13": {
+        "count": 100,
+        "lost": 6,
+        "gained": 0,
+        "p": 0.03125
+      }
+    }
+  },
+  "p13": {
+    "name": "p13",
+    "all": {
+      "n": 100,
+      "wins": 33,
+      "at20": {
+        "n": 100,
+        "hp": 5440.5,
+        "atk": 292.5,
+        "stars3": 0.0,
+        "abs": 130.0,
+        "xp": 351.0,
+        "priests": 2.0,
+        "priest2": 2.0,
+        "priest3": 0.0,
+        "enemyHP": 15002.0,
+        "enemyAtk": 133.0,
+        "life": 3.0
+      },
+      "at21": {
+        "n": 99,
+        "hp": 5475,
+        "atk": 294,
+        "stars3": 0,
+        "abs": 136,
+        "xp": 358,
+        "priests": 2,
+        "priest2": 2,
+        "priest3": 0,
+        "enemyHP": 3578,
+        "enemyAtk": 159,
+        "life": 2
+      },
+      "at30": {
+        "n": 99,
+        "hp": 6212,
+        "atk": 330,
+        "stars3": 0,
+        "abs": 186,
+        "xp": 350,
+        "priests": 2,
+        "priest2": 1,
+        "priest3": 0,
+        "enemyHP": 13888,
+        "enemyAtk": 119,
+        "life": 3
+      }
+    },
+    "arrivals": {
+      "n": 99,
+      "wins": 33,
+      "at20": {
+        "n": 99,
+        "hp": 5441,
+        "atk": 292,
+        "stars3": 0,
+        "abs": 130,
+        "xp": 350,
+        "priests": 2,
+        "priest2": 2,
+        "priest3": 0,
+        "enemyHP": 15002,
+        "enemyAtk": 133,
+        "life": 3
+      },
+      "at21": {
+        "n": 99,
+        "hp": 5475,
+        "atk": 294,
+        "stars3": 0,
+        "abs": 136,
+        "xp": 358,
+        "priests": 2,
+        "priest2": 2,
+        "priest3": 0,
+        "enemyHP": 3578,
+        "enemyAtk": 159,
+        "life": 2
+      },
+      "at30": {
+        "n": 99,
+        "hp": 6212,
+        "atk": 330,
+        "stars3": 0,
+        "abs": 186,
+        "xp": 350,
+        "priests": 2,
+        "priest2": 1,
+        "priest3": 0,
+        "enemyHP": 13888,
+        "enemyAtk": 119,
+        "life": 3
+      }
+    },
+    "earlierDeaths": {
+      "20": 1
+    },
+    "per20": {
+      "True": {
+        "n": 36,
+        "wins": 28,
+        "at20": {
+          "n": 36,
+          "hp": 5299.5,
+          "atk": 293.0,
+          "stars3": 0.0,
+          "abs": 137.0,
+          "xp": 355.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 15002.0,
+          "enemyAtk": 133.0,
+          "life": 3.0
+        },
+        "at21": {
+          "n": 36,
+          "hp": 5462.0,
+          "atk": 300.0,
+          "stars3": 0.0,
+          "abs": 147.5,
+          "xp": 357.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 3487.0,
+          "enemyAtk": 162.0,
+          "life": 3.0
+        },
+        "at30": {
+          "n": 36,
+          "hp": 6395.5,
+          "atk": 343.5,
+          "stars3": 1.5,
+          "abs": 201.0,
+          "xp": 320.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 13888.0,
+          "enemyAtk": 119.0,
+          "life": 3.0
+        }
+      },
+      "False": {
+        "n": 64,
+        "wins": 5,
+        "at20": {
+          "n": 64,
+          "hp": 5462.0,
+          "atk": 292.0,
+          "stars3": 0.0,
+          "abs": 126.0,
+          "xp": 348.0,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 15002.0,
+          "enemyAtk": 133.0,
+          "life": 3.0
+        },
+        "at21": {
+          "n": 63,
+          "hp": 5475,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 127,
+          "xp": 372,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 3607,
+          "enemyAtk": 158,
+          "life": 2
+        },
+        "at30": {
+          "n": 63,
+          "hp": 6153,
+          "atk": 326,
+          "stars3": 0,
+          "abs": 177,
+          "xp": 374,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 2
+        }
+      }
+    },
+    "per20Reached": {
+      "True": {
+        "n": 36,
+        "wins": 28,
+        "at20": {
+          "n": 36,
+          "hp": 5299.5,
+          "atk": 293.0,
+          "stars3": 0.0,
+          "abs": 137.0,
+          "xp": 355.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 15002.0,
+          "enemyAtk": 133.0,
+          "life": 3.0
+        },
+        "at21": {
+          "n": 36,
+          "hp": 5462.0,
+          "atk": 300.0,
+          "stars3": 0.0,
+          "abs": 147.5,
+          "xp": 357.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 3487.0,
+          "enemyAtk": 162.0,
+          "life": 3.0
+        },
+        "at30": {
+          "n": 36,
+          "hp": 6395.5,
+          "atk": 343.5,
+          "stars3": 1.5,
+          "abs": 201.0,
+          "xp": 320.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 13888.0,
+          "enemyAtk": 119.0,
+          "life": 3.0
+        }
+      },
+      "False": {
+        "n": 63,
+        "wins": 5,
+        "at20": {
+          "n": 63,
+          "hp": 5468,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 126,
+          "xp": 348,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 63,
+          "hp": 5475,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 127,
+          "xp": 372,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 3607,
+          "enemyAtk": 158,
+          "life": 2
+        },
+        "at30": {
+          "n": 63,
+          "hp": 6153,
+          "atk": 326,
+          "stars3": 0,
+          "abs": 177,
+          "xp": 374,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 2
+        }
+      }
+    },
+    "byStars3": {
+      "0": [
+        9,
+        66
+      ],
+      "1": [
+        5,
+        9
+      ],
+      "2": [
+        3,
+        5
+      ],
+      "3": [
+        2,
+        2
+      ],
+      "4": [
+        3,
+        4
+      ],
+      "6": [
+        1,
+        2
+      ],
+      "7": [
+        3,
+        3
+      ],
+      "8": [
+        7,
+        8
+      ]
+    },
+    "byPriests": {
+      "1": [
+        17,
+        45
+      ],
+      "2": [
+        13,
+        43
+      ],
+      "3": [
+        3,
+        11
+      ]
+    },
+    "beforeHand": 14,
+    "beforeHandArranged": 18,
+    "handSaved": 19,
+    "alternativeWins": {
+      "guard": 10
+    },
+    "alternativesAvailable": {
+      "guard": 66,
+      "rage": 66,
+      "hold": 66
+    },
+    "anyAlternative": [
+      52006,
+      52016,
+      52020,
+      52028,
+      52037,
+      52061,
+      52073,
+      52092,
+      52097,
+      52099
+    ],
+    "layoutSaved": [
+      52016,
+      52037,
+      52056,
+      52082,
+      52092,
+      52097,
+      52099
+    ],
+    "layoutLost": [
+      52015,
+      52026,
+      52049,
+      52095
+    ],
+    "layoutChange": {
+      "count": 99,
+      "lost": 4,
+      "gained": 7,
+      "p": 0.548828125
+    },
+    "arranged": {
+      "n": 99,
+      "wins": 36,
+      "wipe": 63,
+      "timeout": 0,
+      "bossAlive": 63,
+      "frontWipe": 85,
+      "hand": {
+        "break": 81,
+        "none": 18
+      },
+      "firstCause": {
+        "추격검": 53,
+        "타락 참격": 7,
+        "왕관 절단": 24,
+        "수호": 3,
+        "평타": 12
+      },
+      "median": {
+        "front": 3,
+        "firstDeath": 20,
+        "time": 38.45,
+        "damage": 12568,
+        "enemyDamage": 6590,
+        "heal": 474,
+        "enemyHeal": 0,
+        "enemyHpLeft": 1320,
+        "bossHpLeft": 1320,
+        "enemyLeft": 1,
+        "handDamage": 1389
+      }
+    },
+    "unresolved": [
+      52001,
+      52002,
+      52003,
+      52004,
+      52005,
+      52008,
+      52009,
+      52010,
+      52012,
+      52013,
+      52017,
+      52018,
+      52021,
+      52022,
+      52023,
+      52024,
+      52027,
+      52034,
+      52038,
+      52041,
+      52042,
+      52043,
+      52045,
+      52047,
+      52048,
+      52052,
+      52053,
+      52054,
+      52055,
+      52057,
+      52058,
+      52059,
+      52060,
+      52062,
+      52063,
+      52065,
+      52066,
+      52068,
+      52071,
+      52072,
+      52075,
+      52077,
+      52078,
+      52080,
+      52081,
+      52083,
+      52084,
+      52085,
+      52086,
+      52090,
+      52091,
+      52093,
+      52094,
+      52096
+    ],
+    "replaceHand": {
+      "guard": {
+        "count": 85,
+        "lost": 3,
+        "gained": 10,
+        "p": 0.09228515625,
+        "winsTotal": 40
+      },
+      "raise": {
+        "count": 0,
+        "lost": 0,
+        "gained": 0,
+        "p": 1,
+        "winsTotal": 33
+      },
+      "rage": {
+        "count": 85,
+        "lost": 12,
+        "gained": 0,
+        "p": 0.00048828125,
+        "winsTotal": 21
+      },
+      "break": {
+        "count": 0,
+        "lost": 0,
+        "gained": 0,
+        "p": 1,
+        "winsTotal": 33
+      }
+    },
+    "win": {
+      "profile": {
+        "n": 33,
+        "wins": 33,
+        "at20": {
+          "n": 33,
+          "hp": 5128,
+          "atk": 300,
+          "stars3": 0,
+          "abs": 138,
+          "xp": 378,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 33,
+          "hp": 5324,
+          "atk": 306,
+          "stars3": 0,
+          "abs": 145,
+          "xp": 358,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 3505,
+          "enemyAtk": 163,
+          "life": 3
+        },
+        "at30": {
+          "n": 33,
+          "hp": 6212,
+          "atk": 350,
+          "stars3": 2,
+          "abs": 203,
+          "xp": 252,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 3
+        }
+      },
+      "original": {
+        "n": 33,
+        "wins": 33,
+        "wipe": 0,
+        "timeout": 0,
+        "bossAlive": 0,
+        "frontWipe": 10,
+        "hand": {
+          "break": 19,
+          "none": 14
+        },
+        "firstCause": {
+          "추격검": 28,
+          "평타": 5
+        },
+        "median": {
+          "front": 4,
+          "firstDeath": 20,
+          "time": 34.7,
+          "damage": 13888,
+          "enemyDamage": 5970,
+          "heal": 672,
+          "enemyHeal": 0,
+          "enemyHpLeft": 0,
+          "bossHpLeft": 0,
+          "enemyLeft": 0,
+          "handDamage": 1389
+        }
+      },
+      "arranged": {
+        "n": 33,
+        "wins": 29,
+        "wipe": 4,
+        "timeout": 0,
+        "bossAlive": 4,
+        "frontWipe": 20,
+        "hand": {
+          "none": 17,
+          "break": 16
+        },
+        "firstCause": {
+          "수호": 2,
+          "추격검": 21,
+          "평타": 5,
+          "타락 참격": 4,
+          "왕관 절단": 1
+        },
+        "median": {
+          "front": 3,
+          "firstDeath": 20,
+          "time": 37,
+          "damage": 13888,
+          "enemyDamage": 6309,
+          "heal": 496,
+          "enemyHeal": 0,
+          "enemyHpLeft": 0,
+          "bossHpLeft": 0,
+          "enemyLeft": 0,
+          "handDamage": 0
+        }
+      }
+    },
+    "loss": {
+      "profile": {
+        "n": 66,
+        "wins": 0,
+        "at20": {
+          "n": 66,
+          "hp": 5552.0,
+          "atk": 289.0,
+          "stars3": 0.0,
+          "abs": 126.0,
+          "xp": 348.0,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 15002.0,
+          "enemyAtk": 133.0,
+          "life": 3.0
+        },
+        "at21": {
+          "n": 66,
+          "hp": 5610.5,
+          "atk": 291.5,
+          "stars3": 0.0,
+          "abs": 128.0,
+          "xp": 360.5,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 3596.5,
+          "enemyAtk": 158.5,
+          "life": 2.0
+        },
+        "at30": {
+          "n": 66,
+          "hp": 6262.5,
+          "atk": 323.0,
+          "stars3": 0.0,
+          "abs": 179.0,
+          "xp": 376.0,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 13888.0,
+          "enemyAtk": 119.0,
+          "life": 2.0
+        }
+      },
+      "original": {
+        "n": 66,
+        "wins": 0,
+        "wipe": 66,
+        "timeout": 0,
+        "bossAlive": 65,
+        "frontWipe": 66,
+        "hand": {
+          "break": 66
+        },
+        "firstCause": {
+          "추격검": 30,
+          "타락 참격": 2,
+          "왕관 절단": 22,
+          "평타": 12
+        },
+        "median": {
+          "front": 5.0,
+          "firstDeath": 20.0,
+          "time": 39.425,
+          "damage": 11682.5,
+          "enemyDamage": 6890.0,
+          "heal": 425.5,
+          "enemyHeal": 0.0,
+          "enemyHpLeft": 2205.5,
+          "bossHpLeft": 2205.5,
+          "enemyLeft": 1.0,
+          "handDamage": 1389.0
+        }
+      },
+      "arranged": {
+        "n": 66,
+        "wins": 7,
+        "wipe": 59,
+        "timeout": 0,
+        "bossAlive": 59,
+        "frontWipe": 65,
+        "hand": {
+          "break": 65,
+          "none": 1
+        },
+        "firstCause": {
+          "추격검": 32,
+          "타락 참격": 3,
+          "왕관 절단": 23,
+          "평타": 7,
+          "수호": 1
+        },
+        "median": {
+          "front": 3.0,
+          "firstDeath": 20.0,
+          "time": 39.425,
+          "damage": 11674.0,
+          "enemyDamage": 6723.0,
+          "heal": 459.0,
+          "enemyHeal": 0.0,
+          "enemyHpLeft": 2214.0,
+          "bossHpLeft": 2214.0,
+          "enemyLeft": 1.0,
+          "handDamage": 1389.0
+        }
+      }
+    },
+    "layoutSavedDetail": {
+      "profile": {
+        "n": 7,
+        "wins": 0,
+        "at20": {
+          "n": 7,
+          "hp": 5710,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 132,
+          "xp": 356,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 7,
+          "hp": 5803,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 138,
+          "xp": 363,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 3568,
+          "enemyAtk": 150,
+          "life": 2
+        },
+        "at30": {
+          "n": 7,
+          "hp": 6394,
+          "atk": 338,
+          "stars3": 0,
+          "abs": 194,
+          "xp": 319,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 2
+        }
+      },
+      "original": {
+        "n": 7,
+        "wins": 0,
+        "wipe": 7,
+        "timeout": 0,
+        "bossAlive": 6,
+        "frontWipe": 7,
+        "hand": {
+          "break": 7
+        },
+        "firstCause": {
+          "추격검": 6,
+          "평타": 1
+        },
+        "median": {
+          "front": 5,
+          "firstDeath": 18.85,
+          "time": 39.6,
+          "damage": 13634,
+          "enemyDamage": 7313,
+          "heal": 470,
+          "enemyHeal": 0,
+          "enemyHpLeft": 254,
+          "bossHpLeft": 254,
+          "enemyLeft": 1,
+          "handDamage": 1389
+        }
+      },
+      "arranged": {
+        "n": 7,
+        "wins": 7,
+        "wipe": 0,
+        "timeout": 0,
+        "bossAlive": 0,
+        "frontWipe": 6,
+        "hand": {
+          "break": 6,
+          "none": 1
+        },
+        "firstCause": {
+          "추격검": 4,
+          "평타": 2,
+          "왕관 절단": 1
+        },
+        "median": {
+          "front": 3,
+          "firstDeath": 18.85,
+          "time": 38.45,
+          "damage": 13888,
+          "enemyDamage": 7127,
+          "heal": 469,
+          "enemyHeal": 0,
+          "enemyHpLeft": 0,
+          "bossHpLeft": 0,
+          "enemyLeft": 0,
+          "handDamage": 1389
+        }
+      }
+    },
+    "layoutLostDetail": {
+      "profile": {
+        "n": 4,
+        "wins": 4,
+        "at20": {
+          "n": 4,
+          "hp": 4757.5,
+          "atk": 312.0,
+          "stars3": 0.0,
+          "abs": 133.5,
+          "xp": 338.0,
+          "priests": 2.5,
+          "priest2": 2.5,
+          "priest3": 0.0,
+          "enemyHP": 15002.0,
+          "enemyAtk": 133.0,
+          "life": 3.0
+        },
+        "at21": {
+          "n": 4,
+          "hp": 4888.5,
+          "atk": 317.5,
+          "stars3": 0.0,
+          "abs": 143.5,
+          "xp": 383.0,
+          "priests": 2.5,
+          "priest2": 2.5,
+          "priest3": 0.0,
+          "enemyHP": 3705.0,
+          "enemyAtk": 149.0,
+          "life": 3.0
+        },
+        "at30": {
+          "n": 4,
+          "hp": 6021.5,
+          "atk": 358.0,
+          "stars3": 1.0,
+          "abs": 194.0,
+          "xp": 294.5,
+          "priests": 2.5,
+          "priest2": 2.5,
+          "priest3": 0.0,
+          "enemyHP": 13888.0,
+          "enemyAtk": 119.0,
+          "life": 3.0
+        }
+      },
+      "original": {
+        "n": 4,
+        "wins": 4,
+        "wipe": 0,
+        "timeout": 0,
+        "bossAlive": 0,
+        "frontWipe": 4,
+        "hand": {
+          "break": 3,
+          "none": 1
+        },
+        "firstCause": {
+          "추격검": 4
+        },
+        "median": {
+          "front": 3.0,
+          "firstDeath": 20.65,
+          "time": 39.724999999999994,
+          "damage": 13888.0,
+          "enemyDamage": 5970.0,
+          "heal": 252.0,
+          "enemyHeal": 0.0,
+          "enemyHpLeft": 0.0,
+          "bossHpLeft": 0.0,
+          "enemyLeft": 0.0,
+          "handDamage": 1389.0
+        }
+      },
+      "arranged": {
+        "n": 4,
+        "wins": 0,
+        "wipe": 4,
+        "timeout": 0,
+        "bossAlive": 4,
+        "frontWipe": 4,
+        "hand": {
+          "break": 4
+        },
+        "firstCause": {
+          "추격검": 1,
+          "수호": 1,
+          "타락 참격": 1,
+          "평타": 1
+        },
+        "median": {
+          "front": 3.0,
+          "firstDeath": 21.225,
+          "time": 38.375,
+          "damage": 13170.5,
+          "enemyDamage": 6198.0,
+          "heal": 254.5,
+          "enemyHeal": 0.0,
+          "enemyHpLeft": 717.5,
+          "bossHpLeft": 717.5,
+          "enemyLeft": 1.0,
+          "handDamage": 1389.0
+        }
+      }
+    },
+    "paired": {
+      "current": {
+        "count": 100,
+        "lost": 0,
+        "gained": 8,
+        "p": 0.0078125
+      },
+      "p13": {
+        "count": 100,
+        "lost": 0,
+        "gained": 0,
+        "p": 1
+      },
+      "s14": {
+        "count": 100,
+        "lost": 0,
+        "gained": 1,
+        "p": 1
+      },
+      "s13": {
+        "count": 100,
+        "lost": 2,
+        "gained": 4,
+        "p": 0.6875
+      }
+    }
+  },
+  "s14": {
+    "name": "s14",
+    "all": {
+      "n": 100,
+      "wins": 32,
+      "at20": {
+        "n": 100,
+        "hp": 5440.5,
+        "atk": 292.5,
+        "stars3": 0.0,
+        "abs": 130.0,
+        "xp": 351.0,
+        "priests": 2.0,
+        "priest2": 2.0,
+        "priest3": 0.0,
+        "enemyHP": 15002.0,
+        "enemyAtk": 133.0,
+        "life": 3.0
+      },
+      "at21": {
+        "n": 99,
+        "hp": 5475,
+        "atk": 294,
+        "stars3": 0,
+        "abs": 136,
+        "xp": 358,
+        "priests": 2,
+        "priest2": 2,
+        "priest3": 0,
+        "enemyHP": 3578,
+        "enemyAtk": 159,
+        "life": 2
+      },
+      "at30": {
+        "n": 99,
+        "hp": 6212,
+        "atk": 330,
+        "stars3": 0,
+        "abs": 186,
+        "xp": 350,
+        "priests": 2,
+        "priest2": 1,
+        "priest3": 0,
+        "enemyHP": 13888,
+        "enemyAtk": 119,
+        "life": 3
+      }
+    },
+    "arrivals": {
+      "n": 99,
+      "wins": 32,
+      "at20": {
+        "n": 99,
+        "hp": 5441,
+        "atk": 292,
+        "stars3": 0,
+        "abs": 130,
+        "xp": 350,
+        "priests": 2,
+        "priest2": 2,
+        "priest3": 0,
+        "enemyHP": 15002,
+        "enemyAtk": 133,
+        "life": 3
+      },
+      "at21": {
+        "n": 99,
+        "hp": 5475,
+        "atk": 294,
+        "stars3": 0,
+        "abs": 136,
+        "xp": 358,
+        "priests": 2,
+        "priest2": 2,
+        "priest3": 0,
+        "enemyHP": 3578,
+        "enemyAtk": 159,
+        "life": 2
+      },
+      "at30": {
+        "n": 99,
+        "hp": 6212,
+        "atk": 330,
+        "stars3": 0,
+        "abs": 186,
+        "xp": 350,
+        "priests": 2,
+        "priest2": 1,
+        "priest3": 0,
+        "enemyHP": 13888,
+        "enemyAtk": 119,
+        "life": 3
+      }
+    },
+    "earlierDeaths": {
+      "20": 1
+    },
+    "per20": {
+      "True": {
+        "n": 36,
+        "wins": 27,
+        "at20": {
+          "n": 36,
+          "hp": 5299.5,
+          "atk": 293.0,
+          "stars3": 0.0,
+          "abs": 137.0,
+          "xp": 355.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 15002.0,
+          "enemyAtk": 133.0,
+          "life": 3.0
+        },
+        "at21": {
+          "n": 36,
+          "hp": 5462.0,
+          "atk": 300.0,
+          "stars3": 0.0,
+          "abs": 147.5,
+          "xp": 357.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 3487.0,
+          "enemyAtk": 162.0,
+          "life": 3.0
+        },
+        "at30": {
+          "n": 36,
+          "hp": 6395.5,
+          "atk": 343.5,
+          "stars3": 1.5,
+          "abs": 201.0,
+          "xp": 320.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 13888.0,
+          "enemyAtk": 119.0,
+          "life": 3.0
+        }
+      },
+      "False": {
+        "n": 64,
+        "wins": 5,
+        "at20": {
+          "n": 64,
+          "hp": 5462.0,
+          "atk": 292.0,
+          "stars3": 0.0,
+          "abs": 126.0,
+          "xp": 348.0,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 15002.0,
+          "enemyAtk": 133.0,
+          "life": 3.0
+        },
+        "at21": {
+          "n": 63,
+          "hp": 5475,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 127,
+          "xp": 372,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 3607,
+          "enemyAtk": 158,
+          "life": 2
+        },
+        "at30": {
+          "n": 63,
+          "hp": 6153,
+          "atk": 326,
+          "stars3": 0,
+          "abs": 177,
+          "xp": 378,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 2
+        }
+      }
+    },
+    "per20Reached": {
+      "True": {
+        "n": 36,
+        "wins": 27,
+        "at20": {
+          "n": 36,
+          "hp": 5299.5,
+          "atk": 293.0,
+          "stars3": 0.0,
+          "abs": 137.0,
+          "xp": 355.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 15002.0,
+          "enemyAtk": 133.0,
+          "life": 3.0
+        },
+        "at21": {
+          "n": 36,
+          "hp": 5462.0,
+          "atk": 300.0,
+          "stars3": 0.0,
+          "abs": 147.5,
+          "xp": 357.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 3487.0,
+          "enemyAtk": 162.0,
+          "life": 3.0
+        },
+        "at30": {
+          "n": 36,
+          "hp": 6395.5,
+          "atk": 343.5,
+          "stars3": 1.5,
+          "abs": 201.0,
+          "xp": 320.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 13888.0,
+          "enemyAtk": 119.0,
+          "life": 3.0
+        }
+      },
+      "False": {
+        "n": 63,
+        "wins": 5,
+        "at20": {
+          "n": 63,
+          "hp": 5468,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 126,
+          "xp": 348,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 63,
+          "hp": 5475,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 127,
+          "xp": 372,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 3607,
+          "enemyAtk": 158,
+          "life": 2
+        },
+        "at30": {
+          "n": 63,
+          "hp": 6153,
+          "atk": 326,
+          "stars3": 0,
+          "abs": 177,
+          "xp": 378,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 2
+        }
+      }
+    },
+    "byStars3": {
+      "0": [
+        9,
+        66
+      ],
+      "1": [
+        4,
+        9
+      ],
+      "2": [
+        3,
+        5
+      ],
+      "3": [
+        2,
+        2
+      ],
+      "4": [
+        3,
+        4
+      ],
+      "6": [
+        1,
+        2
+      ],
+      "7": [
+        3,
+        3
+      ],
+      "8": [
+        7,
+        8
+      ]
+    },
+    "byPriests": {
+      "1": [
+        17,
+        45
+      ],
+      "2": [
+        13,
+        43
+      ],
+      "3": [
+        2,
+        11
+      ]
+    },
+    "beforeHand": 14,
+    "beforeHandArranged": 17,
+    "handSaved": 18,
+    "alternativeWins": {
+      "guard": 8
+    },
+    "alternativesAvailable": {
+      "guard": 67,
+      "rage": 67,
+      "hold": 67
+    },
+    "anyAlternative": [
+      52006,
+      52016,
+      52020,
+      52037,
+      52061,
+      52073,
+      52092,
+      52099
+    ],
+    "layoutSaved": [
+      52016,
+      52037,
+      52056,
+      52082,
+      52097,
+      52099
+    ],
+    "layoutLost": [
+      52015,
+      52049,
+      52095
+    ],
+    "layoutChange": {
+      "count": 99,
+      "lost": 3,
+      "gained": 6,
+      "p": 0.5078125
+    },
+    "arranged": {
+      "n": 99,
+      "wins": 35,
+      "wipe": 64,
+      "timeout": 0,
+      "bossAlive": 64,
+      "frontWipe": 84,
+      "hand": {
+        "break": 82,
+        "none": 17
+      },
+      "firstCause": {
+        "추격검": 52,
+        "타락 참격": 8,
+        "왕관 절단": 24,
+        "수호": 3,
+        "평타": 12
+      },
+      "median": {
+        "front": 3,
+        "firstDeath": 20,
+        "time": 38.45,
+        "damage": 12749,
+        "enemyDamage": 6592,
+        "heal": 474,
+        "enemyHeal": 0,
+        "enemyHpLeft": 1139,
+        "bossHpLeft": 1139,
+        "enemyLeft": 1,
+        "handDamage": 1389
+      }
+    },
+    "unresolved": [
+      52001,
+      52002,
+      52003,
+      52004,
+      52005,
+      52008,
+      52009,
+      52010,
+      52012,
+      52013,
+      52017,
+      52018,
+      52021,
+      52022,
+      52023,
+      52024,
+      52026,
+      52027,
+      52028,
+      52034,
+      52038,
+      52041,
+      52042,
+      52043,
+      52045,
+      52047,
+      52048,
+      52052,
+      52053,
+      52054,
+      52055,
+      52057,
+      52058,
+      52059,
+      52060,
+      52062,
+      52063,
+      52065,
+      52066,
+      52068,
+      52071,
+      52072,
+      52075,
+      52077,
+      52078,
+      52080,
+      52081,
+      52083,
+      52084,
+      52085,
+      52086,
+      52090,
+      52091,
+      52093,
+      52094,
+      52096
+    ],
+    "replaceHand": {
+      "guard": {
+        "count": 85,
+        "lost": 3,
+        "gained": 8,
+        "p": 0.2265625,
+        "winsTotal": 37
+      },
+      "raise": {
+        "count": 0,
+        "lost": 0,
+        "gained": 0,
+        "p": 1,
+        "winsTotal": 32
+      },
+      "rage": {
+        "count": 85,
+        "lost": 10,
+        "gained": 0,
+        "p": 0.001953125,
+        "winsTotal": 22
+      },
+      "break": {
+        "count": 0,
+        "lost": 0,
+        "gained": 0,
+        "p": 1,
+        "winsTotal": 32
+      }
+    },
+    "win": {
+      "profile": {
+        "n": 32,
+        "wins": 32,
+        "at20": {
+          "n": 32,
+          "hp": 5146.0,
+          "atk": 297.0,
+          "stars3": 0.0,
+          "abs": 138.5,
+          "xp": 366.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 15002.0,
+          "enemyAtk": 133.0,
+          "life": 3.0
+        },
+        "at21": {
+          "n": 32,
+          "hp": 5333.0,
+          "atk": 304.0,
+          "stars3": 0.0,
+          "abs": 146.0,
+          "xp": 357.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 3473.0,
+          "enemyAtk": 163.0,
+          "life": 3.0
+        },
+        "at30": {
+          "n": 32,
+          "hp": 6217.5,
+          "atk": 348.5,
+          "stars3": 2.5,
+          "abs": 203.5,
+          "xp": 247.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.5,
+          "enemyHP": 13888.0,
+          "enemyAtk": 119.0,
+          "life": 3.0
+        }
+      },
+      "original": {
+        "n": 32,
+        "wins": 32,
+        "wipe": 0,
+        "timeout": 0,
+        "bossAlive": 0,
+        "frontWipe": 9,
+        "hand": {
+          "break": 18,
+          "none": 14
+        },
+        "firstCause": {
+          "추격검": 27,
+          "평타": 5
+        },
+        "median": {
+          "front": 4.0,
+          "firstDeath": 20.0,
+          "time": 34.7,
+          "damage": 13888.0,
+          "enemyDamage": 5979.5,
+          "heal": 736.0,
+          "enemyHeal": 0.0,
+          "enemyHpLeft": 0.0,
+          "bossHpLeft": 0.0,
+          "enemyLeft": 0.0,
+          "handDamage": 1389.0
+        }
+      },
+      "arranged": {
+        "n": 32,
+        "wins": 29,
+        "wipe": 3,
+        "timeout": 0,
+        "bossAlive": 3,
+        "frontWipe": 18,
+        "hand": {
+          "none": 16,
+          "break": 16
+        },
+        "firstCause": {
+          "수호": 1,
+          "평타": 5,
+          "추격검": 21,
+          "타락 참격": 4,
+          "왕관 절단": 1
+        },
+        "median": {
+          "front": 3.0,
+          "firstDeath": 20.0,
+          "time": 36.6,
+          "damage": 13888.0,
+          "enemyDamage": 6370.5,
+          "heal": 508.0,
+          "enemyHeal": 0.0,
+          "enemyHpLeft": 0.0,
+          "bossHpLeft": 0.0,
+          "enemyLeft": 0.0,
+          "handDamage": 694.5
+        }
+      }
+    },
+    "loss": {
+      "profile": {
+        "n": 67,
+        "wins": 0,
+        "at20": {
+          "n": 67,
+          "hp": 5544,
+          "atk": 290,
+          "stars3": 0,
+          "abs": 126,
+          "xp": 348,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 67,
+          "hp": 5601,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 128,
+          "xp": 363,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 3607,
+          "enemyAtk": 158,
+          "life": 2
+        },
+        "at30": {
+          "n": 67,
+          "hp": 6212,
+          "atk": 323,
+          "stars3": 0,
+          "abs": 179,
+          "xp": 378,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 2
+        }
+      },
+      "original": {
+        "n": 67,
+        "wins": 0,
+        "wipe": 67,
+        "timeout": 0,
+        "bossAlive": 66,
+        "frontWipe": 67,
+        "hand": {
+          "break": 67
+        },
+        "firstCause": {
+          "추격검": 31,
+          "타락 참격": 2,
+          "왕관 절단": 22,
+          "평타": 12
+        },
+        "median": {
+          "front": 5,
+          "firstDeath": 20,
+          "time": 39.55,
+          "damage": 11607,
+          "enemyDamage": 6888,
+          "heal": 410,
+          "enemyHeal": 0,
+          "enemyHpLeft": 2281,
+          "bossHpLeft": 2281,
+          "enemyLeft": 1,
+          "handDamage": 1389
+        }
+      },
+      "arranged": {
+        "n": 67,
+        "wins": 6,
+        "wipe": 61,
+        "timeout": 0,
+        "bossAlive": 61,
+        "frontWipe": 66,
+        "hand": {
+          "break": 66,
+          "none": 1
+        },
+        "firstCause": {
+          "추격검": 31,
+          "타락 참격": 4,
+          "왕관 절단": 23,
+          "수호": 2,
+          "평타": 7
+        },
+        "median": {
+          "front": 3,
+          "firstDeath": 20,
+          "time": 39.4,
+          "damage": 11553,
+          "enemyDamage": 6719,
+          "heal": 448,
+          "enemyHeal": 0,
+          "enemyHpLeft": 2335,
+          "bossHpLeft": 2335,
+          "enemyLeft": 1,
+          "handDamage": 1389
+        }
+      }
+    },
+    "layoutSavedDetail": {
+      "profile": {
+        "n": 6,
+        "wins": 0,
+        "at20": {
+          "n": 6,
+          "hp": 5737.0,
+          "atk": 290.0,
+          "stars3": 0.0,
+          "abs": 131.5,
+          "xp": 352.0,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 15002.0,
+          "enemyAtk": 133.0,
+          "life": 3.0
+        },
+        "at21": {
+          "n": 6,
+          "hp": 5848.5,
+          "atk": 291.0,
+          "stars3": 0.0,
+          "abs": 136.5,
+          "xp": 367.5,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 3369.0,
+          "enemyAtk": 159.0,
+          "life": 2.0
+        },
+        "at30": {
+          "n": 6,
+          "hp": 6519.5,
+          "atk": 333.5,
+          "stars3": 0.0,
+          "abs": 194.0,
+          "xp": 304.5,
+          "priests": 1.0,
+          "priest2": 1.0,
+          "priest3": 0.0,
+          "enemyHP": 13888.0,
+          "enemyAtk": 119.0,
+          "life": 2.5
+        }
+      },
+      "original": {
+        "n": 6,
+        "wins": 0,
+        "wipe": 6,
+        "timeout": 0,
+        "bossAlive": 5,
+        "frontWipe": 6,
+        "hand": {
+          "break": 6
+        },
+        "firstCause": {
+          "추격검": 5,
+          "평타": 1
+        },
+        "median": {
+          "front": 5.0,
+          "firstDeath": 18.975,
+          "time": 39.025000000000006,
+          "damage": 13288.0,
+          "enemyDamage": 7214.0,
+          "heal": 312.5,
+          "enemyHeal": 0.0,
+          "enemyHpLeft": 600.0,
+          "bossHpLeft": 600.0,
+          "enemyLeft": 1.0,
+          "handDamage": 1389.0
+        }
+      },
+      "arranged": {
+        "n": 6,
+        "wins": 6,
+        "wipe": 0,
+        "timeout": 0,
+        "bossAlive": 0,
+        "frontWipe": 5,
+        "hand": {
+          "break": 5,
+          "none": 1
+        },
+        "firstCause": {
+          "추격검": 3,
+          "평타": 2,
+          "왕관 절단": 1
+        },
+        "median": {
+          "front": 3.0,
+          "firstDeath": 19.925,
+          "time": 38.45,
+          "damage": 13888.0,
+          "enemyDamage": 6923.0,
+          "heal": 312.0,
+          "enemyHeal": 0.0,
+          "enemyHpLeft": 0.0,
+          "bossHpLeft": 0.0,
+          "enemyLeft": 0.0,
+          "handDamage": 1389.0
+        }
+      }
+    },
+    "layoutLostDetail": {
+      "profile": {
+        "n": 3,
+        "wins": 3,
+        "at20": {
+          "n": 3,
+          "hp": 4688,
+          "atk": 312,
+          "stars3": 0,
+          "abs": 135,
+          "xp": 330,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 3,
+          "hp": 4798,
+          "atk": 317,
+          "stars3": 0,
+          "abs": 144,
+          "xp": 364,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 3578,
+          "enemyAtk": 153,
+          "life": 3
+        },
+        "at30": {
+          "n": 3,
+          "hp": 5956,
+          "atk": 352,
+          "stars3": 1,
+          "abs": 192,
+          "xp": 235,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 3
+        }
+      },
+      "original": {
+        "n": 3,
+        "wins": 3,
+        "wipe": 0,
+        "timeout": 0,
+        "bossAlive": 0,
+        "frontWipe": 3,
+        "hand": {
+          "break": 2,
+          "none": 1
+        },
+        "firstCause": {
+          "추격검": 3
+        },
+        "median": {
+          "front": 3,
+          "firstDeath": 22.45,
+          "time": 38.1,
+          "damage": 13888,
+          "enemyDamage": 5989,
+          "heal": 337,
+          "enemyHeal": 0,
+          "enemyHpLeft": 0,
+          "bossHpLeft": 0,
+          "enemyLeft": 0,
+          "handDamage": 1389
+        }
+      },
+      "arranged": {
+        "n": 3,
+        "wins": 0,
+        "wipe": 3,
+        "timeout": 0,
+        "bossAlive": 3,
+        "frontWipe": 3,
+        "hand": {
+          "break": 3
+        },
+        "firstCause": {
+          "추격검": 1,
+          "타락 참격": 1,
+          "평타": 1
+        },
+        "median": {
+          "front": 3,
+          "firstDeath": 22.45,
+          "time": 39.6,
+          "damage": 13069,
+          "enemyDamage": 6309,
+          "heal": 353,
+          "enemyHeal": 0,
+          "enemyHpLeft": 819,
+          "bossHpLeft": 819,
+          "enemyLeft": 1,
+          "handDamage": 1389
+        }
+      }
+    },
+    "paired": {
+      "current": {
+        "count": 100,
+        "lost": 0,
+        "gained": 7,
+        "p": 0.015625
+      },
+      "p13": {
+        "count": 100,
+        "lost": 1,
+        "gained": 0,
+        "p": 1
+      },
+      "s14": {
+        "count": 100,
+        "lost": 0,
+        "gained": 0,
+        "p": 1
+      },
+      "s13": {
+        "count": 100,
+        "lost": 2,
+        "gained": 3,
+        "p": 1
+      }
+    }
+  },
+  "s13": {
+    "name": "s13",
+    "all": {
+      "n": 100,
+      "wins": 31,
+      "at20": {
+        "n": 100,
+        "hp": 5440.5,
+        "atk": 292.5,
+        "stars3": 0.0,
+        "abs": 130.0,
+        "xp": 351.0,
+        "priests": 2.0,
+        "priest2": 2.0,
+        "priest3": 0.0,
+        "enemyHP": 15002.0,
+        "enemyAtk": 133.0,
+        "life": 3.0
+      },
+      "at21": {
+        "n": 99,
+        "hp": 5475,
+        "atk": 294,
+        "stars3": 0,
+        "abs": 136,
+        "xp": 358,
+        "priests": 2,
+        "priest2": 2,
+        "priest3": 0,
+        "enemyHP": 3578,
+        "enemyAtk": 159,
+        "life": 2
+      },
+      "at30": {
+        "n": 99,
+        "hp": 6212,
+        "atk": 330,
+        "stars3": 0,
+        "abs": 186,
+        "xp": 354,
+        "priests": 2,
+        "priest2": 1,
+        "priest3": 0,
+        "enemyHP": 13888,
+        "enemyAtk": 119,
+        "life": 3
+      }
+    },
+    "arrivals": {
+      "n": 99,
+      "wins": 31,
+      "at20": {
+        "n": 99,
+        "hp": 5441,
+        "atk": 292,
+        "stars3": 0,
+        "abs": 130,
+        "xp": 350,
+        "priests": 2,
+        "priest2": 2,
+        "priest3": 0,
+        "enemyHP": 15002,
+        "enemyAtk": 133,
+        "life": 3
+      },
+      "at21": {
+        "n": 99,
+        "hp": 5475,
+        "atk": 294,
+        "stars3": 0,
+        "abs": 136,
+        "xp": 358,
+        "priests": 2,
+        "priest2": 2,
+        "priest3": 0,
+        "enemyHP": 3578,
+        "enemyAtk": 159,
+        "life": 2
+      },
+      "at30": {
+        "n": 99,
+        "hp": 6212,
+        "atk": 330,
+        "stars3": 0,
+        "abs": 186,
+        "xp": 354,
+        "priests": 2,
+        "priest2": 1,
+        "priest3": 0,
+        "enemyHP": 13888,
+        "enemyAtk": 119,
+        "life": 3
+      }
+    },
+    "earlierDeaths": {
+      "20": 1
+    },
+    "per20": {
+      "True": {
+        "n": 33,
+        "wins": 25,
+        "at20": {
+          "n": 33,
+          "hp": 5347,
+          "atk": 293,
+          "stars3": 0,
+          "abs": 137,
+          "xp": 356,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 33,
+          "hp": 5535,
+          "atk": 301,
+          "stars3": 0,
+          "abs": 148,
+          "xp": 358,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 3533,
+          "enemyAtk": 161,
+          "life": 3
+        },
+        "at30": {
+          "n": 33,
+          "hp": 6397,
+          "atk": 346,
+          "stars3": 2,
+          "abs": 203,
+          "xp": 320,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 3
+        }
+      },
+      "False": {
+        "n": 67,
+        "wins": 6,
+        "at20": {
+          "n": 67,
+          "hp": 5456,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 126,
+          "xp": 348,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 66,
+          "hp": 5471.5,
+          "atk": 292.5,
+          "stars3": 0.0,
+          "abs": 127.5,
+          "xp": 367.5,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 3596.5,
+          "enemyAtk": 158.5,
+          "life": 2.0
+        },
+        "at30": {
+          "n": 66,
+          "hp": 6138.0,
+          "atk": 325.5,
+          "stars3": 0.0,
+          "abs": 177.0,
+          "xp": 380.0,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 13888.0,
+          "enemyAtk": 119.0,
+          "life": 2.0
+        }
+      }
+    },
+    "per20Reached": {
+      "True": {
+        "n": 33,
+        "wins": 25,
+        "at20": {
+          "n": 33,
+          "hp": 5347,
+          "atk": 293,
+          "stars3": 0,
+          "abs": 137,
+          "xp": 356,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 33,
+          "hp": 5535,
+          "atk": 301,
+          "stars3": 0,
+          "abs": 148,
+          "xp": 358,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 3533,
+          "enemyAtk": 161,
+          "life": 3
+        },
+        "at30": {
+          "n": 33,
+          "hp": 6397,
+          "atk": 346,
+          "stars3": 2,
+          "abs": 203,
+          "xp": 320,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 3
+        }
+      },
+      "False": {
+        "n": 66,
+        "wins": 6,
+        "at20": {
+          "n": 66,
+          "hp": 5462.0,
+          "atk": 292.0,
+          "stars3": 0.0,
+          "abs": 126.0,
+          "xp": 348.0,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 15002.0,
+          "enemyAtk": 133.0,
+          "life": 3.0
+        },
+        "at21": {
+          "n": 66,
+          "hp": 5471.5,
+          "atk": 292.5,
+          "stars3": 0.0,
+          "abs": 127.5,
+          "xp": 367.5,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 3596.5,
+          "enemyAtk": 158.5,
+          "life": 2.0
+        },
+        "at30": {
+          "n": 66,
+          "hp": 6138.0,
+          "atk": 325.5,
+          "stars3": 0.0,
+          "abs": 177.0,
+          "xp": 380.0,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 13888.0,
+          "enemyAtk": 119.0,
+          "life": 2.0
+        }
+      }
+    },
+    "byStars3": {
+      "0": [
+        9,
+        68
+      ],
+      "1": [
+        4,
+        8
+      ],
+      "2": [
+        4,
+        5
+      ],
+      "3": [
+        2,
+        2
+      ],
+      "4": [
+        2,
+        4
+      ],
+      "6": [
+        0,
+        1
+      ],
+      "7": [
+        3,
+        3
+      ],
+      "8": [
+        7,
+        8
+      ]
+    },
+    "byPriests": {
+      "1": [
+        17,
+        45
+      ],
+      "2": [
+        13,
+        43
+      ],
+      "3": [
+        1,
+        11
+      ]
+    },
+    "beforeHand": 13,
+    "beforeHandArranged": 17,
+    "handSaved": 18,
+    "alternativeWins": {
+      "guard": 6
+    },
+    "alternativesAvailable": {
+      "guard": 68,
+      "rage": 68,
+      "hold": 68
+    },
+    "anyAlternative": [
+      52016,
+      52029,
+      52037,
+      52061,
+      52092,
+      52099
+    ],
+    "layoutSaved": [
+      52016,
+      52029,
+      52037,
+      52056,
+      52082,
+      52097,
+      52099
+    ],
+    "layoutLost": [
+      52015,
+      52073,
+      52095
+    ],
+    "layoutChange": {
+      "count": 99,
+      "lost": 3,
+      "gained": 7,
+      "p": 0.34375
+    },
+    "arranged": {
+      "n": 99,
+      "wins": 35,
+      "wipe": 64,
+      "timeout": 0,
+      "bossAlive": 64,
+      "frontWipe": 85,
+      "hand": {
+        "break": 82,
+        "none": 17
+      },
+      "firstCause": {
+        "왕관 절단": 28,
+        "추격검": 52,
+        "평타": 12,
+        "수호": 1,
+        "타락 참격": 6
+      },
+      "median": {
+        "front": 3,
+        "firstDeath": 20,
+        "time": 39.25,
+        "damage": 12429,
+        "enemyDamage": 6645,
+        "heal": 474,
+        "enemyHeal": 0,
+        "enemyHpLeft": 1459,
+        "bossHpLeft": 1459,
+        "enemyLeft": 1,
+        "handDamage": 1389
+      }
+    },
+    "unresolved": [
+      52001,
+      52002,
+      52003,
+      52005,
+      52006,
+      52008,
+      52009,
+      52010,
+      52012,
+      52013,
+      52017,
+      52018,
+      52020,
+      52021,
+      52022,
+      52023,
+      52024,
+      52026,
+      52027,
+      52028,
+      52034,
+      52038,
+      52041,
+      52042,
+      52043,
+      52045,
+      52047,
+      52048,
+      52049,
+      52052,
+      52053,
+      52054,
+      52055,
+      52057,
+      52058,
+      52059,
+      52060,
+      52062,
+      52063,
+      52065,
+      52066,
+      52068,
+      52070,
+      52071,
+      52072,
+      52075,
+      52077,
+      52078,
+      52080,
+      52081,
+      52083,
+      52084,
+      52085,
+      52086,
+      52090,
+      52091,
+      52093,
+      52094,
+      52096
+    ],
+    "replaceHand": {
+      "guard": {
+        "count": 86,
+        "lost": 3,
+        "gained": 6,
+        "p": 0.5078125,
+        "winsTotal": 34
+      },
+      "raise": {
+        "count": 0,
+        "lost": 0,
+        "gained": 0,
+        "p": 1,
+        "winsTotal": 31
+      },
+      "rage": {
+        "count": 86,
+        "lost": 10,
+        "gained": 0,
+        "p": 0.001953125,
+        "winsTotal": 21
+      },
+      "break": {
+        "count": 0,
+        "lost": 0,
+        "gained": 0,
+        "p": 1,
+        "winsTotal": 31
+      }
+    },
+    "win": {
+      "profile": {
+        "n": 31,
+        "wins": 31,
+        "at20": {
+          "n": 31,
+          "hp": 5164,
+          "atk": 294,
+          "stars3": 0,
+          "abs": 139,
+          "xp": 380,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 31,
+          "hp": 5342,
+          "atk": 302,
+          "stars3": 0,
+          "abs": 147,
+          "xp": 358,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 3505,
+          "enemyAtk": 159,
+          "life": 3
+        },
+        "at30": {
+          "n": 31,
+          "hp": 6223,
+          "atk": 347,
+          "stars3": 2,
+          "abs": 203,
+          "xp": 292,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 1,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 3
+        }
+      },
+      "original": {
+        "n": 31,
+        "wins": 31,
+        "wipe": 0,
+        "timeout": 0,
+        "bossAlive": 0,
+        "frontWipe": 11,
+        "hand": {
+          "break": 18,
+          "none": 13
+        },
+        "firstCause": {
+          "평타": 5,
+          "추격검": 25,
+          "타락 참격": 1
+        },
+        "median": {
+          "front": 4,
+          "firstDeath": 20,
+          "time": 34.7,
+          "damage": 13888,
+          "enemyDamage": 6034,
+          "heal": 672,
+          "enemyHeal": 0,
+          "enemyHpLeft": 0,
+          "bossHpLeft": 0,
+          "enemyLeft": 0,
+          "handDamage": 1389
+        }
+      },
+      "arranged": {
+        "n": 31,
+        "wins": 28,
+        "wipe": 3,
+        "timeout": 0,
+        "bossAlive": 3,
+        "frontWipe": 18,
+        "hand": {
+          "break": 15,
+          "none": 16
+        },
+        "firstCause": {
+          "평타": 6,
+          "수호": 1,
+          "추격검": 20,
+          "타락 참격": 3,
+          "왕관 절단": 1
+        },
+        "median": {
+          "front": 3,
+          "firstDeath": 20,
+          "time": 37.05,
+          "damage": 13888,
+          "enemyDamage": 6411,
+          "heal": 496,
+          "enemyHeal": 0,
+          "enemyHpLeft": 0,
+          "bossHpLeft": 0,
+          "enemyLeft": 0,
+          "handDamage": 0
+        }
+      }
+    },
+    "loss": {
+      "profile": {
+        "n": 68,
+        "wins": 0,
+        "at20": {
+          "n": 68,
+          "hp": 5509.5,
+          "atk": 291.0,
+          "stars3": 0.0,
+          "abs": 126.5,
+          "xp": 347.0,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 15002.0,
+          "enemyAtk": 133.0,
+          "life": 3.0
+        },
+        "at21": {
+          "n": 68,
+          "hp": 5595.0,
+          "atk": 292.0,
+          "stars3": 0.0,
+          "abs": 130.0,
+          "xp": 360.5,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 3596.5,
+          "enemyAtk": 158.5,
+          "life": 2.0
+        },
+        "at30": {
+          "n": 68,
+          "hp": 6186.5,
+          "atk": 323.0,
+          "stars3": 0.0,
+          "abs": 179.5,
+          "xp": 380.0,
+          "priests": 2.0,
+          "priest2": 2.0,
+          "priest3": 0.0,
+          "enemyHP": 13888.0,
+          "enemyAtk": 119.0,
+          "life": 2.0
+        }
+      },
+      "original": {
+        "n": 68,
+        "wins": 0,
+        "wipe": 68,
+        "timeout": 0,
+        "bossAlive": 68,
+        "frontWipe": 68,
+        "hand": {
+          "break": 68
+        },
+        "firstCause": {
+          "왕관 절단": 24,
+          "추격검": 30,
+          "타락 참격": 2,
+          "평타": 12
+        },
+        "median": {
+          "front": 5.0,
+          "firstDeath": 20.0,
+          "time": 39.6,
+          "damage": 11210.0,
+          "enemyDamage": 6886.5,
+          "heal": 438.5,
+          "enemyHeal": 0.0,
+          "enemyHpLeft": 2678.0,
+          "bossHpLeft": 2678.0,
+          "enemyLeft": 1.0,
+          "handDamage": 1389.0
+        }
+      },
+      "arranged": {
+        "n": 68,
+        "wins": 7,
+        "wipe": 61,
+        "timeout": 0,
+        "bossAlive": 61,
+        "frontWipe": 67,
+        "hand": {
+          "break": 67,
+          "none": 1
+        },
+        "firstCause": {
+          "왕관 절단": 27,
+          "추격검": 32,
+          "타락 참격": 3,
+          "평타": 6
+        },
+        "median": {
+          "front": 3.0,
+          "firstDeath": 20.0,
+          "time": 39.6,
+          "damage": 11168.5,
+          "enemyDamage": 6733.0,
+          "heal": 454.0,
+          "enemyHeal": 0.0,
+          "enemyHpLeft": 2719.5,
+          "bossHpLeft": 2719.5,
+          "enemyLeft": 1.0,
+          "handDamage": 1389.0
+        }
+      }
+    },
+    "layoutSavedDetail": {
+      "profile": {
+        "n": 7,
+        "wins": 0,
+        "at20": {
+          "n": 7,
+          "hp": 5764,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 132,
+          "xp": 348,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 7,
+          "hp": 5894,
+          "atk": 292,
+          "stars3": 0,
+          "abs": 138,
+          "xp": 363,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 3568,
+          "enemyAtk": 168,
+          "life": 2
+        },
+        "at30": {
+          "n": 7,
+          "hp": 6645,
+          "atk": 341,
+          "stars3": 0,
+          "abs": 194,
+          "xp": 319,
+          "priests": 1,
+          "priest2": 1,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 3
+        }
+      },
+      "original": {
+        "n": 7,
+        "wins": 0,
+        "wipe": 7,
+        "timeout": 0,
+        "bossAlive": 7,
+        "frontWipe": 7,
+        "hand": {
+          "break": 7
+        },
+        "firstCause": {
+          "추격검": 6,
+          "평타": 1
+        },
+        "median": {
+          "front": 5,
+          "firstDeath": 19.1,
+          "time": 39.6,
+          "damage": 13514,
+          "enemyDamage": 7115,
+          "heal": 155,
+          "enemyHeal": 0,
+          "enemyHpLeft": 374,
+          "bossHpLeft": 374,
+          "enemyLeft": 1,
+          "handDamage": 1389
+        }
+      },
+      "arranged": {
+        "n": 7,
+        "wins": 7,
+        "wipe": 0,
+        "timeout": 0,
+        "bossAlive": 0,
+        "frontWipe": 6,
+        "hand": {
+          "break": 6,
+          "none": 1
+        },
+        "firstCause": {
+          "추격검": 4,
+          "평타": 2,
+          "왕관 절단": 1
+        },
+        "median": {
+          "front": 3,
+          "firstDeath": 18.85,
+          "time": 39.85,
+          "damage": 13888,
+          "enemyDamage": 6822,
+          "heal": 155,
+          "enemyHeal": 0,
+          "enemyHpLeft": 0,
+          "bossHpLeft": 0,
+          "enemyLeft": 0,
+          "handDamage": 1389
+        }
+      }
+    },
+    "layoutLostDetail": {
+      "profile": {
+        "n": 3,
+        "wins": 3,
+        "at20": {
+          "n": 3,
+          "hp": 5662,
+          "atk": 310,
+          "stars3": 0,
+          "abs": 140,
+          "xp": 330,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 15002,
+          "enemyAtk": 133,
+          "life": 3
+        },
+        "at21": {
+          "n": 3,
+          "hp": 5779,
+          "atk": 317,
+          "stars3": 0,
+          "abs": 144,
+          "xp": 342,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 3578,
+          "enemyAtk": 153,
+          "life": 3
+        },
+        "at30": {
+          "n": 3,
+          "hp": 6397,
+          "atk": 352,
+          "stars3": 1,
+          "abs": 192,
+          "xp": 326,
+          "priests": 2,
+          "priest2": 2,
+          "priest3": 0,
+          "enemyHP": 13888,
+          "enemyAtk": 119,
+          "life": 3
+        }
+      },
+      "original": {
+        "n": 3,
+        "wins": 3,
+        "wipe": 0,
+        "timeout": 0,
+        "bossAlive": 0,
+        "frontWipe": 3,
+        "hand": {
+          "break": 3
+        },
+        "firstCause": {
+          "추격검": 3
+        },
+        "median": {
+          "front": 4,
+          "firstDeath": 22.45,
+          "time": 39.7,
+          "damage": 13888,
+          "enemyDamage": 6438,
+          "heal": 158,
+          "enemyHeal": 0,
+          "enemyHpLeft": 0,
+          "bossHpLeft": 0,
+          "enemyLeft": 0,
+          "handDamage": 1389
+        }
+      },
+      "arranged": {
+        "n": 3,
+        "wins": 0,
+        "wipe": 3,
+        "timeout": 0,
+        "bossAlive": 3,
+        "frontWipe": 3,
+        "hand": {
+          "break": 3
+        },
+        "firstCause": {
+          "추격검": 3
+        },
+        "median": {
+          "front": 3,
+          "firstDeath": 22.45,
+          "time": 39.6,
+          "damage": 13292,
+          "enemyDamage": 6411,
+          "heal": 156,
+          "enemyHeal": 0,
+          "enemyHpLeft": 596,
+          "bossHpLeft": 596,
+          "enemyLeft": 1,
+          "handDamage": 1389
+        }
+      }
+    },
+    "paired": {
+      "current": {
+        "count": 100,
+        "lost": 0,
+        "gained": 6,
+        "p": 0.03125
+      },
+      "p13": {
+        "count": 100,
+        "lost": 4,
+        "gained": 2,
+        "p": 0.6875
+      },
+      "s14": {
+        "count": 100,
+        "lost": 3,
+        "gained": 2,
+        "p": 1
+      },
+      "s13": {
+        "count": 100,
+        "lost": 0,
+        "gained": 0,
+        "p": 1
+      }
+    }
+  }
+}
