@@ -6942,3 +6942,20 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 .phone #veil .soundLevels label{min-height:44px}
 .phone #veil .soundLevels input{height:40px}
 .phone #veil .window:has(.soundLevels) .odds{width:100%;min-width:0;font-size:16px}
+
+.strike13{position:absolute;left:50%;top:48%;translate:-50% -50%;z-index:6;pointer-events:none;filter:drop-shadow(0 0 5px currentColor)}
+.acclaim13{position:fixed;top:clamp(62px,15vh,160px);left:50%;translate:-50% 0;z-index:99999;pointer-events:none;text-align:center;width:min(92vw,410px);padding:10px 0;background:linear-gradient(90deg,transparent,#120d27f5 18% 82%,transparent);border-block:1px solid currentColor;animation:salute13 1.35s both}
+.acclaim13 b{letter-spacing:2px;font-size:14px}.acclaim13 strong{display:block;color:white;font-size:clamp(18px,5vw,26px);text-shadow:0 2px 6px #000}
+.acclaim13 i{position:absolute;left:50%;top:50%;width:4px;height:12px;background:currentColor;box-shadow:0 0 8px;animation:spark13 .65s both}
+@keyframes spark13{from{transform:rotate(var(--ray)) translateY(12px)}to{transform:rotate(var(--ray)) translateY(90px);opacity:0}}
+@keyframes salute13{0%{opacity:0;transform:translateY(-12px) scale(.86)}15%{transform:scale(1.05)}25%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.acclaim13{animation:none}.acclaim13 i{display:none}}
+.phone #veil .window:has(.march){width:450px;min-width:0;padding:16px}
+.phone #veil .march{display:grid;grid-template-columns:1fr;gap:8px}
+.phone #veil .march button{width:100%;min-height:60px;height:auto;padding:8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.phone #veil .march button b{font-size:20px}
+.march button:last-child{border-color:#f4b94d;box-shadow:inset 0 0 16px #e9982036}
+
+#mobilePanel .mGrid button{position:relative} .risk13{position:absolute;top:0;right:0;font:bold 12px/18px sans-serif;padding:0 4px;background:#8f1636;color:white;border-radius:5px;z-index:2}
+
+.march button.lockedHard:disabled{opacity:1;cursor:not-allowed;background:#1e2234;color:#b6bfd3;border:1px dashed #b69256}

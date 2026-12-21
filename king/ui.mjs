@@ -58,7 +58,10 @@ let s,
 try {
   const data = JSON.parse(localStorage.getItem(key) || localStorage.getItem(oldKey))
   if (data?.s?.portal) {
-    s = data.s
+    if(data.s.mode==='hard'){
+      localStorage.setItem(key+'-hard-backup',JSON.stringify(data))
+      s=diceRun(seed(),data.s,0,'normal')
+    }else s = data.s
     opt = { ...opt, ...data.opt }
   }
 } catch {}
@@ -1461,7 +1464,7 @@ function rollDice(){
   $('#screen').inert=false;rolling=false
   diceChoice()
  }
- if(!opt.fx){diceView.show(s.dice.faces);return complete()}
+ if(!opt.fx||matchMedia('(prefers-reduced-motion: reduce)').matches||(fastMarch()&&D.evaluate(s).grade<2&&!D.evaluate(s).choices.includes(5))){diceView.show(s.dice.faces);return complete()}
  diceView.play(s.dice.faces,power,delay=>{
   if(!delay)return complete()
   finishRoll=complete
@@ -1497,6 +1500,12 @@ function takeDice(i){
  const repeatId=s.dice?.repeatId
  if(!D.settleDice(s,i))return
  close();save();paint()
+ if(s.offer?.[0]?.g>=2||['6','51','33','42'].includes(outcome.pattern)){
+  const unit=s.offer?.[0]
+  const match=({'6':'여섯 눈 일치','51':'다섯 눈 일치','33':'세 눈 두 쌍','42':'네 눈과 한 쌍'})[outcome.pattern]||'희귀 소환'
+  acclaim(match,unit?C.tiers[unit.g]+' · '+unit.title:'유물 획득',unit?gradeColors[unit.g]:'#ffd45c')
+  if(unit?.g===2&&opt.fx)sound('charged')
+ }
  if(s.incoming)return chooseSlot()
  if(s.soldRelic)return toast(D.relics[s.soldRelic][0]+' 중복 판매 +'+D.value(s.soldRelic)+' G')
  if(s.lastItem)return showArtifact(s.lastItem)
@@ -2433,6 +2442,8 @@ function settings() {
   modal(
     '설정 · 마계 방어전',
     ` ${row(btn('sound', '소리 ' + (opt.sound ? '켜짐' : '꺼짐')), btn('speed', '전투 ×' + opt.speed), btn('effects', '소환·진화 연출 ' + (opt.fx ? '켜짐' : '꺼짐')), btn('toggleAuto', '연속 소환 ' + (opt.auto ? '켜짐' : '꺼짐')))}
+ ${row(btn('marchFast','31R부터 빠른 진행 '+(opt.marchFast===false?'꺼짐':'켜짐'),'tool'))}
+ <p>일반전 기본 2배속 · 일반전 승리 결과 자동 넘김 · 일반 주사위 연출 단축. 관문과 선택 보상은 직접 확인합니다.</p>
  <div class="soundLevels">${[
    ['music', '배경 음악'],
    ['sfx', '효과음'],
@@ -2447,7 +2458,7 @@ ${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolli
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">주사위 6개 · 한 번에 행동력 1. 기본 소환 40% · 유물 6% · 골드 14% · 꽝 40%. 꽝마다 다음 소환 확률이 10%p씩 올라 최대 80%가 됩니다. 보상을 받으면 40%로 돌아갑니다. 유물 효과와 재굴림은 표시 확률에 포함되지 않습니다.<br> 한 쌍은 꽝. 두 쌍은 보석이 딱 한 개면 골드 +1, 나머지는 꽝. 같은 병사 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 짝의 계약은 병사 한 쌍 + 보석 한 쌍만 일반 병사로 구제. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.12 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.13 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2462,10 +2473,11 @@ function restart() {
 let clock = 0,
   tick = 0,
   anim = 0
+function pace(){return fastMarch()&&!clip.replay&&s.r%5!==0&&opt.speed===1&&!clip.manualPace?2:opt.speed}
 function speed() {
-  opt.speed = { 1: 2, 2: 3, 3: 1 }[opt.speed] || 1
+  opt.speed = { 1: 2, 2: 3, 3: 1 }[played?pace():opt.speed] || 1
   save()
-  if (played) $('[data-act=speed]').innerText = '×' + opt.speed
+  if (played) {clip.manualPace=true; $('[data-act=speed]').innerText = '×' + opt.speed}
   else settings()
 }
 export function runTrial(state) {
@@ -2734,7 +2746,7 @@ function playClip(record, afterIntro, replay, seek = 0) {
   $('#shop').insertAdjacentHTML(
     'afterend',
     '<div class="row" id="playback"><small id="playTime"></small>' +
-      btn('speed', '×' + opt.speed, 'tool') +
+      btn('speed', '×' + pace(), 'tool') +
       btn('skipBattle', replay ? '결과로 돌아가기' : '전투 스킵 ▸▸', 'tool') +
       '</div>',
   )
@@ -2864,6 +2876,7 @@ function drawFrame(n) {
   clip.readout(prev.t, n, opt.speed, actors)
   for (let t = prev.t + 1; t <= n; t++)
     for (const e of clip.log[t]) {
+      showStrike(e)
       showPlay(e)
       if (e.kind === '사망' && icons.has(e.b) && !clip.firstFall) {
         clip.firstFall = true
@@ -2998,7 +3011,7 @@ function loop(now) {
   }
   const slowed = clip.slow > 0
   if (slowed) clip.slow -= dt
-  tick += dt * opt.speed * (slowed ? 0.65 : 1) / 50
+  tick += dt * pace() * (slowed ? 0.65 : 1) / 50
   const crisis=availableCrisis()
   if(crisis&&tick>=crisis.at)return intervene(false)
   if (tick>=700 && !clip.pressure) {
@@ -3050,6 +3063,15 @@ function endBattle() {
   $('#shop').hidden = false
   for (const b of $$('.gate,.library,header .tool:not(#stoneBank),#shop')) b.disabled = false
   paint()
+  const record=s.history.at(-1)
+  if(fastMarch()&&!clip.replay&&clip.win&&s.r%5!==0&&s.phase==='result'&&!record.draft&&!record.story&&!record.artifact&&!record.hand&&!s.pending){
+    const wave=s.r
+    next()
+    if(s.r!==wave){
+      toast(wave+'R 승리 · +2 G · 행동력 +2')
+      return
+    }
+  }
   results(0)
   if (!clip.replay && s.history.at(-1).artifact) sound('prize')
 }
@@ -3212,13 +3234,14 @@ function difficulty() {
   if (played || rolling || s.phase === 'result') return
   modal(
     '난이도 선택',
-    `<p>세 스테이지를 한 군단으로 돌파하세요. 지역을 넘어가도 생명, 행동력, 골드, 성장과 전장 버프가 유지됩니다.</p><p>쉬움은 10웨이브까지 입문, 20웨이브는 성장, 30웨이브는 조합에 집중하세요. 보통은 10웨이브부터 더 강한 적이 등장합니다.</p>
+    `<p>세 스테이지를 한 군단으로 돌파하세요. 지역을 넘어가도 생명, 행동력, 골드, 성장과 전장 버프가 유지됩니다.</p><p>쉬움에서 소환과 진화를, 보통에서 조합과 배치를 익히세요. 본편인 어려움은 현재 미개발 상태로 정식 출시 때 열립니다.</p>
     <div class="march">${modeKeys
       .map((key, i) => {
         const { name, size } = R.modes[key]
+        if(key==='hard')return btn('lockedHard','<b>어려움 · 본편</b><span>미개발</span><strong>정식 출시 때 개방</strong>','tool lockedHard',true)
         return btn(
           'chooseMode:' + i,
-          `<b>${name}</b><span>${size}웨이브 × 3지역</span><strong>총 ${size * 3}웨이브</strong>`,
+          `<b>${name} · ${['입문','훈련','본편'][i]}</b><span>${size}웨이브 × 3지역</span><strong>총 ${size * 3}웨이브</strong>`,
           key === s.mode ? 'hot' : 'tool',
         )
       })
@@ -3228,6 +3251,7 @@ function difficulty() {
   )
 }
 function chooseMode(i) {
+  if(modeKeys[i]==='hard')return difficulty()
   const { name, size } = R.modes[modeKeys[i]]
   modal(
     name + ' · ' + size * 3 + '웨이브',
@@ -3438,6 +3462,7 @@ const actions = {
       if (s.pending) afterPick(a, a.title + ' ' + a.lv + '성 진화')
     }
     const reveal = (animate) => {
+      if(final&&!isStudy)acclaim('★ ★ ★   최종 진화',a.title,'#ffcf5c')
       showGrowth(previous, a, isStudy ? 'study' : 'evolve',from)
       if (!isStudy) {
         const gained=promotionSkills(previous,a).replace('<br>','　')
@@ -3539,6 +3564,7 @@ const actions = {
     settings()
   },
   speed,
+  marchFast(){opt.marchFast=opt.marchFast===false;save();settings()},
   effects() {
     opt.fx = !opt.fx
     save()
@@ -3595,6 +3621,7 @@ const actions = {
     } else restartEnd()
   },
   fresh(trait, i) {
+    if(modeKeys[i]==='hard')return difficulty()
     s = diceRun(seed(), s, trait, modeKeys[i])
     panel = -1
     commit()
@@ -3744,15 +3771,16 @@ function attachPhone(){
   box.innerHTML='<div class="mTitle"><strong>'+title+'</strong>'+mb('close','닫기')+'</div>'+body
   if(!box.open)box.showModal()
  }
- function grid(id=0,join=false){
+ function grid(id=0,join=false,done=''){
   origin=id;mode=join?'join':'move'
   const from=get(id)
   const caption=join?'새 병사를 놓을 빈칸을 탭하세요':from?from.title+' · 빈칸은 이동, 아군은 자리 교환':'옮길 병사를 먼저 탭하세요'
   const tiles=slots.map(p=>{
    const u=s.army.find(x=>x.pos===p)
-   return mb('cell:'+p,u?face(u)+'<span>'+u.title+'</span>':'<b>＋</b>',u?(u.id===id?'chosen':'occupied'):'empty',join?!!u:!id&&!u)
+   const risk=u?Array.from(actors.get(u.id)?.querySelectorAll('.risk')||[],b=>b.classList.contains('openingRisk')?'①':b.classList.contains('covered')?b.textContent:b.title?'낙인':b.textContent==='!'?'위험':'낙인').join(' '):''
+   return mb('cell:'+p,u?(risk?'<em class="risk13">'+risk+'</em>':'')+face(u)+'<span>'+u.title+'</span>':'<b>＋</b>',u?(u.id===id?'chosen':'occupied'):'empty',join?!!u:!id&&!u)
   }).join('')
-  show(join?'영입 위치 선택':'전열 배치','<p role="status">'+caption+'</p><div class="mDirection">후열<span>전열　→ 적군</span></div><div class="mGrid">'+tiles+'</div>'+(from?'<div class="mRow">'+mb('detail:'+id,'능력 · 스킬')+mb('move','선택 해제')+'</div>':''))
+  show(join?'영입 위치 선택':'전열 배치','<p role="status">'+(done?done+' · ':'')+caption+'</p><div class="mDirection">후열 '+(opener(s.enemy)?'① 첫 기술 표적':'')+'<span>전열　→ 적군</span></div><div class="mGrid">'+tiles+'</div>'+(from?'<div class="mRow">'+mb('detail:'+id,'능력 · 스킬')+mb('move','선택 해제')+'</div>':''))
  }
  function material(){
   const card=s.offer?.[0]
@@ -3783,7 +3811,7 @@ function attachPhone(){
    }
    if(!R.idle(s))return dismiss()
    if(!origin||origin===u?.id)return grid(origin?0:u?.id)
-   if(R.move(s,origin,n)){dismiss();commit();toast(u?'위치 교환 완료':'이동 완료')}
+   if(R.move(s,origin,n)){commit();grid(0,false,u?'교환 완료':'이동 완료')}
    return
   }
   if(k==='move'){clearUnit();return grid()}
@@ -3812,7 +3840,7 @@ function attachPhone(){
    last=key
    const blocked=sheet||rolling||!!s.dice||!!s.pending
    const status='<div class="mStatus"><b>'+R.modeOf(s).name+'　'+s.r+' / '+R.limit(s)+'</b><span>♥ '+s.life+'</span><span>⚡ '+s.mp+'</span><span>'+s.gold+' G</span><span>손 '+(s.hand||0)+'%</span></div>'
-   let buttons=played?mb('go',paused?'계속':'정지')+mb('speed','× '+opt.speed)+mb('skipBattle','전투 스킵','gold'):result?mb('next',s.phase==='end'?'원정 결과':'다음으로','gold'):stage==='offer'?mb('join','위치 지정','',!R.free(s))+mb('use','강화 · 전수','gold'):talk?mb('skipTalk','대화 건너뛰기'):blocked?'':mb('move','배치')+mb('roll','⚄ 굴리기','gold',s.mp<1)+mb('go','전투')+mb('menu','메뉴')
+   let buttons=played?mb('go',paused?'계속':'정지')+mb('speed','× '+pace())+mb('skipBattle','전투 스킵','gold'):result?mb('next',s.phase==='end'?'원정 결과':'다음으로','gold'):stage==='offer'?mb('join','위치 지정','',!R.free(s))+mb('use','강화 · 전수','gold'):talk?mb('skipTalk','대화 건너뛰기'):blocked?'':mb('move','배치')+mb('roll','⚄ 굴리기','gold',s.mp<1)+mb('go','전투')+mb('menu','메뉴')
    bar.innerHTML=status+(buttons?'<div class="mRow">'+buttons+'</div>':'')
    document.documentElement.dataset.phase=stage
    if(stage!==previous){
@@ -3848,3 +3876,62 @@ function attachPhone(){
  refresh()
 }
 attachPhone()
+
+// Paint only resolved combat events. Reuse the combat school's visual identity.
+function showStrike(e){
+ if(!opt.fx||!['피해','회복'].includes(e.kind)||!icons.has(e.a))return
+ const u=get(e.a),target=actors.get(e.b)
+ if(!u||!target||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const school=e.kind==='회복'?'support':M.school(u)
+ const level=Math.min(3,Math.max(1,u.lv||1))
+ const locks=clip.strikeTimes??=new Map()
+ if(e.t-(locks.get(u.id)??-100)<(opt.speed>=3?14:8)||arena.querySelectorAll('.strike13').length>=6)return
+ locks.set(u.id,e.t)
+ const [ink,shape,angle]={
+  blade:['#ffb650','M4 88 Q21 20 96 10 Q40 27 4 88Z',35],
+  guard:['#59dcff','M12 24L50 12L88 24L82 62L50 91L18 62Z M24 32L30 56L50 76L70 56L76 32L50 24Z',0],
+  arrow:['#73ffbd','M4 47H69L61 33L98 50L61 67L69 53H4L16 50Z',-20],
+  blood:['#ff4271','M50 3Q62 32 76 53A30 30 0 1 1 24 53Q38 32 50 3Z M26 60Q32 88 55 81Q38 77 26 60Z',0],
+  spell:['#cb90ff','M50 0L62 38L96 50L62 61L50 100L38 61L4 50L38 38Z',90],
+  support:['#ffe687','M41 9H59V41H91V59H59V91H41V59H9V41H41Z',0]
+ }[school]
+ const node=document.createElement('span')
+ node.className='strike13'
+ node.style.color=ink
+ node.style.width=42+level*20+'px'
+ const copies=Array.from({length:level},(_,i)=>{
+  const d=i-(level-1)/2
+  const tr=school==='blade'?'rotate('+(d*85)+' 50 50)':school==='arrow'?'translate(0 '+d*22+')':'translate('+(d*30)+' '+(Math.abs(d)*-15)+') translate(50 50) scale('+(d===0?1:.58)+') translate(-50 -50)'
+  return '<path transform="'+tr+'" fill="'+(i===level-1?'#fff':ink)+'" fill-rule="evenodd" stroke="'+ink+'" stroke-width="2" d="'+shape+'"/>'
+ }).join('')
+ node.innerHTML='<svg viewBox="0 0 100 100" width="100%" style="overflow:visible">'+(level===3?'<circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="18 7"/>':'')+copies+'</svg>'
+ const sprite=actors.get(e.a)?.querySelector('img')
+ if(sprite&&level>1&&pace()<3){
+  const d=level*3
+  const move={blade:[d,-2],arrow:[-d,0],guard:[d,4],blood:[d,-d],spell:[0,-d],support:[0,-d/2]}[school]
+  sprite.animate([{translate:'0 0'},{translate:move[0]+'px '+move[1]+'px',offset:.32},{translate:'0 0'}],{duration:270/Math.sqrt(pace()),easing:'ease-out',composite:'add'})
+ }
+ target.append(node)
+ const travel=school==='arrow'?'translateX(-60px)':school==='guard'?'translateY(-24px)':'rotate('+angle+'deg)'
+ const fx=node.animate([{transform:travel+' scale(.4)',opacity:.15},{transform:'scale(1)',opacity:.96,offset:.34},{transform:(school==='support'?'translateY(-36px) ':'')+'scale(1.36)',opacity:0}],{duration:Math.max(190,420/Math.sqrt(opt.speed)),easing:'ease-out'})
+ fx.onfinish=fx.oncancel=()=>node.remove()
+}
+function acclaim(label,title,ink){
+ if(!opt.fx)return
+ document.querySelector('.acclaim13')?.remove()
+ const el=document.createElement('div')
+ el.className='acclaim13'
+ el.setAttribute('role','status')
+ el.style.color=ink
+ const top=document.createElement('b'),name=document.createElement('strong')
+ top.textContent='✦  '+label+'  ✦';name.textContent=title
+ el.append(top,name)
+ for(let i=0;i<8;i++){
+  const mote=document.createElement('i')
+  mote.style.setProperty('--ray',i*45+'deg')
+  el.append(mote)
+ }
+ document.body.append(el)
+ setTimeout(()=>el.remove(),1350)
+}
+function fastMarch(){return s.r>30&&opt.marchFast!==false}
