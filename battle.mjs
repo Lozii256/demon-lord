@@ -985,6 +985,7 @@ export function fight(s, record = false) {
       }
     }
     if (groups[0].some((x) => x.king)) orders(groups[0], groups[1], t)
+    const lines=s.frontline?groups.map(team=>team.filter(u=>u.range<2)):null
     // Allocate existing contacts before new ones. A guard can intercept a leap.
     for (const a of live)
       if (a.range < 2) {
@@ -1050,6 +1051,25 @@ export function fight(s, record = false) {
       if (engaged) b = a.target
       else if (s.portal && !ranged && D(a,near)<=a.range+.001) b=near
       if (a.until > t && a.taunt.hp > 0 && (!engaged || D(a,a.taunt)<=a.range+.001)) b = a.taunt
+      if(lines){
+        const front=lines[1-a.side]
+        const close=front.length && closest(a,front)
+        const forced=a.until>t&&a.taunt?.hp>0
+        if(!forced&&!ranged && close && (!b||b.range>=2||D(a,b)>a.range+.01))b=close
+        if(!b)b=near
+        a.target=b
+        if(ranged)continue
+        if(front.length && b.range<2 && (a.side?b.x<5.1:b.x>4.9)){
+          const tx=a.side?5.34:4.66
+          const step=a.speed*(a.slow>t ? .9 : 1)/20
+          const dx=tx-a.x,dy=b.y-a.y
+          if(a.root<=t && D(a,b)>a.range+.001){
+            const dest={x:tx,y:Math.abs(dy)>.36?b.y:a.y}
+            moves.push([a,dest,Math.min(step,D(a,dest))])
+          }
+          continue
+        }
+      }
       a.target = b
       if (!b) continue
       if (!ranged) seats.set(b, (seats.get(b) || 0) + 1)
@@ -1071,7 +1091,7 @@ export function fight(s, record = false) {
       }
       a.lastDist = dist
     }
-    if (s.portal) surround(groups[0], groups[1], t)
+    if (s.portal&&!lines) surround(groups[0], groups[1], t)
     for (const [a, b, v] of moves) {
       if (v > 0 && b.ring?.has(a) && D(a, b) <= 2.35) continue
       const d = D(a, b) || 1
@@ -1091,6 +1111,7 @@ export function fight(s, record = false) {
       for (let j = 0; j < i; j++) {
         const a = live[i],
           b = live[j]
+        if(lines && (a.range>=2||b.range>=2||a.side!==b.side||lines[0].length&&lines[1].length))continue
         const pair = a.target?.ring
         const converge = pair && pair === b.target?.ring && pair.has(a) && pair.has(b)
         // At a crowded approach, allies can squeeze past instead of forcing
@@ -1277,7 +1298,9 @@ export function fight(s, record = false) {
             : 0
         a.contact = b
       }
-      if (!b || (D(a, b) > a.range + 0.001 && !(a.crowded >= 6))) continue
+      const firing=lines&&a.range>=2
+      if (!b || (!firing&&D(a, b) > a.range + 0.001 && !(a.crowded >= 6))) continue
+      if(firing&&t<Math.min(25,Math.max(0,(D(a,b)-a.range)*5)))continue
       if(a.handHaste>t&&a.cooldown>t)a.cooldown--
       if (a.cooldown == null) {
         a.cooldown = t + (a.wind ?? Math.round(a.interval * 10))

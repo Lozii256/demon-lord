@@ -69,6 +69,26 @@ function remember(s, u) {
   const key = [u.origin, u.g, u.job].join('-')
   if (!s.seen.includes(key)) s.seen.push(key)
 }
+// Split the budget of the first escorts across real units, once per wave.
+export function frontline(s){
+  s.frontline=true
+  if(s.phase!=='prep'||s.r>9||s.lineWave===s.r)return
+  s.lineWave=s.r
+  const troops=s.enemy.filter(e=>!e.champion&&e.pressure)
+  const target=(s.r<3?5:s.r<=5?6:7)-Number(s.enemy.some(e=>e.champion))
+  if(!troops.length||troops.length>=target)return
+  const ratio=troops.length/target
+  let id=Math.max(...s.enemy.map(e=>e.id))
+  const cells=[26,6,46,16,36,27,17,37,7,47,18,38,28]
+  for(let i=troops.length;i<target;i++){
+    const pos=cells.find(x=>!s.enemy.some(e=>e.pos===x))
+    if(pos===undefined)break
+    const k=i%3===1?6:0
+    s.enemy.push({...troops[0],id:++id,k,title:enemies[k],pos,g:0,reinforcement:true})
+  }
+  for(const e of s.enemy)if(!e.champion&&e.pressure)
+    e.pressure=e.pressure.map((v,i)=>v*ratio*(i===0?1.04:.92))
+}
 export function stage(s) {
   gateCharge(s)
   s.level = capacity(s)
@@ -106,6 +126,7 @@ export function stage(s) {
     if (pos!=null && base) s.enemy.push({...base,id:Math.max(...s.enemy.map(e=>e.id))+1,
       k:0,title:enemies[0],g:0,pos,reinforcement:true,pressure:base.pressure.map(n=>n*0.85)})
   }
+  if(s.frontline)frontline(s)
   stock(s)
   return s
 }

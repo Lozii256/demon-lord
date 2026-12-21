@@ -6991,3 +6991,7 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 .phone #nodePane .legend17,.phone #nodePane .oathInfo{font-size:13px}
 .phone #nodePane h2{font-size:18px}
 .phone #nodePane .oathInfo div{flex-wrap:wrap;padding:4px 0}
+
+.centerLine18{pointer-events:none;position:absolute;left:50%;top:40%;height:45%;width:3px;background:repeating-linear-gradient(to bottom,#ffe8aa 0 11px,transparent 11px 20px);mask-image:linear-gradient(transparent,#000 15% 85%,transparent);filter:drop-shadow(0 0 2px #623018);z-index:1}
+#screen:not(.playing) .centerLine18{opacity:.55}
+#screen.playing .centerLine18{opacity:.75;z-index:1}

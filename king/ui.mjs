@@ -17,7 +17,7 @@ import * as M from './mastery.mjs'
 import { drawCost } from './gate.mjs'
 import { priceFor, specials, royal, lateDiscount } from './expedition.mjs'
 import { united, compactTraining } from './march.mjs'
-import { deployment } from './deployment.mjs'
+
 import { artifacts as legacyCatalog, diceCatalog, fieldBuffs, affinityText } from './expedition.mjs'
 import { capacityOf, marks, slots as markSlots, planMarks, sockets, levelOf, effectText } from './imprint.mjs'
 import { sprite, pose, animateIdle, skin, pixel } from './pixels.mjs'
@@ -50,7 +50,11 @@ fit()
 $$('[data-icon]').forEach((x) => (x.outerHTML = ['king','gear','bag'].includes(x.dataset.icon) ? crest(x.dataset.icon,x.dataset.w||28) : ico(x.dataset.icon,x.dataset.w)))
 const oldKey = 'demon-lord-098-dice-v1'
 const key = 'demon-lord-demo-dice-v2'
-const diceRun=(...args)=>Object.assign(R.fresh(...args),{diceMode:true,mp:5,gold:5,hand:0})
+const diceRun=(...args)=>{
+ const run=Object.assign(R.fresh(...args),{diceMode:true,mp:5,gold:5,hand:0})
+ R.frontline(run)
+ return run
+}
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]
 let s,
   opt = { music: 62, sfx: 78, speed: 1, fx: true, auto: false, sound: true, tips: true },
@@ -68,6 +72,7 @@ try {
 s ??= diceRun(seed(), undefined, 0, 'easy')
 if (![1,2,3].includes(opt.speed)) opt.speed=1
 R.upgrade(s)
+if(s.diceMode&&s.phase!=='battle')R.frontline(s)
 const artifacts = s.diceMode ? diceCatalog : legacyCatalog
 if(s.phase==="prep")gateCharge(s)
 // Keep the first five equipped relics from older saves and pay for excess.
@@ -568,10 +573,11 @@ function resources() {
     crest('heart',36).repeat(3 - s.life) +
     '</span>'
   const boss = s.enemy.find((e) => e.champion)
-  $('#spoils').hidden = !boss || !R.idle(s)
-  if (!$('#spoils').hidden) $('#spoils').innerHTML = rewardLine() + '　상세 ›'
+
+
   $('#bondGoal').title = ''
-  $('#bondGoal').textContent = boss ? boss.pattern + '　·　' + (formationGoal() || gateRisk()) : ''
+
+  $('#bondGoal').textContent = ''
   $('#difficulty').textContent = `난이도　${R.modeOf(s).name} ▾`
   $('#difficulty').disabled = s.phase !== 'prep'
   const region = R.stageNo(s)
@@ -586,9 +592,9 @@ function resources() {
     warning.style.setProperty('--accent', theme.color)
     warning.innerHTML = `<b>${theme.name}</b><span>${theme.threat}</span><i aria-hidden="true">›</i>`
     warning.setAttribute('aria-label', theme.name + ' · ' + theme.threat + ' · 적군 정보')
-    if (actors.size) updateRisk()
+
   } else warning.replaceChildren()
-  if (!theme && actors.size && (opener(s.enemy) || sealRule(s) || royalFront(s,s.army).length)) updateRisk()
+
   const note = boss
     ? (s.r % 10 ? '호위대 · ' : '영웅 · ') + boss.title
     : ['', '마계 국경', '왕국 성채', '왕실 수도'][region] + ' · 관문까지 ' + (5 - (s.r % 5)) + '회'
@@ -682,7 +688,7 @@ function paint() {
   icons.clear()
   for (const u of formation(s).filter((u) => !u.side)) addActor(u)
   positionArmy()
-  updateRisk()
+
   for (const u of sorted()) {
     const b = document.createElement('button')
     b.setAttribute('aria-label', railLabel(u))
@@ -726,11 +732,12 @@ function paint() {
   panels()
 }
 function panels(n) {
+  if(n===4)return
   if (n != null) {
     panel = n === panel ? -1 : n
     clearUnit()
   }
-  const headers = ['아군 정보', '적군 정보', '조합 정보', '이전 전투 피해량', '적 배치도']
+  const headers = ['아군 정보', '적군 정보', '조합 정보', '이전 전투 피해량']
   let body = ''
   if (panel === 0)
     body =
@@ -753,7 +760,7 @@ function panels(n) {
   const theme = squads[s.enemy[0]?.squad]
   $('#threat').setAttribute('aria-expanded', String(panel === 1))
   if (panel === 1 && theme)
-    body = `<div class="squadInfo"><strong style="color:${theme.color}">${theme.name}</strong>${s.r>10 ? ((s.enemy[0].squad==='ambush'&&lateHint(s)) ? lateHint(s) : advice[s.enemy[0].squad]+' '+lateHint(s)) : theme.advice} ${secondSalvo(s,s.enemy[0].squad)?.hint || ''}</div>` + body
+    body = `<div class="squadInfo"><strong style="color:${theme.color}">${theme.name}</strong></div>` + body
   if (panel === 2)
     body = C.counts(s)
       .map((v, i) =>
@@ -784,7 +791,7 @@ function panels(n) {
       bonds[i].map((desc,k)=>'<p class="'+(rank>=4+2*k?'lit':'')+'">'+(4+2*k)+'인 기술 · '+desc+'</p>').join('')+'</details>'
   }).join('')
   if (panel === 3) body = report(s.history.at(-1))
-  if (panel === 4) body = enemyMap(s.enemy) + '<p>왼쪽이 전열입니다. 병사를 누르면 정보를 확인합니다.</p>'
+
   $('#right').innerHTML =
     headers
       .map((text, i) =>
@@ -994,7 +1001,7 @@ function closest(x, y) {
 }
 function enemyHint(u) {
   const rule=u.champion && opener(s.enemy)
-  if (rule) return rule.name+' · '+openingTick/20+'초 · '+rule.hint+' · '+u.pattern
+  if (rule) return rule.name+' · '+openingTick/20+'초'
   if (u.command===3 && royalFront(s,s.army).length) return '3초 후 최전열 포격 · 3명 이상이면 5초 뒤 재포격 · 처치 시 취소'
   return u.pattern || foeInfo[u.k]
 }
@@ -1003,95 +1010,6 @@ function sealBadge(index,live=false) {
   const label=line ? '관통 '+Math.round(100*sealPower(40,index))+'%' : '왕관 흡수 표적'
   return '<span class="'+(live?'sealLive':'risk')+'" title="'+label+'">'+(line?index+1:'!')+'</span>'
 }
-function tactic(){
-  if(!R.idle(s)||played||talk)return
-  const d=deployment(s)
-  if(!d)return
-  const {current,suggestion,rule}=d
-  const count=v=>v.plan.ids.length+'명'+(v.plan.power<current.plan.power?' (호위로 약화)':'')
-  const cell=p=>(Math.floor(p/10)+1)+'행 '+(p%10+1)+'열'
-  modal('보스 전술 · '+s.enemy.find(u=>u.champion).title,
-    '<p><b>① '+current.plan.name+'</b> · '+(openingTick/20).toFixed(2)+'초 · '+current.plan.hint+'</p>'+
-    (rule?'<p><b>② 낙인</b> · '+rule.hint+' · '+sealAdvice(s.r,current.sealed.length)+'</p>':'')+
-    '<div class="tacticPreview"><div><small>현재 배치</small><b>첫 기술 '+count(current)+'</b>'+
-      (rule?'<span>낙인 '+current.sealed.length+'명</span>':'')+'</div>'+
-      (suggestion?'<strong>→</strong><div><small>추천 배치</small><b>첫 기술 '+count(suggestion.after)+'</b>'+
-      (rule?'<span>낙인 '+suggestion.after.sealed.length+'명</span>':'')+'</div>':'')+'</div>'+
-    (suggestion?'<p><b>'+suggestion.title+'</b> · '+cell(suggestion.from)+' → '+cell(suggestion.to)+'</p>'+
-      (suggestion.after.plan.ids.length===current.plan.ids.length&&suggestion.after.sealed.length===current.sealed.length?'<small>인원은 같지만 표적이나 관통 순서가 바뀌어 체력 대비 피해 위험이 줄어듭니다.</small>':''):'<p>같은 열에서 더 안전한 한 명 이동 제안이 없습니다. 직접 배치해 보세요.</p>')+
-    '<p class="tiny">시작 위치의 표적과 상대 피해 위험만 비교합니다. 승리를 보장하지 않습니다.</p>'+
-    row(btn('back','닫기'),...(suggestion?[btn('tacticMove:'+suggestion.id+':'+suggestion.to,'이 배치 적용','hot')]:[])))
-}
-function tacticMove(id,to){
-  if(!R.idle(s))return
-  const d=deployment(s)?.suggestion
-  if(d?.id===id&&d.to===to&&R.move(s,id,to)){commit();toast('추천 배치 적용 · 전투 전 자유롭게 변경 가능')}
-}
-function updateRisk() {
-  const seal=sealRule(s)
-  const key = seal?.shape || s.enemy[0]?.squad
-  if (s.phase !== 'prep') return
-  if (opener(s.enemy)) {
-    const team=formation(s).filter(u=>!u.side)
-    const plan=openingPlan(s.enemy,team)
-    if(!plan)return
-    const sealed=sealIds(team,seal)
-    for(const u of team){
-      const actor=actors.get(u.id)
-      if(!actor)continue
-      actor.querySelectorAll('.risk').forEach(n=>n.remove())
-      const first=plan.ids.includes(u.id), index=sealed.indexOf(u.id)
-      if(first)actor.insertAdjacentHTML('beforeend','<span class="risk openingRisk" title="'+plan.name+' 표적" aria-hidden="true">'+'표적'+'</span>')
-      if(index>=0)actor.insertAdjacentHTML('beforeend',sealBadge(index))
-      actor.setAttribute('aria-label',unitLabel(u)+(first?' · 첫 기술 표적':'')+(index>=0?' · 낙인':''))
-    }
-    const status=$('#bondGoal')
-    const label='첫 기술 · '+plan.name+' '+plan.ids.length+'명'+(seal?' · '+(sealed.length?'② 낙인 '+sealed.length+'명':'낙인 회피'):'')
-    status.innerHTML=btn('tactic',label+'　전술 ›','tacticBtn',!R.idle(s),'첫 기술 / 낙인 배치 미리보기')
-    status.title=plan.hint+(seal?' · '+seal.hint:'')
-    return
-  }
-  if (s.r <= 10) return
-  const front = royalFront(s,s.army)
-  if (!front.length && !['volley','siege','ambush'].includes(key)) return
-  const team = formation(s).filter(u=>!u.side)
-  const raid=raidTarget(s,team)
-  const guard=raid && escort(team,raid)
-  const targets = raid ? [raid] : front.length ? front : key==='ambush' ? team.filter(u=>u.range>=2 && !escort(team,u)) : exposed(team,key)
-  const ids = new Set(seal ? sealIds(team,seal) : targets.map(u=>u.id))
-  for (const u of team) {
-    const actor = actors.get(u.id)
-    if (!actor) continue
-    actor.querySelector('.risk')?.remove()
-    if(guard && (u===guard || u===raid)){
-      actor.insertAdjacentHTML('beforeend','<span class="risk covered" aria-hidden="true">'+(u===guard?'호위':'보호')+'</span>')
-      actor.setAttribute('aria-label',unitLabel(u)+(u===guard?' · 호위 중':' · 보호받는 표적'))
-      continue
-    }
-    if (ids.has(u.id)) actor.insertAdjacentHTML('beforeend',seal ? sealBadge([...ids].indexOf(u.id)) : '<span class="risk" aria-hidden="true">!</span>')
-    actor.setAttribute('aria-label',unitLabel(u)+(ids.has(u.id)?' · 위험':''))
-  }
-  if(raid) $('#bondGoal').textContent='2초부터 급습 · '+raid.title+' ← '+(guard?guard.title+' 호위':'옆에 근접 병사 배치')
-  if (front.length) {
-    $('#bondGoal').textContent = '3초 후 최전열 포격 · '+front.length+'명 표적 · '+(front.length>=3?'5초 뒤 재포격':front.length>1?'방어병만 앞에 남기기':'단독 표적')
-    return
-  }
-  if (seal) {
-    $('#bondGoal').textContent = ids.size ? '낙인 '+ids.size+'명 · '+sealAdvice(s.r,ids.size) : seal.hint+' · 낙인 회피'
-    return
-  }
-  const label = key==='ambush' ? '고립' : '표적'
-  const badge = $('#threat')
-  if (!badge.querySelector('em')) badge.querySelector('i')?.insertAdjacentHTML('beforebegin','<em></em>')
-  const tag = badge.querySelector('em')
-  if (tag) {
-    const rule = secondSalvo(s,key)
-    const twice = rule && ids.size >= rule.min
-    tag.textContent = raid ? (guard?'호위 중':'호위 필요') : twice ? '2연타 · '+ids.size+'명' : ids.size ? label+' '+ids.size : label+' 없음'
-    tag.classList.toggle('doubleSalvo',!!twice)
-    badge.setAttribute('aria-label',squads[key].name+' · '+tag.textContent+' · 적군 정보')
-  }
-}
 function positionArmy() {
   const units = formation(s)
   const w = arena.clientWidth, h = arena.clientHeight
@@ -1099,7 +1017,7 @@ function positionArmy() {
   for (const u of units) if (!u.side) place(actors.get(u.id), u.px*100/w, u.py*100/h)
 }
 function arrange() {
-  updateRisk()
+
   positionArmy()
 }
 function moveTo(id, p) {
@@ -2458,11 +2376,11 @@ function settings() {
    )
    .join('')}</div>
 ${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolling),btn('tips','초반 조작 안내 '+(opt.tips?'켜짐':'꺼짐'),'tool'))}
- <details class="combatGuide"><summary>3가지 기본 조작</summary><div class="notice"><span class="pcHelp">① M · 주사위에서 소환, 빈 자리에 끌어 영입<br>② 아군 위에 놓아 강화, ◆에 놓아 새 각인 전수. 동일 각인 자동 성장<br>③ F · 전투 시작 및 다음 웨이브, 보스 전술에서 표적 확인</span><span class="tapHelp">① 굴리기로 병사 소환 · 위치 지정으로 영입<br>② 강화 · 전수에서 대상을 선택하고 확정<br>③ 배치에서 병사와 목적지를 차례로 탭</span></div></details>
+ <details class="combatGuide"><summary>3가지 기본 조작</summary><div class="notice"><span class="pcHelp">① M · 주사위에서 소환, 빈 자리에 끌어 영입<br>② 아군 위에 놓아 강화, ◆에 놓아 새 각인 전수. 동일 각인 자동 성장<br>③ F · 전투 시작 및 다음 웨이브</span><span class="tapHelp">① 굴리기로 병사 소환 · 위치 지정으로 영입<br>② 강화 · 전수에서 대상을 선택하고 확정<br>③ 배치에서 병사와 목적지를 차례로 탭</span></div></details>
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">주사위 6개 · 한 번에 행동력 1. 기본 소환 40% · 유물 6% · 골드 14% · 꽝 40%. 꽝마다 다음 소환 확률이 10%p씩 올라 최대 80%가 됩니다. 보상을 받으면 40%로 돌아갑니다. 유물 효과와 재굴림은 표시 확률에 포함되지 않습니다.<br> 한 쌍은 꽝. 두 쌍은 보석이 딱 한 개면 골드 +1, 나머지는 꽝. 같은 병사 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 짝의 계약은 병사 한 쌍 + 보석 한 쌍만 일반 병사로 구제. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt2')?35:s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.17 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.18 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2515,7 +2433,7 @@ function intro(boss) {
   const troop = s.army[0]
   const answer = {
     5: '곡식 창고 앞은 저희가 지키겠습니다!',
-    10: '사냥꾼의 그물 조심해! 다들 간격을 벌려!',
+    10: '여기서 물러설 순 없어요!',
     15: '주민들이 빠져나갔다! 이제 저 불을 끄자!',
     20: '마왕님, 마지막 한 사람까지 지키겠습니다!',
   }
@@ -2530,7 +2448,7 @@ function intro(boss) {
     ],
   }
   $('#screen').classList.add('talking')
-  $('#spoils').hidden = true
+
   updateBoss(boss)
   for (const e of formation(s).filter((a) => a.side)) {
     const el = addActor(e)
@@ -2569,40 +2487,6 @@ function finishTalk() {
   for (const el of $$('header > :not(#stoneBank),footer,.side,#right,#field > :not(#line)')) el.inert = false
   paint()
   battle(true)
-}
-function rewardText(kind) {
-  return (
-    {
-      chance: '유물 ' + R.dropRate(s) + '%',
-      guaranteed: R.stageEnd(s) ? '주사위 유물 선택' : '유물 선택',
-      complete: '유물 수집 완료',
-    }[kind] || ''
-  )
-}
-function rewardLine() {
-  const { mp, stones, kind } = R.rewards(s)
-  return (
-    '승리 보상　' +
-    (mp ? ico('gem', 22) + ' ' + mp + ' 행동력　' : '') +
-    (stones ? ico('stone',22)+' 마석 '+stones : '') +
-
-
-    '　<b>' +
-    rewardText(kind) +
-    '</b>'
-  )
-}
-function bossPreview() {
-  const boss = s.enemy.find((x) => x.champion)
-  if (!boss || !R.idle(s)) return
-  const kind = R.loot(s)
-  modal(
-    boss.title + ' · 보상 미리보기',
-    `<div class="previewBox">${sealRule(s)?'<p>'+sealRule(s).hint+' · 두 번째 기술에 '+(s.r===60?'표적마다 공격력 112% 피해 · 생존 표적당 보스 보호막 5% (최대 30%) · 타락 시 별도 18%':'앞에서부터 공격력 120% → 185% → 250% → 315% 관통 피해')+'</p>':''}<p>${enemyHint(boss)} · ${gateRisk()}</p><div>${rewardLine()}</div>
- <p>마석은 보스전 승리 시 지급됩니다. ${{ chance: '추가로 ' + R.dropRate(s) + '% 확률로 유물 1개를 획득합니다.', guaranteed: '남은 유물 중 최대 세 가지를 제시합니다. 하나를 선택하세요.', complete: '모든 유물을 보유하고 있습니다.', none:'이 전투에서는 유물이 나오지 않습니다.' }[kind]}</p>
- <p>${formationGoal()}</p><p>유물은 이번 원정 동안 자동 적용되며 마석은 다음 원정에도 남습니다.</p>
- ${btn('back', '준비 계속', 'hot')}</div>`,
-  )
 }
 function prize(id) {
   const [name, desc, icon] =
@@ -2663,10 +2547,11 @@ function replayBattle(moment = 0) {
   summons.hidden = true
   summons.replaceChildren()
   go.disabled = false
-  $('#spoils').hidden = true
+
   playClip(lastFight, false, true, Math.max(0, moment - 40))
 }
 function battle(afterIntro = false, defer = false) {
+  if(s.diceMode)R.frontline(s)
   if (talk||s.dice) return
   if (played) return pause()
   if (s.phase !== 'prep') return
@@ -2687,7 +2572,7 @@ function battle(afterIntro = false, defer = false) {
   save()
   const speaker = formation(s).find((a) => a.champion)
   if (speaker && !afterIntro) return intro(speaker)
-  $('#spoils').hidden = true
+
   if (!R.beginBattle(s)) return
   if (!save()) {
     s.phase = 'prep'
@@ -3176,9 +3061,9 @@ function results(tab) {
  <div class="rewardStrip">${rewards}</div>
  ${b.artifact && !s.artifacts.includes(b.artifact) && !s.incoming ? '<p class="lootNote">'+D.relics[b.artifact][0]+' 판매 +'+D.value(b.artifact)+' G</p>' : b.artifact ? prize(b.artifact) : b.loot === 'chance' ? '<p class="lootNote">이번 전투에서는 유물이 나오지 않았습니다.</p>' : b.loot === 'complete' ? '<p class="lootNote">모든 유물 수집 완료</p>' : ''}
  ${remaining && !b.win ? `<p class="remaining">${remaining.title} 잔여 체력 ${remaining.hp} / ${remaining.max}</p>` : ''}
- ${!b.win && b.openingReport?.damage ? '<div class="openingSummary" role="status">첫 기술 '+b.openingReport.name+' · '+b.openingReport.hit+'명 체력 피해 '+b.openingReport.damage+' · '+b.openingReport.hint+'</div>' : ''}
+ ${!b.win && b.openingReport?.damage ? '<div class="openingSummary" role="status">첫 기술 '+b.openingReport.name+' · '+b.openingReport.hit+'명 체력 피해 '+b.openingReport.damage+'</div>' : ''}
  ${b.raidReport ? '<div class="sealSummary" role="status">'+raidSummary(b.raidReport)+'</div>':''}
- ${b.sealReport ? '<div class="sealSummary" role="status">' + sealSummary(b) + '</div>' : ''}
+ ${b.sealReport ? '<div class="sealSummary" role="status">' + ('낙인 '+b.sealReport.targets+'명 · 피해 '+b.sealReport.damage) + '</div>' : ''}
  ${!detail ? note : ''}
  ${row(...['가한 피해', '받은 피해', '회복량', ...(h ? ['활약상'] : [])].map((x, i) => btn('results:' + i, x, i === tab ? 'hot' : '')), btn('recap', '전투 상세', 'tool'))}
  ${detail ? '<div class="breakdown">' + breakdown + '</div>' : winners.map((x, i) => '<div class="unit">' + (i + 1) + face(get(x.id)) + resultName(get(x.id)) + '<b>' + x[key].toLocaleString() + '</b></div>').join('')}
@@ -3186,7 +3071,7 @@ function results(tab) {
 }
 function raidSummary(report){
   const name=get(report.target)?.title||'후열'
-  if(report.landed) return name+' 급습 노출 · 인접한 근접 병사가 살아 있어야 막습니다'
+  if(report.landed) return name+'  급습 피격'
   if(report.blocked) return name+' 보호 · 호위 '+report.blocked+'회 성공'
   return '급습 없이 교전 종료'
 }
@@ -3213,6 +3098,7 @@ function next() {
   if (s.phase === 'end') return restartEnd()
   if (s.history.at(-1)?.artifact) collect()
   if (R.next(s)) {
+    if(s.diceMode)R.frontline(s)
     panel = -1
     commit()
     if (promptPractice()) return
@@ -3331,7 +3217,7 @@ const actions = {
   deferStudy() {
     deferStudy(true)
   },
-  automation, tactic, tacticMove,
+  automation,
   tips(){opt.tips=!opt.tips;save();paint();settings()},
   chain() {
     opt.auto = !opt.auto
@@ -3537,7 +3423,7 @@ const actions = {
   },
   buffInfo,
   ledger,
-  preview: bossPreview,
+
   talkNext,
   skipTalk: finishTalk,
 
@@ -3782,10 +3668,10 @@ function attachPhone(){
   const caption=join?'새 병사를 놓을 빈칸을 탭하세요':from?from.title+' · 빈칸은 이동, 아군은 자리 교환':'옮길 병사를 먼저 탭하세요'
   const tiles=slots.map(p=>{
    const u=s.army.find(x=>x.pos===p)
-   const risk=u?Array.from(actors.get(u.id)?.querySelectorAll('.risk')||[],b=>b.classList.contains('openingRisk')?'표적':b.classList.contains('covered')?b.textContent:b.title?'낙인':b.textContent==='!'?'위험':'낙인').join(' '):''
-   return mb('cell:'+p,u?(risk?'<em class="risk13">'+risk+'</em>':'')+face(u)+'<span>'+u.title+'</span>':'<b>＋</b>',u?(u.id===id?'chosen':'occupied'):'empty',join?!!u:!id&&!u)
+
+   return mb('cell:'+p,u?face(u)+'<span>'+u.title+'</span>':'<b>＋</b>',u?(u.id===id?'chosen':'occupied'):'empty',join?!!u:!id&&!u)
   }).join('')
-  show(join?'영입 위치 선택':'전열 배치','<p role="status">'+(done?done+' · ':'')+caption+'</p><div class="mDirection">후열 '+(opener(s.enemy)?'표적 = 보스 첫 기술':'')+'<span>전열　→ 적군</span></div><div class="mGrid">'+tiles+'</div>'+(from?'<div class="mRow">'+mb('detail:'+id,'능력 · 스킬')+mb('move','선택 해제')+'</div>':''))
+  show(join?'영입 위치 선택':'전열 배치','<p role="status">'+(done?done+' · ':'')+caption+'</p><div class="mDirection">후열 <span>전열　→ 적군</span></div><div class="mGrid">'+tiles+'</div>'+(from?'<div class="mRow">'+mb('detail:'+id,'능력 · 스킬')+mb('move','선택 해제')+'</div>':''))
  }
  function material(){
   const card=s.offer?.[0]
@@ -3801,7 +3687,7 @@ function attachPhone(){
  }
  function menu(){
   mode='menu'
-  show('원정 메뉴','<div class="mMenu">'+[['panel:0','아군'],['panel:1','적군'],['panel:2','조합'],['panel:3','전투 기록'],['panel:4','적 배치'],['shop','상점'],['ledger','유물'],['stoneGuide','마석 · 노드'],['automation','빠른 강화'],['book','도감'],['difficulty','난이도'],['settings','설정']].map(([k,l])=>mb(k,l)).join('')+'</div>')
+  show('원정 메뉴','<div class="mMenu">'+[['panel:0','아군'],['panel:1','적군'],['panel:2','조합'],['panel:3','전투 기록'],['shop','상점'],['ledger','유물'],['stoneGuide','마석 · 노드'],['automation','빠른 강화'],['book','도감'],['difficulty','난이도'],['settings','설정']].map(([k,l])=>mb(k,l)).join('')+'</div>')
  }
  function use(key){
   const [k,arg]=key.split(':'),n=Number(arg)

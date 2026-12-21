@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Demon Lord · v0.12.17</title>
+    <title>Demon Lord · v0.12.18</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -34,13 +34,12 @@
           <button class="panel library row"><i data-icon="book"></i>마왕군 도감</button>
         </section>
         <section id="field">
-          <canvas id="road" aria-hidden="true"></canvas>
+          <div class="centerLine18" aria-hidden="true"></div><canvas id="road" aria-hidden="true"></canvas>
           <canvas id="battleRoad" aria-hidden="true"></canvas>
           <div class="round"><div></div></div>
           <button id="threat" data-act="panel:1" aria-controls="right" aria-expanded="false" hidden></button>
           <div id="bondGoal"></div>
           <div id="boss" hidden></div>
-          <button id="spoils" hidden data-act="preview"></button>
           <div id="line" role="dialog" aria-label="보스 대화" hidden></div>
           <button id="go" aria-label="전투 시작"></button>
           <div id="party" role="group" aria-label="참전 중인 마왕군"></div>

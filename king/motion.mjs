@@ -57,6 +57,39 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
     field.clientHeight,
     new Set(clip.initial.filter(u=>u.range<2).map(u=>u.id)),
   )
+  // Keep projected anchors stable as neighbours enter and leave the front.
+  const anchors=new Map(clip.frames[0].units.map(u=>[u.id,[u.px,u.py]]))
+  const stationary=new Set(clip.initial.filter(u=>u.range>=2).map(u=>u.id))
+  for(const frame of clip.frames)for(const u of frame.units){
+    if(stationary.has(u.id)&&anchors.has(u.id))[u.px,u.py]=anchors.get(u.id)
+  }
+  // Settle into staggered ranks instead of orbiting a shared opponent.
+  const ranks=new Map()
+  for(const side of [0,1]){
+    const line=clip.frames[0].units.filter(u=>+u.side===side&&!stationary.has(u.id))
+      .sort((a,b)=>a.y-b.y||Math.abs(a.x-5)-Math.abs(b.x-5))
+    const rows=Math.min(4,line.length)
+    line.forEach((a,i)=>{
+      const row=Math.floor(i*rows/line.length)
+      const back=i>0 && Math.floor((i-1)*rows/line.length)===row
+      ranks.set(a.id,{x:field.clientWidth/2+(side?1:-1)*(back?108:47),y:field.clientHeight*.682+(row-(rows-1)/2)*56+(back?9:0)})
+    })
+  }
+  const progress=new Map()
+  for(const {units} of clip.frames){
+    const opposed=units.some(u=>u.side&&ranks.has(u.id))&&units.some(u=>!u.side&&ranks.has(u.id))
+    for(const a of units){
+      const post=ranks.get(a.id)
+      if(!post)continue
+      const distance=Math.abs(a.x-5)
+      const goal=opposed?Math.min(1,Math.max(0,(1.55-distance)/.95)):0
+      const last=progress.get(a.id)||0
+      const t=last+Math.max(-.12,Math.min(.13,goal-last))
+      a.px+=(post.x-a.px)*t
+      a.py+=(post.y-a.py)*t
+      progress.set(a.id,t)
+    }
+  }
   const coords = (u) =>
     u.px != null
       ? [u.px, u.py]
