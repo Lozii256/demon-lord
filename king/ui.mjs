@@ -1,3 +1,4 @@
+import { opener } from './raids.mjs'
 import { guide, skillIcon } from './skill-guide.mjs'
 import { exposed, escort, advice, secondSalvo, royalFront, raidTarget, lateHint } from './counters.mjs'
 import { squads } from './squads.mjs'
@@ -12,7 +13,7 @@ import { united } from './march.mjs'
 import { artifacts, fieldBuffs, affinityText } from './expedition.mjs'
 import { capacityOf, marks, slots as markSlots, planMarks, sockets, levelOf, effectText } from './imprint.mjs'
 import { sprite, pose, animateIdle, skin, pixel } from './pixels.mjs'
-import { lane, road, colors as gradeColors, map as enemyMap, report } from './field.mjs'
+import { lane, project, road, colors as gradeColors, map as enemyMap, report } from './field.mjs'
 import { limits, rates, states, kinship } from './gate.mjs'
 import { bosses, sealRule, sealIds, sealSummary, sealAdvice, sealPower } from './raids.mjs'
 import { soundtrack } from './music.mjs'
@@ -326,7 +327,7 @@ document.addEventListener('change', (e) => {
 const slots = Array.from({ length: 20 }, (_, i) => Math.floor(i / 4) * 10 + (i % 4))
 const column = (x) =>
   x <= 3 ? 8 + 8.2 * x : x >= 6 ? 89.5 + 7.6 * (x - 9) : 32.6 + ((66.7 - 32.6) * (x - 3)) / 3
-const coords = (p) => [column(p % 10), lane(Math.floor(p / 10)) - (p % 10 < 4 ? 4 : 0)]
+const coords = (p) => [column(p % 10), lane(Math.floor(p / 10))]
 function place(a, x, y) {
   a.style.left = x + '%'
   a.style.top = y + '%'
@@ -678,7 +679,8 @@ function paint() {
   actors.clear()
   rail.replaceChildren()
   icons.clear()
-  for (const u of formation(s).filter((u) => !u.side)) place(addActor(u), ...coords(u.pos))
+  for (const u of formation(s).filter((u) => !u.side)) addActor(u)
+  positionArmy()
   updateRisk()
   for (const u of sorted()) {
     const b = document.createElement('button')
@@ -955,6 +957,7 @@ function closest(x, y) {
   return cell
 }
 function enemyHint(u) {
+  if (u.champion && opener(s.enemy)) return opener(s.enemy)+' · 시작 시 맨 앞 열 전체 0.4초 기절 · '+u.pattern
   if (u.command===3 && royalFront(s,s.army).length) return '3초 후 최전열 포격 · 3명 이상이면 5초 뒤 재포격 · 처치 시 취소'
   return u.pattern || foeInfo[u.k]
 }
@@ -966,7 +969,14 @@ function sealBadge(index,live=false) {
 function updateRisk() {
   const seal=sealRule(s)
   const key = seal?.shape || s.enemy[0]?.squad
-  if (s.phase !== 'prep' || s.r <= 10) return
+  if (s.phase !== 'prep') return
+  const skill = opener(s.enemy)
+  if (skill && !seal && s.army.length) {
+    const edge = Math.max(...s.army.map(u=>u.pos%10))
+    const count = s.army.filter(u=>u.pos%10===edge).length
+    $('#bondGoal').textContent = skill+' · 맨 앞 열 '+count+'명 기절 · 방어병을 앞으로'
+  }
+  if (s.r <= 10) return
   const front = royalFront(s,s.army)
   if (!front.length && !['volley','siege','ambush'].includes(key)) return
   const team = formation(s).filter(u=>!u.side)
@@ -1007,9 +1017,15 @@ function updateRisk() {
     badge.setAttribute('aria-label',squads[key].name+' · '+tag.textContent+' · 적군 정보')
   }
 }
+function positionArmy() {
+  const units = formation(s)
+  const w = arena.clientWidth, h = arena.clientHeight
+  project([{units}], new Set(units.filter(u=>u.champion).map(u=>u.id)), column, w, h)
+  for (const u of units) if (!u.side) place(actors.get(u.id), u.px*100/w, u.py*100/h)
+}
 function arrange() {
   updateRisk()
-  for (const u of s.army) place(actors.get(u.id), ...coords(u.pos))
+  positionArmy()
 }
 function moveTo(id, p) {
   if (R.move(s, id, p)) {
@@ -1032,7 +1048,7 @@ function bindDrag(b, u) {
     if (played || e.button !== 0 || drag || sideBack || !R.idle(s)) return
     b.setPointerCapture(e.pointerId)
     const [x, y] = point(e)
-    drag = { i, b, x, y, id: e.pointerId }
+    drag = { i, b, x, y, left:parseFloat(b.style.left), top:parseFloat(b.style.top), id: e.pointerId }
   }
   b.onpointermove = (e) => {
     if (!drag || drag.id !== e.pointerId || drag.b !== b) return
@@ -1052,7 +1068,7 @@ function bindDrag(b, u) {
     }
     const px = x - drag.x + coords(get(i).pos)[0],
       py = y - drag.y + coords(get(i).pos)[1]
-    place(b, px, py)
+    place(b, drag.left+x-drag.x, drag.top+y-drag.y)
     drag.cell = closest(px, py)
     $$('.spot').forEach((m) => m.classList.toggle('focus', +m.dataset.cell === drag.cell))
   }
@@ -2503,7 +2519,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.15 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.16 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2800,16 +2816,6 @@ function playClip(record, afterIntro, replay, seek = 0) {
     clip.visual(seek, seek, opt.speed)
   }
   entry = afterIntro || seek ? 0 : boss ? 880 : 610
-  if (entry && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (const u of clip.frames[0].units) {
-      const el=actors.get(u.id)
-      if (!el || !icons.has(u.id)) continue
-      const ally=get(u.id)
-      const [x,y]=coords(ally.pos)
-      el.animate([{translate:(x*arena.clientWidth/100-u.px)+'px '+(y*arena.clientHeight/100-u.py)+'px'},
-        {translate:'0px 0px'}],{duration:440,easing:'cubic-bezier(.28,.1,.25,1)'})
-    }
-  }
   if (!afterIntro && !seek)
     for (const e of clip.initial.filter((u) => u.side)) {
       const el = actors.get(e.id)

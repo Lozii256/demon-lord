@@ -11,7 +11,7 @@ const countUse = (u, k, group = 'marks') => {
 import { united } from './king/march.mjs'
 import { applyMarks } from './king/imprint.mjs'
 import { kinship, limits, combatLevel } from './king/gate.mjs'
-import { pattern, sealRule, sealIds } from './king/raids.mjs'
+import { opener, pattern, sealRule, sealIds } from './king/raids.mjs'
 import { prepare, orders, frontline } from './king/tactics.mjs'
 import { technique } from './king/skills.mjs'
 import { counts, tier, paths, innate, thresholds } from './campaign.mjs'
@@ -182,6 +182,10 @@ export function formation(s) {
     leader.artifactBearer = true
     const low = own.filter((u) => u.g < 2).length
     for (const u of own) {
+      // Opening bonuses belong to the equipped soldier, never to an extra body.
+      u.openingPower = (u.traits?.선봉 || 0) * 0.20 +
+        (u.el === 4 && u.affinity === 6 ? 0.20 : 0) +
+        (u.artifactBearer && s.artifacts?.includes('shade') ? 0.30 : 0)
       if (s.artifacts?.includes('standard') && u.g < 2) {
         const k = 1 + Math.min(6, low) * 0.04
         u.hp = u.max = Math.round(u.max * k)
@@ -232,6 +236,10 @@ export function fight(s, record = false) {
   const initial = formation(s),
     roll = rng(s.seed, s.r, 51),
     markRoll = rng(s.seed, s.r, 853)
+  const openingSkill = s.portal && opener(s.enemy)
+  const commander = openingSkill && initial.find(u=>u.side && u.champion)
+  const front = openingSkill ? Math.max(...initial.filter(u=>!u.side).map(u=>u.x)) : 0
+  const targets = openingSkill ? initial.filter(u=>!u.side && u.x===front) : []
   const seal = initial.find(u => u.side && u.seal)?.seal
   const sealReport = seal && { wave:s.r, marked: seal.length, targets: 0, damage: 0 }
   const theme = s.enemy[0]?.squad
@@ -388,12 +396,7 @@ export function fight(s, record = false) {
   }
   for (const u of initial)
     if (u.king) {
-      const copies =
-        (u.traits.분신 || 0) +
-        Number(u.el === 4 && u.affinity === 6) +
-        Number(!!u.artifactBearer && perks.has('shade'))
-      if (u.traits.분신) countUse(u, '분신')
-      if (copies) summon(u, '그림자 분신', copies)
+      if (u.traits.선봉) countUse(u, '선봉')
       if (charges.has('boots')) u.speed *= 1.4
     }
   if (record)
@@ -438,6 +441,18 @@ export function fight(s, record = false) {
       if (record && a.side && !a.owner) {
         const o = (opening[a.id] ??= { t, kind, targets: [], x: a.x, y: a.y })
         if (o.t === t && !o.targets.includes(b.id)) o.targets.push(b.id)
+      }
+    }
+    if (commander && commander.hp > 0 && (t===1 || t===17)) {
+      const victims=targets.filter(u=>u.hp>0)
+      if (victims.length) {
+        const impact=t===17
+        emit(impact?'전열 강타':'전열 경고',commander,commander,victims.length,
+          {source:openingSkill,ids:victims.map(u=>u.id)})
+        if (impact) {
+          countUse(commander,openingSkill,'skills')
+          for(const u of victims) hit(commander,u,0.65,0.4,openingSkill)
+        }
       }
     }
     const heal = (a, b, n, drain = false, mark = false, source) => {
@@ -925,12 +940,12 @@ export function fight(s, record = false) {
         ranged = a.range >= 2
       const near = closest(a, foes)
       if (!near) continue
-      if (ranged && D(a, near) < (a.king ? (s.portal ? 1.15 : 1.65) : 0.8) && a.flee <= t && (!s.portal || a.root <= t)) {
-        a.retreat = t + (s.portal ? 5 : 12)
-        a.flee = t + (s.portal ? 100 : 80)
+      if (!s.portal && ranged && D(a, near) < (a.king ? 1.65 : 0.8) && a.flee <= t) {
+        a.retreat = t + 12
+        a.flee = t + 80
       }
       if (a.retreat > t) {
-        if (a.root <= t) moves.push([a, near, s.portal ? -0.065 : -1 / 12])
+        if (a.root <= t) moves.push([a, near, -1 / 12])
         continue
       }
       const free = (b) => (seats.get(b) || 0) < (b.k >= 12 ? 8 : 4)
@@ -996,6 +1011,14 @@ export function fight(s, record = false) {
       a.x = clip(a.x + ((b.x - a.x) * v) / d, 10)
       a.y = clip(a.y + ((b.y - a.y) * v) / d, 5)
     }
+    const planted = new Set()
+    if (s.portal) for (const a of live) {
+      const b = a.target
+      if (a.range < 2 && b?.hp > 0 && !b.ring?.jammed && D(a,b) <= a.range + 0.001) {
+        planted.add(a)
+        if (b.range >= 2 || D(a,b) <= b.range + 0.001) planted.add(b)
+      }
+    }
     for (let i = 0; i < live.length; i++)
       for (let j = 0; j < i; j++) {
         const a = live[i],
@@ -1006,12 +1029,17 @@ export function fight(s, record = false) {
         if (Math.abs(a.x - b.x) > gap || Math.abs(a.y - b.y) > gap) continue
         const d = D(a, b)
         if (d >= gap) continue
-        const dx = ((d ? (a.x - b.x) / d : 0) * (gap - d)) / 2,
-          dy = ((d ? (a.y - b.y) / d : 1) * (gap - d)) / 2
-        a.x = clip(a.x + dx, 10)
-        a.y = clip(a.y + dy, 5)
-        b.x = clip(b.x - dx, 10)
-        b.y = clip(b.y - dy, 5)
+        // A newcomer yields to a planted fighter instead of shoving the line.
+        const heldA = s.portal && planted.has(a) && !converge
+        const heldB = s.portal && planted.has(b) && !converge
+        if (heldA && heldB) continue
+        const dx = (d ? (a.x - b.x) / d : 0) * (gap - d)
+        const dy = (d ? (a.y - b.y) / d : 1) * (gap - d)
+        const share = heldA ? 0 : heldB ? 1 : 0.5
+        a.x = clip(a.x + dx * share, 10)
+        a.y = clip(a.y + dy * share, 5)
+        b.x = clip(b.x - dx * (1-share), 10)
+        b.y = clip(b.y - dy * (1-share), 5)
       }
     for (const a of groups[0].concat(groups[1])) {
       if (a.stun > t || a.retreat > t || !a.atk) continue
@@ -1340,6 +1368,7 @@ export function fight(s, record = false) {
       if(assault && a.side && !b.side && !passive) n*=1.35
       let critical = false
       if (a.king && !passive) {
+        if (t <= 120 && a.openingPower) n *= 1 + a.openingPower
         if (a.traits.정조준 && t - (a.moved || 0) >= 20) {
           n *= 1 + 0.05 * a.traits.정조준 * Math.min(4, Math.floor((t - (a.moved || 0)) / 20))
           countUse(a, '정조준')

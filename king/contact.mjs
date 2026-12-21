@@ -20,10 +20,10 @@ export function surround(friends, enemies, t) {
       continue
     }
     // Assign the nearest unclaimed bearing; keep it until the pack changes.
+    const distance = (a) => Math.hypot(a.x - enemy.x, a.y - enemy.y)
     const size = group.length
     if (!enemy.ring || enemy.ring.size !== size || group.some((a) => !enemy.ring.has(a))) {
       const free = Array.from({ length: size }, (_, i) => Math.PI + (2 * Math.PI * i) / size)
-      const distance = (a) => Math.hypot(a.x - enemy.x, a.y - enemy.y)
       const ring = new Map()
       for (const a of group.sort((a, b) => distance(a) - distance(b) || a.id - b.id)) {
         const angle = Math.atan2(a.y - enemy.y, a.x - enemy.x)
@@ -35,7 +35,10 @@ export function surround(friends, enemies, t) {
       }
       enemy.ring = ring
     }
-    if (enemy.root <= t && enemy.stun <= t) {
+    // Only open the arc when an incoming fighter has been blocked for 0.4 s.
+    if (group.some(a => a.stuck >= 8)) enemy.ring.clearUntil = t + 18
+    enemy.ring.jammed = enemy.ring.clearUntil > t
+    if (enemy.root <= t && enemy.stun <= t && (enemy.ring.jammed || !group.some(a=>distance(a)<=a.range+0.001))) {
       // Keep a path around a cornered target, easing it back from the edge.
       const margin = 1.25
       const steer = (n, limit) =>
@@ -48,7 +51,7 @@ export function surround(friends, enemies, t) {
       const x = a.x - enemy.x,
         y = a.y - enemy.y
       const dist = Math.hypot(x, y)
-      if (dist > 2.35 || dist <= a.range - 0.03) continue
+      if (dist > 2.35 || (!enemy.ring.jammed && dist <= a.range + 0.001)) continue
       // Follow a short arc around the target instead of trying to cross it.
       const theta = Math.atan2(y, x)
       const delta = Math.atan2(x * dy - y * dx, x * dx + y * dy)

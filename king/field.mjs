@@ -2,9 +2,9 @@ import { rng } from '../game.mjs'
 import { sprite } from './pixels.mjs'
 import { tiers } from '../campaign.mjs'
 export const colors = ['#cdd7e4', '#51edab', '#cf94ff', '#ffca54', '#ff797e']
-// Keep spacious deployment rows. During combat use one narrower projection for actors and spells.
+// Deployment and combat share the same road, actor anchors and projection.
 export const combatLane = y => Math.min(80, Math.max(58, 59 + y * 5))
-export const lane = (y) => Math.min(83, Math.max(39, 40 + y * 10.6))
+export const lane = combatLane
 export function road(canvas, region = 1) {
   const w = (canvas.width = 576),
     h = (canvas.height = 360),
@@ -51,7 +51,7 @@ export function road(canvas, region = 1) {
     block(x + 4, y - 3, 2, 4, '#b6cd35')
     if (!random(12)) block(x + 3, y - 4, 2, 2, '#fffbbb')
   }
-  // Render a separate combat view so the five deployment rows stay untouched.
+  // The offscreen canvas supplies the terrain for every phase.
   // The far horizon and foreground keep their detail as the road recedes.
   function combatRoad(){
     const battle=document.getElementById('battleRoad')
@@ -202,8 +202,12 @@ export function project(frames, bosses, column, w, h) {
       const last = previous.get(u.id)
       u.baseX = (column(u.x - 0.5) * w) / 100
       u.baseY = (combatLane(u.y - 0.5) * h) / 100
-      u.px = u.baseX + (last ? (last.px - last.baseX) * 0.75 : 0)
-      u.py = u.baseY + (last ? (last.py - last.baseY) * 0.75 : 0)
+      // Stagger crowded columns once. Keep the offset while standing, even if a neighbour dies.
+      const stagger = !previous.size && units.some(v=>v!==u && v.x===u.x && Math.abs(v.y-u.y)===1)
+      const distance = last ? Math.hypot(u.baseX-last.baseX,u.baseY-last.baseY) : 0
+      const carry = distance < .1 ? 1 : distance >= 120 ? 0 : .75
+      u.px = u.baseX + (last ? (last.px-last.baseX)*carry : stagger ? (Math.floor(u.y)%2?25:-25) : 0)
+      u.py = u.baseY + (last ? (last.py-last.baseY)*carry : 0)
     }
     for (let pass = 0; pass < 14; pass++) {
       let move = false
@@ -297,7 +301,8 @@ export function smoothTracks(frames) {
         u.py=blend(1)
       }
       const travel = before ? Math.hypot(u.px-before.px,u.py-before.py) : 0
-      u.walk = travel > 1 && !u.frozen && !u.stun && !u.root
+      const stepping = !before || u.x == null || Math.hypot(u.x-before.x,u.y-before.y) > .002
+      u.walk = stepping && travel > 1 && !u.frozen && !u.stun && !u.root
       if (u.walk) stride += Math.min(11,travel)
       u.step = Math.floor(stride/26)%2
       // Footfall follows distance, not wall time. No idle bobbing or sliding on pause.

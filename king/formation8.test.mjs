@@ -2,7 +2,7 @@ import {surround} from './contact.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {pattern} from './raids.mjs'
-import {fight} from '../battle.mjs'
+import {fight,formation} from '../battle.mjs'
 import {markFixture} from './mark-fixture.mjs'
 import {dress} from './roster.mjs'
 
@@ -53,4 +53,41 @@ test('Reassigning the ring keeps soldiers in reach planted while newcomers close
     assert.deepEqual(team.slice(0,2).map(a=>[a.x,a.y]),[[4.15,2],[5.85,2]])
     assert.ok(team[2].x>before)
   }
+})
+
+test('Boss opening locks the deployed front, strikes once and respects prevention',async()=>{
+  const R=await import('./run.mjs')
+  const {encounter}=await import('../campaign.mjs')
+  const {profile}=await import('./march.mjs')
+  for(const r of [5,10,20,30,40,50,60]){
+    const s=R.fresh(11)
+    s.r=r;s.enemy=encounter({...s,r:profile(s)});R.stage(s)
+    s.army.forEach((u,i)=>u.pos=[3,12,23,32][i])
+    const b=fight(s,true)
+    const events=b.events.filter(e=>['전열 경고','전열 강타'].includes(e.kind))
+    assert.deepEqual(events.map(e=>e.t),[1,17])
+    for(const e of events)assert.deepEqual(e.ids,[s.army[0].id,s.army[2].id])
+    assert.deepEqual(b.stats,fight(s).stats)
+    if(r===10){
+      assert.equal(b.frames[17].units.filter(u=>u.stun&&!u.side).length,2)
+      s.fieldBuffs=['charm']
+      const saved=fight(s,true)
+      assert.equal(saved.frames[17].units.filter(u=>u.stun&&!u.side).length,1)
+    }
+  }
+})
+
+test('Existing clone slots, darkness and crown empower the bearer without adding opening actors',async()=>{
+  const R=await import('./run.mjs')
+  const s=R.fresh(11)
+  s.artifacts=['shade']
+  s.army=[3,11,12,21,23,33].map((pos,i)=>({...s.army[i%4],id:i+1,pos,el:4,mark:13,markLevels:{13:2}}))
+  const allies=formation(s).filter(u=>!u.side)
+  for(const a of allies){
+    assert.equal(a.traits.선봉,2)
+    assert.ok(Math.abs(a.openingPower-(a.artifactBearer ? 0.9:0.6))<1e-6)
+  }
+  const b=fight(s,true)
+  assert.equal(b.frames[0].units.filter(u=>!u.side).length,6)
+  assert.deepEqual(b.stats,fight(s).stats)
 })

@@ -160,6 +160,12 @@ export function sealAdvice(wave,count) {
     '보스 보호막 +'+sealShield(count)+'% · 주변 3×3에 3명 이하'
 }
 
+// A single opening volley locks the leading column before anyone moves.
+export function opener(enemy) {
+  const boss=enemy.find(u=>u.champion)
+  if(!boss || (enemy.length!==1 && boss.champion!==5)) return null
+  return ({5:'군기 충격파',10:'사냥꾼의 화살비',20:'황금 대지진',22:'심판의 빛',24:'은빛 낙뢰',25:'왕좌의 분노',26:'왕관 붕괴'})[boss.champion] || '왕실 강습'
+}
 export function pattern(a, foes, kin, t, { area, hit, proc, zones, line, heal }) {
   const target = foes.reduce((x, y) => (x.x < y.x ? x : y))
   const h = ++a.cycle

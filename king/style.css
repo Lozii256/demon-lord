@@ -6666,9 +6666,13 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #nodePane .oathInfo .owned button{color:#78f4c2}
 #nodePane .oaths button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:5px}
 #nodePane .oaths small{width:100%}
-#battleRoad,.playing #road {display:none}
-#screen.playing #field {background-position:center top;background-size:100% 140%}
-.playing #battleRoad {display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;z-index:-1}
+#screen #road {display:none}
+#screen:not(.playing) #field .actor > img {width:64px;height:64px}
+#screen:not(.playing) #party {padding:6px;bottom:6px}
+#screen #party button:not(.fighting){height:92px;grid-template-rows:42px 1fr}
+#screen #party button:not(.fighting) .pixel{width:42px;height:42px}
+#screen #field {background-position:center top;background-size:100% 140%}
+#battleRoad {display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;z-index:-1}
 #screen.playing #field .actor:not(.boss,.giant) > img {width:64px;height:64px}
 #screen.playing #field .actor:not(.boss,.giant) .health {width:54px;height:8px}
 #screen.playing #field .actor:not(.boss,.giant):before {width:58px}
@@ -6679,3 +6683,16 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #field .magicFX,#field .smashFX{clip-path:none;background:transparent;width:42px;height:42px;border:4px double #cbc0ff;box-shadow:0 0 7px #855de8;rotate:45deg}
 #field .smashFX{width:62px;height:33px;border:5px dashed #ffbb53;border-radius:50%;rotate:0deg;box-shadow:0 0 6px #ff692d}
 .actor .risk.covered {width:auto;right:0;top:-6px;border-radius:5px;padding:0 4px;background:#0b5147;border-color:#83ffd6;font-size:14px}
+#field .actor.frontLock:before {
+  border:3px solid #ffde88; background:#d6242dc4; box-shadow:0 0 0 4px #941c2d,0 0 15px 6px #ff543e;
+}
+#field .bossShock {width:138px;height:49px;border:5px solid #fff2ad;border-radius:50%;box-shadow:0 0 12px 6px #ff6616,inset 0 0 14px #ff3c00;z-index:6}
+#field .royalStrike,#field .royalRain {
+  width:90px;height:220px;background:linear-gradient(transparent,#ff9521ab 45%,#fff9ba 95%);
+  transform-origin:bottom;clip-path:polygon(0 0,45% 45%,55% 4%,70% 45%,100% 0,62% 96%,50% 100%,40% 96%);
+  z-index:5;
+}
+#field .royalRain {background:repeating-linear-gradient(110deg,transparent 0 13px,#ff6227 14px 16px,#fff9b9 16px 20px);clip-path:polygon(40% 0,100% 0,65% 100%,0 100%);width:145px}
+#field .stunLabel {font:bold 18px system-ui;color:#ffe080;background:#4b1525;padding:2px 8px;border-radius:5px;z-index:7}
+#field .actor.royalCharge:after {content:'';position:absolute;inset:-10px;border:5px double #ffdb75;border-radius:50%;box-shadow:0 0 24px #ff6c0a,inset 0 0 16px #ff9f22;pointer-events:none}
+#field .royalWave {height:12px;background:linear-gradient(transparent,#ff8b20,#fff7b7,#ff8b20,transparent);transform-origin:left center}

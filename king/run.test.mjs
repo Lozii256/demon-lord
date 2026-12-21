@@ -705,7 +705,10 @@ test('All new marks and element teams preserve HP and deterministic recorded/ski
     assert.deepEqual(full.stats, fight(s, false).stats)
     assert(full.frames.every((f) => f.units.every((x) => x.hp > 0 && x.hp <= x.max)))
     assert.equal(full.events.filter((x) => x.kind === '새벽종').length, 1)
-    if (m === 13) assert.equal(full.frames[0].units.filter((x) => x.owner).length, 12)
+    if (m === 13) {
+      assert.equal(full.frames[0].units.filter(x => x.owner).length,0)
+      assert.ok(full.stats.filter(x=>!x.side).every(x=>x.marks.선봉===1))
+    }
   }
 })
 
@@ -1030,7 +1033,7 @@ test('Summon effects trigger only on recruits, preserve existing branch choice a
   assert(Math.abs(purse / rolls - 0.15) < 0.025)
   assert(script > 0)
 })
-test('Boss fieldBuffs select one bearer, shield one soldier, create one extra shadow and apply in combat', () => {
+test('Boss fieldBuffs select one bearer, shield one soldier, boost one opening attacker and apply in combat', () => {
   const s = R.fresh(99)
   s.r = 20
   R.stage(s)
@@ -1042,7 +1045,8 @@ test('Boss fieldBuffs select one bearer, shield one soldier, create one extra sh
   // A long-lived training target lets us observe the later hit and time triggers.
   s.enemy.at(-1).power = [120, 0.25]
   const b = fight(s, true)
-  assert(b.frames[0].units.some((x) => x.title === '그림자 분신'))
+  assert.equal(b.frames[0].units.length, units.length+s.enemy.length)
+  assert.equal(units.find(x=>x.artifactBearer).openingPower,0.30)
   for (const id of ['wave', 'net', 'flame']) {
     assert(
       b.events.some((e) => e.a === units.find((x) => x.artifactBearer).id && e.kind === artifacts[id][0]),
