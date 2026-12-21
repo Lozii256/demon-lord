@@ -6666,3 +6666,15 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #nodePane .oathInfo .owned button{color:#78f4c2}
 #nodePane .oaths button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:5px}
 #nodePane .oaths small{width:100%}
+#battleRoad,.playing #road {display:none}
+#screen.playing #field {background-position:center top;background-size:100% 140%}
+.playing #battleRoad {display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;z-index:-1}
+#screen.playing #field .actor:not(.boss,.giant) > img {width:64px;height:64px}
+#screen.playing #field .actor:not(.boss,.giant) .health {width:54px;height:8px}
+#screen.playing #field .actor:not(.boss,.giant):before {width:58px}
+#field .volleyCount {font:bold 18px system-ui;color:#ffe098;background:#1b142bea;border:2px solid #edbc58;box-shadow:0 3px #281928;padding:3px 10px;border-radius:5px;white-space:nowrap;z-index:7}
+#field .contactFX{width:62px;height:12px;background:#fff8cc;filter:drop-shadow(0 0 4px #ffa543);clip-path:polygon(0 46%,58% 12%,100% 48%,58% 78%)}
+#field .arrowFX{width:44px;background:#92ffdf;clip-path:polygon(0 38%,70% 38%,56% 0,100% 50%,56% 100%,70% 62%,0 62%)}
+#field .fangFX{height:38px;width:43px;background:#ff5471;clip-path:polygon(0 57%,85% 0,20% 57%,100% 27%,15% 100%,64% 51%)}
+#field .magicFX,#field .smashFX{clip-path:none;background:transparent;width:42px;height:42px;border:4px double #cbc0ff;box-shadow:0 0 7px #855de8;rotate:45deg}
+#field .smashFX{width:62px;height:33px;border:5px dashed #ffbb53;border-radius:50%;rotate:0deg;box-shadow:0 0 6px #ff692d}

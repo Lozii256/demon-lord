@@ -87,6 +87,8 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
   const paintSkills = ink?.schedule.size ? inkLayer(field, ink.schedule, at, coords, actors) : null
   const labels = new Map()
   const flashes = new Set()
+  const volleys = new Map()
+  let nextVolley = -1
   for (const tick of byTick) {
     const groups = new Map()
     for (const event of tick) {
@@ -97,8 +99,11 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
       if (event.kind === '범위') group.zone = true
       else group.hits.set(event.b, event)
     }
-    for (const group of groups.values())
-      if (group.zone || group.hits.size > 1) for (const hit of group.hits.values()) flashes.add(hit)
+    for (const {zone,hits} of groups.values()) {
+      if(zone || hits.size>1) for(const hit of hits.values())flashes.add(hit)
+      const landed=[...hits.values()].filter(e=>e.value>0 && party.has(e.a) && !party.has(e.b))
+      if(landed.length>=3) volleys.set(landed[0],landed)
+    }
   }
   function particle(kind, x, y, text = '') {
     const node = document.createElement('i')
@@ -186,8 +191,8 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
     }
   }
   clip.glide = fraction => {
-    for (const {el,dx,dy} of clip.steps)
-      el.style.translate = (dx*fraction)+'px '+(dy*fraction)+'px'
+    for (const {el,dx,dy,lift,nextLift} of clip.steps)
+      el.style.translate = (dx*fraction)+'px '+(dy*fraction-lift-(nextLift-lift)*fraction)+'px'
     if (fraction && flights.length) moveFlights(clip.stepTick + fraction)
   }
   return function draw(prev, n, speed) {
@@ -300,10 +305,25 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
         }
         if (k === '흡수' && e.value >= 35) fx('bloodWave', tx, ty, pulse, 380)
         if (k === '공격') {
-          const dir = a.side ? -1 : 1,
+          const dir = tx===x ? (a.side?-1:1) : Math.sign(tx-x),
             img = source.querySelector('img')
           stance(party.get(e.a) || a, img, dir, duration(330))
           sound(ranged(a) ? (magic(a) ? 'cast' : 'bow') : a.k === 8 ? 'heavy' : 'hit')
+        }
+        if(showSkills && volleys.has(e) && t>=nextVolley){
+          const hits=volleys.get(e)
+          const targets=hits.map(h=>at(h.b,t)).filter(Boolean)
+          if(targets.length>=3){
+            nextVolley=t+Math.ceil(16*speed)
+            const mid=targets.reduce((n,u)=>n+u.px,0)/targets.length
+            const top=Math.min(...targets.map(u=>u.py))-208
+            const burst=fx('volleyCount',Math.max(100,Math.min(mid,field.clientWidth-100)),Math.max(116,top),
+              [{transform:center+'scale(.72)',opacity:0},{transform:center+'scale(1.12)',opacity:1,offset:.14},
+               {transform:center,opacity:1,offset:.72},{transform:center+'translateY(-12px)',opacity:0}],820,
+              e.source+' · '+targets.length+'명 적중')
+            burst.dataset.tick=t
+            sound('volley')
+          }
         }
         if (flashes.has(e) && dest) impact(fx, e, ...coords(at(e.b, t) || b))
         if (k === '범위' && ink?.replaced.has(e)) continue
@@ -420,7 +440,18 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
                 [{ translate: '0px' }, { translate: (a.side ? -5 : 5) + 'px 0' }, { translate: '0px' }],
                 120,
               )
-            fx('hitStar', tx, ty, pulse, 155)
+            if(showSkills && !a.side && !flashes.has(e) && e.source==='평타'){
+              const actor=party.get(e.a)
+              const type=actor?.origin===3?'fang':magic(a)?'magic':ranged(a)?'arrow':a.k===8?'smash':'cut'
+              const dir=tx<x?-1:1
+              const base=center+'scaleX('+dir+') '
+              const angle=type==='arrow'?Math.atan2(ty-y,Math.abs(tx-x))*180/Math.PI:type==='cut'?-42:0
+              const tilt=base+'rotate('+angle+'deg) '
+              fx('contactFX '+type+'FX',tx,ty,[
+                {transform:tilt+'scale(.35)',opacity:1},
+                {transform:tilt+'scale(1)',opacity:1,offset:.28},
+                {transform:tilt+'translateX(6px) scale(1.22)',opacity:0}],type==='smash'?270:195)
+            } else if(!flashes.has(e)) fx('hitStar', tx, ty, pulse, 155)
           }
           if (e.drain && !ink?.replaced.has(e))
             fx(

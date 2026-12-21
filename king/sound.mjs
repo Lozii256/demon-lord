@@ -43,8 +43,17 @@ export function mixer(ctx, destination = ctx.destination) {
   }
   let next = 0,
     nextSpell = 0
+  let nextVolley=0
   return function sound(kind) {
     if (ctx.state === 'suspended') ctx.resume()
+    if(kind==='volley'){
+      if(nextVolley>ctx.currentTime)return
+      nextVolley=ctx.currentTime+.65
+      dust(1350,0,.125,.12)
+      note(122,48,0,.22,.18,'triangle')
+      note(690,355,.045,.115,.055)
+      return
+    }
     if (['crimson', 'void', 'ice', 'ember'].includes(kind)) {
       if (nextSpell > ctx.currentTime) return
       nextSpell = ctx.currentTime + 0.15

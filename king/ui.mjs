@@ -2481,7 +2481,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.10 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.11 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2778,6 +2778,16 @@ function playClip(record, afterIntro, replay, seek = 0) {
     clip.visual(seek, seek, opt.speed)
   }
   entry = afterIntro || seek ? 0 : boss ? 880 : 610
+  if (entry && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const u of clip.frames[0].units) {
+      const el=actors.get(u.id)
+      if (!el || !icons.has(u.id)) continue
+      const ally=get(u.id)
+      const [x,y]=coords(ally.pos)
+      el.animate([{translate:(x*arena.clientWidth/100-u.px)+'px '+(y*arena.clientHeight/100-u.py)+'px'},
+        {translate:'0px 0px'}],{duration:440,easing:'cubic-bezier(.28,.1,.25,1)'})
+    }
+  }
   if (!afterIntro && !seek)
     for (const e of clip.initial.filter((u) => u.side)) {
       const el = actors.get(e.id)
@@ -2849,7 +2859,7 @@ function drawFrame(n) {
         member.lastElementChild.textContent = u ? '대기' : '전투 불능'
       }
     }
-    el.style.translate = ''
+    el.style.translate = u?.lift ? '0px '+(-u.lift)+'px' : ''
     if (!u) continue
     if (clip.sealOrder?.includes(id)) {
       const badge=el.querySelector('.sealLive')
@@ -2862,7 +2872,7 @@ function drawFrame(n) {
       const dx = dest.px-u.px, dy = dest.py-u.py
       // Preserve actual jumps/teleports instead of sliding across the map.
       const distance = dx*dx + dy*dy
-      if (distance > 0.0001 && distance < 120*120) clip.steps.push({el,dx,dy})
+      if (distance > 0.0001 && distance < 120*120) clip.steps.push({el,dx,dy,lift:u.lift,nextLift:dest.lift})
     }
     el.style.setProperty('--shield', Math.min(100, (100 * u.shield) / u.max) + '%')
     el.style.zIndex = u.py > height * 0.63 ? '2' : '1'

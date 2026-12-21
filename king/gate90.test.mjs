@@ -70,3 +70,18 @@ test('All jobs and mythics expose their current techniques and passive descripti
     for(const r of rows) assert.ok(r.effect && !r.effect.includes('undefined'),r.name)
   }
 })
+test('Combat projection keeps the five ranks on the road and never shifts simulation positions',async()=>{
+ const {project}=await import('./field.mjs')
+ const frames=Array.from({length:30},(_,t)=>({units:Array.from({length:16},(_,id)=>({
+   id,x:id<8?2+(id%2)+t*.05:8-(id%2)-t*.05,y:.5+(id%5),hp:100
+ }))}))
+ const positions=()=>frames.map(f=>f.units.map(u=>[u.id,u.x,u.y,u.hp]))
+ const original=positions()
+ project(frames,new Set(),x=>x*10,1144,720)
+ assert.deepEqual(positions(),original)
+ for(const {units} of frames)for(const u of units){
+  assert(u.py>=.56*720-.001 && u.py<=.81*720+.001)
+  assert(u.lift>=0&&u.lift<=2.5)
+  for(const v of units)if(v!==u)assert(Math.hypot(u.px-v.px,u.py-v.py)>=44)
+ }
+})

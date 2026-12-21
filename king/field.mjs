@@ -3,7 +3,7 @@ import { sprite } from './pixels.mjs'
 import { tiers } from '../campaign.mjs'
 export const colors = ['#cdd7e4', '#51edab', '#cf94ff', '#ffca54', '#ff797e']
 // Keep spacious deployment rows. During combat use one narrower projection for actors and spells.
-export const combatLane = y => Math.min(82, Math.max(51, 52 + y * 7.25))
+export const combatLane = y => Math.min(80, Math.max(58, 59 + y * 5))
 export const lane = (y) => Math.min(83, Math.max(39, 40 + y * 10.6))
 export function road(canvas, region = 1) {
   const w = (canvas.width = 576),
@@ -51,7 +51,20 @@ export function road(canvas, region = 1) {
     block(x + 4, y - 3, 2, 4, '#b6cd35')
     if (!random(12)) block(x + 3, y - 4, 2, 2, '#fffbbb')
   }
-  if (region < 2) return
+  // Render a separate combat view so the five deployment rows stay untouched.
+  // The far horizon and foreground keep their detail as the road recedes.
+  function combatRoad(){
+    const battle=document.getElementById('battleRoad')
+    if (!battle) return
+    battle.width=w
+    battle.height=h
+    const c=battle.getContext('2d')
+    c.imageSmoothingEnabled=false
+    c.drawImage(canvas,0,0,w,122,0,0,w,171)
+    c.drawImage(canvas,0,122,w,180,0,171,w,129)
+    c.drawImage(canvas,0,302,w,58,0,300,w,60)
+  }
+  if (region < 2) return combatRoad()
   const royal = region === 3
   const sky = royal
     ? ['#574581', '#815993', '#ba77a0', '#ef9c95', '#ffcc96']
@@ -127,6 +140,7 @@ export function road(canvas, region = 1) {
     block(x - 6, 297, 12, 31, stone[0])
     for (let j = 0; j < 46; j++) block(x + random(16) - 8, 278 + random(20), 4, 7, roof[1 + random(2)])
   }
+  combatRoad()
 }
 export function map(enemy) {
   return (
@@ -200,8 +214,8 @@ export function project(frames, bosses, column, w, h) {
           const extra = bosses.has(a.id) || bosses.has(b.id) ? 27 : a.giant || b.giant ? 13 : 0
           const dx = a.px - b.px,
             dy = a.py - b.py
-          if (Math.abs(dx) >= 78 + extra || Math.abs(dy) >= 90 + extra) continue
-          const d = Math.hypot(dx / (78 + extra), dy / (90 + extra))
+          if (Math.abs(dx) >= 68 + extra || Math.abs(dy) >= 70 + extra) continue
+          const d = Math.hypot(dx / (68 + extra), dy / (70 + extra))
           if (d >= 0.999) continue
           const factor = d ? ((1 - d) * 0.5) / d : 0
           const x = d ? dx * factor : 43,
@@ -216,13 +230,39 @@ export function project(frames, bosses, column, w, h) {
       for (const u of units) {
         const margin = bosses.has(u.id) ? 74 : 49
         u.px = bound(u.px, margin, w - margin)
-        u.py = bound(u.py, 0.50 * h, 0.83 * h)
+        u.py = bound(u.py, 0.56 * h, 0.81 * h)
       }
       if (!move) break
+    }
+    // Limit only the change in visual separation. A charge still moves at full speed.
+    for(const u of units){
+      const old=previous.get(u.id)
+      if(!old || Math.hypot(u.baseX-old.baseX,u.baseY-old.baseY)>=120) continue
+      const dx=(u.px-u.baseX)-(old.px-old.baseX),dy=(u.py-u.baseY)-(old.py-old.baseY)
+      const length=Math.hypot(dx,dy)
+      if(length>11){
+        u.px=bound(u.px-dx*(1-11/length),49,w-49)
+        u.py=bound(u.py-dy*(1-11/length),.56*h,.81*h)
+      }
     }
     previous = new Map(units.map((u) => [u.id, u]))
   }
   smoothTracks(frames)
+  // Smoothing two crossing paths can put their silhouettes back together.
+  for(const {units} of frames) for(let i=1;i<units.length;i++){
+    const a=units[i]
+    for(let j=0;j<i;j++){
+      const b=units[j],dx=a.px-b.px,dy=a.py-b.py
+      if(Math.abs(dx)>=48||Math.abs(dy)>=48) continue
+      const d=Math.hypot(dx,dy)
+      if(d>=48)continue
+      const x=d?dx*(48-d)/(2*d):24,y=d?dy*(48-d)/(2*d):0
+      a.px=bound(a.px+x,49,w-49)
+      b.px=bound(b.px-x,49,w-49)
+      a.py=bound(a.py+y,.56*h,.81*h)
+      b.py=bound(b.py-y,.56*h,.81*h)
+    }
+  }
 }
 
 // Smooth the projected crowd offsets, never the simulation. Keep spell targets
@@ -260,6 +300,8 @@ export function smoothTracks(frames) {
       u.walk = travel > 1 && !u.frozen && !u.stun && !u.root
       if (u.walk) stride += Math.min(11,travel)
       u.step = Math.floor(stride/26)%2
+      // Footfall follows distance, not wall time. No idle bobbing or sliding on pause.
+      u.lift = u.walk ? 2.5*Math.sin(Math.PI*stride/26)**2*Math.min(1,travel/4) : 0
     }
   }
 }

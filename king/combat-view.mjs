@@ -21,7 +21,7 @@ export function combatView(clip, arena, rows, sound) {
     member[key] += value
     touched.add(member)
   }
-  function numbers(e, target, speed) {
+  function numbers(e, target, speed, actors) {
     const damage = e.kind === '피해'
     const key = e.b + (damage ? '/d' : '/h')
     let card = cards.get(key)
@@ -45,7 +45,22 @@ export function combatView(clip, arena, rows, sound) {
           (parseFloat(target.style.left) * arena.clientWidth) / 100 + (damage ? -12 : 26),
         ),
       )
-      const y = Math.max(105, (parseFloat(target.style.top) * arena.clientHeight) / 100 - (damage ? 101 : 54))
+      // Float into the closest free space above the victim. Do not cover the next row.
+      const foot = parseFloat(target.style.top)*arena.clientHeight/100
+      let y=foot-86
+      for(const u of actors.values()){
+        if(u.hidden || u===target)continue
+        const dx=parseFloat(u.style.left)*arena.clientWidth/100-x
+        if(Math.abs(dx)>57)continue
+        const other=parseFloat(u.style.top)*arena.clientHeight/100
+        if(other<foot && other>foot-125) y=Math.min(y,other-77)
+      }
+      y=Math.max(110,y)
+      for(const other of cards.values()){
+        if(other===card || !other.el.isConnected)continue
+        if(Math.abs(parseFloat(other.el.style.left)-x)<56 && Math.abs(parseFloat(other.el.style.top)-y)<23)
+          y=Math.max(95,y-25)
+      }
       node.style.left = x + 'px'
       node.style.top = y + 'px'
       node.dataset.target = e.b
@@ -78,7 +93,8 @@ export function combatView(clip, arena, rows, sound) {
         if (!['피해', '회복', '흡수'].includes(e.kind) || !e.value) continue
         count(e.a, e.kind === '피해' ? 'damage' : 'heal', e.value)
         const target = actors.get(e.b)
-        if (target) numbers(e, target, speed)
+        // At high speeds omit minor floating text only. The ledger above includes every hit.
+        if (target && (speed===1 || e.critical || e.value>=speed*9)) numbers(e, target, speed, actors)
       }
     }
     for (const v of touched) {
