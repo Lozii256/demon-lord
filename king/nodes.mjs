@@ -1,65 +1,56 @@
-// Stable keys prevent reassignment of the retired numerical upgrades.
-export const nodes = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ'].map((rank, i) => ({
-  id: 'slot' + (i + 1),
-  cost: [18, 34, 58, 100][i],
-  name: '군단 확장 ' + rank,
-  effect: '출전 한도 ' + (i + 4) + '명 → ' + (i + 5) + '명',
-  requires: i ? 'slot' + i : null,
-}))
+import {pactNodes, activePact, pacts, pactRank} from './pacts.mjs'
 export const trainingNodes = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ'].map((rank, i) => ({
   id: 'training' + (i + 1),
-  cost: [10, 20, 30, 40][i],
+  cost: [1, 2, 3, 5][i],
   name: '군단 훈련 ' + rank,
-  effect: '강화 +5% · ' + (5 + i) + '명 이상 추가 +5%',
+  effect: '강화 경험치 적립 +5% · 인원 무관',
   requires: i ? 'training' + i : null,
 }))
 export const utilityNodes = [
-  ['luck', '마계의 문', 30, '일반 → 고급 확률 1%p 이동'],
-  ['ink', '각인 연구', 20, '능력치 각인의 이점 10% 강화'],
-  ['hunt', '유물 탐색', 25, '문 유물 +1%p · 중간 보스 +5%p'],
-  ['refund', '마력 제어', 25, '실패 시 12% 확률로 1 MP 환급'],
-  ['trade', '상인 협약', 15, '상품 4개 · 각각 1 MP 할인'],
-  ['manual', '전투 교본', 35, '특화·각성 14 / 32 / 54 · 쉬움 13 / 25 / 36'],
+  ['luck', '마계의 문', 1, '일반 → 고급 확률 1%p 이동'],
+  ['ink', '각인 연구', 1, '능력치 각인의 이점 10% 강화'],
+  ['hunt', '유물 탐색', 2, '문 유물 +1%p · 중간 보스 +5%p'],
+  ['refund', '마력 제어', 2, '실패 시 12% 확률로 1 MP 환급'],
+  ['trade', '상인 협약', 1, '상품 4개 · 각각 1 MP 할인'],
+  ['manual', '전투 교본', 3, '특화·각성 14 / 32 / 54 · 쉬움 13 / 25 / 36'],
 ].map(([id, name, cost, effect]) => ({ id, name, cost, effect }))
-export const allNodes = [...nodes, ...trainingNodes, ...utilityNodes]
+export const coreNodes = [...trainingNodes, ...utilityNodes]
+export const allNodes = [...coreNodes, ...pactNodes]
 const retiredCost = 25
 export const has = (s, id) => s?.nodes?.includes(id) ?? false
 function rank(s, track) {
   const next = track.findIndex((n) => !has(s, n.id))
   return next < 0 ? track.length : next
 }
-export const slotLimit = (s) => 4 + rank(s, nodes)
-export const trainingRank = (s) => rank(s, trainingNodes)
-export function trainingRate(s) {
-  const level = trainingRank(s)
-  return 5 * (level + Math.min(level, Math.max(0, s.army.length - 4)))
-}
-// Existing over-cap armies can finish the current run without losing a soldier.
-export const capacity = (s) => Math.max(slotLimit(s), s.army.length)
+export const slotLimit = () => 8
+export const trainingRank = s => rank(s, trainingNodes)
+export const trainingRate = s => 5 * trainingRank(s)
+export const capacity = s => Math.max(slotLimit(), s.army.length)
 export function progression(s) {
   const owned = s?.nodes ?? []
-  const retired = new Set(owned.filter((id) => Number.isInteger(id) && id >= 0 && id < 4))
-  const unspent = s?.stones ?? Math.max(0, (s?.medals || 0) - retired.size) * retiredCost
-  return {
-    stones: unspent + retired.size * retiredCost,
-    nodes: [
-      ...nodes.slice(0, slotLimit(s) - 4),
-      ...trainingNodes.slice(0, trainingRank(s)),
-      ...utilityNodes.filter((n) => has(s, n.id)),
-    ].map((n) => n.id),
-  }
+  const retired = new Set(owned.filter(id=>Number.isInteger(id)&&id>=0&&id<4))
+  const balance = (s?.stones ?? Math.max(0,(s?.medals||0)-retired.size)*retiredCost)+retired.size*retiredCost
+  const legacy = s?.portal && !s.stoneScale
+  const refund = [1,3,5,8].reduce((sum,cost,i)=>sum+(owned.includes('slot'+(i+1))?cost:0),0)
+  const nodes=[]
+  for(const n of allNodes) if(owned.includes(n.id)&&(!n.requires||nodes.includes(n.requires)))nodes.push(n.id)
+  const pact=activePact({nodes,pact:s?.pact})?.id ?? null
+  return {stoneScale:2,stones:(legacy?Math.ceil(balance/5):balance)+refund,nodes,pact}
+}
+export function setPact(s,i){
+  const pact=pacts[i]
+  if(!pact||!pactRank(s,pact.id)||s.phase==='battle')return false
+  s.pact=s.pact===pact.id?null:pact.id
+  return true
 }
 export function canLearn(s, i) {
   const n = allNodes[i]
-  if (!Number.isInteger(i) || !n || has(s, n.id) || !(s.stones >= n.cost)) return false
-  return (
-    i >= nodes.length + trainingNodes.length ||
-    (i < nodes.length ? i === slotLimit(s) - 4 : i === nodes.length + trainingRank(s))
-  )
+  return !!(Number.isInteger(i)&&n&&!has(s,n.id)&&s.stones>=n.cost&&(!n.requires||has(s,n.requires)))
 }
 export function learn(s, i) {
   if (!canLearn(s, i)) return false
   s.stones -= allNodes[i].cost
+  if (!s.pact && allNodes[i].pact) s.pact=allNodes[i].pact
   s.nodes = allNodes.filter((n, index) => index === i || has(s, n.id)).map((n) => n.id)
   s.level = capacity(s)
   return true
@@ -69,6 +60,7 @@ export function resetNodes(s) {
   if (s.phase !== 'end' || !s.nodes.length) return false
   s.stones += allNodes.filter((n) => has(s, n.id)).reduce((sum, n) => sum + n.cost, 0)
   s.nodes = []
+  s.pact = null
   s.level = capacity(s)
   return true
 }

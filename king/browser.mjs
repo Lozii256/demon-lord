@@ -2,7 +2,7 @@ import { planMarks, sockets } from './imprint.mjs'
 import { drawCost } from './gate.mjs'
 import { eligible, ready } from './mastery.mjs'
 import { estimate, reserve } from './run.mjs'
-import { nodes, canLearn, trainingNodes, trainingRank, slotLimit, trainingGain } from './run.mjs'
+import { trainingNodes, trainingRank, slotLimit, trainingGain } from './run.mjs'
 import { saveForSlot, plan, pickReward, path as direction } from './simulate.mjs'
 import { placeCard } from './test-place.mjs'
 import { chromium } from 'playwright-core'
@@ -39,15 +39,14 @@ const run = async (width, height, seed, full, difficulty = 'normal') => {
   }, seed)
   await p.goto('http://localhost:3150/')
   const state = () => p.evaluate((k) => JSON.parse(localStorage.getItem(k)).s, key)
-  const cap = { easy: 4, normal: 6, hard: 8 }[difficulty]
-  const bank = difficulty === 'normal' ? 17 : 0
+  const cap=8
+  const bank=0
   const training = process.env.TRAINING === '1' ? { easy: 0, normal: 2, hard: 4 }[difficulty] : 0
   const trainingCost = trainingNodes.slice(0, training).reduce((n, t) => n + t.cost, 0)
-  if (cap > 4 || training) {
+  if (training) {
     await p.evaluate(
       ([key, cap, bank]) => {
         const d = JSON.parse(localStorage.getItem(key))
-        d.s.nodes = Array.from({ length: cap - 4 }, (_, i) => 'slot' + (i + 1))
         d.s.stones = bank
         localStorage.setItem(key, JSON.stringify(d))
       },
@@ -146,8 +145,8 @@ const run = async (width, height, seed, full, difficulty = 'normal') => {
     if (training) {
       await click('#stoneBank')
       for (let i = 0; i < training; i++) {
-        await click('inspectNode:' + (nodes.length + i))
-        await click('learn:' + (nodes.length + i))
+        await click('inspectNode:' + i)
+        await click('learn:' + i)
       }
       await click('closeNodes')
       assert.equal(trainingRank(await state()), training)
@@ -194,17 +193,6 @@ const run = async (width, height, seed, full, difficulty = 'normal') => {
           await click('back')
         } else await click('back')
         s = await state()
-      }
-      const expansion = slotLimit(s) - 4
-      if (expansion < nodes.length && canLearn(s, expansion)) {
-        const before = s
-        await click('#stoneBank')
-        await click('inspectNode:' + expansion)
-        await click('learn:' + expansion)
-        await click('closeNodes')
-        s = await state()
-        assert.equal(s.level, before.level + 1)
-        assert.equal(s.stones, before.stones - nodes[expansion].cost)
       }
       if (reserveTest && s.held && s.army.length < s.level) {
         await click('#reserveShelf .heldCard')

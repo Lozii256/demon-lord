@@ -14,7 +14,7 @@ const transferAudit = process.env.QUOTE_SWAPS ? await import('./run.mjs') : null
 if (transferAudit) assert(R.transferLV)
 function trial(mode, seed, policy) {
   const [cap, rank, bank] = { easy: [4, 0, 0], normal: [6, 2, 17], hard: [8, 4, 0] }[mode]
-  const nodes = [...R.nodes.slice(0, cap - 4), ...R.trainingNodes.slice(0, rank)].map((n) => n.id)
+  const nodes = [...R.trainingNodes.slice(0, rank)].map((n) => n.id)
   const s = R.fresh(seed, { nodes, stones: bank }, 0, mode)
   const points = [],
     c = { feeds: 0, kin: 0, match: 0, swaps: 0 }
@@ -27,7 +27,6 @@ function trial(mode, seed, policy) {
     }
   }
   while (s.phase === 'prep') {
-    while (R.slotLimit(s) < 8 && R.learn(s, R.slotLimit(s) - 4)) {}
     while (s.offer || (s.mp >= G.drawCost(s) && (R.free(s) || s.army.some(M.eligible)))) {
       if (!s.offer) assert(R.draw(s, s.gate === 3 ? 'safe' : undefined))
       if (!s.offer) continue

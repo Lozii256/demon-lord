@@ -74,8 +74,7 @@ test('A saved candidate fills a new slot without a new draw, with pending evolut
   R.draw(s)
   s.offer[0].abs = R.goal(s.offer[0])
   R.reserve(s)
-  s.stones = 18
-  assert(R.learn(s, 0))
+  assert.equal(s.level,8)
   s.mp = 0
   assert(R.reserve(s))
   assert(R.recruit(s, 0))
@@ -127,6 +126,7 @@ test('Threshold changes include all actual gains and losses, capped at six', () 
 test('Shortcuts avoid overwriting protected, higher-grade or specialized allies and never mutate the roster', () => {
   const s = start()
   R.draw(s)
+  for(let id=5;id<=8;id++)s.army.push({...s.army[0],id,locked:true})
   s.army[0].locked = true
   s.army[1].g = 2
   Object.assign(s.army[2], { lv: 3, abs: 26, paths: [1] })

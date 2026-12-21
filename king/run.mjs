@@ -8,7 +8,7 @@ export { utilityNodes, resetNodes } from './nodes.mjs'
 import { learn as unlock, capacity, progression, trainingRate } from './nodes.mjs'
 export {
   slotLimit,
-  nodes,
+  coreNodes, setPact,
   trainingNodes,
   allNodes,
   trainingRank,
@@ -45,13 +45,15 @@ function opponents(s) {
   const r = profile(s)
   return assignSquad(s, C.encounter({ ...s, r, seed: s.seed + (s.r - r) * 719 }))
 }
-export const stonePayout = { normal: 1, mid: 5, boss: 15 }
+export const stonePayout = { normal:0, mid:1, boss:2, region:5, final:8 }
 export function stoneReward(s, win) {
-  if (!win) return 0
-  if (s.r === limit(s)) return stonePayout.boss * 2
-  if (stageEnd(s)) return stonePayout.boss
-  return s.r % 5 === 0 ? stonePayout.mid : stonePayout.normal
+  if (!win || s.r%5) return 0
+  if (s.r===limit(s)) return stonePayout.final
+  if (stageEnd(s)) return stonePayout.region
+  return s.r%10 ? stonePayout.mid : stonePayout.boss
 }
+// Normal expeditions: a small squad trains faster without surrendering free slots.
+export const drillBonus=s=>s.mode==='normal' ? s.army.length<=4 ? 30 : s.army.length===5 ? 15 : 0 : 0
 const escort = [
   0, 1, 1.12, 1.18, 1.3, 1.34, 0.92, 0.95, 0.96, 0.97, 0.49, 1.03, 1.06, 1.08, 1.11, 1.2, 1.29, 1.34, 1.38,
   1.41, 0.84,
@@ -69,6 +71,7 @@ function remember(s, u) {
 export function stage(s) {
   s.level = capacity(s)
   s.gate = 0
+  s.waveMisses = 0
   delete s.lastItem
   delete s.lastProc
   const r = profile(s)
@@ -94,6 +97,12 @@ export function stage(s) {
   if (s.harvest > 0) {
     s.harvest--
     s.mp += 2
+  }
+  if (s.mode==='normal' && s.r>=6 && s.r<=9 && !s.enemy.some(e=>e.reinforcement)) {
+    const pos=[17,37,27,18,38,28,19,39,29].find(pos=>!s.enemy.some(e=>e.pos===pos))
+    const base=s.enemy.find(e=>e.pressure && !e.champion)
+    if (pos!=null && base) s.enemy.push({...base,id:Math.max(...s.enemy.map(e=>e.id))+1,
+      k:0,title:enemies[0],g:0,pos,reinforcement:true,pressure:base.pressure.map(n=>n*0.85)})
   }
   stock(s)
   return s
@@ -174,6 +183,7 @@ export function recruit(s, i) {
 // Preserve the existing branch slot, progress, open offer and portal state.
 export function upgrade(s) {
   if (!s.portal) return
+  if(!s.stoneScale) for(const log of s.history||[]) log.stones=stoneReward({...s,r:log.r},log.win)
   Object.assign(s, progression(s))
   s.level = capacity(s)
   delete s.designation
@@ -336,7 +346,7 @@ export function swapPreview(s, i, oldId, target, inherit = true) {
   const card = s.offer?.[i],
     b = get(s, oldId),
     a = target === 0 ? card : get(s, target)
-  if (!card || !fodder(b) || !a || a === b || !M.canTrain(s, a) || free(s) || s.phase !== 'prep' || s.pending)
+  if (!card || !fodder(b) || !a || a === b || !M.canTrain(s, a) || s.phase !== 'prep' || s.pending)
     return
   return previewGrowth(s, a, b, transfer(s, b, a, card).exp, inherit)
 }
@@ -439,10 +449,11 @@ export function settle(s, b) {
   }
   const log = s.history.at(-1)
   if (s.r % 5 === 0) delete s.escort
-  const amount = { easy: 1.25, normal: 0.55, hard: 0.24 }[s.mode]
+  const drill=b.win?drillBonus(s):0
+  const amount = precision({ easy: 1.25, normal: 0.55, hard: 0.24 }[s.mode]*(1+drill/100))
   for (const u of s.army) {
     if (u.lv < 3) {
-      log.xp = battleXP(s.r, b.win)
+      log.xp = Math.min(100,Math.round(battleXP(s.r,b.win)*(1+drill/100)))
       const total = (u.xp || 0) + log.xp
       u.xp = total % 100
       u.abs += Math.floor(total / 100)

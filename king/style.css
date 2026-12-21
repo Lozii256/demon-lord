@@ -6645,3 +6645,24 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #nodePane .talent.lit[aria-pressed=true] span {animation:nodePulse .35s ease-out}
 @keyframes nodePulse {from{box-shadow:0 0 38px #80ffe4}to{box-shadow:0 0 12px #80ffe4}}
 @media(prefers-reduced-motion:reduce){#nodePane .talent.lit[aria-pressed=true] span{animation:none}}
+.realmHeart{left:34%}
+.realmHead{align-items:center;gap:6px}
+.pactMap,.oaths{display:grid;gap:10px}
+.pactMap{grid-template-columns:40% 1fr;margin:14px 0;text-align:left}
+.oaths{grid-template-columns:1fr 1fr}
+.oaths button{min-width:0;height:auto;white-space:normal;padding:6px;font-size:16px}
+.oaths small{display:block;font-size:14px}
+.oathInfo{background:#101829;padding:12px;border:1px solid #49597d;border-radius:10px;font-size:16px}
+.oathInfo div{display:flex;align-items:center;gap:6px;min-height:54px;border-bottom:1px solid #303c58}
+.oathInfo button{margin-left:auto;min-width:88px;padding:2px;font-size:15px}
+.oathInfo .owned{color:#78f4c2}
+.oathInfo small{display:block;margin-top:10px;color:#bbcce0}
+.rosterActions:has(button:nth-child(5)) button{min-width:0;padding:0 3px;font-size:16px;white-space:nowrap}
+#nodePane :is(.realmHead,.oaths,.oathInfo) button.hot:not(:disabled) {
+  background:linear-gradient(#ffdf91,#dcac57);color:#251a0d;border:1px solid #ffedbe;
+  font-weight:bold;border-radius:8px;cursor:pointer;padding:6px 9px
+}
+#nodePane .oathInfo button:disabled{color:#a3afc6;opacity:1}
+#nodePane .oathInfo .owned button{color:#78f4c2}
+#nodePane .oaths button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:5px}
+#nodePane .oaths small{width:100%}

@@ -262,6 +262,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             '해방의 부적',
             '불굴',
             '귀환 깃털',
+            '군단 귀환',
             '불멸의 군단',
             '부활',
             '파수 등불',

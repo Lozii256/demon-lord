@@ -23,6 +23,7 @@ test('Themed waves preserve enemy budget, opening, regional roles and bosses acr
       assert(wave>5 && wave%5 !== 0)
       assert.notEqual(expected,last)
       last=expected
+      if(mode==="normal" && wave<=9)original.push({g:0})
       assert.equal(s.enemy.length,original.length)
       assert.deepEqual(s.enemy.map(u=>u.g),original.map(u=>u.g))
       assert.deepEqual(s.enemy.slice(1,3).map(u=>u.k),squads[expected].core)

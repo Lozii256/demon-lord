@@ -22,7 +22,7 @@ test('Single summon is paid once, persists and can only be spent once', () => {
     assert.equal(s.offer.length, 1)
     assert(!R.draw(s))
     assert.deepEqual(copy, s)
-    assert(!R.recruit(s, 0))
+    assert(R.recruit(structuredClone(s), 0))
     assert(R.setLock(s, 1))
     assert(!R.replace(s, 0, 1, 0))
     assert(R.replace(s, 0, 2, 0))
@@ -144,13 +144,13 @@ test('60 waves, independent saves and deterministic full run', () => {
   assert(!R.next(s))
   assert(!R.draw(s))
   if (s.r < R.limit(s)) assert.equal(s.history.at(-1).win, false)
-  const cleared = simulate(1017, 'focus', 6, undefined, 'normal', true, 47)
+  const cleared = simulate(7001, "summon", 8, undefined, "normal", true, 0)
   assert.equal(cleared.r, 60)
   assert(cleared.history[59].win)
   assert.equal(cleared.found[3]+cleared.found[4],0)
   assert(!R.next(cleared))
-  assert.equal(s.level, 4)
-  assert.equal(s.army.length, s.level)
+  assert.equal(s.level, 8)
+  assert.equal(s.army.length, 4)
   const newRun = R.fresh(88, s)
   assert.equal(newRun.r, 1)
   assert.deepEqual(newRun.seen, s.seen)
@@ -160,10 +160,11 @@ import { kit, skillText } from './tactics.mjs'
 test('No wave or boss increases deployment capacity, including after losses', () => {
   const s = R.fresh(22)
   for (let n = 1; n <= 20; n++) {
-    assert.equal(s.level, 4)
+    assert.equal(s.level, 8)
     while (R.free(s)) {
+      if(s.offer){assert(R.recruit(s,0));continue}
       s.mp += 3
-      assert(R.draw(s))
+      assert(R.draw(s,s.gate===3?'safe':undefined))
       if (!s.offer) continue
       assert(R.recruit(s, 0))
     }
@@ -179,22 +180,23 @@ test('No wave or boss increases deployment capacity, including after losses', ()
 test('Stone purchases persist, cannot spend twice or pay in MP, with no base HP or MP bonus', () => {
   let s = R.fresh(32)
   for (const i of [0, 1, 2, 3]) {
-    s.stones = R.nodes[i].cost - 1
+    s.stones = R.trainingNodes[i].cost - 1
     assert(!R.learn(s, i))
     const mp = s.mp
     s.phase = 'battle'
-    const report = { r: 1, win: true, kills: [], stats: [] }
+    s.r = 5
+    const report = { r: 5, win: true, kills: [], stats: [] }
     assert(R.settle(s, report))
     assert(!R.settle(s, report))
-    assert.equal(s.stones, R.nodes[i].cost)
+    assert.equal(s.stones, R.trainingNodes[i].cost)
     assert(R.learn(s, i))
-    assert.equal(s.level, i + 5)
+    assert.equal(s.level, 8)
     s.r = 5
     s.phase = 'battle'
     assert(R.settle(s, { r: 5, win: false, kills: [], stats: [] }))
     assert.equal(s.stones, 0)
     assert(!R.learn(s, i))
-    assert.equal(s.mp, mp + 9)
+    assert.equal(s.mp, mp + 15)
     assert.equal(s.stones, 0)
     s = R.fresh(13, JSON.parse(JSON.stringify(s)))
   }
@@ -205,11 +207,11 @@ test('Stone purchases persist, cannot spend twice or pay in MP, with no base HP 
   assert.equal(s.level, 8)
   assert.equal(s.stones, 0)
 })
-test('Slot unlocks leave every seeded draw, item and imprint unchanged', () => {
+test('Pact unlocks leave every seeded draw, item and imprint unchanged', () => {
   const base = R.fresh(54)
-  const full = R.fresh(54, { nodes: R.nodes.map((n) => n.id) })
+  const full = R.fresh(54, { nodes: R.allNodes.slice(10).map((n) => n.id) })
   base.mp = full.mp = 6000
-  assert.equal(base.level, 4)
+  assert.equal(base.level, 8)
   assert.equal(full.level, 8)
   for (let i = 0; i < 2000; i++) {
     base.gate = full.gate = i % 6
@@ -226,51 +228,30 @@ test('Slot unlocks leave every seeded draw, item and imprint unchanged', () => {
   assert.deepEqual(base.artifacts, full.artifacts)
   assert.equal(base.mp, full.mp)
 })
-test('Only sequential nodes unlock slots 5 to 8, starting units and economy stay fixed', () => {
-  const old = R.fresh(44)
-  old.stones = 210
-  old.phase = 'end'
-  for (let i = 0; i <= 4; i++) {
-    if (i + 1 < R.nodes.length) assert(!R.learn(old, i + 1))
-    assert(!R.learn(old, R.allNodes.length))
-    const s = R.fresh(44, old)
-    assert.equal(s.level, 4 + i)
-    assert.equal(s.mp, 15)
-    assert.deepEqual(s.army, old.army)
-    assert.deepEqual(formation(s), formation(old))
-    for (const r of [1, 5, 10, 15, 20, 21, 60]) {
-      s.r = r
-      R.stage(s)
-      assert.equal(s.level, 4 + i)
-      while (R.free(s)) {
-        s.offer = [make(-10, 0, 0)]
-        assert(R.recruit(s, 0))
-      }
-      s.offer = [make(-10, 0, 0)]
-      assert(!R.recruit(s, 0))
-      R.dismissOffer(s)
-      R.upgrade(s)
-      assert.equal(s.level, 4 + i)
-      assert.equal(new Set(s.army.map((a) => a.pos)).size, 4 + i)
-      assert.equal(formation(s).filter((u) => !u.side).length, 4 + i)
-      assert(s.army.every((u) => u.pos >= 0))
-    }
-    if (i < 4) assert(R.learn(old, i))
+test('Legacy slot purchases convert once without deleting soldiers or saved offers',()=>{
+  const s=R.fresh(56)
+  while(R.free(s)){
+    s.offer=[make(-10,1,0)]
+    assert(R.recruit(s,0))
   }
-  assert.equal(old.stones, 0)
-})
-test('Old expanded deployments keep their soldiers but cannot reacquire extra slots without nodes', () => {
-  const s = R.fresh(56)
-  s.army.push({ ...make(5, 1, 1), pos: 41 }, { ...make(6, 3, 1), pos: 43 })
-  s.next = 7
-  s.nodes = [0, 1]
+  s.offer=[make(-10,0,0)]
+  assert(!R.recruit(s,0))
+  const copy=structuredClone([s.army,s.offer])
+  delete s.stoneScale
+  s.stones=26
+  s.nodes=['slot1','slot2','slot3','slot4','ink','training1']
   R.upgrade(s)
-  assert.equal(s.level, 6)
-  assert.equal(s.stones, 50)
-  assert(R.feed(s, 1, 6))
-  assert.equal(s.level, 5)
-  assert(!R.free(s))
-  assert.equal(R.fresh(11, s).level, 4)
+  assert.equal(s.level,8)
+  assert.equal(s.stones,23)
+  assert.deepEqual(s.nodes,['training1','ink'])
+  R.upgrade(s)
+  assert.equal(s.stones,23)
+  assert.deepEqual([s.army,s.offer],copy)
+  assert.equal(R.fresh(11,s).level,8)
+  R.dismissOffer(s)
+  assert(R.feed(s,1,6))
+  assert(R.free(s))
+  assert.equal(s.level,8)
 })
 test('All cards and combat actors use the same active and passive skills', () => {
   for (let g = 0; g <= 4; g++)
@@ -810,12 +791,12 @@ test('All modes end at wave 30/60/90, stage changes carry the run, new modes ret
     ['normal', 60],
     ['hard', 90],
   ]) {
-    const s = R.fresh(10, { nodes: ['slot1'], stones: 0 }, 0, mode)
+    const s = R.fresh(10, { nodes: ['training1'], stones: 0 }, 0, mode)
     s.army[0].mark = 16
     s.fieldBuffs = ['bell']
     s.life = 2
     for (let i = 1; i <= n; i++) {
-      assert.equal(s.level, 5)
+      assert.equal(s.level, 8)
       assert.equal(s.r, i)
       assert.equal(R.stageNo(s), Math.ceil(i / (n / 3)))
       assert.equal(R.waveNo(s), 1 + ((i - 1) % (n / 3)))
@@ -832,17 +813,17 @@ test('All modes end at wave 30/60/90, stage changes carry the run, new modes ret
       const winMP = i === n ? 0 : waveMP + (i % (n / 3) === 0 ? 12 : 0)
       assert.equal(s.history.at(-1).mp, winMP)
       assert.equal(R.rewardMP(s, false), i % 5 ? 3 : 0)
-      assert.equal(s.history.at(-1).stones, i === n ? 30 : i % (n / 3) === 0 ? 15 : i % 5 === 0 ? 5 : 1)
+      assert.equal(s.history.at(-1).stones, i === n ? 8 : i % (n / 3) === 0 ? 5 : i % 10 === 0 ? 2 : i % 5 === 0 ? 1 : 0)
       resolveRewards(s)
       const keep = structuredClone([s.army, s.mp, s.life, s.artifacts, s.fieldBuffs])
       assert.equal(R.next(s), i < n)
       assert.deepEqual([s.army, s.mp, s.life, s.artifacts, s.fieldBuffs], keep)
     }
-    assert.equal(s.stones, { easy: 99, normal: 153, hard: 207 }[mode])
+    assert.equal(s.stones, { easy: 21, normal: 30, hard: 39 }[mode])
     assert.equal(s.mp, { easy: 330, normal: 447, hard: 564 }[mode])
     const t = R.fresh(11, s, 0, mode === 'hard' ? 'easy' : 'hard')
     assert.equal(t.stones, s.stones)
-    assert.deepEqual(t.nodes, ['slot1'])
+    assert.deepEqual(t.nodes, ['training1'])
     assert.deepEqual(t.book, s.book)
     assert.deepEqual([t.r, t.life, t.mp, t.draw, t.misses], [1, 3, 15, 0, 0])
     assert(!('deepMisses' in t))
@@ -884,10 +865,10 @@ test('Retired nodes are refunded once in both legacy currencies', () => {
   assert(R.learn(old, 0))
   assert(!R.learn(old, 0))
   R.upgrade(old)
-  assert.equal(old.stones, 57)
-  assert.deepEqual(old.nodes, ['slot1'])
+  assert.equal(old.stones, 74)
+  assert.deepEqual(old.nodes, ['training1'])
   const t = R.fresh(31, old, 0, 'hard')
-  assert.equal(t.stones, 57)
+  assert.equal(t.stones, 74)
   assert.equal(t.mp, 15)
   t.stones = 13
   t.nodes = [0, 2]
@@ -968,9 +949,9 @@ test('Previews match actual awards including losses, last wave, uniqueness and e
   assert.equal(s.artifacts.at(-1), 'crown')
   s.r = 25
   s.phase = 'battle'
-  assert.equal(R.rewards(s).stones, 5)
+  assert.equal(R.rewards(s).stones, 1)
   assert(R.settle(s, { r: 25, win: true, kills: [], stats: [] }))
-  assert.equal(s.stones, 20)
+  assert.equal(s.stones, 6)
 })
 test('Previously bound and stored boss drops migrate once, retaining equipped powers and outstanding choices', () => {
   const s = R.fresh(22)
@@ -1079,7 +1060,7 @@ test('Mid boss relic distribution and first expedition cap', () => {
     assert.equal(R.dropRate(s), 20)
     assert(R.settle(s, { r: 5, win: true, kills: [], stats: [] }))
     drops += s.artifacts.length
-    assert.equal(s.stones, 5)
+    assert.equal(s.stones, 1)
   }
   assert(drops >= 160 && drops <= 240)
   for (const mode of Object.keys(R.modes)) {
@@ -1088,21 +1069,21 @@ test('Mid boss relic distribution and first expedition cap', () => {
       s.r = r
       s.stones += R.stoneReward(s, true)
       while (R.learn(s, s.nodes.length)) {}
-      if (mode === 'easy' && r === 10) assert.equal(s.level, 5)
-      if (mode === 'easy' && r === 20) assert.equal(s.level, 6)
+      if (mode === 'easy' && r === 10) assert.equal(s.level, 8)
+      assert.equal(s.level,8)
     }
-    assert(s.level < 8)
+    assert.equal(s.level,8)
   }
 })
-test('Always available node purchase updates capacity even mid-battle and does not alter ongoing turns', () => {
+test('Always available node purchase keeps capacity even mid-battle and does not alter ongoing turns', () => {
   for (const phase of ['prep', 'battle', 'result', 'end']) {
     const s = R.fresh(6)
-    s.stones = 18
+    s.stones = 1
     s.phase = phase
     const army = structuredClone(s.army)
     assert(R.learn(s, 0))
     assert(!R.learn(s, 0))
-    assert.equal(s.level, 5)
+    assert.equal(s.level, 8)
     assert.equal(s.stones, 0)
     assert.deepEqual(s.army, army)
   }
@@ -1120,14 +1101,14 @@ test('Easy final boss synergy responds to current deployment and remains beatabl
   assert.equal(attack([0, 0, 1, 1]), Math.round(0.85 * base))
   assert.equal(attack([0, 0, 0, 0]), Math.round(0.85 * base))
 })
-test('Training and deployment progress independently and survive a new expedition', () => {
+test('Training and free deployment and survive a new expedition', () => {
   const s = R.fresh(17)
-  s.stones = 9
-  assert(!R.learn(s, 4))
-  s.stones = 310
-  assert(!R.learn(s, 5))
+  s.stones = 0
+  assert(!R.learn(s, 0))
+  s.stones = 11
+  assert(!R.learn(s, 3))
   assert(!R.learn(s, 1))
-  for (const i of [4, 0, 5, 6, 1, 2, 3, 7]) {
+  for (const i of [0,1,2,3]) {
     assert(R.learn(s, i))
     assert(!R.learn(s, i))
     assert.equal(R.trainingRate(s), 5 * R.trainingRank(s))
@@ -1141,7 +1122,7 @@ test('Training and deployment progress independently and survive a new expeditio
   for (let i = 5; i <= 8; i++) {
     s.offer = [make(-10, 0, 0)]
     assert(R.recruit(s, 0))
-    assert.equal(R.trainingRate(s), 5 * i)
+    assert.equal(R.trainingRate(s), 20)
   }
   s.trainingCredit = 75
   const t = R.fresh(80, s, 0, 'hard')
@@ -1153,6 +1134,7 @@ test('Training and deployment progress independently and survive a new expeditio
 })
 test('Training credit is shared across recruits, saved between waves and never spent by a preview', () => {
   const s = R.fresh(10, { nodes: R.allNodes.map((n) => n.id) })
+  s.trainingCredit = 40
   for (let i = 0; i < 4; i++) {
     s.offer = [make(-10, 0, 0)]
     assert(R.recruit(s, 0))
@@ -1177,7 +1159,7 @@ test('Training credit is shared across recruits, saved between waves and never s
   assert.equal(saved.trainingCredit, 80)
   assert.equal(R.feed(saved, 2, -10).abs, estimate.abs)
   assert.equal(saved.pending, 2)
-  assert.equal(saved.trainingCredit, 60)
+  assert.equal(saved.trainingCredit, 20)
   assert(R.evolve(saved, 0))
   assert.equal(saved.army[1].lv, 2)
 })
@@ -1284,7 +1266,7 @@ test('Utility nodes preserve odds totals and first offers, refund once after the
   const s = R.fresh(99)
   const shop = s.shop.slice()
   s.stones = 500
-  for (let i = 8; i < R.allNodes.length; i++) {
+  for (let i = 4; i < R.allNodes.length; i++) {
     assert(R.learn(s, i))
     assert(!R.learn(s, i))
   }
@@ -1406,7 +1388,7 @@ test('Practice, royal effects and formation orders are applied in real combat', 
   const b = R.start(s)
   assert(b.win)
   assert(R.settle(s, b))
-  assert.equal(s.army[0].practice, 15.25)
+  assert.equal(s.army[0].practice, 15.415)
   assert(mastery.ready(s, s.army[0]))
   const kinds = new Set()
   for (let i = 0; i < 12; i++) {
@@ -1430,14 +1412,14 @@ test('Combat experience applies once per battle, retains overflow and triggers s
   const result = { r: 1, win: true, kills: [], stats: [] }
   assert(R.settle(s, result))
   assert(!R.settle(s, result))
-  assert.equal(s.history.at(-1).xp, 30)
-  assert.equal(s.army[2].xp, 30)
+  assert.equal(s.history.at(-1).xp, 39)
+  assert.equal(s.army[2].xp, 39)
   assert(R.next(s))
   for (const u of [a, b]) {
     assert(R.progressReady(s, u))
     s.pending = u.id
     assert(R.evolve(s, 0))
-    assert.equal(u.xp, 20)
+    assert.equal(u.xp, 29)
     assert.equal(u.lv, 2)
   }
   a.abs = R.goal(a) - 1
@@ -1448,7 +1430,7 @@ test('Combat experience applies once per battle, retains overflow and triggers s
   s.pending = a.id
   assert(R.evolve(s, 1))
   assert.equal(a.lv, 3)
-  assert.equal(a.practice, 0.2)
+  assert.equal(a.practice, 0.29)
   assert.equal(a.rune, a.el)
   assert.deepEqual([R.battleXP(5, true), R.battleXP(1, false), R.battleXP(20, true)], [50, 15, 100])
 })
@@ -1556,4 +1538,80 @@ test('Seal feedback distinguishes deployment, skipped cast, shield and damage', 
   assert.match(sealSummary(b), /가로줄마다 2명 이하/)
   b.win=true
   assert.doesNotMatch(sealSummary(b), /이하/)
+})
+
+import {pacts, pactRank, activePact} from './pacts.mjs'
+test('Legacy expansion refunds once, ordinary victories award zero, progression survives restart',()=>{
+ const s=R.fresh(77,null,0,'normal')
+ delete s.stoneScale
+ Object.assign(s,{stones:21,nodes:['slot1','slot2','training1','luck'],level:6})
+ R.upgrade(s)
+ assert.equal(s.stones,9)
+ assert.equal(s.level,8)
+ assert.deepEqual(s.nodes,['training1','luck'])
+ R.upgrade(s)
+ assert.equal(s.stones,9)
+ assert.equal(R.fresh(78,s).stones,9)
+ for(const [mode,total] of [['normal',30],['hard',39],['easy',21]]){
+  const t=R.fresh(77,null,0,mode)
+  let sum=0
+  for(t.r=1;t.r<=R.limit(t);t.r++){
+   if(t.r%5)assert.equal(R.stoneReward(t,true),0)
+   assert.equal(R.stoneReward(t,false),0)
+   sum+=R.stoneReward(t,true)
+  }
+  assert.equal(sum,total)
+ }
+})
+test('Eight exclusive paths have four sequential steps, activation conditions and free changes',()=>{
+ const s=R.fresh(22,{stones:136},0,'normal')
+ const base=formation(s)[0]
+ for(const [i,p] of pacts.entries()){
+  const start=10+4*i
+  assert(!R.learn(s,start+1))
+  for(let j=0;j<4;j++)assert(R.learn(s,start+j))
+  assert.equal(pactRank(s,p.id),4)
+ }
+ assert.equal(s.stones,0)
+ assert.equal(activePact(s).id,'lone')
+ assert.equal(formation(s)[0].max,Math.round(base.max*1.1))
+ const original=structuredClone(s.army)
+ for(const [i,p] of pacts.entries()){
+  s.army=structuredClone(original)
+  s.waveMisses=0
+  if(i)assert(R.setPact(s,i))
+  if([1,2,5].includes(i)){
+   assert.deepEqual(formation(s)[0],base)
+   for(let j=4;j<(i===2?8:5);j++)s.army.push({...make(j+1,j%5,0),pos:10*j-39})
+   if(i===5)s.army.forEach((u,k)=>u.origin=k)
+  }
+  if(i===4)s.army.slice(1,3).forEach(u=>u.origin=s.army[0].origin)
+  if(i===7){
+   assert.deepEqual(formation(s)[0],base)
+   s.waveMisses=4
+  }
+  const u=formation(s)[0]
+  assert.equal(activePact(s),p)
+  assert([u.max,u.atk,u.interval,u.speed,u.thorns,u.incoming,u.shield].every(Number.isFinite))
+  assert([u.traits.불굴,u.traits.정밀,u.traits.희생,u.incoming<base.incoming,u.traits.흡혈,u.traits.복수,u.pactRevive,u.traits.처형][i])
+  if(i===7)assert.equal(u.atk,Math.round(base.atk*1.09))
+ }
+ s.phase='battle'
+ assert(!R.setPact(s,2))
+ s.phase='end'
+ assert(R.resetNodes(s))
+ assert.equal(s.stones,136)
+ assert(!activePact(s))
+})
+test('The full-life rescue decision offers mana or protection and cannot farm stones',()=>{
+ for(const i of [0,1]){
+  const s=R.fresh(7001)
+  s.phase='result'
+  s.history.push({story:{type:2,id:1}})
+  assert(R.answer(s,i))
+  assert.equal(s.stones,0)
+  assert.equal(s.mp,i?15:18)
+  assert.equal(!!s.escort,!!i)
+  assert(!R.answer(s,i))
+ }
 })

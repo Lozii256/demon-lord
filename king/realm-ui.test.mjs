@@ -17,10 +17,10 @@ try{
    await p.reload()
  }
  const act=a=>p.click('[data-act="'+a+'"]')
- const shot=async name=>{if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/'+name+'9.png'})}
- await load(R.fresh(1,{stones:60},0,'normal'))
+ const shot=async name=>{if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/'+name+'10.png'})}
+ await load(R.fresh(1,{stones:4},0,'normal'))
  await p.click('#stoneBank')
- assert.equal(await p.locator('.talent').count(),14)
+ assert.equal(await p.locator('.talent').count(),10)
  await act('inspectNode:1')
  assert.ok(await p.isDisabled('[data-act="learn:1"]'))
  await act('inspectNode:0')
@@ -33,7 +33,13 @@ try{
  await p.reload()
  await p.click('#stoneBank')
  assert.equal(await p.locator('.talent.lit').count(),2)
- assert.match(await p.innerText('#nodePane h2'),/마석 8개/)
+ assert.match(await p.innerText('#nodePane h2'),/마석 1개/)
+ await act('nodeTab:1')
+ await act('learn:10')
+ await shot('pacts')
+ assert.match(await p.innerText('#nodePane'),/장착 · 1/)
+ await act('equipPact:0')
+ assert.match(await p.innerText('#nodePane'),/미장착/)
  await act('closeNodes')
  const s=R.fresh(1,{},0,'normal')
  R.draw(s)

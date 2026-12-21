@@ -3,12 +3,9 @@ import * as R from './run.mjs'
 import { eligible, rank } from './mastery.mjs'
 import { drawCost, goal } from './gate.mjs'
 import { counts } from '../campaign.mjs'
-// Test policy only. Reserve a rare+ card otherwise destined for feeding when
-// a new deployment slot is within the next victory reward plus five stones.
+// Hold a rare card for one wave when the player has room to recruit.
 export function saveForSlot(s, kind) {
-  if (s.held || kind !== 'feed' || s.offer[0].g < 2 || s.r >= R.limit(s)) return false
-  const slot = R.nodes[R.slotLimit(s) - 4]
-  return !!slot && slot.cost <= s.stones + R.stoneReward(s, true) + 5
+  return !s.held && kind==='feed' && s.offer[0].g>=2 && s.r<R.limit(s) && R.free(s)
 }
 export const styles = ['summon', 'focus', 'even', 'shop', 'synergy']
 export function plan(s, style) {
@@ -139,7 +136,7 @@ export function simulate(
   // Existing tools pass booleans for no nodes or full progression.
   const cap = capacity === true ? 8 : capacity === false ? 4 : capacity
   if (!Number.isInteger(cap) || cap < 4 || cap > 8) throw Error('Expected capacity 4–8')
-  const nodes = [...R.nodes.slice(0, cap - 4), ...R.trainingNodes.slice(0, training)].map((n) => n.id)
+  const nodes = [...R.trainingNodes.slice(0, training)].map((n) => n.id)
   const s = R.fresh(seed, { nodes, stones: bank }, 0, difficulty)
   s.swaps = 0
   while (s.phase === 'prep') {
@@ -148,7 +145,7 @@ export function simulate(
       const id = order.find((k) => s.shop.includes(k))
       if (id) R.equip(s, s.shop.indexOf(id))
     }
-    if (expand) while (R.slotLimit(s) < 8 && R.learn(s, R.slotLimit(s) - 4)) {}
+    const recruiting=()=>s.army.length < (expand ? 8 : cap)
     hooks.prepare?.(s)
     const startDraw = s.draw
     while (
@@ -156,23 +153,23 @@ export function simulate(
       ((style !== 'casual' || s.draw - startDraw < 2) &&
         style !== 'idle' &&
         s.mp >= drawCost(s) &&
-        (R.free(s) || s.army.some(eligible)))
+        (recruiting() || s.army.some(eligible)))
     ) {
       const mode = s.gate === 3 ? (style === 'summon' || style === 'synergy' ? 'deep' : 'safe') : undefined
       if (!s.offer && !R.draw(s, mode)) throw Error('draw')
       if (!s.offer) continue
       const { i, target, swap } = plan(s, style)
-      const kind = R.free(s) ? 'recruit' : !target ? 'dismiss' : swap ? 'swap' : 'feed'
+      const kind = recruiting() ? 'recruit' : !target ? 'dismiss' : swap ? 'swap' : 'feed'
       if (hooks.keep?.(s, kind)) {
         if (!R.reserve(s)) throw Error('reserve')
         continue
       }
       hooks.card?.(s, kind, target)
-      if (!R.free(s) && !target) {
+      if (!recruiting() && !target) {
         R.dismissOffer(s)
         continue
       }
-      if (R.free(s)) R.recruit(s, i)
+      if (recruiting()) R.recruit(s, i)
       else if (swap) {
         if (!R.replace(s, i, swap.id, 0, style !== 'preserve')) throw Error('swap')
         s.swaps++

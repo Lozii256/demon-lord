@@ -1,3 +1,4 @@
+import {applyPact} from './king/pacts.mjs'
 import { exposed, escort, secondSalvo, royalFront } from './king/counters.mjs'
 import { surround } from './king/contact.mjs'
 import { schedule, every } from './king/cadence.mjs'
@@ -224,6 +225,7 @@ export function formation(s) {
     actor.hp = actor.max = Math.round(actor.max * scale)
     schedule(actor)
   }
+  if(s.portal)applyPact(s,own)
   return [...own, ...foes]
 }
 export function fight(s, record = false) {
@@ -246,7 +248,8 @@ export function fight(s, record = false) {
     echo = false
   const charges = new Set(s.fieldBuffs || []),
     perks = new Set(s.artifacts || [])
-  let immortal = perks.has('return'),
+  let pactLife = initial.some(u=>u.pactRevive),
+    immortal = perks.has('return'),
     heart = perks.has('heart'),
     fury = 0
   let phantom = perks.has('specter')
@@ -1468,6 +1471,10 @@ export function fight(s, record = false) {
             immortal = false
             b.hp = Math.round(b.max * 0.25)
             emit('불멸의 군단', b, b, b.hp)
+          } else if (pactLife && b.pactRevive) {
+            pactLife=false
+            b.hp=Math.max(1,Math.round(b.max*0.2))
+            emit('군단 귀환',b,b,b.hp)
           } else if (charges.delete('feather')) {
             b.hp = Math.min(35, b.max)
             emit('귀환 깃털', b, b, b.hp)

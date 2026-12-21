@@ -44,7 +44,6 @@ try {
   const s = R.fresh(10)
   s.r = 15
   s.enemy = C.encounter(s)
-  s.nodes = R.nodes.map((n) => n.id)
   R.stage(s)
   s.army = [11, 21, 31, 41, 23, 13, 33, 3].map((pos, i) =>
     dress({

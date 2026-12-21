@@ -23,7 +23,7 @@ export const tales = [
     '수도에서 온 밀서',
     '왕국의 세금 장부입니다. 이대로 두면 마을이 또 불탈 겁니다.',
     '마을을 대피시킨다',
-    '생명 1 회복 · 가득 찼으면 마석 4개',
+    '생명 1 회복 · 가득 찼으면 3 MP',
     '마법으로 장부를 복제한다',
     '즉시 5 MP',
   ],
@@ -46,6 +46,11 @@ export function story(s, b) {
 export function describeStory(s) {
   const { type, id, m } = s.history.at(-1).story
   const data = [...tales[type]]
+  if (type === 2 && s.life >= 3) {
+    data[3] = '즉시 3 MP'
+    data[4] = '밀서로 적의 습격에 대비한다'
+    data[5] = '다음 관문에서 모든 아군에게 보호막 40'
+  }
   if (type === 1) {
     const u = s.army.find((x) => x.id === id)
     const p = planMarks(u, m)
@@ -89,9 +94,10 @@ export function answer(s, index) {
     else u.practice = (u.practice || 0) + 6
   }
   if (e.type === 2) {
-    if (index) s.mp += 5
+    if (index && s.life >= 3) s.escort = true
+    else if (index) s.mp += 5
     else if (s.life < 3) s.life++
-    else s.stones += 4
+    else s.mp += 3
   }
   b.rescue = { ...e, index }
   delete b.story

@@ -75,6 +75,7 @@ try {
   for (const width of [1280, 1600, 1920]) {
     await p.setViewportSize({ width, height: (width * 9) / 16 })
     const s = R.fresh(3, undefined, 0, 'easy')
+    s.watch=Array.from({length:40},(_,i)=>i)
     await load(s, true)
     await hit('.gate')
     await p.waitForSelector('.reserveAction')
@@ -84,7 +85,7 @@ try {
     assert.equal(a.mp, 12)
     await p.reload()
     await shot(width + '-saved')
-    assert.match(await p.innerText('#reserveShelf'), /확장까지 마석 18/)
+    assert.match(await p.innerText('#reserveShelf'), /빈자리 있음/)
     await hit('.gate')
     await p.waitForSelector('.reserveAction')
     await p.waitForTimeout(490)
@@ -98,12 +99,13 @@ try {
     await hit('.route.raise')
     await p.keyboard.press('Escape')
     assert.deepEqual((await value()).held, c.held)
-    await hit('.route.deploy')
+    const swapWithRoom=async()=>{await act('replace:0');await act('transfer:0:1');await act('swapTarget:1')}
+    await swapWithRoom()
     const q = p.locator('[data-act^="swap:"]')
     assert.equal(await q.count(), 1)
     await p.mouse.click(655, 395, { button: 'right' })
     assert.deepEqual((await value()).army, s.army)
-    await hit('.route.deploy')
+    await swapWithRoom()
     await q.click()
     const swapped = await value()
     assert.deepEqual(swapped.held, c.held)
@@ -121,7 +123,7 @@ try {
     assert(!(await value()).held)
     const free = structuredClone(a)
     free.mp = 0
-    free.stones = 18
+    free.stones = 1
     await load(free)
     await hit('#stoneBank')
     await act('learn:0')
@@ -130,7 +132,7 @@ try {
     await hit('.route.deploy')
     assert.equal((await value()).army.length, 5)
     assert.equal((await value()).mp, 0)
-    const t = R.fresh(3, { nodes: R.nodes.map((n) => n.id) })
+    const t = R.fresh(3, {})
     t.r = 15
     R.stage(t)
     t.army = [11, 21, 31, 41, 23, 13, 33, 3].map((pos, i) =>
@@ -153,7 +155,7 @@ try {
     await load(t)
     await shot(width + '-routes')
     await hit('.route.stack')
-    assert(await p.isChecked('#inherit'))
+    assert.match(await p.innerText('.markPlan'),/Lv|각인|성장/)
     await p.keyboard.press('Escape')
     await act('replace:0')
     await shot(width + '-swap')

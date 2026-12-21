@@ -90,6 +90,7 @@ export function rollGate(s, mode) {
   }
   if (g === MISS) {
     s.misses++
+    s.waveMisses=(s.waveMisses||0)+1
     return true
   }
   const proc = []

@@ -200,7 +200,7 @@ try {
   const log = (await saved()).history.at(-1)
   assert.deepEqual(
     await p.locator('.rewardStrip>span').evaluateAll((ns) => ns.map((n) => n.innerText.trim())),
-    ['+' + log.mp + ' MP', '마석 +' + log.stones, '1~2성 +30 EXP', '3성 숙련 +1.25'],
+    ['+' + log.mp + ' MP', '1~2성 +30 EXP', '3성 숙련 +1.25'],
   )
   assert(!(await p.innerText('.heroLine')).includes('숙련'))
   assert.deepEqual(errors, [])

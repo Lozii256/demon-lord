@@ -372,22 +372,40 @@ function nodeStatus(n) {
   if (n.requires && !R.has(s, n.requires)) return n.cost + '개 · 잠김'
   return s.stones >= n.cost ? n.cost + '개 · 해금' : n.cost + '개 · ' + (n.cost - s.stones) + '개 부족'
 }
-// The two horizontal paths have prerequisites. The six spokes are independent.
+import {pacts,activePact,pactRank} from './pacts.mjs'
+let pactTab=false,selectedPact=0
 const branchesMap = [
-  [39,50,'flag'],[28,50,'flag'],[17,50,'flag'],[6,50,'flag'],
-  [61,50,'sword'],[72,50,'sword'],[83,50,'sword'],[94,50,'sword'],
-  [32,16,'dark'],[50,16,'scroll'],[68,16,'map'],
-  [32,84,'gem'],[50,84,'bag'],[68,84,'book'],
+ [49,50,'sword'],[63,50,'sword'],[77,50,'sword'],[91,50,'sword'],
+ [12,18,'dark'],[34,18,'scroll'],[56,18,'map'],
+ [12,82,'gem'],[34,82,'bag'],[56,82,'book'],
 ]
+function pactMap(){
+ const p=pacts[selectedPact],rank=pactRank(s,p.id),on=activePact(s)===p
+ const count=s.army.filter(u=>p.accept(u,s.army,s)).length
+ const choices=pacts.map((o,i)=>btn('pickPact:'+i,ico(o.icon,24)+o.name+'<small>'+(o===activePact(s)?'장착 · ':'')+pactRank(s,o.id)+' / 4</small>',i===selectedPact?'hot':'tool')).join('')
+ const steps=p.effects.map((e,i)=>{
+ const j=R.coreNodes.length+4*selectedPact+i,n=R.allNodes[j]
+ return '<div class="'+(i<rank?'owned':'')+'">'+(i+1)+' · '+e+btn('learn:'+j,i<rank?'✓ 보유':i>rank?'잠김':n.cost+'개 해금','hot',!R.canLearn(s,j)||!!played)+'</div>'
+ }).join('')
+ return `<div class="pactMap"><div class="oaths">${choices}</div>
+ <div class="oathInfo"><div><strong>${p.name}</strong> · ${p.condition} · ${count}명 적용 가능 ${btn('equipPact:'+selectedPact,on?'해제':'장착',on?'tool':'hot',!rank||!!played)}</div>
+ ${steps}<small>${played?'전투 종료 후 변경 가능':'한 번에 한 계열만 적용 · 미장착 상태에서 해금하면 자동 장착'}</small></div></div>`
+}
+
+
+
+
+
+
 function nodeMap() {
   const links=[], buttons=[]
-  R.allNodes.forEach((n,i)=>{
+  R.coreNodes.forEach((n,i)=>{
     const [x,y,icon]=branchesMap[i]
     const parent=R.allNodes.findIndex(p=>p.id===n.requires)
-    const [fromX,fromY]=branchesMap[parent]||[50,50]
+    const [fromX,fromY]=branchesMap[parent]||[34,50]
     const owned=R.has(s,n.id)
     const state=owned?'lit':R.canLearn(s,i)?'open':n.requires&&!R.has(s,n.requires)?'locked':'short'
-    const name=i<4?(i+5)+'명':i<8?'훈련 '+['Ⅰ','Ⅱ','Ⅲ','Ⅳ'][i-4]:n.name
+    const name=i<4?'훈련 '+['Ⅰ','Ⅱ','Ⅲ','Ⅳ'][i]:n.name
     links.push(`<line class="${state}" x1="${fromX}" y1="${fromY}" x2="${x}" y2="${y}"/>`)
     buttons.push(`<button class="talent ${state}" data-act="inspectNode:${i}" style="left:${x}%;top:${y}%" aria-pressed="${i===selectedNode}" aria-label="${n.name} · ${nodeStatus(n)}">
       <span>${ico(icon,30)}<b>${owned?'✓':n.cost}</b></span>${name}</button>`)
@@ -400,7 +418,7 @@ function nodeDetail(){
   const parent=R.allNodes.find(p=>p.id===n.requires)
   const status=parent&&!R.has(s,parent.id)?parent.name+' 필요':nodeStatus(n)
   return `<div class="realmDetail" aria-live="polite"><div><strong>${n.name}</strong> · ${n.effect}
-    <small>${selectedNode>=4&&selectedNode<8?'훈련 적립 '+s.trainingCredit+' / 100 · 100마다 강화 재료 +1 LV':'원정이 끝나도 유지 · 종료 후 무료 초기화 가능'}</small></div>
+    <small>${selectedNode<4?'훈련 적립 '+s.trainingCredit+' / 100 · 100마다 강화 재료 +1 LV':'원정이 끝나도 유지 · 종료 후 무료 초기화 가능'}</small></div>
     ${btn('learn:'+selectedNode,status,'hot',!R.canLearn(s,selectedNode))}</div>`
 }
 function stoneGuide() {
@@ -410,13 +428,17 @@ function stoneGuide() {
     refreshOffer = false
   }
   if (!nodePane.open) {
-    const available=R.allNodes.findIndex((n,i)=>R.canLearn(s,i))
+    pactTab=false
+    const available=R.coreNodes.findIndex((n,i)=>R.canLearn(s,i))
     selectedNode=available<0?0:available
   }
   nodePane.innerHTML = `<h2>${ico('stone',32)} 군단의 별자리 <b>마석 ${s.stones}개</b></h2>
-  <div class="realmHead"><span>출전 ${s.army.length} / ${s.level}명</span>노드를 선택해 효과 확인<span>훈련 +${R.trainingRate(s)}%</span></div>
-  ${nodeMap()}${nodeDetail()}
- <div class="stoneRewards"><span>일반전 <b>+1</b></span><span>중간 보스 <b>+5</b></span><span>지역 보스 <b>+15</b></span><span>최종 보스 <b>+30</b></span></div>
+  <div class="realmHead"><span>출전 ${s.army.length} / 8명 · 승리 훈련 +${R.drillBonus(s)}%</span>
+ ${btn('nodeTab:0','군단 훈련',pactTab?'tool':'hot')}${btn('nodeTab:1','군단의 서약 · '+(activePact(s)?.name||'미장착'),pactTab?'hot':'tool')}<span>강화 적립 +${R.trainingRate(s)}%</span></div>
+ ${pactTab?pactMap():nodeMap()+nodeDetail()}
+ <div class="stoneRewards"><span>5R 보스 <b>+1</b></span><span>10R 보스 <b>+2</b></span><span>지역 보스 <b>+5</b></span><span>최종 보스 <b>+8</b></span></div>
+
+
  ${s.phase === 'end' && s.nodes.length ? btn('refundNodes', '전체 초기화', 'tool') : ''} ${btn('closeNodes', '돌아가기', 'tool')}`
   if (!nodePane.open) nodePane.showModal()
   nodePane.querySelector('[data-act=closeNodes]').focus()
@@ -436,8 +458,8 @@ nodePane.onclose = () => {
       const card = summons.querySelector('.manaGain')
       if (card) card.innerHTML = gainLabel(s.offer[0])
       if (tray.classList.contains('compare')) compareCard(s.offer[0])
-      const replaceButton = summons.querySelector('[data-act="replace:0"]')
-      if (R.free(s) && replaceButton) replaceButton.outerHTML = btn('join:0', '영입', 'hot')
+
+
     }
   }
   if (resumeAfterNodes && played && paused) pause()
@@ -489,7 +511,7 @@ function autoTrain(repeatId) {
   if (
     !next ||
     !M.eligible(u) ||
-    (repeatId && R.free(s)) ||
+
     R.ready(card) ||
     R.ready(next) ||
     M.ready(s, next) ||
@@ -689,7 +711,7 @@ function paint() {
     : s.offer
       ? '왼쪽 병사를 끌거나 아군을 클릭하세요'
       : s.r === 1 && R.free(s)
-        ? s.level - s.army.length + '명 더 영입할 수 있습니다'
+        ? R.drillBonus(s) ? '영입 또는 강화 · 현재 승리 훈련 +'+R.drillBonus(s)+'%' : s.level - s.army.length + '명 더 영입할 수 있습니다'
         : ''
   go.innerHTML = '<i>' + ico('duel', 68) + '</i><b>전투 시작</b>'
   if (count && !s.offer) go.querySelector('b').textContent = '특화 ' + count + '명 확인'
@@ -1676,16 +1698,16 @@ function runeLine(u, next, material) {
 function heldCard() {
   const u = s.held
   if (!u) return ''
-  const slot = R.nodes[R.slotLimit(s) - 4]
-  const reminder = s.offer
-    ? ''
-    : R.free(s)
-      ? '빈자리 있음'
-      : !slot
-        ? ''
-        : s.stones >= slot.cost
-          ? '확장 가능 · N'
-          : '확장까지 마석 ' + (slot.cost - s.stones)
+  const reminder=s.offer?'':R.free(s)?'빈자리 있음':'출전 8명'
+
+
+
+
+
+
+
+
+
   return btn(
     'openHeld',
     rankFace(u) +
@@ -1907,7 +1929,7 @@ function offers(animate = false) {
  ${stamp(u.mark, '각인 ' + markSlots(u).length + '/' + capacityOf(u), false, levelOf(u, u.mark))}
  <span class="manaGain">${gainLabel(u)}</span></button>
  ${get(s.quick) ? '<button class="fastHint" data-act="pickFeed:' + s.quick + ':' + u.id + '">빠른 강화 · ' + named(get(s.quick)) + '</button>' : ''}
- <div class="rosterActions">${free ? btn('join:0', '영입', 'hot') : btn('replace:0', '교체', 'hot', !s.army.some(R.fodder))}${btn('reserve', s.held ? '맞바꾸기' : '보관', 'reserveAction', false, s.held ? '보관한 ' + s.held.title + '와 교환' : '병사 한 명을 이번 원정 동안 보관')}${btn('offerSkills','스킬','tool')}${btn('pass', '귀환', 'tool')}</div>
+ <div class="rosterActions">${free ? btn('join:0', '영입', 'hot') : ''}${btn('replace:0', '교체', free?'tool':'hot', !s.army.some(R.fodder))}${btn('reserve', s.held ? '맞바꾸기' : '보관', 'reserveAction', false, s.held ? '보관한 ' + s.held.title + '와 교환' : '병사 한 명을 이번 원정 동안 보관')}${btn('offerSkills','스킬','tool')}${btn('pass', '귀환', 'tool')}</div>
  </div>`
   summons.hidden = false
   go.disabled = true
@@ -1996,7 +2018,7 @@ function canRepeat(b, next) {
     b.id < 0 &&
     b.g < 2 &&
     b.id !== -11 &&
-    !R.free(s) &&
+
     next &&
     !R.progressReady(s, next) &&
     M.eligible(next) &&
@@ -2093,7 +2115,7 @@ function restoreSwap() {
 function transfer(i, id) {
   const b = get(id),
     card = s.offer?.[i]
-  if (!R.fodder(b) || !card || R.free(s)) return
+  if (!R.fodder(b) || !card) return
   sheet(
     '교체 미리보기',
     `${summaryRow(card, '영입 예정')}${summaryRow(b, '마력 전달')}
@@ -2459,7 +2481,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.9 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.10 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2580,9 +2602,9 @@ function rewardLine() {
   return (
     '승리 보상　' +
     (mp ? ico('gem', 22) + ' ' + mp + ' MP　' : '') +
-    ico('stone', 22) +
-    ' 마석 ' +
-    stones +
+    (stones ? ico('stone',22)+' 마석 '+stones : '') +
+
+
     '　<b>' +
     rewardText(kind) +
     '</b>'
@@ -2595,7 +2617,7 @@ function bossPreview() {
   modal(
     boss.title + ' · 보상 미리보기',
     `<div class="previewBox">${sealRule(s)?'<p>'+sealRule(s).hint+' · 두 번째 기술에 '+(s.r===60?'표적마다 공격력 112% 피해 · 생존 표적당 보스 보호막 5% (최대 30%) · 타락 시 별도 18%':'앞에서부터 공격력 120% → 185% → 250% → 315% 관통 피해')+'</p>':''}<p>${boss.pattern} · 패배 시 남은 생명과 관계없이 원정 종료</p><div>${rewardLine()}</div>
- <p>마석은 승리 즉시 지급됩니다. ${{ chance: '추가로 ' + R.dropRate(s) + '% 확률로 유물 1개를 획득합니다.', guaranteed: '남은 유물 중 최대 세 가지를 제시합니다. 하나를 선택하세요.', complete: '모든 유물을 보유하고 있습니다.' }[kind]}</p>
+ <p>마석은 보스전 승리 시 지급됩니다. ${{ chance: '추가로 ' + R.dropRate(s) + '% 확률로 유물 1개를 획득합니다.', guaranteed: '남은 유물 중 최대 세 가지를 제시합니다. 하나를 선택하세요.', complete: '모든 유물을 보유하고 있습니다.' }[kind]}</p>
  <p>${formationGoal()}</p><p>유물은 이번 원정 동안 자동 적용되며 마석은 다음 원정에도 남습니다.</p>
  ${btn('back', '준비 계속', 'hot')}</div>`,
   )
@@ -3092,7 +3114,7 @@ function results(tab) {
     R.modeOf(s).name + '　' + R.stageNo(s) + '지역 ' + R.waveNo(s) + ' / ' + R.modeOf(s).size + ' 웨이브'
   const rewards = [
     `<span>${ico('gem', 23)} +${b.mp} MP</span>`,
-    `<span class="stoneGain">${ico('stone', 22)} 마석 +${b.stones ?? 0}</span>`,
+    b.stones ? `<span class="stoneGain">${ico('stone', 22)} 마석 +${b.stones ?? 0}</span>` : '',
     b.xp ? `<span>1~2성 +${b.xp} EXP</span>` : '',
     b.experience ? `<span>3성 숙련 +${b.experience}</span>` : '',
   ].join('')
@@ -3121,7 +3143,7 @@ function decision(b) {
   if (b.draft)
     return modal(
       '승리 보상 · 유물 하나 선택',
-      `<p>마석은 이미 지급됐습니다. ${s.phase === 'end' ? '마지막 유물은 원정 기록에 남고 다음 원정에는 이월되지 않습니다.' : '선택한 유물은 이번 원정에 즉시 적용됩니다.'}</p><div class="expCards">${b.draft
+      `<p>${b.stones?'마석은 이미 지급됐습니다.':''} ${s.phase === 'end' ? '마지막 유물은 원정 기록에 남고 다음 원정에는 이월되지 않습니다.' : '선택한 유물은 이번 원정에 즉시 적용됩니다.'}</p><div class="expCards">${b.draft
         .map((id, i) => {
           const [name, desc, icon] = artifacts[id]
           return `<button class="boon" data-act="relicPick:${i}">${ico(icon, 64)}<strong>${name}</strong><span>${desc}</span><b>${royal.includes(id) ? '고유 유물' : '유물'} 선택</b></button>`
@@ -3144,7 +3166,7 @@ function next() {
     commit()
     if (promptPractice()) return
     if (R.waveNo(s) === 1) toast(R.stageNo(s) + '지역 진입 · 군단과 유물, 전장 버프, 마력을 이어갑니다')
-    else if (R.free(s)) toast('출전 가능 인원 ' + s.level + '명 · 새 아군을 영입하세요')
+
   }
 }
 function restartEnd() {
@@ -3155,7 +3177,7 @@ function restartEnd() {
     `<p>${clear ? '인간 왕국의 대장군을 물리치고 마계를 지켰습니다.' : s.r + '라운드 · ' + (s.r % 5 === 0 ? '생존 관문에서 패배했습니다.' : '남은 생명이 없습니다.')}</p>
  <h3 class="stoneGain">${ico('stone', 26)} 마석 ${s.stones}개 · 이번 원정 +${s.history.reduce((n, h) => n + (h.stones || 0), 0)}</h3>
  <p>출전 한도 ${s.level}명 · 군단 훈련 ${R.trainingRank(s)}단계</p>
- ${btn('stoneGuide', '군단 확장 · 훈련 노드 열기', 'tool')}
+ ${btn('stoneGuide', '군단 훈련 · 서약 노드 열기', 'tool')}
  ${row(btn('fresh:0', '다시 시작', 'hot'), btn('difficulty', '난이도 선택'))}`,
     null,
   )
@@ -3288,7 +3310,7 @@ const actions = {
     actions.join(0)
   },
   directSwap(id) {
-    if (!s.offer || !R.fodder(get(id)) || R.free(s) || swapping) return
+    if (!s.offer || !R.fodder(get(id)) || swapping) return
     transfer(0, id)
     reviewSwap(id)
   },
@@ -3446,6 +3468,9 @@ const actions = {
   },
   restart,
   stoneGuide,
+  nodeTab(i){pactTab=!!i;stoneGuide()},
+  pickPact(i){selectedPact=i;stoneGuide()},
+  equipPact(i){if(!played&&R.setPact(s,i)){save();refreshOffer=true;updateBank();stoneGuide()}},
   inspectNode(i) {
     selectedNode=i
     for (const node of nodePane.querySelectorAll('.talent'))
@@ -3458,7 +3483,7 @@ const actions = {
     nodePane.innerHTML =
       '<h2>노드를 모두 초기화할까요?</h2><p>마석 ' +
       n +
-      '개를 돌려받습니다. 다음 원정은 출전 4칸으로 시작합니다.</p>' +
+      '개를 돌려받습니다. 다음 원정은 출전 8칸으로 시작합니다.</p>' +
       row(btn('stoneGuide', '취소', 'tool'), btn('resetNodes', '초기화 확정', 'hot'))
   },
   resetNodes() {
