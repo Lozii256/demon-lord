@@ -13,3 +13,5 @@
 - 독립 검수: UI DOM, 원형 PC+모바일 스케일, 실제 렌더 에러, 첫 버튼/노드 정책, 회전 문제 확인; 760×900 세로 최종 확대는 추가 로컬 실제 브라우저 실측 확인. 옛 selection 테스트의 삭제된 data-cast 클릭 대상을 전장 병사로 교체; 역사 전체 테스트 실행이 아닌 최신 실제 테스트의 회귀 검증.
 - [레이아웃 실측 JSON](layout.json), [기존 회귀 실제 출력](playwright-regression.json), [8인 세로 실측](portrait-eight.json).
 - 재현: `node build.mjs`; `CHROME=<Chromium> BASELINE=<기준 빌드> SHOTS=<출력 경로> node tools/combat-layout-playwright.mjs` (BASELINE 선택). `CHROME=<Chromium> SHOTS=<출력 경로> node tools/combat-layout-eight.mjs`. 기존 브라우저 회귀 `CHROME=<Chromium> SHOTS=<경로> node king/v01223-playwright.mjs`. 실제 캡처는 후속 Development guard의 qa-artifact/combat-layout에 생성.
+
+최종 개발 소스 0c0b4f42ab326a10829219151dd1dc32a6e8fc97의 실제 GitHub CI [50853641332](https://github.com/Lozii256/demon-lord/actions/runs/50853641332)에서 전체 guard 및 브라우저 테스트 모두 PASS. [실제 캡처 PNG 및 JSON](https://github.com/Lozii256/demon-lord/actions/runs/50853641332/artifacts/17460961101).
