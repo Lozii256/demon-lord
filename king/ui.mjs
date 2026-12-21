@@ -23,7 +23,7 @@ import { capacityOf, marks, slots as markSlots, planMarks, sockets, levelOf, eff
 import portraits from './art/portraits.mjs'
 import { choreograph } from './choreo.mjs'
 import { sprite, animateIdle, skin, pixel } from './pixels.mjs'
-import { lane, project, road, colors as gradeColors, map as enemyMap, report } from './field.mjs'
+import { boardSize, lane, project, road, colors as gradeColors, map as enemyMap, report } from './field.mjs'
 import { limits, kinship } from './gate.mjs'
 import { bosses, sealRule, sealIds, sealSummary, sealAdvice, sealPower } from './raids.mjs'
 import { soundtrack } from './music.mjs'
@@ -1014,7 +1014,7 @@ function sealBadge(index,live=false) {
 }
 function positionArmy() {
   const units = formation(s)
-  const w = arena.clientWidth, h = arena.clientHeight
+  const { width:w, height:h } = boardSize(arena)
   project([{units}], new Set(units.filter(u=>u.champion).map(u=>u.id)), column, w, h)
   for (const u of units) if (!u.side) place(actors.get(u.id), u.px*100/w, u.py*100/h)
 }
@@ -2674,7 +2674,7 @@ function playClip(record, afterIntro, replay, seek = 0) {
   if (!afterIntro && !seek)
     for (const e of clip.initial.filter((u) => u.side)) {
       const el = actors.get(e.id)
-      el.animate([{ translate: arena.offsetWidth - el.offsetLeft + 90 + 'px 0' }, { translate: '0px 0' }], {
+      el.animate([{ translate: clip.board.width - el.offsetLeft + 90 + 'px 0' }, { translate: '0px 0' }], {
         duration: boss ? 880 : 570,
         easing: 'cubic-bezier(.2,.56,.32,1)',
       })
@@ -2724,7 +2724,7 @@ function drawFrame(n) {
     }
   const live = new Map(frame.units.map((x) => [x.id, x]))
   const upcoming = new Map(clip.frames[n+1]?.units.map(u=>[u.id,u]))
-  const width = arena.clientWidth, height = arena.clientHeight
+  const { width, height } = clip.board
   clip.steps = []
   clip.stepTick = n
   for (const [id, el] of actors) {

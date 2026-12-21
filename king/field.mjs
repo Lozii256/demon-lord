@@ -1,3 +1,11 @@
+// The phone scales a 1144 x 714 battlefield. When an overlay temporarily
+// hides it or turns it into a results sheet, its DOM size is not the map.
+export function boardSize(field) {
+  return field.ownerDocument?.documentElement.classList.contains('phone')
+    ? { width:1144, height:714 }
+    : { width:field.clientWidth || 1144, height:field.clientHeight || 714 }
+}
+
 import { rng } from '../game.mjs'
 import { sprite } from './pixels.mjs'
 import { tiers } from '../campaign.mjs'

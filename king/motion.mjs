@@ -5,7 +5,7 @@ import { salute, stance } from './spectacle.mjs'
 import { awakeningFx, awakeningHit } from './awakening-fx.mjs'
 import { slots } from './imprint.mjs'
 import { burst, wave, impact } from './effects.mjs'
-import { combatLane as lane, project } from './field.mjs'
+import { boardSize, combatLane as lane, project } from './field.mjs'
 import { pose, cue } from './pixels.mjs'
 // Coordinates, victims and timing come from the recorded fight, including delayed and missed hits.
 const center = 'translate(-50%,-50%) '
@@ -56,6 +56,7 @@ const castName = {
   '새끼 거미': '추격대 호출',
 }
 export function timeline(clip, field, actors, column, sound, start = 0, showSkills = true) {
+  const board = clip.board = boardSize(field)
   const seenBonds=new Set()
   const markFx=showSkills ? markEffects() : null
   const byTick = (clip.log = Array.from(clip.frames, () => []))
@@ -63,8 +64,8 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
     clip.frames,
     new Set(clip.initial.filter((u) => u.champion).map((u) => u.id)),
     column,
-    field.clientWidth,
-    field.clientHeight,
+    board.width,
+    board.height,
     new Set(clip.initial.filter(u=>u.range<2).map(u=>u.id)),
   )
   // Keep projected anchors stable as neighbours enter and leave the front.
@@ -82,7 +83,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
     line.forEach((a,i)=>{
       const row=Math.floor(i*rows/line.length)
       const back=i>0 && Math.floor((i-1)*rows/line.length)===row
-      ranks.set(a.id,{x:field.clientWidth/2+(side?1:-1)*(back?108:47),y:field.clientHeight*.682+(row-(rows-1)/2)*56+(back?9:0)})
+      ranks.set(a.id,{x:board.width/2+(side?1:-1)*(back?108:47),y:board.height*.682+(row-(rows-1)/2)*56+(back?9:0)})
     })
   }
   const progress=new Map()
@@ -105,8 +106,8 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
     u.px != null
       ? [u.px, u.py]
       : [
-          (Math.min(96, Math.max(4, column(u.x - 0.5))) * field.clientWidth) / 100,
-          (lane(u.y - 0.5) * field.clientHeight) / 100,
+          (Math.min(96, Math.max(4, column(u.x - 0.5))) * board.width) / 100,
+          (lane(u.y - 0.5) * board.height) / 100,
         ]
   const party = new Map(clip.initial.filter((u) => !u.side).map((u) => [u.id, u]))
   const units = new Map(),
@@ -336,8 +337,8 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
         if (speed >= 1.5) clip.slow = Math.max(clip.slow || 0, 300)
         fx(
           'omen',
-          field.clientWidth * 0.5,
-          field.clientHeight * 0.29,
+          board.width * 0.5,
+          board.height * 0.29,
           [
             { opacity: 0, transform: center + 'scale(.8)' },
             { opacity: 1, offset: 0.12, transform: center },
@@ -367,7 +368,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             sound('bossWindup')
             if(showSkills)source.classList.add('royalCharge')
             field.querySelector('.omen')?.remove()
-            const banner=fx('omen',field.clientWidth*.5,0,pulse,1350,'⚠ '+e.source+' · '+e.label+' '+e.value+'명')
+            const banner=fx('omen',board.width*.5,0,pulse,1350,'⚠ '+e.source+' · '+e.label+' '+e.value+'명')
             banner.dataset.skill=e.source
             for(const id of e.ids)actors.get(id)?.classList.add('frontLock')
             continue
@@ -427,15 +428,15 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           continue
         }
         if(k==='재공격 예고'){
-          rise('perkName',field.clientWidth*.5,field.clientHeight*.39,'밀집 표적 · '+e.value+'초 뒤 2차 공격')
+          rise('perkName',board.width*.5,board.height*.39,'밀집 표적 · '+e.value+'초 뒤 2차 공격')
           continue
         }
         if(k==='재포격 준비'){
-          rise('perkName',field.clientWidth*.5,field.clientHeight*.39,'최전열 밀집 · 5초 뒤 재포격')
+          rise('perkName',board.width*.5,board.height*.39,'최전열 밀집 · 5초 뒤 재포격')
           continue
         }
         if(k==='공세 전환'){
-          rise('perkName',field.clientWidth*.5,field.clientHeight*.39,'적 공세 전환 · 회복 ↓ 공격 ↑')
+          rise('perkName',board.width*.5,board.height*.39,'적 공세 전환 · 회복 ↓ 공격 ↑')
           sound('omen')
           continue
         }
@@ -513,7 +514,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             nextVolley=t+Math.ceil(16*speed)
             const mid=targets.reduce((n,u)=>n+u.px,0)/targets.length
             const top=Math.min(...targets.map(u=>u.py))-208
-            const burst=fx('volleyCount',Math.max(100,Math.min(mid,field.clientWidth-100)),Math.max(116,top),
+            const burst=fx('volleyCount',Math.max(100,Math.min(mid,board.width-100)),Math.max(116,top),
               [{transform:center+'scale(.72)',opacity:0},{transform:center+'scale(1.12)',opacity:1,offset:.14},
                {transform:center,opacity:1,offset:.72},{transform:center+'translateY(-12px)',opacity:0}],820,
               e.source+' · '+targets.length+'명 적중')
@@ -530,7 +531,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
               [{transform:'translate(22px,-85px)'},{transform:'translate(0,0)',opacity:1,offset:0.72},{opacity:0}],320+i*24)
           }
           if (showSkills && e.source==='방패 파동') fx('guardBell',cx,cy-25,pulse,500)
-          wave(fx, e.source, cx, cy, e.value * field.clientWidth * 0.087)
+          wave(fx, e.source, cx, cy, e.value * board.width * 0.087)
           const zone = fx('zone', 0, 0, [{ opacity: 0.95 }, { opacity: 0.2 }, { opacity: 0 }], 510)
           zone.dataset.source = e.source
           zone.style.clipPath =
@@ -542,7 +543,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
                 .join(' ')
             }).join(',') +
             ')'
-          if (burst(fx, e.source, cx, cy, e.value * field.clientWidth * 0.087, sound)) continue
+          if (burst(fx, e.source, cx, cy, e.value * board.width * 0.087, sound)) continue
           if (/휠윈드|회전|폭풍의 검|은빛 검무|타락 참격/.test(e.source))
             fx(
               'whirl',
@@ -806,7 +807,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             old?.node.remove()
             const node = rise(
               ultimate ? 'spellName bigSkill' : 'spellName',
-              Math.max(73, Math.min(field.clientWidth - 73, x)),
+              Math.max(73, Math.min(board.width - 73, x)),
               y - 13,
               (ultimate ? '✦ ' : '') + (castName[k] || k),
             )

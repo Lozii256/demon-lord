@@ -1,3 +1,4 @@
+import { boardSize } from './field.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { trackFeet, sample } from './choreo.mjs'
@@ -32,4 +33,12 @@ test('one release clock covers wind-up, impact, recovery, pause and seeking',()=
   assert.equal(sample(cues,12).active,false)
   assert.equal(sample(cues,5,true).wind,0)
   assert.deepEqual(sample(cues,7.25),shot)
+})
+
+test('mobile recruitment, results and replay use the same board',()=>{
+  for(const [clientWidth,clientHeight] of [[0,0],[390,0],[375,620],[1144,714]]) {
+    const field={clientWidth,clientHeight,ownerDocument:{documentElement:{classList:{contains:k=>k==='phone'}}}}
+    assert.deepEqual(boardSize(field),{width:1144,height:714})
+  }
+  assert.deepEqual(boardSize({clientWidth:920,clientHeight:560}),{width:920,height:560})
 })
