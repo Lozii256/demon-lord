@@ -4,7 +4,7 @@ import * as R from '../king/run.mjs'
 import * as D from '../king/dice.mjs'
 import {SAVE_KEY} from '../king/save-store.mjs'
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
-const html=readFileSync(new URL('../dist/Demon-Lord-v0.12.23.html',import.meta.url),'utf8')
+const html=readFileSync(new URL('../dist/Demon-Lord-v'+JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version+'.html',import.meta.url),'utf8')
 const out=process.env.SHOTS||'/tmp/combat-layout-qa'
 mkdirSync(out,{recursive:true})
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']})

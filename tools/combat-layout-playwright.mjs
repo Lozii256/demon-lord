@@ -3,7 +3,7 @@ import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
 import {chromium} from 'playwright-core'
 import * as R from '../king/run.mjs'
 import {SAVE_KEY} from '../king/save-store.mjs'
-const candidate=readFileSync(new URL('../dist/Demon-Lord-v0.12.23.html',import.meta.url),'utf8')
+const candidate=readFileSync(new URL('../dist/Demon-Lord-v'+JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version+'.html',import.meta.url),'utf8')
 const base=process.env.BASELINE && readFileSync(process.env.BASELINE,'utf8')
 const out=process.env.SHOTS||'/tmp/combat-layout-qa'
 mkdirSync(out,{recursive:true})

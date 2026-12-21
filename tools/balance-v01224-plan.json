@@ -1,9 +1,37 @@
 {
-  "phase":"pilot",
-  "variants":{
-    "mild":{"normal20":{"hp":0.94,"atk":0.95},"normal40":{"hp":0.89,"atk":0.94}},
-    "medium":{"normal20":{"hp":0.88,"atk":0.92},"normal40":{"hp":0.82,"atk":0.90}},
-    "strong":{"normal20":{"hp":0.82,"atk":0.86},"normal40":{"hp":0.76,"atk":0.86}}
+  "phase": "final",
+  "variants": {
+    "mild": {
+      "normal20": {
+        "hp": 0.94,
+        "atk": 0.95
+      },
+      "normal40": {
+        "hp": 0.89,
+        "atk": 0.94
+      }
+    },
+    "medium": {
+      "normal20": {
+        "hp": 0.88,
+        "atk": 0.92
+      },
+      "normal40": {
+        "hp": 0.82,
+        "atk": 0.9
+      }
+    },
+    "strong": {
+      "normal20": {
+        "hp": 0.82,
+        "atk": 0.86
+      },
+      "normal40": {
+        "hp": 0.76,
+        "atk": 0.86
+      }
+    }
   },
-  "pilotSeeds":20
+  "pilotSeeds": 20,
+  "selected": "strong"
 }

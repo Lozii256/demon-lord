@@ -1,26 +1,26 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신: 2026-12-22 (KST) · 실시간 전투기록 UI 삭제, 노드 0개 기준 및 600판 실측. **게임 판정·밸런스 수치 변경 및 신규 배포 없음.**
+갱신: 2026-12-22 (KST) · v0.12.24 조합·20/40R 밸런스 후보. 사용자 승인 범위만 계산 변경, 공개 배포 없음. **후보 실측 진행 중**.
 
 | 구분 | 확인한 상태 |
 |---|---|
 | 소스 저장소 | Lozii256/demon-lord |
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
-| 현재 작업 기준 | `codex/demon-lord-v0.12.23` — 개발 작업 전용, 게임 구현 v0.12.23; 현 guard 및 수락 테스트 PASS, 역사 자동 탐색 FAIL |
-| 분기 원본 HEAD | `codex/demon-lord-v0.12.22` / `cddb0fd6d09981b3930d05983fc2643dface8613` (관리 문서 7e5d02b 및 CI 포함) |
-| 실제 게임 소스 기준 | v0.12.23 개발 소스 — 91085a2 게임 구현, 1ddc553 UI 제거/0노드 검증 실행 및 후속 뷰포트 보완. 최신 게임 계산은 동일 |
-| 현재 HEAD 조회 | 원격 `codex/demon-lord-v0.12.23` 최신 커밋을 `git fetch --prune origin; git log -1 --oneline origin/codex/demon-lord-v0.12.23`로 확인. 현재 수정 차수 기준 ba91233b3b9e788ea6b0f8f3e82bb3ccf140819a, 600판 실행 1ddc553902e67cf1e1e52cb6367490726066afa1; 후속 뷰포트/자료 커밋 SHA는 커밋 후 조회 |
+| 현재 작업 기준 | `codex/demon-lord-v0.12.24` — 최신 v0.12.23의 7b771ed에서 분기한 개발 후보, 공개판 아님 |
+| 분기 원본 HEAD | `codex/demon-lord-v0.12.23` / `7b771ed6e9c105db6e98dbd420708335524a1ca3` |
+| 실제 게임 소스 기준 | v0.12.24 후보 — REQ-47~50(사제/서브탱 및 노멀 20·40 보스). v0.12.23 기존 구현/공개판 보존 |
+| 현재 HEAD 조회 | `git ls-remote --heads origin` 및 `git fetch origin refs/heads/codex/demon-lord-v0.12.24:refs/remotes/origin/codex/demon-lord-v0.12.24`. v0.12.24 탐색 f8b704d, 확정 후보 실측 대상 SHA는 후속 기록 |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.23.html (7,502,563 bytes, SHA256 4a708265da15f7e9afccec391dab5ce75ef0061439985c4f740aecaf206cc1a0) |
+| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.24.html (최종 후보 빌드 후 실측 기록) |
 | 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, package.json version 0.12.18, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
 | 검수 상태 | 1ddc553 CI 기존 193/193 + 추가 16/16 PASS. 후속 로컬 추가 16/16, 정책 3/3, 실제 PC·모바일 레이아웃 및 8인/float 41/41 PASS; 역사 all 자동 탐색·기타 미완료는 TEST_PLAN 및 TASKS. 출시 완료 아님 |
 
 ## 다음 작업 (순서)
-1. 최신 원격 브랜치·HEAD를 조회하고 이 문서를 갱신한다. 현재 차수는 v0.12.23 **개발 작업 브랜치**이며 이전 v0.12.22 공개본을 그대로 유지한다. 새 게임 버전은 실제 기능 수정·검증·사용자 배포 지시 전까지 선언하지 않는다.
+1. 최신 원격 브랜치·HEAD를 조회하고 이 문서를 갱신한다. 현재 차수는 v0.12.24 **개발 작업 브랜치**이며 이전 v0.12.22 공개본 및 v0.12.23 개발 브랜치를 그대로 유지한다. 새 게임 버전은 실제 기능 수정·검증·사용자 배포 지시 전까지 선언하지 않는다.
 2. [TASKS.md](TASKS.md)의 REQ-20261222-21 및 23: 복원 가능한 과거 지시 원문을 보충하고 최신 Chromium/브라우저 환경에서 모바일 세로·가로, PC, 주사위 유물 장착/호버·재굴림, 보스 준비 HUD, 스킵/리플레이/재접속까지 검증. PC는 실제 1R만 확인했으므로 전체 원정으로 간주하지 않는다.
 3. 15~20: 승인된 기존 종족·각인·유물·속성·난이도 규칙 보존. 현재 테스트에 포함된 규칙은 합격했으나 동일 정책/시드 비교 및 실제 체감의 미검증은 유지한다. 속성 수치 원문 확인 없이 변경 금지. 5종족 6인·10개 4+4 각 100판 및 쉬움/보통 목표를 검증할 때 시드·정책·결과를 BALANCE에 기록.
 4. 13~14: 이전 제공 ZIP은 생성 기록과 보고가 존재하며 새로 제작한 것으로 주장하지 않는다. 실제 파일 검증을 수행하게 되면 현재 소스·에셋과 해시/내용을 비교한다.
@@ -56,3 +56,9 @@
 - 재현: `node tools/composition-audit.mjs mix3 1 100` (각 build ID); `python tools/aggregate-composition-audit.py ARTIFACT_DIR OUTPUT_DIR`. 실제 실행 완료/원본 수신 및 검수 전 수치 보고 금지. 게임 소스·밸런스·공개 버전 변경 없음.
 
 - 완료: [2,000판 보고서](validation/v0.12.23/composition-2000/README.md), 실행 SHA dd45e509bdab500df939ad4cdc091a031af31324, Actions 50863983662 40+1 성공, 원본 ZIP artifact 17465800527 SHA256 e8f3b3e4550e2b1b388b60d49fd1330bf4e70da041fc0f0b40ad2e405a9ce82e. 2,000판 733승, 종료 정확편성 1,952, 동일 시드 원정 20/20 전체 JSON 로컬 일치. 개발 guard 50863983496 2/2 성공. 40R 난이도 집중 및 사제/전열 조합 편차 분석. REQ-44~46 완료, REQ-16 인간/순수 종족 인과 미검증 유지; REQ-42 사용자가 현 승률 수용하여 승인 전 조정 보류. 다음은 역할·성장/각인 통제 추가 실험/PC 완주 체감(사용자 요청 시), **게임 수치 변경/배포 금지**.
+
+
+### v0.12.24 밸런스 개발 후보
+- REQ-47~50, 최신 원문 승인: 사제 공격/회복 하향, 해골·뱀파이어 탱커/서브탱 HP 상향, 데몬 보존, 노멀 20/40R 전투 패배율 약 40%. 149형태 및 직접 치유 독립 검수. 이전 REQ-46 동결은 당시 차수 완료 기록이며 신규 승인 범위만 변경한다.
+- 3후보 × 20조합 × 20시드 = 1,200판 (Actions 50867577975, 실행 f8b704d, artifact 17467725824 ZIP SHA256 6302f926567c4e33043655dbe9a9b4c84181eeec354a17751a1b959df9c7cef5). 동일 첫 20시드 기준: 구 61.62/78.85%, mild 56.51/68.20%, medium 47.09/53.18%, strong 37.12/41.97%. strong 후보 선택(노멀 20R HP ×0.82/ATK ×0.86, 40R HP ×0.76/ATK ×0.86). 더미 원정 결과의 전체 승률 상승 가능성 있으나 다른 수치 보정 임의 금지.
+- 다음: 강도 strong 개발 소스로 고정 목표 2,000 + 유연 600판 전체 검증, 기존 guard/PC UI 및 신규 4개 테스트. `node tools/composition-audit.mjs mix3 1 100`, `node tools/bot-audit-zero.mjs expert normal 1 100`; `node build.mjs`, `node --test king/v01224.test.mjs`. 시드 분모·결과 및 이전 대비를 보고, 사용자 지시 없는 배포 금지.

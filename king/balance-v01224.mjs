@@ -6,8 +6,8 @@ export const tuning = Object.freeze({
   priestHeal: 0.85,
   skeletonTank: Object.freeze({1:1.12,3:1.22,4:1.12}),
   vampireTank: Object.freeze({4:1.22,6:1.15}),
-  normal20: Object.freeze({hp:0.88,atk:0.92}),
-  normal40: Object.freeze({hp:0.82,atk:0.90}),
+  normal20: Object.freeze({hp:0.82,atk:0.86}),
+  normal40: Object.freeze({hp:0.76,atk:0.86}),
 })
 export function playerTuning(u,side,diceMode) {
   if(side||!diceMode||!u.king)return {hp:1,atk:1,heal:1}

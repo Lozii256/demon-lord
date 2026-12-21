@@ -4,8 +4,8 @@ import assert from 'node:assert/strict'
 import * as R from './run.mjs'
 import {SAVE_KEY} from './save-store.mjs'
 import {stageBattle} from './motion.mjs'
-const html=readFileSync(new URL('../dist/Demon-Lord-v0.12.23.html',import.meta.url),'utf8')
-const out=process.env.SHOTS||'docs/validation/v0.12.23'
+const html=readFileSync(new URL('../dist/Demon-Lord-v'+JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version+'.html',import.meta.url),'utf8')
+const out=process.env.SHOTS||'docs/validation/v'+JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version
 mkdirSync(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']})
 const errors=[], metrics={}
@@ -56,7 +56,7 @@ async function end(){
  return page.evaluate(()=>window.floatAudit)
 }
 try {
- assert.match(await page.title(),/v0\.12\.23/)
+ assert.ok((await page.title()).includes('v'+JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version))
  // Actual battle replay, using an explicit two-enemy fixture (not a claim of natural wave composition).
  const pursuit=fresh()
  pursuit.enemy=[{...pursuit.enemy[0],id:100,k:6,pos:26,pressure:[7,22],title:'왕국 창병'},
