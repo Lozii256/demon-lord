@@ -83,3 +83,8 @@
 - Node 24.24.0에서 `npm test` 193/193. `node --test king/presentation.test.mjs king/choreo.test.mjs king/roster-art.test.mjs king/v01223.test.mjs tools/bot-audit-zero.test.mjs king/v01224.test.mjs king/v01225.test.mjs` 25/25. 기존 149형태 검사의 비사제 공격력 불변 조건을 새로 승인된 데몬 12형태에 한해서 바꾸고 기존 사제 31형태와 체력 20형태, 미대상 수치, 실제 중독·직격과 스킵 동등성을 검증했다.
 - `node build.mjs` 결과 v0.12.25 단일 HTML 7,507,679 bytes. Development guard 50878488202 두 작업과 밸런스 50878488158 통과. PC 오류 0건, 숫자 42/42, 호버·돌격·마왕의 손·이전 저장 재접속 확인. 사용자 실제 완주와 Steam 패키지 검증은 하지 않았다.
 - 과거 검사 전체의 정상화는 REQ-37로 남아 있다. 구형 concert87 단독 재현은 play.html ENOENT. 미완료로 인한 출시 차단은 유지한다.
+
+
+## 2026-12-22 · 기획 담당 인수 REQ-54~56
+- 기준 `d9cdebfa1d4a71bc724c6ce86c1aa5296d167295` 원격 브랜치와 관리 문서, 주요 실제 기획 관련 원본 모듈 및 v0.12.25 기존 검증 보고서를 대조. 기존 공개 저장소 gh-pages HEAD 60be834 재조회.
+- 신규 게임 변경 없음. 기존 테스트 결과는 이전 차수 기록이며 이번에 새로 실행한 결과로 간주하지 않는다. 실제 플레이·신규 밸런스 실험·독립 구현 검수는 수행하지 않음. 관리 인수 기록에 한하여 handoff 형식 검사 및 변경 경로 대조.
