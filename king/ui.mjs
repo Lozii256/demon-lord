@@ -2606,6 +2606,12 @@ function playClip(record, afterIntro, replay, seek = 0) {
   $('#gateCost').textContent = (replay ? '다시보기' : '전투 중') + ' · 병사를 누르면 일시 정지'
   if (!clip.frames) return
   played = true
+  // The phone results sheet temporarily uses the arena as a full-width
+  // container. Restore the board before measuring it for replay or a seek.
+  if (phoneMode()) {
+    document.documentElement.dataset.phase = 'play'
+    mobileLayout()
+  }
   paused = true
   tick = 0
   frame = null
