@@ -101,3 +101,9 @@
 ## 검증 영수증 — 2026-12-22 KST 프로그래머 역할 착수 (REQ-67~69)
 - 확인 기준 `d9cdebfa1d4a71bc724c6ce86c1aa5296d167295`; `git status --short --branch`, `git log -1 --oneline`, `git fetch --prune origin`, 원격 브랜치와 package.json 확인. 작업 전 clean status. 동시 기획·아트·밸런스 담당 문서 갱신 `3f8f80e95f6ad62ff2b6c958cae1aaddd5610856`까지 보존. 공개 HEAD 및 v0.12.22 파일 blob은 기록과 일치.
 - 기존 기준 `node tools/check-handoff.mjs` PASS(53개 요구, 미완료 21개), `--release`는 미완료에 의해 정상 차단. 신규 게임 구현이 없어 빌드·자동 게임 회귀·실제 플레이·별도 구현 검수는 미실행. 이전 테스트 영수증을 이번 통과로 간주하지 않음.
+
+## 2026-12-22 · 총괄 자료 인수 REQ-70~74
+- 원격 HEAD 87e71a7b830c9291a751d26c3620813cb5765049, 실제 게임 9473273; Git clone/fetch 및 git fsck PASS, 최신 297개 파일 인수. GitHub Actions 50878488202/50878488158 success 재확인. 원본 17471247009/17472036508 ZIP CRC 및 기록 SHA-256 일치. 공개 HEAD/blob 동일 재조회.
+- Node v24.24.0에서 실제 node build.mjs PASS: 7,507,679 bytes, SHA256 30779b342ef1554b3e2cb122c51afe83c7d2a95b85a5c3e01e826bb2ef8b33b0(직전 검증 빌드와 동일). npm ci --offline ENOTCACHED(playwright-core 1.66.1). 신규 브라우저/원정/사람 플레이 미실행.
+- 기존 요구 69행 및 역할별 기록 불변. 관리 문서만 수정. 이번 총괄 요구 5행 추가, 그중 브라우저 의존성 준비 1건 BLOCKED. 기존 게임 테스트 및 배포 차단 그대로 유지.
+- 관리 기록 자체 실제 검사: `node tools/check-handoff.mjs` 74행/미완료 23행 exit 0; `--release` 23행 차단 exit 1(예상 정상). `git diff --check` PASS. 구현 변경 범위 없음.

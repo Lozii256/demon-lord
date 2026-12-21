@@ -75,6 +75,11 @@
 | REQ-20261222-67 | VERIFIED | 프로그래머 역할 착수: 최신 개발 브랜치·AGENTS·PROJECT_STATE·TASKS 및 관리 문서 확인 | Git, AGENTS.md, docs/PROJECT_STATE.md, docs/TASKS.md | v0.12.25 d9cdebf 로컬 clone/fetch clean 및 공개 v0.12.22 HEAD/blob 재확인. 동시 기획 인수 기록 270261a 확인하고 기존 기획·아트·밸런스 54~66 보존. 신규 게임 구현 요청 없음 |
 | REQ-20261222-68 | VERIFIED | 사용자 요구 개별 등록, 승인 범위 최소 구현, 기존 기능과 저장 데이터·그래픽·밸런스 보존 | 프로그래머 운영 절차 / TASKS.md | 해당 운영 조건을 이 문서에 등록. 신규 구현 작업은 별도 요구 ID 및 수락 기준으로 추적하며 이번에는 코드 변경 없음 |
 | REQ-20261222-69 | VERIFIED | 개발·검수·자동 테스트·실제 동작 검증 분리, 결과/미완료 GitHub 기록, 승인 없는 공개판 변경 금지 | 프로그래머 운영 절차 / TEST_PLAN.md / CHANGELOG.md | 착수 형식 검사를 실행하고 기존 21개 미완료 출시 차단 확인. 신규 게임 테스트 미실행. 이후 구현은 별도 검증, 공개 배포 없음 |
+| REQ-20261222-70 | VERIFIED | 총괄 개발 관리: 최신 개발 브랜치와 AGENTS 및 관리 문서 확인, 공개 배포와 분리 | AGENTS.md, docs, 원격 refs | v0.12.25 HEAD 87e71a7b830c9291a751d26c3620813cb5765049; 실측 게임 소스 9473273. 최신 브랜치 full clone/fetch·관리 문서와 원자료 확인; 공개 gh-pages 60be834 및 공개 v0.12.22 blob 7125a1a 재조회 |
+| REQ-20261222-71 | VERIFIED | 완료·진행·미완료 구분 및 우선순위 관리, 기존 요구와 승인 범위 보존 | docs/TASKS.md, PROJECT_STATE.md | 기존 69행 집계 VERIFIED 47, IMPLEMENTED 10, BLOCKED 10, TODO 2, IN_PROGRESS 0; 총괄 점검 절과 우선순위 권고안 등록, 기존 행 불변 |
+| REQ-20261222-72 | VERIFIED | 역할별 작업 결과의 GitHub 기록 대조 및 조율 절차 설정 | docs/PROJECT_STATE.md, TEST_PLAN.md | 역할별 기획 270261a, 아트/UI 15b79e7, 밸런스 3f8f80e, 프로그래머 87e71a7 기록 확인 및 보존. 후속 역할/검수/개발은 최신 HEAD와 요구 ID를 공유; 다른 채팅 원문 및 미커밋 작업은 직접 확인하지 않음 |
+| REQ-20261222-73 | VERIFIED | v0.12.25 GitHub 전체 추적 자료와 주요 원본 실측 자료 확보, 현재 개발 작업 재개 가능 상태 확인 | Git 작업 사본, docs/validation, Actions 자료, build.mjs | 297개 추적 파일 및 브랜치 전체 조상 이력 clone, git fsck PASS; 최신 검증 ZIP 17471247009/17472036508 다운로드 및 기록 SHA256·ZIP 무결성 일치. node build.mjs 7,507,679 bytes, 기존 v0.12.25 SHA256 정확 일치; 게임 소스/수치/에셋/버전/공개판 불변 |
+| REQ-20261222-74 | BLOCKED | 현 작업 환경에서 브라우저 실동작 검증에 필요한 의존성 준비 확인 | package-lock.json, Playwright/Chromium, TEST_PLAN | npm ci --offline에서 playwright-core 1.66.1 미캐시 ENOTCACHED. 단일 HTML 빌드 가능. 의존성 설치와 Chromium 환경 확보 후 실제 게임 테스트; 기존 기록은 신규 실행으로 간주하지 않음 |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.
