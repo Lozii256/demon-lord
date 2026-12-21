@@ -106,7 +106,7 @@ test('Late salvos repeat only against packed formations in normal region three',
       const fast=R.start(structuredClone(s),false)
       const b=R.start(s,true)
       assert.deepEqual(fast.stats,b.stats)
-      const repeat=b.events.filter(e=>e.kind===kind&&e.t===48)
+      const repeat=b.events.filter(e=>e.kind===kind&&e.t===88)
       assert.equal(repeat.length>0,packed)
       for(const e of repeat) assert(b.events.some(x=>x.t===8&&x.a===e.a&&x.kind===kind))
     }
@@ -142,4 +142,46 @@ test('Only normal first-region Leon has a longer enraged skill interval',()=>{
     s.r=19;s.phase='result';assert(R.next(s))
     assert.equal(formation(s).find(u=>u.champion).rageDelay,mode==='normal'?60:undefined)
   }
+})
+
+import {raidTarget,lateField} from './counters.mjs'
+test('Late raids lock the leftmost central ranged ally and respect live escorts and mode boundaries',()=>{
+ const s=R.fresh(7001)
+ s.r=48;s.phase='result';assert(R.next(s))
+ assert.equal(s.enemy[0].squad,'ambush')
+ for(const mode of ['easy','hard'])assert(!lateField({...s,mode}))
+ for(const r of [5,10,39,40,45,55,60])assert(!lateField({...s,r}))
+ s.enemy.forEach(e=>e.pressure[1]*=.06)
+ for(const protectedRear of [true,false]){
+  s.army.forEach((u,i)=>u.pos=[protectedRear?21:23,20,0,43][i])
+  assert.equal(raidTarget(s,formation(s)).id,2)
+  const b=R.start(structuredClone(s),true)
+  assert.deepEqual(b.stats,R.start(structuredClone(s),false).stats)
+  assert.equal(b.raidReport.target,2)
+  assert.equal(b.raidReport.blocked>0,protectedRear)
+  assert.equal(b.raidReport.landed>0,!protectedRear)
+  assert(b.events.some(e=>e.kind==='급습 예고'&&e.t===20&&e.b===2))
+  for(const e of b.events.filter(e=>e.kind==='도약'))assert.equal(e.b,protectedRear?1:2)
+  if(protectedRear)assert(!b.events.some(e=>e.kind==='추격 참격'))
+ }
+})
+test('Royal cannon repeats only for three or more initial frontliners, not replacements',()=>{
+ for(const packed of [true,false]){
+  const s=R.fresh(7)
+  s.r=41;s.phase='result';assert(R.next(s))
+  s.enemy.forEach(e=>{delete e.squad;e.pressure[1]*=.02})
+  s.army.forEach((u,i)=>u.pos=[23,13,packed?33:32,0][i])
+  const b=R.start(s,true)
+  const repeat=b.events.filter(e=>e.kind==='왕실 포격'&&e.t>=160)
+  assert.deepEqual(repeat.map(e=>e.b),packed?[1,2,3]:[])
+ }
+})
+test('The last region wall changes stance once after ten seconds',()=>{
+ let seed=1
+ while(squadKey(seed,41)!=='wall')seed++
+ const s=R.fresh(seed)
+ s.r=40;s.phase='result';assert(R.next(s))
+ s.enemy.forEach(e=>e.pressure[1]*=.02)
+ const b=R.start(s,true)
+ assert.deepEqual(b.events.filter(e=>e.kind==='공세 전환').map(e=>e.t),[200])
 })

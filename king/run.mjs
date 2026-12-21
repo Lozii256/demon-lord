@@ -439,6 +439,7 @@ export function settle(s, b) {
   if (s.phase === 'end') delete s.held
   s.stones += stones
   s.history.at(-1).relics = b.relics || {}
+  if (b.raidReport) s.history.at(-1).raidReport = {...b.raidReport}
   if (b.sealReport) s.history.at(-1).sealReport = { ...b.sealReport }
   if (b.frames?.length) {
     s.history.at(-1).highlights = highlights(s.army, s.enemy, b)

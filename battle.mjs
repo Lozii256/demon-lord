@@ -1,5 +1,5 @@
 import {applyPact} from './king/pacts.mjs'
-import { exposed, escort, secondSalvo, royalFront } from './king/counters.mjs'
+import { exposed, escort, secondSalvo, royalFront, raidTarget, lateField, salvoDelay } from './king/counters.mjs'
 import { surround } from './king/contact.mjs'
 import { schedule, every } from './king/cadence.mjs'
 import { focus, singles } from './king/aim.mjs'
@@ -238,6 +238,15 @@ export function fight(s, record = false) {
   const tactics = s.r > 10 && theme
   const marked = tactics === 'volley' || tactics === 'siege'
     ? exposed(initial.filter(u=>!u.side),theme) : []
+  const quarry=raidTarget(s,initial)
+  if(quarry){
+    const raiders=initial.filter(u=>u.side && u.k===2 && u.squad==='ambush')
+    raiders.sort((a,b)=>a.skill-b.skill).forEach((u,i)=>{u.skill+=30*i})
+  }
+  let warnedSalvo=false
+  const raidReport=quarry && {target:quarry.id,blocked:0,landed:0}
+  const late=lateField(s)
+  const breakRanks=late && ['wall','order'].includes(tactics)
   const repeat = secondSalvo(s,tactics)
   const followUp = repeat && marked.length >= repeat.min
   let live = initial.slice(),
@@ -404,6 +413,9 @@ export function fight(s, record = false) {
       win = !!groups[0].length
       break
     }
+    const assault=breakRanks && t>=200
+    if (assault && t===200) emit('공세 전환',groups[1][0],groups[1][0])
+    if (quarry && t===20 && quarry.hp>0 && groups[1].some(u=>u.k===2)) emit('급습 예고',quarry,quarry)
     if (charges.has('lastStand')) {
       const survivors = groups[0].filter((u) => u.king)
       if (survivors.length === 1) {
@@ -430,6 +442,7 @@ export function fight(s, record = false) {
     }
     const heal = (a, b, n, drain = false, mark = false, source) => {
       if (b.side && s.portal && n > 0) {
+        if (assault) n *= .2
         if (b.scarUntil > t) {
           const lost = Math.min(n, Math.max(0,b.max-b.hp)) * Math.min(1,b.scar)
           n *= Math.max(0, 1 - b.scar)
@@ -1005,18 +1018,29 @@ export function fight(s, record = false) {
       const foes = groups[1 - a.side],
         b = a.target,
         k = a.owner ? -1 : a.k
+      if (a.pursueAt && t>=a.pursueAt && a.root<=t) {
+        delete a.pursueAt
+        if(foes.includes(quarry) && quarry.hp>0 && D(a,quarry)<=2.5){
+          hit(a,quarry,5,0,'추격 참격')
+          proc(a,quarry,'추격 참격')
+        }
+      }
       if (a.side && tactics && a.squad === tactics && marked.length && (!a.salvo ? t >= 8 : t >= a.salvo)) {
         const arrows = tactics === 'volley' && k === 1
         const bomb = tactics === 'siege' && k === 7
         if (arrows || bomb) {
           const second = !!a.salvo
-          a.salvo = followUp && !second ? t + 40 : Infinity
+          a.salvo = followUp && !second ? t + salvoDelay : Infinity
+          if(followUp && !warnedSalvo){
+            warnedSalvo=true
+            emit('재공격 예고',a,a,salvoDelay/20)
+          }
           const victims = marked.filter(u=>u.hp>0)
           const name = arrows ? '관통' : '폭탄'
           if (victims.length) {
             for (const victim of victims) {
               const power = arrows ? (victim === marked[0] ? 1 : 2.6) : Math.min(3.6, 0.65*marked.length)
-              hit(a, victim, power * (second ? .7 : 1), 0, name)
+              hit(a, victim, power * (second ? 2 : 1), 0, name)
             }
             proc(a, victims[0], name)
           }
@@ -1055,12 +1079,15 @@ export function fight(s, record = false) {
           proc(a, cluster, '궁정 마법')
         }
       }
-      if (a.frontIds && t >= 60) {
+      if (a.frontIds && t >= (a.secondCannon || 60)) {
         for (const u of foes) if (a.frontIds.includes(u.id) && u.hp > 0) {
-          hit(a,u,5,0,'왕실 포격')
+          hit(a,u,a.secondCannon ? 10 : 5,0,'왕실 포격')
           proc(a,u,'왕실 포격')
         }
-        delete a.frontIds
+        if(a.frontIds.length>=3 && !a.secondCannon){
+          a.secondCannon=t+100
+          emit('재포격 준비',a,a)
+        } else delete a.frontIds
       }
       if (a.command && t >= a.commandAt) {
         a.commandAt = t + 100
@@ -1083,13 +1110,27 @@ export function fight(s, record = false) {
             .slice()
             .sort((x, y) => (y.range >= 2) - (x.range >= 2) || Math.abs(x.y - a.y) - Math.abs(y.y - a.y))[0]
           const raid = tactics === 'ambush' && a.squad === tactics
+          if (raid && quarry) {
+            if(!foes.includes(quarry)||quarry.hp<=0){a.skill=Infinity;continue}
+            dest=quarry
+          }
           const guard = raid && dest.range >= 2 && escort(foes,dest)
+          if(raid && quarry){
+            if(guard){
+              raidReport.blocked++
+              emit('호위 성공',guard,quarry)
+            }else{
+              a.pursueAt=t+30
+              raidReport.landed++
+              emit('호위 돌파',a,quarry)
+            }
+          }
           if (guard) dest = guard
           a.x = clip(dest.x + 0.55, 10)
           a.y = dest.y
           a.lock = null
           a.target = dest
-          hit(a, dest, raid && dest.range >= 2 ? 3.5 : 1.5, 0, '도약')
+          hit(a, dest, raid && dest.range >= 2 ? (quarry ? 7 : 3.5) : 1.5, 0, '도약')
           proc(a, dest, '도약')
           a.skill = Infinity
           continue
@@ -1295,7 +1336,8 @@ export function fight(s, record = false) {
         (passive && kind !== '반격' ? 1 : 100 / (100 + defense))
       if (tactics === 'wall' && b.side && b.squad === tactics && [4,8].includes(b.k) &&
           !passive && !(b.broken > t) && a.x < b.x && Math.abs(b.y-a.y) <= b.x-a.x)
-        n *= 0.55
+        n *= assault ? .92 : .55
+      if(assault && a.side && !b.side && !passive) n*=1.35
       let critical = false
       if (a.king && !passive) {
         if (a.traits.정조준 && t - (a.moved || 0) >= 20) {
@@ -1797,6 +1839,7 @@ export function fight(s, record = false) {
     opening,
     relics,
     ...(sealReport ? { sealReport } : {}),
+    ...(raidReport ? { raidReport } : {}),
     stats: initial.map((u) => u.log),
   }
 }

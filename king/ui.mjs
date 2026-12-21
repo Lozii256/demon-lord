@@ -1,5 +1,5 @@
 import { guide, skillIcon } from './skill-guide.mjs'
-import { exposed, escort, advice, secondSalvo, royalFront } from './counters.mjs'
+import { exposed, escort, advice, secondSalvo, royalFront, raidTarget, lateHint } from './counters.mjs'
 import { squads } from './squads.mjs'
 import { insignia } from './spectacle.mjs'
 import { comparePaths, branchInfo, samples } from './practice.mjs'
@@ -749,7 +749,7 @@ function panels(n) {
   const theme = squads[s.enemy[0]?.squad]
   $('#threat').setAttribute('aria-expanded', String(panel === 1))
   if (panel === 1 && theme)
-    body = `<div class="squadInfo"><strong style="color:${theme.color}">${theme.name}</strong>${s.r>10 ? advice[s.enemy[0].squad] : theme.advice} ${secondSalvo(s,s.enemy[0].squad)?.hint || ''}</div>` + body
+    body = `<div class="squadInfo"><strong style="color:${theme.color}">${theme.name}</strong>${s.r>10 ? ((s.enemy[0].squad==='ambush'&&lateHint(s)) ? lateHint(s) : advice[s.enemy[0].squad]+' '+lateHint(s)) : theme.advice} ${secondSalvo(s,s.enemy[0].squad)?.hint || ''}</div>` + body
   if (panel === 2)
     body = C.counts(s)
       .map((v, i) =>
@@ -955,7 +955,7 @@ function closest(x, y) {
   return cell
 }
 function enemyHint(u) {
-  if (u.command===3 && royalFront(s,s.army).length) return '3초 후 시작 최전열 포격 · 처치 시 취소'
+  if (u.command===3 && royalFront(s,s.army).length) return '3초 후 최전열 포격 · 3명 이상이면 5초 뒤 재포격 · 처치 시 취소'
   return u.pattern || foeInfo[u.k]
 }
 function sealBadge(index,live=false) {
@@ -970,17 +970,25 @@ function updateRisk() {
   const front = royalFront(s,s.army)
   if (!front.length && !['volley','siege','ambush'].includes(key)) return
   const team = formation(s).filter(u=>!u.side)
-  const targets = front.length ? front : key==='ambush' ? team.filter(u=>u.range>=2 && !escort(team,u)) : exposed(team,key)
+  const raid=raidTarget(s,team)
+  const guard=raid && escort(team,raid)
+  const targets = raid ? [raid] : front.length ? front : key==='ambush' ? team.filter(u=>u.range>=2 && !escort(team,u)) : exposed(team,key)
   const ids = new Set(seal ? sealIds(team,seal) : targets.map(u=>u.id))
   for (const u of team) {
     const actor = actors.get(u.id)
     if (!actor) continue
     actor.querySelector('.risk')?.remove()
+    if(guard && (u===guard || u===raid)){
+      actor.insertAdjacentHTML('beforeend','<span class="risk covered" aria-hidden="true">'+(u===guard?'호위':'보호')+'</span>')
+      actor.setAttribute('aria-label',unitLabel(u)+(u===guard?' · 호위 중':' · 보호받는 표적'))
+      continue
+    }
     if (ids.has(u.id)) actor.insertAdjacentHTML('beforeend',seal ? sealBadge([...ids].indexOf(u.id)) : '<span class="risk" aria-hidden="true">!</span>')
     actor.setAttribute('aria-label',unitLabel(u)+(ids.has(u.id)?' · 위험':''))
   }
+  if(raid) $('#bondGoal').textContent='2초부터 급습 · '+raid.title+' ← '+(guard?guard.title+' 호위':'옆에 근접 병사 배치')
   if (front.length) {
-    $('#bondGoal').textContent = '3초 후 최전열 포격 · '+front.length+'명 표적 · '+(front.length>1?'방어병만 앞에 남기기':'단독 표적')
+    $('#bondGoal').textContent = '3초 후 최전열 포격 · '+front.length+'명 표적 · '+(front.length>=3?'5초 뒤 재포격':front.length>1?'방어병만 앞에 남기기':'단독 표적')
     return
   }
   if (seal) {
@@ -994,7 +1002,7 @@ function updateRisk() {
   if (tag) {
     const rule = secondSalvo(s,key)
     const twice = rule && ids.size >= rule.min
-    tag.textContent = twice ? '2연타 · '+ids.size+'명' : ids.size ? label+' '+ids.size : label+' 없음'
+    tag.textContent = raid ? (guard?'호위 중':'호위 필요') : twice ? '2연타 · '+ids.size+'명' : ids.size ? label+' '+ids.size : label+' 없음'
     tag.classList.toggle('doubleSalvo',!!twice)
     badge.setAttribute('aria-label',squads[key].name+' · '+tag.textContent+' · 적군 정보')
   }
@@ -2481,7 +2489,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.11 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.12 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -3143,11 +3151,18 @@ function results(tab) {
  <div class="rewardStrip">${rewards}</div>
  ${b.artifact ? prize(b.artifact) : b.loot === 'chance' ? '<p class="lootNote">이번 전투에서는 유물이 나오지 않았습니다.</p>' : b.loot === 'complete' ? '<p class="lootNote">모든 유물 수집 완료</p>' : ''}
  ${remaining && !b.win ? `<p class="remaining">${remaining.title} 잔여 체력 ${remaining.hp} / ${remaining.max}</p>` : ''}
+ ${b.raidReport ? '<div class="sealSummary" role="status">'+raidSummary(b.raidReport)+'</div>':''}
  ${b.sealReport ? '<div class="sealSummary" role="status">' + sealSummary(b) + '</div>' : ''}
  ${!detail ? note : ''}
  ${row(...['가한 피해', '받은 피해', '회복량', ...(h ? ['활약상'] : [])].map((x, i) => btn('results:' + i, x, i === tab ? 'hot' : '')), btn('recap', '전투 상세', 'tool'))}
  ${detail ? '<div class="breakdown">' + breakdown + '</div>' : winners.map((x, i) => '<div class="unit">' + (i + 1) + face(get(x.id)) + resultName(get(x.id)) + '<b>' + x[key].toLocaleString() + '</b></div>').join('')}
  ${btn('next', b.draft ? '유물 선택　›' : b.story ? '마계 소식　›' : s.phase === 'end' ? '원정 결과' : R.stageEnd(s) ? '다음 지역으로　›' : '다음 라운드　›', 'action go')}</div>${criticalEvents(b)}`
+}
+function raidSummary(report){
+  const name=get(report.target)?.title||'후열'
+  if(report.landed) return name+' 급습 노출 · 인접한 근접 병사가 살아 있어야 막습니다'
+  if(report.blocked) return name+' 보호 · 호위 '+report.blocked+'회 성공'
+  return '급습 없이 교전 종료'
 }
 function decision(b) {
   if (b.draft)

@@ -6678,3 +6678,4 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #field .fangFX{height:38px;width:43px;background:#ff5471;clip-path:polygon(0 57%,85% 0,20% 57%,100% 27%,15% 100%,64% 51%)}
 #field .magicFX,#field .smashFX{clip-path:none;background:transparent;width:42px;height:42px;border:4px double #cbc0ff;box-shadow:0 0 7px #855de8;rotate:45deg}
 #field .smashFX{width:62px;height:33px;border:5px dashed #ffbb53;border-radius:50%;rotate:0deg;box-shadow:0 0 6px #ff692d}
+.actor .risk.covered {width:auto;right:0;top:-6px;border-radius:5px;padding:0 4px;background:#0b5147;border-color:#83ffd6;font-size:14px}

@@ -65,7 +65,7 @@ try {
     const tag=p.locator('#threat em')
     assert.equal(await tag.innerText(),'2연타 · '+n+'명')
     await p.click('#threat')
-    assert((await p.innerText('.squadInfo')).includes('2초 뒤'))
+    assert((await p.innerText('.squadInfo')).includes('4초 뒤'))
     await p.click('#right .panel .head')
     const box=await p.locator(n===3?'.actor[data-soldier="1"]':'.actor[data-soldier="4"]').boundingBox()
     const x=box.x+box.width*.5,y=box.y+box.height*.6

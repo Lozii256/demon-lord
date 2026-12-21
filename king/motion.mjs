@@ -251,6 +251,31 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           y = ay - 34,
           ty = by - 34
         const k = e.kind
+        if(k==='급습 예고'){
+          if(showSkills)fx('bullseye',tx,ty,pulse,640)
+          rise('perkName',tx,ty-48,'급습 표적')
+          continue
+        }
+        if(k==='호위 성공' || k==='호위 돌파'){
+          const blocked=k==='호위 성공'
+          if(showSkills)fx(blocked?'guardBell':'thornRing',blocked?x:tx,blocked?y:ty,pulse,520)
+          rise('perkName',tx,ty-54,blocked?'호위 성공':'급습 · 추격 주의')
+          sound(blocked?'guard':'slash')
+          continue
+        }
+        if(k==='재공격 예고'){
+          rise('perkName',field.clientWidth*.5,field.clientHeight*.39,'밀집 표적 · '+e.value+'초 뒤 2차 공격')
+          continue
+        }
+        if(k==='재포격 준비'){
+          rise('perkName',field.clientWidth*.5,field.clientHeight*.39,'최전열 밀집 · 5초 뒤 재포격')
+          continue
+        }
+        if(k==='공세 전환'){
+          rise('perkName',field.clientWidth*.5,field.clientHeight*.39,'적 공세 전환 · 회복 ↓ 공격 ↑')
+          sound('omen')
+          continue
+        }
         if (showSkills && k==='왕관 흡수') {
           fx('guardBell',tx,ty,pulse,620)
           rise('perkName',tx,ty-35,k)
