@@ -60,3 +60,7 @@
 ## 검증 결과 영수증 — 2026-12-22 KST v0.12.23 600판 봇 비교
 - 기준 5c7ce9e / 실행 SHA b874e9e3f5d8449345cc4dfdcec48769ccb5edfe. [Actions 50848619755](https://github.com/Lozii256/demon-lord/actions/runs/50848619755) 12개 50시드 작업 및 병합 성공. 모드·정책별 1~100 각 100판, 원정 600/600. [artifact](https://github.com/Lozii256/demon-lord/actions/runs/50848619755/artifacts/17456659420) SHA256 791ae5665c22124c6f80186ae1e06681bdaf91b6fe192a224587e33572934925.
 - PASS: 중복/누락/종료 판정/패배 및 역전 일관성 검사, 이전 단순 정책 2×50 결과 전부 일치, 로컬 6×5 실제 엔진 재실행 30/30 원정 전체 필드 일치; 독립 정책 검수 통과(가상 미래 난수 사용 제거 후). [보고서·CSV](validation/v0.12.23/bot-600/README.md). 게임 코드 불변, 이번 검증은 브라우저/사람 플레이 및 릴리스 검증이 아님.
+
+## 새 기준 및 전투 UI 실측 영수증 — 2026-12-22 KST
+- REQ-39~41: 기준 ba91233, [1ddc553 Development guard 50851575187](https://github.com/Lozii256/demon-lord/actions/runs/50851575187) 2개 job success (기존 193개 + 16개 추가, 빌드, PC 기존 Playwright). 최종 뷰포트 보완 후 로컬 실측 [combat-layout](validation/v0.12.23/combat-layout/README.md): 3뷰포트 후속 후보 모두 실시간 행 0, 전장 면적 증가, 숫자-only/gauge/회귀 정상, 에러 0, actual result stats/리플레이 1회 정산/회전 PASS. 별도 8인 세로 테스트 PASS, 기존 41/41 생성 가시·숫자-only, 파멸/추격/저장 PASS. node build.mjs 7,502,563 bytes SHA256 4a708265da15f7e9afccec391dab5ce75ef0061439985c4f740aecaf206cc1a0, 버전 v0.12.23. 전체 역사 테스트는 별도 37 유지.
+- [노드 0개 600판](validation/v0.12.23/zero-node-600/README.md), Actions 50851575798 12+1 작업 성공, 600개 원정/시드/무노드 일관성 PASS. 목표 전부 충족하지 않음: 53/91/97, 0/13/61%. 노드 0과 이전 중간 노드 구매 실험 구분. 독립 검수 (1차 UI, 봇 정책, 모바일 viewport 문제)와 후속 실제 로컬 점검. 목표 정합 42, 43 이관. 공개 배포 없음.

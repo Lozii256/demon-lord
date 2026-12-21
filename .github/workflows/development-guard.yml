@@ -30,7 +30,7 @@ jobs:
         run: npm test
       - name: Latest presentation, mobile coordinates and art tests
         if: success() || failure()
-        run: node --test king/presentation.test.mjs king/choreo.test.mjs king/roster-art.test.mjs king/v01223.test.mjs
+        run: node --test king/presentation.test.mjs king/choreo.test.mjs king/roster-art.test.mjs king/v01223.test.mjs tools/bot-audit-zero.test.mjs
       - name: Build standalone game
         if: success() || failure()
         run: node build.mjs
@@ -53,6 +53,8 @@ jobs:
             export CHROME="$(node --input-type=module -e "import {chromium} from 'playwright-core'; console.log(chromium.executablePath())")"
           fi
           SHOTS=qa-artifact node king/v01223-playwright.mjs
+          SHOTS=qa-artifact/combat-layout node tools/combat-layout-playwright.mjs
+          SHOTS=qa-artifact/combat-layout node tools/combat-layout-eight.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

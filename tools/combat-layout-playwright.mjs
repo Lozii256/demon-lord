@@ -18,12 +18,13 @@ async function measure(page){
   const field=document.querySelector('#field'), r=field.getBoundingClientRect(), side=document.querySelector('.side'), bar=document.querySelector('#mobileBar')
   return {field:[r.x,r.y,r.width,r.height],logical:[field.clientWidth,field.clientHeight],side:getComputedStyle(side).display,
    ledger:document.querySelectorAll('[data-cast],.combatHead').length, bar:bar?.getBoundingClientRect().toJSON(),
-   within:r.left>=-.5&&r.right<=innerWidth+.5&&r.top>=0&&r.bottom<=innerHeight+.5}
+   viewport:[document.documentElement.clientWidth,document.documentElement.clientHeight],
+   within:r.left>=-.5&&r.right<=document.documentElement.clientWidth+.5&&r.top>=0&&r.bottom<=document.documentElement.clientHeight+.5}
  })
 }
 async function run(name,width,height,html,baseline=false){
  const errors=[]
- const page=await browser.newPage({viewport:{width,height},isMobile:name!=='pc',hasTouch:name!=='pc'})
+ const page=await browser.newPage({viewport:{width,height},isMobile:!baseline&&name!=='pc',hasTouch:name!=='pc'})
  page.on('pageerror',e=>errors.push(e.message))
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  page.setDefaultTimeout(25000)
@@ -35,21 +36,21 @@ async function run(name,width,height,html,baseline=false){
  const go=name==='pc'?'#go':'[data-mobile=go]'
  await page.locator(go).click()
  await page.locator('#screen.playing').waitFor()
- await page.locator('.float.runningNumber').first().waitFor()
+ const first=await page.locator('.float.runningNumber').first().textContent()
+ await page.locator(go).click()
  const playing=await measure(page)
+ console.log('measured',name,baseline,JSON.stringify(playing))
  await page.screenshot({path:out+'/'+name+(baseline?'-before':'-after')+'.png'})
  if(!baseline){
   assert.equal(playing.side,'none')
   assert.equal(playing.ledger,0)
   assert.ok(playing.within,JSON.stringify(playing))
   assert.ok(playing.field[2]>=width*.85,JSON.stringify(playing))
-  if(name==='portrait')assert.ok(playing.field[3]>270)
+  if(name==='portrait')assert.ok(playing.field[3]>440)
   if(name==='landscape')assert.ok(playing.field[3]>300)
-  const first=await page.locator('.float.runningNumber').first().textContent()
   assert.match(first,/^[+−-]\d+$/)
-  // Pause via existing control; resize mid-clip and return to original size:
+  // Resize the paused clip and return to original size:
   // logical board dimensions remain frozen, zoom alone changes.
-  await page.locator(go).click()
   if(name==='landscape'){
     await page.setViewportSize({width:390,height:844})
     await page.waitForTimeout(300)
@@ -59,21 +60,24 @@ async function run(name,width,height,html,baseline=false){
     await page.setViewportSize({width,height})
     await page.waitForTimeout(300)
   }
-  await page.locator(go).click()
   await page.locator(name==='pc'?'[data-act=skipBattle]':'[data-mobile=skipBattle]').click()
   await page.locator('#results').waitFor({state:'visible'})
+  console.log('settled',name)
   const settled=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).s.history.at(-1),SAVE_KEY)
   assert.equal(settled.win,expected.win)
-  assert.deepEqual(settled.stats,expected.stats)
+  assert.deepEqual(settled.stats,JSON.parse(JSON.stringify(expected.stats)))
   if(name==='pc'){
    await page.locator('[data-act=recap]').click()
    await page.locator('.recap table').waitFor({state:'visible'})
+   console.log('recap opened')
    await page.locator('#veil [data-act=back]').click()
    await page.locator('[data-act=replayBattle]').click()
+   console.log('clicked replay')
    await page.locator('#screen.playing').waitFor()
    assert.equal((await measure(page)).ledger,0)
    await page.locator('[data-act=skipBattle]').click()
    await page.locator('#results').waitFor({state:'visible'})
+   console.log('replay settled')
    const replayed=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).s.history.length,SAVE_KEY)
    assert.equal(replayed,1)
   }

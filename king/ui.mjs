@@ -44,10 +44,12 @@ const arena = $('#field'),
   go = $('#go'),
   veil = $('#veil')
 road($('#road'))
+const viewportSize=()=>({width:document.documentElement.clientWidth||innerWidth,height:document.documentElement.clientHeight||innerHeight})
 function fit() {
   mobileLayout()
+  const {width,height}=viewportSize()
   $('#screen').style.transform =
-    'translate(-50%,-50%) scale(' + Math.min(innerWidth / 1600, innerHeight / 900) + ')'
+    'translate(-50%,-50%) scale(' + Math.min(width / 1600, height / 900) + ')'
 }
 window.addEventListener('resize', fit)
 fit()
@@ -2593,9 +2595,10 @@ function playClip(record, afterIntro, replay, seek = 0) {
   screen.classList.add('playing')
   // Freeze the logical battlefield for the clip. Resizing/rotation only scales it.
   if (!continuing) {
-    const wide = innerWidth > innerHeight && innerWidth >= 640
-    const width = phoneMode() ? (wide ? 1144 : 960) : arena.clientWidth
-    const height = phoneMode() ? (wide ? 450 : 714) : arena.clientHeight
+    const view = viewportSize()
+    const wide = view.width > view.height && view.width >= 640
+    const width = phoneMode() ? (wide ? 1144 : 760) : arena.clientWidth
+    const height = phoneMode() ? (wide ? 450 : 900) : arena.clientHeight
     screen.style.setProperty('--playWidth', width + 'px')
     screen.style.setProperty('--playHeight', height + 'px')
   }
@@ -3550,14 +3553,15 @@ function gateRisk(){
 
 // Mobile controls use the same run, placement and review actions as the desktop.
 function phoneMode(){
- return innerWidth<=760 || (matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0) && Math.min(innerWidth,innerHeight)<1050 || innerHeight<=510&&innerWidth<=1024
+ const {width:w,height:h}=viewportSize()
+ return w<=760 || (matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0) && Math.min(w,h)<1050 || h<=510&&w<=1024
 }
 function mobileLayout(){
- const root=document.documentElement, wide=innerWidth>innerHeight&&innerWidth>=640
+ const root=document.documentElement, {width:w,height:h}=viewportSize(), wide=w>h&&w>=640
  root.classList.toggle('phone',phoneMode())
  root.classList.toggle('widePhone',wide)
  if(!phoneMode())return
- const w=document.documentElement.clientWidth, side=wide?Math.min(390,w*.38):Math.min(w,500)
+ const side=wide?Math.min(390,w*.38):Math.min(w,500)
  root.style.setProperty('--mSide',side+'px')
  root.style.setProperty('--mScale',side/456)
  root.style.setProperty('--mField',(wide?w-side:w)/1144)
@@ -3565,7 +3569,7 @@ function mobileLayout(){
  if (screen.classList.contains('playing')) {
    const width = parseFloat(screen.style.getPropertyValue('--playWidth')) || 1144
    const height = parseFloat(screen.style.getPropertyValue('--playHeight')) || 714
-   const availableHeight = Math.max(120, innerHeight - (wide ? 62 : 100) - 8)
+   const availableHeight = Math.max(120, h - (wide ? 62 : 100) - 8)
    root.style.setProperty('--mPlayScale', Math.min(w / width, availableHeight / height))
  }
  root.style.setProperty('--mDialog',Math.min(1,(w-16)/530))

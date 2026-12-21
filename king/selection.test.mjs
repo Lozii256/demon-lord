@@ -183,7 +183,7 @@ try {
     )
     await hit('#go')
     if (await p.locator('[data-act=skipTalk]').count()) await act('skipTalk')
-    await hit('[data-cast="2"]')
+    await hit('#field .actor[data-soldier="2"]')
     await selected(2)
     await hit('#party [data-soldier="4"]')
     await selected(4)

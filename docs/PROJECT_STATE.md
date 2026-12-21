@@ -1,6 +1,6 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신: 2026-12-22 (KST) · 최신 소스 동기화, 기존 요구 이관 및 CI 회귀 복구. **게임 기능/밸런스 변경 및 신규 배포 없음.**
+갱신: 2026-12-22 (KST) · 실시간 전투기록 UI 삭제, 노드 0개 기준 및 600판 실측. **게임 판정·밸런스 수치 변경 및 신규 배포 없음.**
 
 | 구분 | 확인한 상태 |
 |---|---|
@@ -8,16 +8,16 @@
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
 | 현재 작업 기준 | `codex/demon-lord-v0.12.23` — 개발 작업 전용, 게임 구현 v0.12.23; 현 guard 및 수락 테스트 PASS, 역사 자동 탐색 FAIL |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.22` / `cddb0fd6d09981b3930d05983fc2643dface8613` (관리 문서 7e5d02b 및 CI 포함) |
-| 실제 게임 소스 기준 | v0.12.22 / `46f4d35d591a3121731c3c1293bc0153d227054b` — 테스트·관리 문서 외 판정/화면/에셋/저장 동일 |
-| 현재 HEAD 조회 | 원격 `codex/demon-lord-v0.12.23` 최신 커밋을 `git fetch --prune origin; git log -1 --oneline origin/codex/demon-lord-v0.12.23`로 확인. 현재 수정 차수 기준 부모는 86c75897ddd108511c2a2622e80a965956137f74; 자체 커밋 SHA는 커밋 후 조회 |
+| 실제 게임 소스 기준 | v0.12.23 개발 소스 — 91085a2 게임 구현, 1ddc553 UI 제거/0노드 검증 실행 및 후속 뷰포트 보완. 최신 게임 계산은 동일 |
+| 현재 HEAD 조회 | 원격 `codex/demon-lord-v0.12.23` 최신 커밋을 `git fetch --prune origin; git log -1 --oneline origin/codex/demon-lord-v0.12.23`로 확인. 현재 수정 차수 기준 ba91233b3b9e788ea6b0f8f3e82bb3ccf140819a, 600판 실행 1ddc553902e67cf1e1e52cb6367490726066afa1; 후속 뷰포트/자료 커밋 SHA는 커밋 후 조회 |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.23.html (7,502,301 bytes, SHA256 42cf3aa6c529fca3fdc37f40ff1d5af6dc3f453ea2b63d36963cb67c0ebce4ef) |
+| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.23.html (7,502,563 bytes, SHA256 4a708265da15f7e9afccec391dab5ce75ef0061439985c4f740aecaf206cc1a0) |
 | 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, package.json version 0.12.18, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
-| 검수 상태 | 193/193 기존 회귀 + 10/10 최신 별도 테스트, 독립 2/2 타깃 재실행 PASS; 실제 브라우저/환경 제한과 잔여 항목은 TEST_PLAN 및 TASKS에 기록. 출시 완료 아님 |
+| 검수 상태 | 1ddc553 CI 기존 193/193 + 추가 16/16 PASS. 후속 로컬 추가 16/16, 정책 3/3, 실제 PC·모바일 레이아웃 및 8인/float 41/41 PASS; 역사 all 자동 탐색·기타 미완료는 TEST_PLAN 및 TASKS. 출시 완료 아님 |
 
 ## 다음 작업 (순서)
 1. 최신 원격 브랜치·HEAD를 조회하고 이 문서를 갱신한다. 현재 차수는 v0.12.23 **개발 작업 브랜치**이며 이전 v0.12.22 공개본을 그대로 유지한다. 새 게임 버전은 실제 기능 수정·검증·사용자 배포 지시 전까지 선언하지 않는다.
@@ -47,3 +47,4 @@
 
 ### 실시간 전투기록 제거 및 엄격한 0노드 기준 (진행 중)
 - 기준 HEAD ba91233b3b9e788ea6b0f8f3e82bb3ccf140819a. REQ-39~41. 왼쪽 실시간 전투 표 제거, 전장 단독 확대(PC/모바일), 전투 종료 통계 보존. 최신 목표는 BALANCE 최신 절. 노드/서약 0개 원정 600판 실행 예정; 결과와 UI 실측 후 상태 갱신. 공개 v0.12.22 및 기존 게임 판정·수치 무변경.
+- REQ-39/40/41 완료: [UI 실측](validation/v0.12.23/combat-layout/README.md) 및 [0노드 실측 600판](validation/v0.12.23/zero-node-600/README.md). 실행 SHA 1ddc553(게임 계산 무변경), 후속 화면 보완/기록 커밋. 전투 실시간 표 제거; PC 1600×714, 세로 390×462, 가로 814×320. 새 정책 53/91/97%, 0/13/61%, 목표와 차이는 REQ-42/43에 명확히 이관. 개발판만 수정, 공개 v0.12.22 보존.
