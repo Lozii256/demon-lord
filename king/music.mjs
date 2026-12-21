@@ -68,6 +68,10 @@ export function soundtrack(ctx, options) {
   }
   return {
     scene: change,
+    silence(){
+      set(volume.gain,0,.012)
+      set(effects.gain,0,.012)
+    },
     pause(on) {
       subdued = on
       refresh()

@@ -46,6 +46,16 @@ export function mixer(ctx, destination = ctx.destination) {
   let nextVolley=0
   return function sound(kind) {
     if (ctx.state === 'suspended') ctx.resume()
+    if(kind==='handShatter'||kind==='handStrike'){
+      boom(0,112)
+      note(72,32,.03,.6,.46)
+      dust(280,.05,.36,.24)
+      if(kind==='handShatter'){
+        dust(5600,0,.17,.23)
+        ;[1480,2220,3320,1880,2810].forEach((hz,i)=>note(hz,hz*.7,.02+i*.042,.23,.07))
+      }else note(330,495,.12,.38,.11)
+      return
+    }
     // Separate bus timing for boss openings: common attacks cannot mask the cue.
     if(kind==='bossWindup'){
       note(82,58,0,.42,.18,'triangle')

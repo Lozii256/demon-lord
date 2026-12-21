@@ -29,10 +29,36 @@ export function begin(s){
  delete s.lastItem;delete s.lastProc
  return true
 }
+export const pinReady=s=>!!s.dice&&!s.dice.used&&s.artifacts.includes('pin')&&s.pinWave!==s.r
+export function pinRoll(s,index,rowOnly=false){
+ if(!pinReady(s)||!Number.isInteger(index)||index<0||index>5)return false
+ if(rowOnly&&(!s.artifacts.includes('palm')||s.mp<1))return false
+ const d=s.dice,roll=rng(s.seed,s.draw,9020+index+Number(rowOnly)*6)
+ d.moving=[]
+ d.faces=d.faces.map((v,i)=>{
+  if(i===index||rowOnly&&Math.floor(i/3)!==Math.floor(index/3))return v
+  d.moving.push(i)
+  return roll(6)
+ })
+ d.pin=index;d.used=true;s.pinWave=s.r
+ if(rowOnly)s.mp--
+ return true
+}
+export function wildOptions(s){
+ const d=s.dice
+ if(!d||s.wildWave===s.r||!s.artifacts.includes('wild')||d.fated||d.faces.filter(v=>v===5).length<2)return []
+ return [...new Set(d.faces.filter(v=>v!==5))]
+}
+export function convertGem(s,face){
+ if(!wildOptions(s).includes(face))return false
+ const d=s.dice,i=d.faces.lastIndexOf(5)
+ d.faces[i]=face;d.moving=[i];d.used=true;d.converted=true;s.wildWave=s.r
+ return true
+}
 export const fateReady=s=>s.artifacts.includes('fate')&&s.fateStage!==Math.ceil(s.r/5)&&!!s.dice&&!s.dice.used
 export function setFace(s,i,face){
  if(!fateReady(s)||![i,face].every(x=>Number.isInteger(x)&&x>=0&&x<6))return false
- s.dice.faces[i]=face;s.dice.used=true;s.fateStage=Math.ceil(s.r/5)
+ s.dice.fated=true;s.dice.moving=[i];s.dice.faces[i]=face;s.dice.used=true;s.fateStage=Math.ceil(s.r/5)
  return true
 }
 export function reroll(s,i){
@@ -46,6 +72,7 @@ export function reroll(s,i){
   s.mp--
  }
  const r=rng(s.seed,s.draw,8680+i)
+ d.moving=i<6?[i]:i===6?[0,1,2]:[3,4,5]
  d.faces=d.faces.map((n,j)=>(i<6?i===j:Math.floor(j/3)===i-6)?r(6):n)
  d.used=true
  return true

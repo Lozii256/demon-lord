@@ -73,6 +73,8 @@ export function compactTraining(s, count = s.army.filter(u=>u.pos>=0).length) {
 // without stronger damage spikes. The 40/60 scripted bosses stay unchanged.
 export function enemyTempo(s, champion=false) {
   if(s.mode!=='normal')return [1,1]
+  if(s.diceMode&&s.r===60&&champion)return [.86,.86]
+  if(s.diceMode&&[13,18,23,28,33,38,43,48,53,58].includes(s.r))return s.r<20?[1.08,1.05]:s.r<41?[1.29,1.12]:[1.4,1.10]
   if(s.r===15)return [.92,.94]
   if(s.r>=16&&s.r<=19)return [.94,.94]
   if(s.r===20&&champion)return [.97,.96]

@@ -17,14 +17,24 @@ style.textContent=`
 #handDialog strong{display:block;color:#ffd18a;font-size:24px;margin-bottom:6px}
 #handDialog [data-power=hold]{grid-column:1/-1;justify-self:center;padding:8px 18px;background:#131726}
 #handDialog [data-power=hold] strong{display:inline;font-size:17px;margin-right:12px}
-.handImpact{position:fixed;inset:0;pointer-events:none;z-index:999999;display:grid;place-items:center;background:radial-gradient(#ff913c9e,transparent 70%);animation:handOut .72s both}
-.voidPalm{height:96vh;filter:drop-shadow(0 0 20px #ff6127);animation:handFall .55s both}
-.handImpact i{position:absolute;left:50%;top:50%;width:8vw;height:3vw;background:#ffe497;clip-path:polygon(0 50%,100% 0,75% 80%);animation:shatter .42s .18s both}
+.handImpact{position:fixed;inset:0;pointer-events:none;z-index:999999;display:grid;place-items:center;background:radial-gradient(#ff913c9e,transparent 70%);animation:handOut .82s both;overflow:hidden;--a:#ff9752;--b:#e33117}
+.voidPalm{height:96vh;filter:drop-shadow(0 0 24px var(--b));animation:handFall .7s both}
+.handImpact i{position:absolute;left:50%;top:50%;width:8vw;height:3vw;background:#ffe497;clip-path:polygon(0 50%,100% 0,75% 80%);animation:shatter .48s .24s both;background:var(--a)}
+
+.handImpact[data-cue=guard],.handImpact[data-cue=raise]{--a:#94f9ff;--b:#137bba;background:radial-gradient(#67dfff80,transparent 70%)}
+.handImpact[data-cue=rage]{--a:#ffca4a;--b:#c62757}
+.handImpact .voidPalm path:first-child{stroke:var(--a)}
+.handImpact .voidPalm path:nth-child(3){fill:var(--a)}
+.handImpact:before,.handImpact:after{content:"";position:absolute;width:56vmin;aspect-ratio:1;border-radius:50%;border:5px double var(--a);box-shadow:0 0 36px var(--b),inset 0 0 30px var(--b);animation:handRing .52s .24s both}
+.handImpact:after{animation-delay:.29s;border-width:1px}
+.handImpact .seal{position:absolute;width:73vmin;color:#ffdb9d;filter:drop-shadow(0 0 9px #fb5b14);animation:sealSnap .38s both}
+@keyframes sealSnap{0%{opacity:0;transform:scale(1.25)}59%{opacity:1;transform:scale(.9) rotate(18deg)}68%{filter:brightness(3)}100%{opacity:0;transform:scale(1.3) rotate(12deg)}}
+@keyframes handRing{from{opacity:0;transform:scale(.3)}12%{opacity:1}to{transform:scale(3);opacity:0}}
 @keyframes shatter{from{transform:rotate(var(--r)) scale(0)}to{transform:rotate(var(--r)) translateX(43vw);opacity:0}}
 @keyframes blackout{from{background:#030107}}
 @keyframes blinkHand{from{transform:scaleY(.02)}}
-@keyframes handFall{from{transform:translateY(-55%) scale(1.5)}35%{transform:scale(.88)}55%{transform:scale(1.03)}}
-@keyframes handOut{0%,55%{opacity:1}100%{opacity:0}}
+@keyframes handFall{0%{transform:translateY(-70%) scale(1.6);opacity:0}26%{transform:translateY(-12%) scale(1.16)}35%{transform:scale(.82)}47%{transform:scale(.98)}100%{transform:scale(.93)}}
+@keyframes handOut{0%,25%{opacity:1;background-color:#060213cf}31%{background-color:#fff5c981}43%,60%{opacity:1;background-color:transparent}100%{opacity:0}}
 `
 document.head.append(style)
 const meter=document.createElement('span')
@@ -54,11 +64,13 @@ export function promptHand(c,commit){
  }
  document.body.append(d);d.showModal()
 }
-export function handImpact(shatter,sound){
+export function handImpact(key,shatter,sound){
  const f=document.createElement('div')
  f.className='handImpact'
- f.innerHTML=palm+(shatter?Array.from({length:18},(_,i)=>'<i style="--r:'+i*20+'deg"></i>').join(''):'')
+ f.dataset.cue=key
+ const seal='<svg class="seal" viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="2"><circle r="96"/><circle r="86" stroke-dasharray="2 5"/><path d="M0 -85L74 42H-74Z M0 85L74 -42H-74Z"/><circle r="46"/></svg>'
+ f.innerHTML=palm+(shatter?seal+Array.from({length:26},(_,i)=>'<i style="--r:'+i*13.85+'deg;width:'+(3+i%7)+'vw"></i>').join(''):'')
  document.body.append(f)
- setTimeout(()=>{if(f.isConnected)sound(shatter?'bossImpact-light':'bossImpact-quake')},190)
- setTimeout(()=>f.remove(),730)
+ setTimeout(()=>{if(f.isConnected)sound(shatter?'handShatter':'handStrike')},240)
+ setTimeout(()=>f.remove(),830)
 }

@@ -467,7 +467,7 @@ const dieElements=[];
 
 let busy=false,skipRoll=null,frame,skipping=false
 const bar=root.querySelector('#meter i')
-function play(faces,power,done){
+function play(faces,power,done,moving=[0,1,2,3,4,5]){
  busy=true
  skipping=false
  cancelAnimationFrame(frame)
@@ -483,11 +483,20 @@ function play(faces,power,done){
    cube.style.color=icons[face].color
  }
  dieElements.forEach((cube,i)=>{
+   cube.style.cssText=''
+   if(!moving.includes(i)){
+    show(i,faces[i])
+    cube.className='die-cube'
+    cube.style.borderColor='#f6c26b'
+    const group=revealed.get(faces[i])||[]
+    group.push(i);revealed.set(faces[i],group)
+    return
+   }
    cube.className='die-cube die-rolling'
    cube.style.borderColor='#536682'
    cube.style.boxShadow=''
    cube.style.animationDuration=(125+35*power)+'ms'
-   spins.push(setInterval(()=>show(i,Math.floor(Math.random()*6)),70))
+   spins[i]=setInterval(()=>show(i,Math.floor(Math.random()*6)),70)
  })
  AudioFX.playClack(1.1-.42*power)
  if(power>.8)triggerShake('shake-light')
@@ -513,7 +522,9 @@ function play(faces,power,done){
      const p=getDieCenter(i)
      spawnParticles(p.x,p.y,icons[face].color,10+Math.round(power*6),3)
    }
-   if(i<4)return after(210,()=>reveal(i+1))
+   const next=moving[moving.indexOf(i)+1]
+   if(next===undefined)return after(65,()=>finish(false))
+   if(next!==5)return after(210,()=>reveal(next))
    const counts=[...revealed.values()].map(g=>g.length)
    if(counts.some(n=>n>=4)||counts.includes(3)&&counts.includes(2)){
      after(210,()=>{
@@ -524,7 +535,7 @@ function play(faces,power,done){
    }else after(450,()=>finish(false))
  }
  skipRoll=()=>finish(false)
- after(220,()=>reveal(0))
+ after(220,()=>moving[0]===5?finish(false):reveal(moving[0]))
  function finish(tension){
    timers.forEach(clearTimeout)
    spins.forEach(clearInterval)

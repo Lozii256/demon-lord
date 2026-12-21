@@ -1455,7 +1455,7 @@ function rollDice(){
   if(!delay)return complete()
   finishRoll=complete
   resultTimer=setTimeout(complete,delay)
- })
+ },s.dice.moving)
 }
 function diceChoice(){
  if(!s.dice)return
@@ -1463,7 +1463,8 @@ function diceChoice(){
  const single=!s.dice.used&&s.artifacts.includes('finger')&&s.fingerWave!==s.r
  const line=!s.dice.used&&s.artifacts.includes('palm')&&s.mp>0
  const fate=D.fateReady(s)
- if(!fate&&!single&&!line&&choices.length<2)return takeDice(choices[0]??-1)
+ const pin=D.pinReady(s),wild=D.wildOptions(s)
+ if(!pin&&!wild.length&&!fate&&!single&&!line&&choices.length<2)return takeDice(choices[0]??-1)
  const options=choices.length?choices:[-1]
  const text=choices.length===1&&choices[0]===5?'유물':grade<0?'실패':C.tiers[grade]
  sound(grade>=2?'charged':'unseal')
@@ -1473,7 +1474,8 @@ function diceChoice(){
   (single?'<p>주사위 하나를 눌러 무료 재굴림 · 웨이브당 1회</p>':'')+
   (line?row(btn('shake:6','윗줄 뒤집기 ⚡1'),btn('shake:7','아랫줄 뒤집기 ⚡1')):'')+
   (fate?row(btn('chooseFate','운명의 지배자 · 눈 지정','hot')):'')+
-  (single||line||fate?'<small>한 번만 다시 굴릴 수 있어요.</small>':'')+
+  (pin?row(btn('pinSelect:0','핀 · 하나 고정 후 5개 재굴림'),line?btn('pinSelect:1','핀 + 손바닥 · 같은 줄 2개 ⚡1'):''):'')+
+  (wild.length?row(btn('wildSelect','보석 하나를 종족으로 변환','hot')):'')+
   row(...options.map(i=>btn('takeDice:'+i,i<0?'실패 확정':i===5?'유물 획득':grade===4?'신화 소환':D.names[i]+' 소환','hot')))+
   '</div>',null)
 }
@@ -2526,7 +2528,7 @@ ${row(btn('tips','초반 조작 안내 '+(opt.tips?'켜짐':'꺼짐'),'tool'))}
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">주사위 6개 · 한 번에 행동력 1. 한 쌍은 실패, 두 쌍은 먼저 나온 쌍, 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 두 쌍은 병사 우선. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.11.0 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.11.1 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -3047,9 +3049,9 @@ function intervene(skip){
    arena.querySelectorAll('.vfx,.float,.bolt').forEach(el=>el.remove())
    playClip(lastFight,true,false,c.at)
    if(opt.fx){
-    clip.stop=330
-    audio?.pause(true)
-    handImpact(c.casting&&key==='break',cue=>{audio?.pause(paused);sound(cue)})
+    clip.stop=420
+    audio?.silence()
+    handImpact(key,c.casting&&key==='break',cue=>{audio?.pause(paused);sound(cue)})
    }
    else sound('bossImpact-quake')
   }
@@ -3325,6 +3327,20 @@ function finishFeed(id, donor, inherit, repeatId) {
 }
 const actions = {
   takeDice,
+  pinSelect(mode){
+    if(D.pinReady(s))modal('고정할 주사위 선택','<div class="diceGrid">'+diceTiles(s.dice.faces,true,'pinApply:'+mode)+'</div><p>'+(mode?'같은 줄의 나머지 두 개만 다시 굴립니다 · ⚡1':'다른 다섯 개를 다시 굴립니다 · 무료')+'</p>',diceChoice)
+  },
+  pinApply(mode,i){if(D.pinRoll(s,i,!!mode)){close();save();rollDice()}},
+  wildSelect(){
+    const targets=D.wildOptions(s)
+    if(!targets.length)return
+    modal('보석 하나 변환',row(...targets.map(face=>{
+      const copy=structuredClone(s);D.convertGem(copy,face)
+      const result=D.evaluate(copy)
+      return btn('wildApply:'+face,D.names[face]+' · '+result.pattern.split('').join('+'))
+    })),diceChoice)
+  },
+  wildApply(face){if(D.convertGem(s,face)){close();save();rollDice()}},
   shake(i){if(D.reroll(s,i)){close();save();rollDice()}},
   chooseFate(){
     if(D.fateReady(s))modal('바꿀 주사위 선택','<div class="diceGrid">'+diceTiles(s.dice.faces,true,'fateIndex')+'</div>',diceChoice)

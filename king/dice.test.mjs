@@ -30,8 +30,8 @@ test('shop pays gold once',()=>{
  assert.ok(!D.buy(s));s.gold=32;assert.ok(D.buy(s));assert.ok(!D.buy(s));assert.equal(s.mp,5)
 })
 import {award,chooseRelic,dropRate} from './expedition.mjs'
-test('30 relics, channel probabilities and five equipped',()=>{
- assert.deepEqual(D.grades.map((_,i)=>Object.values(D.relics).filter(a=>a[3]===i).length),[12,9,6,3])
+test('31 relics, channel probabilities and five equipped',()=>{
+ assert.deepEqual(D.grades.map((_,i)=>Object.values(D.relics).filter(a=>a[3]===i).length),[12,10,6,3])
  for(const [channel,weights] of Object.entries(D.weights)){
   const totals=[0,0,0,0]
   for(let i=0;i<100;i++)totals[D.relics[D.pickRelic(channel,n=>n===100?i:0)][3]]++
@@ -63,4 +63,25 @@ test('fate cannot stack with rerolls and paired relic faces favor the soldier',(
  s.dice.faces=[5,5,0,0,1,3];assert.deepEqual(D.evaluate(s).choices,[0])
  assert.ok(D.setFace(s,5,0));assert.ok(!D.reroll(s,0));D.settleDice(s,0);R.recruit(s,0);D.begin(s)
  assert.ok(!D.fateReady(s));s.r=6;assert.ok(D.fateReady(s))
+})
+test('pin + palm + wild: locked face survives, charge once, no extra actions after restore',()=>{
+ const s=fresh()
+ s.artifacts=['pin','palm','wild','finger','fate']
+ s.dice={faces:[0,1,2,5,5,2],used:false}
+ assert.ok(D.pinRoll(s,1,true))
+ assert.deepEqual(s.dice.moving,[0,2])
+ assert.equal(s.dice.faces[1],1)
+ assert.equal(s.mp,4)
+ const restored=JSON.parse(JSON.stringify(s))
+ assert.ok(!D.pinRoll(restored,2));assert.ok(!D.reroll(restored,7))
+ assert.ok(!D.setFace(restored,0,0))
+ assert.ok(D.convertGem(restored,2))
+ assert.ok(!D.convertGem(restored,2));assert.equal(restored.mp,4)
+ restored.dice={faces:[0,1,2,5,5,2]}
+ assert.ok(!D.pinReady(restored));assert.deepEqual(D.wildOptions(restored),[])
+ restored.r++;restored.mp=0
+ assert.ok(!D.pinRoll(restored,5,true))
+ assert.ok(D.pinRoll(restored,5))
+ assert.equal(restored.dice.moving.length,5)
+ assert.equal(restored.dice.faces[5],2)
 })
