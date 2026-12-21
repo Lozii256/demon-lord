@@ -1,0 +1,56 @@
+name: Priest balance search
+on:
+  push:
+    branches: ['codex/demon-lord-v0.12.25']
+    paths: ['tools/balance-search/plan.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - id: plan
+        run: echo "matrix=$(python3 tools/balance-search/batch.py)" >> "$GITHUB_OUTPUT"
+  simulate:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - env:
+          JOB: ${{ matrix.job }}
+        run: python3 tools/balance-search/batch.py "$JOB" raw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sim-${{ matrix.job }}
+          path: raw/
+          retention-days: 3
+  collect:
+    needs: simulate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sim-*
+          path: raw
+          merge-multiple: true
+      - run: cp tools/balance-search/plan.json raw/plan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: search-data
+          path: raw/

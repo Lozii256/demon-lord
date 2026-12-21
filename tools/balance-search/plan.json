@@ -1,0 +1,16 @@
+{
+  "stage": "train",
+  "weights": {"win": 1, "boss": 1, "share": 4, "round": 1},
+  "basic": [0.56, 0.64, 0.74, 0.86],
+  "skill": [0.20, 0.34],
+  "proc": [0.48, 0.62],
+  "plaguePoison": 0.34,
+  "train": {"first": 42001, "policy": 20, "composition": 4},
+  "holdout": {"first": 43001, "policy": 100, "composition": 100},
+  "targets": {
+    "easy-simple": [60,70], "easy-regular": [80,90], "easy-expert": [95,100],
+    "normal-simple": [0,5], "normal-regular": [10,20], "normal-expert": [35,50],
+    "boss20": [35,45], "boss40": [35,45], "share": [20.3,20.3],
+    "round-simple": [18,25], "round-regular": [35,45]
+  }
+}
