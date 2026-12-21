@@ -57,3 +57,13 @@ function previousChallenge(s) {
 export function united(counts) {
   return counts.filter((n) => n >= 2).length >= 2 || counts.some((n) => n >= 4)
 }
+
+// A compact army trades bodies/coverage for veteran practice, not free rarity.
+// Normal only; no changes to enemy stats, spawn odds or the starting ten waves.
+export function compactTraining(s, count = s.army.filter(u=>u.pos>=0).length) {
+  if(s.mode!=='normal')return {xp:0,hp:0,atk:0}
+  if(s.r<=10)return {xp:count<=4?30:count===5?15:0,hp:0,atk:0}
+  return count<=4 ? {xp:60,hp:18,atk:8} :
+    count===5 ? {xp:35,hp:12,atk:5} :
+    count===6 ? {xp:15,hp:6,atk:3} : {xp:0,hp:0,atk:0}
+}

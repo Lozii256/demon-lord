@@ -28,7 +28,7 @@ import { rng } from '../game.mjs'
 import { dress, enemies, branches } from './roster.mjs'
 import { fight } from '../battle.mjs'
 
-import { modes, limit, profile, stageEnd, challenge } from './march.mjs'
+import { modes, limit, profile, stageEnd, challenge, compactTraining } from './march.mjs'
 export { modes, limit, modeOf, stageNo, waveNo, stageEnd } from './march.mjs'
 export function learn(s, i) {
   const trade = s.nodes.includes('trade')
@@ -53,7 +53,7 @@ export function stoneReward(s, win) {
   return s.r%10 ? stonePayout.mid : stonePayout.boss
 }
 // Normal expeditions: a small squad trains faster without surrendering free slots.
-export const drillBonus=s=>s.mode==='normal' ? s.army.length<=4 ? 30 : s.army.length===5 ? 15 : 0 : 0
+export const drillBonus=s=>compactTraining(s).xp
 const escort = [
   0, 1, 1.12, 1.18, 1.3, 1.34, 0.92, 0.95, 0.96, 0.97, 0.49, 1.03, 1.06, 1.08, 1.11, 1.2, 1.29, 1.34, 1.38,
   1.41, 0.84,

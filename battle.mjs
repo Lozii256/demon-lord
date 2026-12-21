@@ -8,7 +8,7 @@ const countUse = (u, k, group = 'marks') => {
   const table = (u.log[group] ??= {})
   table[k] = (table[k] || 0) + 1
 }
-import { united } from './king/march.mjs'
+import { united, compactTraining } from './king/march.mjs'
 import { applyMarks } from './king/imprint.mjs'
 import { kinship, limits, combatLevel } from './king/gate.mjs'
 import { openingPlan, openingTick, pattern, sealRule, sealIds } from './king/raids.mjs'
@@ -178,6 +178,11 @@ export function formation(s) {
     }
   }
   if (s.portal && own.length) {
+    const drill=compactTraining(s,own.length)
+    for(const u of own)if(u.king && u.lv>=2){
+      u.hp=u.max=Math.round(u.max*(1+drill.hp/100))
+      u.atk=Math.round(u.atk*(1+drill.atk/100))
+    }
     const leader = own.reduce((a, b) => (a.atk >= b.atk ? a : b))
     leader.artifactBearer = true
     const low = own.filter((u) => u.g < 2).length

@@ -46,6 +46,22 @@ export function mixer(ctx, destination = ctx.destination) {
   let nextVolley=0
   return function sound(kind) {
     if (ctx.state === 'suspended') ctx.resume()
+    // Separate bus timing for boss openings: common attacks cannot mask the cue.
+    if(kind==='bossWindup'){
+      note(82,58,0,.42,.18,'triangle')
+      note(196,146,.12,.32,.14,'triangle')
+      note(293,196,.28,.37,.10)
+      dust(900,0,.42,.13)
+      return
+    }
+    if(typeof kind==='string'&&kind.startsWith('bossImpact-')){
+      const type=kind.slice(11)
+      const pitch={arrow:280,wave:111,quake:72,light:440,fire:148,axe:190,void:94}[type]||120
+      note(pitch,Math.max(38,pitch*.34),0,.42,.24,'triangle')
+      dust(type==='light'?3800:type==='arrow'?2800:720,0,.32,.22)
+      note(type==='light'?880:68,type==='light'?660:42,.05,.30,.10)
+      return
+    }
     if(kind==='volley'){
       if(nextVolley>ctx.currentTime)return
       nextVolley=ctx.currentTime+.65

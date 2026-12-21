@@ -254,7 +254,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
         if (['보스 경고','보스 강타','보스 취소'].includes(k)) {
           const warning=k==='보스 경고'
           if(warning) {
-            sound('omen')
+            sound('bossWindup')
             if(showSkills)source.classList.add('royalCharge')
             field.querySelector('.omen')?.remove()
             const banner=fx('omen',field.clientWidth*.5,0,pulse,1350,'⚠ '+e.source+' · '+e.label+' '+e.value+'명')
@@ -266,7 +266,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           for(const id of e.locked)actors.get(id)?.classList.remove('frontLock')
           if(k==='보스 취소')continue
           const type=e.fx
-          sound(({arrow:'bow',wave:'heavy',quake:'blast',light:'cast',fire:'ember',axe:'slash',void:'void'})[type]||'heavy')
+          sound('bossImpact-'+type)
           if(showSkills){
             stance(party.get(e.a)||a,source.querySelector('img'),-1,duration(320))
             fx('bossShock',x,y,pulse,460).dataset.fx=type
@@ -295,7 +295,11 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
                 beam.dataset.victim=id
               }
             }
-            if(showSkills)fx('bossShock',vx,vy-10,pulse,520).dataset.fx=type
+            if(showSkills){
+              fx('bossShock',vx,vy-10,pulse,520).dataset.fx=type
+              const image=actors.get(id)?.querySelector('img')
+              image?.animate([{filter:'brightness(1.7) contrast(1.12)'},{filter:'none'}],{duration:duration(165)})
+            }
             if(victim.stun && e.stun)rise('stunLabel',vx,vy-82,'기절')
           }
           continue

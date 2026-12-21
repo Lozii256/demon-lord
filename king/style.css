@@ -6418,14 +6418,14 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 .portal95.closing97 .doors95:after{--way:100%}
 @keyframes shut97{from{translate:var(--way,-100%)}to{translate:0}}
 
-#results .sealSummary {
+#results :is(.sealSummary,.openingSummary) {
   margin: 5px 0;
   color: #a7f7ec;
   font-size: 15px;
   text-align: center;
   font-weight: bold;
 }
-#results.defeat .sealSummary { color: #ffd796; }
+#results.defeat :is(.sealSummary,.openingSummary) { color: #ffd796; }
 #threat em.doubleSalvo { color:#ffb38b; font-weight:900; }
 
 /* The same badge follows the visible soldier from gate to party. */
@@ -6700,3 +6700,15 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #field .royalFlame {width:100px;height:100px;background:linear-gradient(0deg,#ffda72,#ff5c12 60%,#831d20 100%);clip-path:polygon(0 100%,8% 35%,30% 63%,40% 3%,60% 47%,79% 17%,100% 100%);filter:drop-shadow(0 0 8px #ff691f);z-index:6}
 #field .royalAxe {width:95px;height:110px;background:#ff474f;clip-path:polygon(6% 92%,66% 15%,92% 0,100% 35%,73% 65%,58% 48%,10% 100%);filter:drop-shadow(0 0 8px #ffd1ab);z-index:6}
 #field .royalVoid {width:135px;height:65px;border:8px double #edb1ff;border-radius:50%;background:#55167fb8;box-shadow:0 0 15px 7px #ad4efa,inset 0 0 14px #fff3ff;z-index:6}
+
+/* Tactical advice is an opt-in, compact preview, never an automatic formation. */
+#bondGoal:has(.tacticBtn){pointer-events:auto;padding:0;background:#12283f;z-index:12}
+#bondGoal .tacticBtn{padding:7px 14px;color:#ffe3a0;font-size:17px;background:#12283f;border:1px solid #ac9464;border-radius:7px}
+#bondGoal .tacticBtn:hover{background:#263d56}
+.tacticPreview{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0}
+.tacticPreview>div{display:grid;gap:7px;flex:1;background:#142338;border:1px solid #536d89;border-radius:7px;padding:14px}
+.tacticPreview>div:last-child{border-color:#68ac96}
+.tacticPreview small{color:#a9bcd1}
+.tacticPreview b{color:#ffdda2}
+.tacticPreview span{color:#dac1ff}
+.drillBadge{font-style:normal;color:#a7efd2;font-size:19px;line-height:1;padding:0 3px}
