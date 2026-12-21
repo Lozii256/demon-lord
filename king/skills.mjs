@@ -59,7 +59,8 @@ export function technique(
     x.tick = null
     x.stun = x.root = 0
   }
-  const leech = (p, stun = 0) => hit(a, b, p, stun, name, false, g >= 2 ? 0.48 : 0.33)
+  const drainRate = a.origin === 3 && g < 3 ? (g === 2 ? 0.60 : 0.45) : (g >= 2 ? 0.48 : 0.33)
+  const leech = (p, stun = 0) => hit(a, b, p, stun, name, false, drainRate)
   let target = b
   switch (name) {
     case '연속 베기':
@@ -208,7 +209,7 @@ export function technique(
       break
     case '심장 적출':
       target = foes.reduce((p, x) => (x.x > p.x ? x : p), b)
-      hit(a, target, 1.15, 0, name, false, g >= 2 ? 0.48 : 0.33)
+      hit(a, target, 1.15, 0, name, false, drainRate)
       break
     case '피의 쐐기':
       b.broken = t + 40

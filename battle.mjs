@@ -58,7 +58,8 @@ function kingPromotion(u) {
   return kingSecond[u.g] + (kingThird[u.g] - 0.01 - kingSecond[u.g]) * progress
 }
 export function spawn(u, side, r, ink = false) {
-  const [h, a, armor, delay, reach, speed, block] = stats[u.k]
+  const [baseHP, a, armor, delay, reach, speed, block] = stats[u.k]
+  const h = !side && u.king && u.origin === 3 ? 110 : baseHP
   const player = u.origin != null
   const ratio = player
     ? (u.king ? kingScale[u.g] : scale[u.g]) *
@@ -1268,7 +1269,7 @@ export function fight(s, record = false) {
         0,
         sniper ? '저격' : '평타',
         false,
-        k === 3 && a.side ? 0.35 : a.king && a.origin === 3 ? (a.g === 3 ? 0.24 : 0.12) : 0,
+        k === 3 && a.side ? 0.35 : a.king && a.origin === 3 ? (a.g === 3 ? 0.24 : 0.20) : 0,
       )
       if (a.lineage && a.origin===1 && h%4===0) {
         hit(a,b,0.55,0,'달빛 화살',true)
