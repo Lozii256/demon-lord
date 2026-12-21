@@ -49,7 +49,14 @@ jobs:
           pattern: sim-*
           path: raw
           merge-multiple: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - run: cp tools/balance-search/plan.json raw/plan.json
+      - name: Validate and score
+        run: |
+          stage=$(python3 -c 'import json; print(json.load(open("raw/plan.json"))["stage"])')
+          python3 -B tools/balance-search/score.py raw "$stage" raw/results.json
       - uses: actions/upload-artifact@v4
         with:
           name: search-data
