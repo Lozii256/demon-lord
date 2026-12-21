@@ -16,6 +16,19 @@ try {
   await p.clock.install()
   await p.reload()
   await p.clock.pauseAt(new Date(await p.evaluate(()=>Date.now()+300)))
+  await p.evaluate(()=>{
+    const animate=Element.prototype.animate
+    window.contact={recoils:0,flashes:0}
+    Element.prototype.animate=function(frames,options){
+      if(this.matches('.actor img') && Array.isArray(frames) && frames.length===3 &&
+        frames[0].translate==='0px' && frames[2].translate==='0px' && frames[1].translate)
+        contact.recoils++
+      return animate.call(this,frames,options)
+    }
+    new MutationObserver(records=>{
+      for(const r of records) if(r.target.matches('.actor.wounded') && !r.oldValue?.includes('wounded')) contact.flashes++
+    }).observe(document.querySelector('#field'),{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true})
+  })
   await p.locator('#go').evaluate(b=>b.click())
   await p.clock.runFor(700)
   await p.evaluate(()=>{
@@ -37,7 +50,10 @@ try {
     const shift=samples[i].some(([id,x,y])=>samples[i-1].some(([k,X,Y])=>id===k&&Math.hypot(x-X,y-Y)>.05))
     if(shift)moving++;else holds++
   }
-  console.log({moving,holds,frames:samples.length,errors})
+  const contact=await p.evaluate(()=>window.contact)
+  console.log({moving,holds,frames:samples.length,errors,contact})
+  assert.ok(contact.flashes>0)
+  assert.equal(contact.recoils,0)
   assert.equal(errors.length,0)
   assert(moving>100)
   await p.locator('#go').evaluate(b=>b.click())

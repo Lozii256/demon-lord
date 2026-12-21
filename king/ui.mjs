@@ -1206,6 +1206,7 @@ function showGrowth(before, unit, kind, from) {
   banner.onanimationend = (e) => {
     if (e.target === banner) banner.remove()
   }
+  if (!opt.fx || matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const icon = icons.get(unit.id)
   icon?.animate(
     [
@@ -2340,7 +2341,7 @@ function evolution() {
         C.runes[a.lastElement] +
         '</div>'
       : '') +
-      (a.preStudy ? '<small>3성 시작 숙련 '+points((a.preStudy+(a.xp||0))/100)+'</small>' : '') +
+      (a.lv === 2 && R.startingPractice(a) ? '<small>3성 시작 숙련 '+R.startingPractice(a)+'</small>' : '') +
       imprints(a) +
       '<div class="cards evolve">' +
       cards +
@@ -2475,7 +2476,7 @@ function shop() {
 function settings() {
   modal(
     '설정 · 마계 방어전',
-    ` ${row(btn('sound', '소리 ' + (opt.sound ? '켜짐' : '꺼짐')), btn('speed', '전투 ×' + opt.speed), btn('effects', '소환 연출 ' + (opt.fx ? '켜짐' : '꺼짐')), btn('toggleAuto', '연속 소환 ' + (opt.auto ? '켜짐' : '꺼짐')))}
+    ` ${row(btn('sound', '소리 ' + (opt.sound ? '켜짐' : '꺼짐')), btn('speed', '전투 ×' + opt.speed), btn('effects', '소환·진화 연출 ' + (opt.fx ? '켜짐' : '꺼짐')), btn('toggleAuto', '연속 소환 ' + (opt.auto ? '켜짐' : '꺼짐')))}
  <div class="soundLevels">${[
    ['music', '배경 음악'],
    ['sfx', '효과음'],
@@ -2486,7 +2487,7 @@ function settings() {
    )
    .join('')}</div>
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
- <div class="notice">첫 병사는 일반~희귀. 쌍둥이는 소환당 12% (붕괴 10%). 첫 병사를 처리하면 무료로 다음 병사가 나옵니다. 두 번째 등급은 일반 40%, 고급 38.46%, 희귀 20%, 전설 1.25%, 신화 0.29%. 안정화의 두 번째는 일반·고급 각 50%. 신화 외에는 동족입니다. 일반~희귀 두 번째는 재료 경험치 50%. 황금 계약서가 희귀에 발동하면 강화 재료로 쓸 때 +1 LV, 쌍생의 인장은 단독 결과에만 별도 적용됩니다.<br>기본 소환 3 MP · 현재 ${drawCost(s)} MP. 소환 병사를 아군 위에 놓거나 강화 목록에서 대상을 선택합니다. 전설·신화, 관심 각인, 진화 준비 병사는 사용 전 확인합니다. 병사가 나오면 단계가 오릅니다. 유물은 중복 없이 즉시 적용됩니다.<br>최대 공명은 성공 여부와 관계없이 한 번만 시도합니다. 다음 라운드에 안정 상태로 돌아가며 남은 MP는 유지됩니다.<br>일반전 / 관문 / 보스 승리 보상은 누적 1~19웨이브에 12 / 18 / 24 MP, 20웨이브부터 3 / 6 / 9 MP입니다.<br>다음 지역 진입 +12 MP · 일반전 패배 3 MP · 마지막 보스 0 MP<br>1~2성 전투 EXP는 승리 시 일반 30 · 5의 배수 50 · 10의 배수 100, 패배 시 15입니다. 100마다 +1 LV, 레벨당 기본 체력과 공격력 +1%.<br>병사 몸이나 강화 목록은 강화만, 전장 ◆는 강화와 새 각인 전수입니다. 같은 각인은 자동 성장합니다. 새 슬롯은 진화할 때 열리며 교체할 수 없습니다. 가득 차도 같은 각인은 Lv.3까지 오릅니다. 전투가 35초를 넘으면 양측의 피해가 증가하고 회복이 약해집니다. 우클릭 취소.<br>유물 ${odds(s, 0)[1] / 100}% · 일반 유물 수집 완료 시 1 MP 환급. 3성부터 전투와 강화로 숙련 ×${M.practiceRate(s)} · ${M.milestones(s).join(' / ')} LV에서 특화와 각성을 선택합니다.</div>
+ <div class="notice">첫 병사는 일반~희귀. 쌍둥이는 소환당 12% (붕괴 10%). 첫 병사를 처리하면 무료로 다음 병사가 나옵니다. 두 번째 등급은 일반 40%, 고급 38.46%, 희귀 20%, 전설 1.25%, 신화 0.29%. 안정화의 두 번째는 일반·고급 각 50%. 신화 외에는 동족입니다. 일반~희귀 두 번째는 재료 경험치 50%. 황금 계약서가 희귀에 발동하면 강화 재료로 쓸 때 +1 LV, 쌍생의 인장은 단독 결과에만 별도 적용됩니다.<br>기본 소환 3 MP · 현재 ${drawCost(s)} MP. 소환 병사를 아군 위에 놓거나 강화 목록에서 대상을 선택합니다. 전설·신화, 관심 각인, 진화 준비 병사는 사용 전 확인합니다. 병사가 나오면 단계가 오릅니다. 유물은 중복 없이 즉시 적용됩니다.<br>최대 공명은 성공 여부와 관계없이 한 번만 시도합니다. 다음 라운드에 안정 상태로 돌아가며 남은 MP는 유지됩니다.<br>${R.modeOf(s).name} 기본 승리 보상 (일반전 / 관문 / 보스)<br>누적 1~19웨이브　${R.openingMP(s.mode).join(' / ')} MP<br>20웨이브부터　${R.laterMP.join(' / ')} MP${s.mode === 'normal' ? '<br>20~56웨이브 중 짝수 승리 +3 MP' : ''}<br>다음 지역 진입 +12 MP · 일반전 패배 3 MP · 마지막 보스 0 MP<br>1~2성 전투 EXP는 승리 시 일반 30 · 5의 배수 50 · 10의 배수 100, 패배 시 15입니다. 100마다 +1 LV, 레벨당 기본 체력과 공격력 +1%.<br>병사 몸이나 강화 목록은 강화만, 전장 ◆는 강화와 새 각인 전수입니다. 같은 각인은 자동 성장합니다. 새 슬롯은 진화할 때 열리며 교체할 수 없습니다. 가득 차도 같은 각인은 Lv.3까지 오릅니다. 전투가 35초를 넘으면 양측의 피해가 증가하고 회복이 약해집니다. 우클릭 취소.<br>유물 ${odds(s, 0)[1] / 100}% · 일반 유물 수집 완료 시 1 MP 환급. 3성부터 전투와 강화로 숙련 ×${M.practiceRate(s)} · ${M.milestones(s).join(' / ')} LV에서 특화와 각성을 선택합니다.</div>
 </details> <table class="odds"><caption>첫 병사 출현 확률 · 유물 적용 전</caption><tr><th>단계</th>${['실패', '유물', ...C.tiers.slice(0,3)].map((x) => '<th>' + x + '</th>').join('')}</tr>${[
       0, 1, 2, 3, 6, 4, 5,
     ]
@@ -2502,7 +2503,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.14 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.15 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -3398,6 +3399,40 @@ const actions = {
     const actor = actors.get(a.id),
       img = actor.querySelector('img'),
       final = a.lv === 3
+    const finish = () => {
+      $('#screen').inert = false
+      evolving96=false
+      if (promptPractice()) return
+      if (!s.pending && s.secondEntrance && s.offer) return offers()
+      if (s.pending) afterPick(a, a.title + ' ' + a.lv + '성 진화')
+    }
+    const reveal = (animate) => {
+      showGrowth(previous, a, isStudy ? 'study' : 'evolve',from)
+      if (!isStudy) {
+        const gained=promotionSkills(previous,a).replace('<br>','　')
+        const banner=arena.querySelector('.growthCall')
+        if (banner && gained.length) banner.insertAdjacentHTML('beforeend','<div class="learnedSkill">'+gained+'</div>')
+        if (animate){
+          const burst=document.createElement('i')
+          burst.className='jobBurst'
+          actor.append(burst)
+          burst.onanimationend=()=>burst.remove()
+        }
+      }
+      sound(
+        isStudy && M.rank(a) === 3
+          ? 'crown-' + M.school(a)
+          : isStudy
+            ? 'study'
+            : final
+              ? 'evolve3'
+              : 'evolve2',
+      )
+    }
+    if (!opt.fx || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      reveal(false)
+      return finish()
+    }
     sound('rise')
     actor.classList.add('rise', 'changing')
     img.src = pixel(before)
@@ -3420,27 +3455,7 @@ const actions = {
     setTimeout(() => {
       actor.classList.remove('changing')
       img.src = pixel(skin(a))
-      showGrowth(previous, a, isStudy ? 'study' : 'evolve',from)
-      if (!isStudy) {
-        const gained=promotionSkills(previous,a).replace('<br>','　')
-        const banner=arena.querySelector('.growthCall')
-        if (banner && gained.length) banner.insertAdjacentHTML('beforeend','<div class="learnedSkill">'+gained+'</div>')
-        if(opt.fx && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-          const burst=document.createElement('i')
-          burst.className='jobBurst'
-          actor.append(burst)
-          burst.onanimationend=()=>burst.remove()
-        }
-      }
-      sound(
-        isStudy && M.rank(a) === 3
-          ? 'crown-' + M.school(a)
-          : isStudy
-            ? 'study'
-            : final
-              ? 'evolve3'
-              : 'evolve2',
-      )
+      reveal(true)
       actor.insertAdjacentHTML(
         'beforeend',
         '<i class="shock"></i><b class="newJob">' +
@@ -3458,13 +3473,7 @@ const actions = {
       )
       setTimeout(() => actor.querySelectorAll('.ascend,.newJob,.shock').forEach((e) => e.remove()), 1600)
     }, 305)
-    setTimeout(() => {
-      $('#screen').inert = false
-      evolving96=false
-      if (promptPractice()) return
-      if (!s.pending && s.secondEntrance && s.offer) return offers()
-      if (s.pending) afterPick(a, a.title + ' ' + a.lv + '성 진화')
-    }, 795)
+    setTimeout(finish, 795)
   },
   buffInfo,
   ledger,

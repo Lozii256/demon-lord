@@ -231,3 +231,27 @@ test('Normal two-star training conserves EXP, survives reload and pays practice 
   assert.equal(R.evolve(loaded,0),false)
   assert.equal(u.practice,14.1)
 })
+
+test('Wounded soldier practice survives saving, banking and promotion exactly once',()=>{
+  for(const job of [0,1]){
+    const s=R.fresh(11)
+    const u=s.army[0]=dress({...s.army[0],origin:0,g:0,abs:8},job)
+    s.phase='result'
+    s.history.push({story:{type:1,id:u.id}})
+    assert.equal(R.answer(s,0),true)
+    assert.equal(u.practice,6)
+    s.phase='prep'
+    s.pending=u.id
+    if(job===0) assert.ok(R.evolve(s,0))
+    Object.assign(u,{abs:26,preStudy:126,xp:10})
+    s.pending=u.id
+    const loaded=JSON.parse(JSON.stringify(s))
+    R.upgrade(loaded)
+    const promoted=R.evolve(loaded,0)
+    assert.equal(promoted.practice,7.36)
+    assert.equal(promoted.preStudy,undefined)
+    assert.equal(promoted.xp,undefined)
+    assert.equal(R.evolve(loaded,0),false)
+    assert.equal(promoted.practice,7.36)
+  }
+})

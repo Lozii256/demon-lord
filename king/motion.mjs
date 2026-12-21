@@ -449,22 +449,8 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             fx('bullseye', tx, ty, pulse, 450)
           }
           hurt.set(e.b, t)
-          const reaction = ink?.impacts.get(e)
-          if (reaction) {
-            const [dx,dy,turn] = {scope:[6,-2,6],blade:[5,-5,12],sigil:[0,-12,-5],fang:[-5,1,-9]}[reaction]
-            const sign = tx >= x ? 1 : -1
-            dest.querySelector('img').animate([
-              {translate:'0px',rotate:'0deg'},
-              {translate:dx*sign+'px '+dy+'px',rotate:turn*sign+'deg',offset:.32},
-              {translate:'0px',rotate:'0deg'}
-            ],duration(230))
-          } else if (!ink?.replaced.has(e) && !dest.classList.contains('wounded')) {
-            dest
-              .querySelector('img')
-              .animate(
-                [{ translate: '0px' }, { translate: (tx < x ? -2 : 2) + 'px 0' }, { translate: '0px' }],
-                120,
-              )
+          // Flash the victim in place. A hit must not interrupt its own attack pose.
+          if (!ink?.replaced.has(e) && !dest.classList.contains('wounded')) {
             if(showSkills && !a.side && !flashes.has(e) && e.source==='평타'){
               const actor=party.get(e.a)
               const type=actor?.origin===3?'fang':magic(a)?'magic':ranged(a)?'arrow':a.k===8?'smash':'cut'

@@ -1,6 +1,6 @@
 // Build presentation cues from resolved attacks only. One cue per caster per tick.
 export function signatures(log, party) {
-  const schedule = new Map(), replaced = new Set(), impacts = new Map()
+  const schedule = new Map(), replaced = new Set()
   for (const events of log) {
     const casters = new Set()
     for (const attack of events) {
@@ -39,10 +39,9 @@ export function signatures(log, party) {
       if (zone) replaced.add(zone)
       if (type==='scope'||zone) replaced.add(attack)
       for (const hit of targets) replaced.add(hit)
-      for (const id of ids) impacts.set(targets.find(e=>e.b===id),type)
     }
   }
-  return {schedule,replaced,impacts}
+  return {schedule,replaced}
 }
 
 // Draw in battle time so pause, replay and speed changes use identical paths.

@@ -372,6 +372,9 @@ export function dismissOffer(s) {
   revealTwin(s)
   return true
 }
+// Event practice is in levels. Banked practice and excess XP are in hundredths.
+export const startingPractice = u =>
+  precision((u.practice || 0) + ((u.preStudy || 0) + (u.xp || 0)) / 100)
 export function evolve(s, index) {
   const u = get(s, s.pending)
   if (s.phase === 'prep' && u?.lv === 3) {
@@ -389,14 +392,9 @@ export function evolve(s, index) {
   remember(s, u)
   if (u.lv === 3) {
     u.rune = u.lastElement
-    if (u.preStudy) {
-      u.practice = u.preStudy/100
-      delete u.preStudy
-    }
-    if (u.xp) {
-      u.practice = precision((u.practice || 0) + u.xp / 100)
-      delete u.xp
-    }
+    if (u.preStudy || u.xp) u.practice = startingPractice(u)
+    delete u.preStudy
+    delete u.xp
   }
   if (!ready(u)) {
     delete s.pending
@@ -414,17 +412,16 @@ export function start(s, record = true) {
   return fight(s, record)
 }
 // Milestones are exclusive: the boss replaces the gate bonus. Stage clearance stacks.
+export const openingMP = mode => mode === 'normal' ? [9,15,21] : [12,18,24]
+export const laterMP = [3,6,9]
 export function rewardMP(s, win) {
   if (!win) return s.r % 5 === 0 ? 0 : 3
   if (s.r === limit(s)) return 0
-  const bonus = s.r % 10 === 0 ? 6 : s.r % 5 === 0 ? 3 : 0
-  if (s.mode === 'normal') {
-    // Move one draw from each of 19 opening wins to 19 even waves (20–56).
-    if (s.r < 20) return 9 + bonus * 2
-    return 3 + bonus + (stageEnd(s) ? 12 : 0) + (s.r % 2 === 0 && s.r <= 56 ? 3 : 0)
-  }
-  if (s.r < 20) return 12 + bonus * 2 + (stageEnd(s) ? 12 : 0)
-  return 3 + bonus + (stageEnd(s) ? 12 : 0)
+  const tier = s.r % 10 === 0 ? 2 : s.r % 5 === 0 ? 1 : 0
+  const base = s.r < 20 ? openingMP(s.mode) : laterMP
+  // Return the 19 deferred draws on even normal waves from 20 to 56.
+  const deferred = s.mode === 'normal' && s.r >= 20 && s.r <= 56 && s.r % 2 === 0
+  return base[tier] + (stageEnd(s) ? 12 : 0) + (deferred ? 3 : 0)
 }
 export function rewards(s, win = true) {
   const kind = win ? loot(s) : 'none'
