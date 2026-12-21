@@ -71,20 +71,22 @@ await go(6);await wait();await click('[data-power=rage]');await act('skipBattle'
 assert.equal((await read()).hand,0)
 console.log('live hold and rage')
 const s=Object.assign(R.fresh(1),{diceMode:true,hand:0,mp:5,gold:5})
-for(let seed=1;;seed++){
+for(let seed=1;seed<=50000;seed++){
  const x=structuredClone(s);x.seed=seed
  let ok=true
- for(let n=0;n<5;n++){
-  if(!D.begin(x)||D.evaluate(x).pattern!=='21111'||!D.settleDice(x,-1)){ok=false;break}
+ for(let n=0;n<4;n++){
+  if(!D.begin(x)||D.evaluate(x).grade>=0||!D.settleDice(x,-1)){ok=false;break}
  }
  if(ok){s.seed=seed;break}
 }
+assert.ok(s.seed>1)
 await load(1,s)
 await shot('dice110')
-for(let n=1;n<=5;n++){
+for(let n=1;n<=4;n++){
  await click('.gate')
  await p.keyboard.press('Space')
  await p.waitForFunction(([k,n])=>JSON.parse(localStorage.getItem(k)).s.hand===5*n,[key,n])
+ await p.waitForFunction(n=>document.querySelector("#gateCost").innerText.includes((40+10*n)+"%"),n)
 }
 console.log('misses',s.seed,(await read()).hand,errors)
 assert.deepEqual(errors,[])

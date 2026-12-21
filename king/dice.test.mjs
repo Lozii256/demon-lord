@@ -3,6 +3,59 @@ import assert from 'node:assert/strict'
 import * as D from './dice.mjs'
 import * as R from './run.mjs'
 const fresh=(seed=10)=>Object.assign(R.fresh(seed,null,0,'normal'),{diceMode:true,mp:5,gold:5})
+test('only confirmed misses raise the next summon chance, through reload and wave change',()=>{
+ const s=fresh()
+ assert.equal(D.summonChance(s),40)
+ for(let n=1;n<=5;n++){
+  s.dice={faces:[0,0,1,2,3,4]}
+  assert.ok(!D.settleDice(s,0))
+  assert.ok(D.settleDice(s,-1))
+  assert.ok(!D.settleDice(s,-1))
+  assert.equal(s.missStreak,Math.min(n,4))
+  assert.equal(D.summonChance(s),Math.min(40+n*10,80))
+ }
+ s.phase='result'
+ assert.ok(R.next(s));assert.equal(D.summonChance(s),80)
+ const restored=JSON.parse(JSON.stringify(s));R.upgrade(restored)
+ assert.ok(D.begin(s));assert.ok(D.begin(restored))
+ assert.deepEqual(s.dice,restored.dice);assert.equal(D.summonChance(restored),80)
+ for(const [faces,choice] of [[[0,0,1,1,2,5],-1],[[5,5,5,0,1,2],5],[[0,0,0,1,2,3],0]]){
+  const x=structuredClone(restored);x.dice={faces}
+  assert.ok(D.settleDice(x,choice));assert.equal(D.summonChance(x),40)
+ }
+})
+test('weighted initial rolls keep relic and gold shares and trade misses for unit choices',()=>{
+ const s=fresh()
+ for(let n=0;n<=4;n++){
+  const counts=[0,0,0,0]
+  for(let seed=1;seed<=10000;seed++){
+   Object.assign(s,{seed,draw:0,mp:1,missStreak:n,dice:null})
+   assert.ok(D.begin(s))
+   const a=D.evaluate(s)
+   counts[a.gold?2:a.grade<0?3:a.choices.some(i=>i!==5)?0:1]++
+   assert.equal(s.missStreak,n)
+   if(n===4)assert.ok(a.grade>=0)
+  }
+  const expected=[40+10*n,6,14,40-10*n]
+  counts.forEach((actual,i)=>assert.ok(Math.abs(actual/100-expected[i])<2,counts.join()))
+ }
+})
+test('wild cannot spoil a guaranteed reward and a manual reroll still settles its actual faces',()=>{
+ const s=fresh()
+ s.artifacts=['wild','pair','finger'];s.missStreak=4
+ let procs=0
+ for(let seed=1;seed<=1000;seed++){
+  Object.assign(s,{seed,mp:1,draw:0,dice:null})
+  assert.ok(D.begin(s));assert.ok(D.evaluate(s).grade>=0)
+  if(s.dice.wild)procs++
+ }
+ assert.ok(procs>0)
+ s.dice={faces:[0,1,2,3,4,5]}
+ assert.ok(D.reroll(s,0));assert.equal(s.missStreak,4)
+ const a=D.evaluate(s)
+ assert.ok(D.settleDice(s,a.choices[0]??-1))
+ assert.equal(s.missStreak,a.grade<0?4:0)
+})
 test('all dice patterns resolve',()=>{
  const s=fresh(), totals={}
  for(let n=0;n<46656;n++){

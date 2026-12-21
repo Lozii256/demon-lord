@@ -15,15 +15,34 @@ export function buy(s){
  if(!id||s.incoming||s.phase!=='prep'||s.dice||s.offer||s.pending||s.artifacts.includes(id)||s.gold<relics[id][1])return false
  s.gold-=relics[id][1];s.relicBought=s.r;return receive(s,id)
 }
+const streak=s=>Math.max(0,Math.min(4,Math.trunc(s.missStreak)||0))
+export const summonChance=s=>40+10*streak(s)
+
+// Sample conditional on the base prize. Ignore modifiers here so that a
+// contract still rescues gem pairs. For 3+3, count an available soldier first.
+function basePrize(faces){
+ const a=evaluate({dice:{faces},artifacts:[],nodes:[],seed:0,draw:0})
+ return a.gold?'gold':a.grade<0?'miss':a.choices.some(i=>i!==5)?'unit':'relic'
+}
+function initialFaces(s){
+ const pick=rng(s.seed,s.draw,8671)(100)
+ const target=pick<6?'relic':pick<20?'gold':pick<20+summonChance(s)?'unit':'miss'
+ const roll=rng(s.seed,s.draw,8670)
+ let faces
+ do{faces=Array.from({length:6},()=>roll(6))}while(basePrize(faces)!==target)
+ return faces
+}
 export function begin(s){
  if(s.incoming||s.phase!=='prep'||s.dice||s.pending||s.offer||s.mp<1)return false
- const r=rng(s.seed,++s.draw,8670)
- s.mp--;s.dice={faces:Array.from({length:6},()=>r(6)),used:false}
- if(s.artifacts.includes('wild')&&r(100)<12){
+ s.draw++;s.mp--;s.dice={faces:initialFaces(s),used:false}
+ if(s.artifacts.includes('wild')&&rng(s.seed,s.draw,8672)(100)<12){
   const f=s.dice.faces.slice(0,5)
   const freq=x=>f.filter(y=>y===x).length
-  s.dice.faces[5]=[...f].sort((a,b)=>freq(b)-freq(a))[0]
-  s.dice.wild=true
+  const faces=[...f,[...f].sort((a,b)=>freq(b)-freq(a))[0]]
+  const candidate={faces,used:false,wild:true}
+  const before=evaluate(s),after=evaluate({...s,dice:candidate})
+  if(after.grade>=before.grade && (!before.choices.length||after.choices.length) &&
+     (!before.choices.some(i=>i!==5)||after.choices.some(i=>i!==5)))s.dice=candidate
  }
  delete s.soldRelic
  delete s.lastItem;delete s.lastProc
@@ -114,6 +133,7 @@ export function settleDice(s,i){
  if(!s.dice)return false
  const {pattern,grade,choices,bonus,gold}=evaluate(s)
  if(choices.length?!choices.includes(i):i!==-1)return false
+ s.missStreak=grade<0?Math.min(4,streak(s)+1):0
  const random=rng(s.seed,s.draw,8699)
  delete s.soldRelic
  if(pattern==='6'&&s.artifacts.includes('greed'))s.mp+=2
