@@ -156,7 +156,9 @@ test('Demon guard regenerates, haste speeds vampire lifesteal, chain lands on a 
 })
 test('Healer overheal on an ally creates a real shield and resolves only once', () => {
   const s = encounter(10)
-  s.army[3].g = 1
+  // Isolate the healer's shield from the recipient's independent lifesteal.
+  s.army[3] = dress({ ...s.army[3], origin: 0, g: 1 }, 2)
+  for (const e of s.enemy) e.power[1] *= 0.75
   const b = fight(s, true)
   assert.deepEqual(b.stats, fight(s).stats)
   assert(b.stats[2].marks['과잉 치유'] && b.stats[2].skills['집중 치유'])
@@ -173,10 +175,12 @@ test('Healer overheal on an ally creates a real shield and resolves only once', 
   assert.notEqual(u.id, 3)
   assert(b.events.some((e) => e.a === 3 && e.b === u.id && e.kind === '회복' && e.t === row[0]))
   u.transfers = [21]
+  assert(sockets(u).some(m => m.id === 21))
   const both = fight(s, true)
   u.transfers = []
   const caster = fight(s, true)
-  // Check the actual healing tick. Subsequent self-leech can trigger the recipient's own mark.
+
+  // Compare all shield values through the healer's first effective overheal.
   const untilHeal = (r) => rows(r).filter((x) => x[0] <= row[0])
   assert.deepEqual(untilHeal(both), untilHeal(caster))
 })

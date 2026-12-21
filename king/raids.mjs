@@ -309,7 +309,7 @@ export function pattern(a, foes, kin, t, { area, hit, proc, zones, line, heal })
       for (const u of foes) if (Math.hypot(u.x - target.x, u.y - target.y) <= 1.6) u.root = t + 38
       proc(a, target, '왕실 포획망')
     } else {
-      for (const u of foes) if (line(a, target, u, 0.8)) hit(a, u, 1.45, 0, '관통')
+      for (const u of foes) if (line(a, target, u, 0.8)) hit(a, u, 1.35, 0, '관통')
       proc(a, target, '관통 저격')
     }
   } else if (a.champion === 15) {
@@ -327,7 +327,7 @@ export function pattern(a, foes, kin, t, { area, hit, proc, zones, line, heal })
       area(a, lead, 1.25, 1.11, 0.25, '왕관 절단')
       proc(a, lead, '왕관 절단')
     } else {
-      area(a, a, rage ? 3.4 : 2.45, rage ? 1.46 : 1.22, 0.55, '지면 강타')
+      area(a, a, rage ? 2.8 : 2.45, rage ? 1.46 : 1.22, 0.55, '지면 강타')
       proc(a, a, '지면 강타')
     }
   }

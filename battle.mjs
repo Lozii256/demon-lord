@@ -145,10 +145,10 @@ export function endurance(u) {
   if (u.champion) return 1.85
   if (u.side) return [0,8,11].includes(u.k) ? 2.65 : u.range < 2 ? 2.25 : 1.78
   if (u.line === 0 || (u.origin===4 && (u.g===4 || [2,5,6].includes(u.job)))) return 3
-  if (u.k===3) return 1.8
+  if (u.k===3) return 2.05
   if (u.range<2) return 2.3
-  if (u.k===1) return 1.6
-  return u.origin===2 && u.g!==4 && [0,2,5,6].includes(u.job) ? 1.7 : 1.5
+  if (u.k===1) return 1.8
+  return u.origin===2 && u.g!==4 && [0,2,5,6].includes(u.job) ? 1.9 : 1.7
 }
 export function formation(s) {
   const freq = counts(s),
