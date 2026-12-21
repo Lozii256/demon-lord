@@ -1,0 +1,36 @@
+name: Development guard
+on:
+  push:
+    branches:
+      - 'codex/demon-lord-v*'
+  pull_request:
+    branches:
+      - 'codex/demon-lord-v*'
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  handoff-and-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate handoff records
+        run: node tools/check-handoff.mjs
+      - name: Check completion ledger for non-draft pull requests
+        if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+        run: node tools/check-handoff.mjs --release
+      - name: Install existing test dependencies
+        run: npm ci
+      - name: Existing unit and regression tests
+        run: npm test
+      - name: Latest presentation, mobile coordinates and art tests
+        if: success() || failure()
+        run: node --test king/presentation.test.mjs king/choreo.test.mjs king/roster-art.test.mjs
+      - name: Build standalone game
+        if: success() || failure()
+        run: node build.mjs
