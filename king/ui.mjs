@@ -953,7 +953,7 @@ function unit(id) {
     ${mastery?'<h3>특화</h3><ul>'+mastery+'</ul>':''}
     <details><summary>각인 ${sockets(u).length}/${capacityOf(u)} · ${markNames(u)}</summary>${imprints(u)}</details></section>
     ${played||sideBack||s.offer?'':`<footer>${M.ready(s,u)?btn('studyMenu:'+id,'특화 선택','hot'):''}${btn('quick:'+id,s.quick===id?'빠른 강화 해제':'빠른 강화 지정','tool')}${row(btn('entry:'+id,'도감'),btn('lock:'+id,u.locked?'보호 중':'보호'),btn('grow:'+id,'성장','hot'))}</footer>`}`
-  $('.side').append(panel)
+  ;(played ? arena : $('.side')).append(panel)
 }
 function locate(box, a) {
   const w = box.offsetWidth,
@@ -2588,6 +2588,17 @@ function playClip(record, afterIntro, replay, seek = 0) {
   if (!clip.frames) return
   if (!replay) logFoes(clip.initial)
   played = true
+  const screen = $('#screen')
+  const continuing = screen.classList.contains('playing')
+  screen.classList.add('playing')
+  // Freeze the logical battlefield for the clip. Resizing/rotation only scales it.
+  if (!continuing) {
+    const wide = innerWidth > innerHeight && innerWidth >= 640
+    const width = phoneMode() ? (wide ? 1144 : 960) : arena.clientWidth
+    const height = phoneMode() ? (wide ? 450 : 714) : arena.clientHeight
+    screen.style.setProperty('--playWidth', width + 'px')
+    screen.style.setProperty('--playHeight', height + 'px')
+  }
   // The phone results sheet temporarily uses the arena as a full-width
   // container. Restore the board before measuring it for replay or a seek.
   if (phoneMode()) {
@@ -2598,15 +2609,7 @@ function playClip(record, afterIntro, replay, seek = 0) {
   tick = 0
   frame = null
   panels()
-  $('#screen').classList.add('playing')
-  tray.innerHTML =
-    '<div class="head combatHead">마왕군 <small>피해</small><small>회복</small><small>보호막 흡수</small></div>' +
-    sorted()
-      .map(
-        (u) =>
-          `<button class="unit" data-cast="${u.id}" data-act="unit:${u.id}" ${identity(u)}>${face(u)}<span class="castName">${named(u)} ${stars(u)}</span><span class="contrib"><i class="damage">0</i><i class="heal">0</i><i class="shield">0</i></span><b></b></button>`,
-      )
-      .join('')
+  tray.replaceChildren()
   syncSelection()
   for (const btn of $$('.gate,.library,header .tool:not(#stoneBank),#shop,.bagGrid button'))
     btn.disabled = true
@@ -2637,7 +2640,7 @@ function playClip(record, afterIntro, replay, seek = 0) {
       '</div>',
   )
   $('#shop').hidden = true
-  clip.readout = combatView(clip, arena, tray, sound)
+  clip.readout = combatView(clip, arena, sound)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   clip.rigged = true
   clip.visual = timeline(clip, arena, actors, column, sound, seek, opt.fx && !reduced)
@@ -2702,13 +2705,7 @@ function drawFrame(n) {
     if (icon) {
       icon.classList.toggle('out', !u)
       icon.style.setProperty('--hp', u ? (100 * u.hp) / u.max + '%' : '0%')
-      if (icon.disabled !== !u) {
-        icon.disabled = !u
-        const member = tray.querySelector('[data-cast="' + id + '"]')
-        member.disabled = !u
-        member.classList.toggle('out', !u)
-        member.lastElementChild.textContent = u ? '' : '전투 불능'
-      }
+      icon.disabled = !u
     }
     el.style.translate = u?.lift ? '0px '+(-u.lift)+'px' : ''
     if (!u) continue
@@ -2866,6 +2863,8 @@ function endBattle() {
   played = false
   paused = false
   $('#screen').classList.remove('playing')
+  $('#screen').style.removeProperty('--playWidth')
+  $('#screen').style.removeProperty('--playHeight')
   $('#playback').remove()
   $('#boss').hidden = $('#line').hidden = true
   arena.append(go)
@@ -3562,6 +3561,13 @@ function mobileLayout(){
  root.style.setProperty('--mSide',side+'px')
  root.style.setProperty('--mScale',side/456)
  root.style.setProperty('--mField',(wide?w-side:w)/1144)
+ const screen = $('#screen')
+ if (screen.classList.contains('playing')) {
+   const width = parseFloat(screen.style.getPropertyValue('--playWidth')) || 1144
+   const height = parseFloat(screen.style.getPropertyValue('--playHeight')) || 714
+   const availableHeight = Math.max(120, innerHeight - (wide ? 62 : 100) - 8)
+   root.style.setProperty('--mPlayScale', Math.min(w / width, availableHeight / height))
+ }
  root.style.setProperty('--mDialog',Math.min(1,(w-16)/530))
 }
 function attachPhone(){
@@ -3600,7 +3606,7 @@ function attachPhone(){
  }
  function menu(){
   mode='menu'
-  show('원정 메뉴','<div class="mMenu">'+[['panel:0','아군'],['panel:1','적군'],['panel:2','조합'],['panel:3','전투 기록'],['shop','상점'],['ledger','유물'],['stoneGuide','마석 · 노드'],['automation','빠른 강화'],['difficulty','난이도'],['book','도감'],['settings','설정']].map(([k,l])=>mb(k,l)).join('')+'</div>')
+  show('원정 메뉴','<div class="mMenu">'+[['panel:0','아군'],['panel:1','적군'],['panel:2','조합'],['panel:3','이전 전투 결과'],['shop','상점'],['ledger','유물'],['stoneGuide','마석 · 노드'],['automation','빠른 강화'],['difficulty','난이도'],['book','도감'],['settings','설정']].map(([k,l])=>mb(k,l)).join('')+'</div>')
  }
  function use(key){
   const [k,arg]=key.split(':'),n=Number(arg)

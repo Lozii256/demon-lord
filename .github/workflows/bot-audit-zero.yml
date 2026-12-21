@@ -1,0 +1,64 @@
+name: v0.12.23 zero-node 600-run balance audit
+on:
+  push:
+    branches: ['codex/demon-lord-v0.12.23']
+    paths:
+      - 'tools/bot-audit-zero.mjs'
+      - '.github/workflows/bot-audit-zero.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cohort:
+    name: ${{ matrix.policy }}-${{ matrix.mode }}-seed${{ matrix.first }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        policy: [simple, regular, expert]
+        mode: [easy, normal]
+        first: [1, 51]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Shard 50 actual campaigns
+        run: |
+          mkdir -p bot-data
+          first=${{ matrix.first }}
+          last=$((first+49))
+          node tools/bot-audit-zero.mjs ${{ matrix.policy }} ${{ matrix.mode }} "$first" "$last" | tee "bot-data/${{ matrix.policy }}-${{ matrix.mode }}-$first.jsonl"
+          test "$(wc -l < "bot-data/${{ matrix.policy }}-${{ matrix.mode }}-$first.jsonl")" -eq 50
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bot-${{ matrix.policy }}-${{ matrix.mode }}-${{ matrix.first }}
+          path: bot-data/
+  merge:
+    needs: cohort
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bot-*
+          merge-multiple: true
+          path: all-bots
+      - name: Verify 600 distinct campaign results
+        run: |
+          python - <<'PY'
+          import json, glob, collections
+          rows=[json.loads(l) for p in glob.glob('all-bots/*.jsonl') for l in open(p)]
+          groups=collections.defaultdict(list)
+          for r in rows:groups[r['policy'],r['mode']].append(r)
+          assert len(rows)==600 and len(groups)==6
+          for k,v in groups.items():
+              assert sorted(r['seed'] for r in v)==list(range(1,101)),k
+              assert all(not r["nodes"] and r["pact"] is None for r in v), k
+              print(k,'wins',sum(r['win'] for r in v),'runs',len(v))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bot-zero-600
+          path: all-bots/

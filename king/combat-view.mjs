@@ -1,26 +1,8 @@
 // Process only events already reached by the playback clock. Never read final stats.
-export function combatView(clip, arena, rows, sound) {
-  const owners = new Map(clip.frames[0].units.filter((u) => u.owner).map((u) => [u.id, u.owner]))
-  const team = new Map()
-  for (const u of clip.initial)
-    if (!u.side) {
-      const row = rows.querySelector('[data-cast="' + u.id + '"]')
-      team.set(u.id, {
-        row,
-        damage: 0,
-        heal: 0,
-        shield: 0,
-        labels: ['damage', 'heal', 'shield'].map((k) => row.querySelector('.' + k)),
-      })
-    }
+export function combatView(clip, arena, sound) {
+  // No live contribution ledger. The result screen still reads engine stats.
+  const team = new Set(clip.initial.filter(u=>!u.side).map(u=>u.id))
   const cards = new Map()
-  const touched = new Set()
-  function count(id, key, value) {
-    const member = team.get(owners.get(id) ?? id)
-    if (!member) return
-    member[key] += value
-    touched.add(member)
-  }
   let layout
   function numbers(e, target, speed, actors) {
     const damage = e.kind === '피해'
@@ -85,23 +67,12 @@ export function combatView(clip, arena, rows, sound) {
   return (prev, n, speed, actors) => {
     layout = null
     for (let t = prev + 1; t <= n; t++) {
-      for (const u of clip.frames[t].units) if (u.owner) owners.set(u.id, u.owner)
       for (const e of clip.log[t]) {
-        if (e.kind === '보호막 흡수') {
-          count(e.b, 'shield', e.value)
-          continue
-        }
         if (!['피해', '회복', '흡수'].includes(e.kind) || !e.value) continue
-        count(e.a, e.kind === '피해' ? 'damage' : 'heal', e.value)
         const target = actors.get(e.b)
-        // At high speeds omit minor floating text only. The ledger above includes every hit.
+        // At high speeds omit minor floating text only.
         if (target && (speed===1 || e.critical || e.value>=speed*9)) numbers(e, target, speed, actors)
       }
     }
-    for (const v of touched) {
-      const values = [v.damage, v.heal, v.shield]
-      for (let i = 0; i < values.length; i++) v.labels[i].textContent = values[i].toLocaleString()
-    }
-    touched.clear()
   }
 }
