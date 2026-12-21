@@ -8,17 +8,20 @@ function setup(r){
  assert.ok(R.next(s))
  return s
 }
-test('five confirmed misses, capped, exclusive gate charges and no repeat',()=>{
+test('twenty confirmed misses, capped, exclusive gate charges and no repeat',()=>{
  const s=setup(2);s.hand=0
- for(let n=1;n<=6;n++){
+ for(let n=1;n<=21;n++){
   s.dice={faces:[0,0,1,2,3,4]}
   assert.ok(D.settleDice(s,-1))
-  assert.equal(s.hand,Math.min(n*20,100))
+  assert.equal(s.hand,Math.min(n*5,100))
   assert.ok(!D.settleDice(s,-1))
  }
- for(const [r,want] of [[5,20],[10,30],[20,50],[21,0],[40,50],[60,50]]){
+ for(const [r,want] of [[5,10],[10,15],[20,25],[21,0],[40,25],[60,25]]){
   s.r=r;s.hand=0;gateCharge(s);gateCharge(s);assert.equal(s.hand,want)
  }
+ s.r=10;s.hand=95;gateCharge(s);assert.equal(s.hand,100)
+ const legacy={r:20,hand:45}
+ gateCharge(legacy);assert.deepEqual(legacy,{r:20,hand:45})
  s.dice={faces:[0,1,2,3,4,5]}
  assert.deepEqual(D.evaluate(s).choices,[0,1,2,3,4]);assert.equal(D.evaluate(s).grade,1)
 })

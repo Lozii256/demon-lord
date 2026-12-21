@@ -22,7 +22,7 @@ test('natural misses, pair rescue and first failed charge',()=>{
  }
  assert.equal(lost,16200);assert.equal(rescued,5400)
  s.artifacts=[];s.dice={faces:[5,5,0,0,2,1]}
- assert.ok(D.settleDice(s,-1));assert.equal(s.hand,20)
+ assert.ok(D.settleDice(s,-1));assert.equal(s.hand,5)
 })
 test('pin to finger to wild, no extra action or change to locked face',()=>{
  const s=prep();s.artifacts=['pin','finger','wild','palm']

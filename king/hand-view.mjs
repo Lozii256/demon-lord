@@ -39,7 +39,7 @@ style.textContent=`
 document.head.append(style)
 const meter=document.createElement('span')
 meter.id='handMeter'
-meter.title='마왕의 손 · 꽝 확정 +20% · 관문 +20% / 보스 +30% / 지역 보스 +50% · 완충 시 위기에 개입'
+meter.title='마왕의 손 · 꽝 확정 +5% · 관문 +10% / 보스 +15% / 지역 보스 +25% · 완충 시 위기에 개입'
 document.querySelector('#hearts').before(meter)
 export function gauge(s){
  const amount=s.hand||0

@@ -120,7 +120,7 @@ export function settleDice(s,i){
   if(pattern==='222')s.splitWave=s.r
  }
  if(i===-1){
-  s.hand=Math.min(100,(s.hand||0)+20)
+  s.hand=Math.min(100,(s.hand||0)+5)
   s.misses++;s.waveMisses++
   if(s.artifacts.includes('mercy'))s.gold++
   if(s.artifacts.includes('rescue')&&s.rescueWave!==s.r){s.mp++;s.rescueWave=s.r}

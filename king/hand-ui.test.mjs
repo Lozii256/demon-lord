@@ -84,7 +84,7 @@ await shot('dice110')
 for(let n=1;n<=5;n++){
  await click('.gate')
  await p.keyboard.press('Space')
- await p.waitForFunction(([k,n])=>JSON.parse(localStorage.getItem(k)).s.hand===20*n,[key,n])
+ await p.waitForFunction(([k,n])=>JSON.parse(localStorage.getItem(k)).s.hand===5*n,[key,n])
 }
 console.log('misses',s.seed,(await read()).hand,errors)
 assert.deepEqual(errors,[])

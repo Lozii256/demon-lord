@@ -43,7 +43,7 @@ function details(el,s){
  if(el.matches('.rosterActions button'))return actions[el.dataset.act.split(':')[0]]
  switch(el.id){
  case 'buffList':return ['전장 버프 · '+s.fieldBuffs.length,...(s.fieldBuffs.length?s.fieldBuffs.map(id=>fieldBuffs[id][0]):['상점에서 구매한 버프가 여기에 표시됩니다.']),'클릭하면 상세 효과 확인']
- case 'handMeter':return ['마왕의 손 · '+(s.hand||0)+'%','100%에서 전투 위기 시 한 번 개입','꽝 확정 +20% · 관문 +20%','보스 +30% · 지역 최종 보스 +50%']
+ case 'handMeter':return ['마왕의 손 · '+(s.hand||0)+'%','100%에서 전투 위기 시 한 번 개입','꽝 확정 +5% · 관문 +10%','보스 +15% · 지역 최종 보스 +25%']
  case 'mp':return ['행동력 '+s.mp+'  ·  골드 '+s.gold,'주사위 한 번에 행동력 1','골드는 상점에서 버프·유물 구매에 사용']
  case 'hearts':return ['남은 생명 · '+s.life,'패배하면 생명을 잃습니다.']
  case 'stoneBank':return ['군단 노드 · N','마석으로 원정에 적용할 효과를 해금합니다.']
