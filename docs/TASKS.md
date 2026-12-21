@@ -30,19 +30,19 @@
 | REQ-20261222-22 | VERIFIED | 실제 공개 파일과 로컬 소스 재빌드의 일치 여부 확인, 기존 공개본 보존 | build.mjs, 공개 index.html | 공개 HEAD 60be834, blob 7125a1a, 7,369,856 bytes; 로컬 blob e43f451, 7,497,370 bytes. importmap 39개 개발·감사 모듈 추가만 차이; 공통 64개 동일, UI 도달 63개 동일, 그 39개만 제거한 로컬 HTML과 공개 HTML 바이트 일치 |
 | REQ-20261222-23 | BLOCKED | PC/모바일 4개 화면 및 현 버전 브라우저 회귀, 저장/재접속/전투/유물 조작 검사 | TEST_PLAN C, 실제 공개 게임 | 공개 데스크톱 쉬움 1R 승리/2R 준비, 도감·주사위/보상 확인 성공. 로컬 Chromium 실행 파일 없음(exit 127); 공개 브라우저 터치/뷰포트·전체 원정 미검증. 브라우저 검증 환경 준비 후 이어서 실행 |
 | REQ-20261222-24 | TODO | 관리 인수 누락 방지: README/package version/기획 구버전 표기를 향후 승인된 버전 정책에 맞춰 정리 | README.md, package.json, docs/PROJECT_STATE.md | 현재 package 0.12.18/실게임 0.12.22 불일치 확인. 게임 버전·공개본 무변경이므로 사용자 신규 버전 승인 전 임의 변경 안 함 |
-| REQ-20261222-25 | IMPLEMENTED | 전투 피해 및 회복 숫자 화면 밖 실종 수정. actorLabel 숨김일 때 health/actor 폴백, 전투 1회 .float 생성/100% 화면 내부 실측, 숫자-only 유지 | king/combat-view.mjs, 브라우저 테스트 | 사용자 명시 0.12.23 수정 지시; 기준 86c7589 (실게임 v0.12.22); v0.12.23 구현, 최종 수락 검증 진행 중 |
-| REQ-20261222-26 | IMPLEMENTED | 근접 중앙 난전의 반 걸음 엇갈리기. Y축 약 12~18px 지그재그, 약한 X 분산; 원거리 고정, 실제 시각 확인 | king/motion.mjs, presentation.test | 사용자 명시 0.12.23 수정 지시; 기준 86c7589 (실게임 v0.12.22); v0.12.23 구현, 최종 수락 검증 진행 중 |
-| REQ-20261222-27 | IMPLEMENTED | 피격 50~80ms 흰색 플래시 및 미세 반동. 이름/스킬/타격 횟수 텍스트 금지, 배속/리플레이/동작 줄이기 보존 | king/choreo.mjs, king/motion.mjs, CSS | 사용자 명시 0.12.23 수정 지시; 기준 86c7589 (실게임 v0.12.22); v0.12.23 구현, 최종 수락 검증 진행 중 |
-| REQ-20261222-28 | IMPLEMENTED | 적 전열 생존 0이면 아군 근접이 적 후열 실제 사거리까지 이동 후 공격. 역방향 대칭, 원거리 고정; 허공 공격 금지 | battle.mjs, king/motion.mjs, frontline 테스트 | 사용자 명시 0.12.23 수정 지시; 기준 86c7589 (실게임 v0.12.22); v0.12.23 구현, 최종 수락 검증 진행 중 |
-| REQ-20261222-29 | IMPLEMENTED | 선택 경량 마왕의 손 VFX 픽셀/잉크 질감 통일. handSigil 파란 사각 배너 제거 반드시 보존, 파멸 화면 증거 | king/hand-view.mjs, king/style.css | 사용자 명시 0.12.23 수정 지시; 기준 86c7589 (실게임 v0.12.22); v0.12.23 구현, 최종 수락 검증 진행 중 |
-| REQ-20261222-30 | IN_PROGRESS | 쉬움 1~9R frontline 증원 완화/중단. 단순 규칙 봇 기준 50시드 쉬움 60~70%, 노멀 중앙값 18~25R; 동일 조건 비교, 필요 시 쉬움 20/30R 게이지 조정 | king/run.mjs, king/hand.mjs, king/balance1223.mjs | 사용자 명시 0.12.23 수정 지시; 기준 86c7589 (실게임 v0.12.22); v0.12.23 구현, 최종 수락 검증 진행 중 |
-| REQ-20261222-31 | IMPLEMENTED | 마왕의 손 hover와 meter title이 실제 꽝/5/10/지역/쉬움 20·30R 우선 충전과 정확 일치 | king/hand.mjs, king/hover.mjs, king/hand-view.mjs, tests | 사용자 명시 0.12.23 수정 지시; 기준 86c7589 (실게임 v0.12.22); v0.12.23 구현, 최종 수락 검증 진행 중 |
-| REQ-20261222-32 | IMPLEMENTED | project(...,melee) 미사용 인자 정리. 준비/전투 좌표의 기존 의도 및 고정 원거리 유지 | king/field.mjs | 사용자 명시 0.12.23 수정 지시; 기준 86c7589 (실게임 v0.12.22); v0.12.23 구현, 최종 수락 검증 진행 중 |
-| REQ-20261222-33 | IMPLEMENTED | 정식 저장 키 demon-lord-dice-v2, 이전 demo/preview/legacy 체인 및 hard-backup·세이브 보존. 기존 값 삭제/덮어쓰기 금지, 재접속 테스트 | king/ui.mjs, save module/tests | 사용자 명시 0.12.23 수정 지시; 기준 86c7589 (실게임 v0.12.22); v0.12.23 구현, 최종 수락 검증 진행 중 |
-| REQ-20261222-34 | IMPLEMENTED | 보스 전술 미리보기/위험 표식/적 배치도·조언 패널 현재 상태, 의도된 삭제 여부 보고. 임의 복원/삭제 금지 | king/ui.mjs, king/style.css, GAME_DESIGN | 사용자 명시 0.12.23 수정 지시; 기준 86c7589 (실게임 v0.12.22); v0.12.23 구현, 최종 수락 검증 진행 중 |
-| REQ-20261222-35 | IMPLEMENTED | 원거리 위치 고정, 전투 이름/스킬/타격횟수 제거, 숫자-only, 도감 위치, 유물 31종 아이콘, 승리 화면, handSigil 보존 | 전투 UI/effects/도감/유물/결과, 검수 | 사용자 명시 0.12.23 수정 지시; 기준 86c7589 (실게임 v0.12.22); v0.12.23 구현, 최종 수락 검증 진행 중 |
-| REQ-20261222-36 | IN_PROGRESS | 실측 스크린샷 3장 이상: 피해/회복 숫자, 전열 전멸 후 돌격, handSigil 파멸 차단; 콘솔/pageerror 0 및 숫자 생성/가시 수 비율 | Playwright 테스트, 테스트 결과 | 사용자 명시 0.12.23 수정 지시; 기준 86c7589 (실게임 v0.12.22); v0.12.23 구현, 최종 수락 검증 진행 중 |
-| REQ-20261222-37 | IN_PROGRESS | 각 쉬움30R/노멀60R 50시드 클리어율/도달 중앙값/종료 하트 분포/손 역전 수 및 판당 평균, node --test 전체/빌드 크기·v0.12.23 표기, 6개 수정 상태 보고 | king/balance1223.mjs, build.mjs, package/README, TEST_PLAN | 사용자 명시 0.12.23 수정 지시; 기준 86c7589 (실게임 v0.12.22); v0.12.23 구현, 최종 수락 검증 진행 중 |
+| REQ-20261222-25 | VERIFIED | 전투 피해 및 회복 숫자 화면 밖 실종 수정. actorLabel 숨김일 때 health/actor 폴백, 전투 1회 .float 생성/100% 화면 내부 실측, 숫자-only 유지 | king/combat-view.mjs, 브라우저 테스트 | CI float 41/41 (100%), numeric 41/41; 로컬 동일. validation/v0.12.23/playwright-ci.json |
+| REQ-20261222-26 | VERIFIED | 근접 중앙 난전의 반 걸음 엇갈리기. Y축 약 12~18px 지그재그, 약한 X 분산; 원거리 고정, 실제 시각 확인 | king/motion.mjs, presentation.test | stageBattle Y 반대편 ±8px, 지그재그 ±3px 및 중앙 X ±15/29; presentation tests, 01-damage-heal PNG 및 독립 검수 |
+| REQ-20261222-27 | VERIFIED | 피격 50~80ms 흰색 플래시 및 미세 반동. 이름/스킬/타격 횟수 텍스트 금지, 배속/리플레이/동작 줄이기 보존 | king/choreo.mjs, king/motion.mjs, CSS | choreo 1.4 tick=70ms(1×) 백색 + 기존 반동; 실제 01-damage-heal 로컬 백색 실루엣 확인 |
+| REQ-20261222-28 | VERIFIED | 적 전열 생존 0이면 아군 근접이 적 후열 실제 사거리까지 이동 후 공격. 역방향 대칭, 원거리 고정; 허공 공격 금지 | battle.mjs, king/motion.mjs, frontline 테스트 | 실제 엔진 양방향 3평타 사거리 초과 0, 표시 61px; v01223.test.mjs, 02-melee-pursuit |
+| REQ-20261222-29 | VERIFIED | 선택 경량 마왕의 손 VFX 픽셀/잉크 질감 통일. handSigil 파란 사각 배너 제거 반드시 보존, 파멸 화면 증거 | king/hand-view.mjs, king/style.css | crispEdges SVG, 투명 fill/background, 실제 03-hand-shatter CI 캡처; validation JSON |
+| REQ-20261222-30 | VERIFIED | 쉬움 1~9R frontline 증원 완화/중단. 단순 규칙 봇 기준 50시드 쉬움 60~70%, 노멀 중앙값 18~25R; 동일 조건 비교, 필요 시 쉬움 20/30R 게이지 조정 | king/run.mjs, king/hand.mjs, king/balance1223.mjs | 모드별 seed 1~50 최종: 쉬움 30/50 60%, 노멀 1/50, 중앙 20R. BALANCE 및 final.csv |
+| REQ-20261222-31 | VERIFIED | 마왕의 손 hover와 meter title이 실제 꽝/5/10/지역/쉬움 20·30R 우선 충전과 정확 일치 | king/hand.mjs, king/hover.mjs, king/hand-view.mjs, tests | 공통 handChargeRules/MISS_CHARGE/EASY_GATE_CHARGE, 단위 및 기존 dice 테스트 PASS |
+| REQ-20261222-32 | VERIFIED | project(...,melee) 미사용 인자 정리. 준비/전투 좌표의 기존 의도 및 고정 원거리 유지 | king/field.mjs | project 5인자; 호출 확인, presentation/choreo 테스트 PASS |
+| REQ-20261222-33 | VERIFIED | 정식 저장 키 demon-lord-dice-v2, 이전 demo/preview/legacy 체인 및 hard-backup·세이브 보존. 기존 값 삭제/덮어쓰기 금지, 재접속 테스트 | king/ui.mjs, save module/tests | save-store 체인 원본 유지, hard 충돌·쿼터 차단; legacy → formal seed27 실제 재접속 CI PASS |
+| REQ-20261222-34 | VERIFIED | 보스 전술 미리보기/위험 표식/적 배치도·조언 패널 현재 상태, 의도된 삭제 여부 보고. 임의 복원/삭제 금지 | king/ui.mjs, king/style.css, GAME_DESIGN | GAME_DESIGN.md:31와 CHANGELOG, ui.mjs threat/적목록 호출 확인; 미리보기 의도적 삭제, 일반·전투 경고 보존 |
+| REQ-20261222-35 | VERIFIED | 원거리 위치 고정, 전투 이름/스킬/타격횟수 제거, 숫자-only, 도감 위치, 유물 31종 아이콘, 승리 화면, handSigil 보존 | 전투 UI/effects/도감/유물/결과, 검수 | 기존 시각 UI 동결, 31종 유물 art/presentation tests, 실제 전투 캡처 및 도감 위치; 결과 DOM 동결 |
+| REQ-20261222-36 | VERIFIED | 실측 스크린샷 3장 이상: 피해/회복 숫자, 전열 전멸 후 돌격, handSigil 파멸 차단; 콘솔/pageerror 0 및 숫자 생성/가시 수 비율 | Playwright 테스트, 테스트 결과 | CI 실제 PNG 3개/float 41/41/console+pageerror 0; artifact 17455527490, CI JSON |
+| REQ-20261222-37 | BLOCKED | 각 쉬움30R/노멀60R 50시드 클리어율/도달 중앙값/종료 하트 분포/손 역전 수 및 판당 평균, node --test 전체/빌드 크기·v0.12.23 표기, 6개 수정 상태 보고 | king/balance1223.mjs, build.mjs, package/README, TEST_PLAN | 50+50 및 build 7,502,301 bytes v0.12.23, 209/209 guard PASS; literal all 역사 UI ENOENT FAIL(기준에서도 재현). BLOCKED: 역사 전체 정상화 필요 |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.
@@ -67,3 +67,5 @@
 ## 완료 이력
 - 2026-12-22: 개발 관리 규칙 초기 설정 요청. 게임 기능 변경 없음. 설정 자체는 문서/스크립트 커밋과 재조회로 검증.
 - 2026-12-22: 최신 소스 cddb0fd에서 이관·CI 검수. REQ-20261222-01/02/03/08/10/22 검증 근거는 위 활성 표 및 TEST_PLAN의 차수 영수증 참조. 차수에 미완료가 있어 완료 이력으로 행을 이전하지 않는다.
+
+- 2026-12-22: v0.12.23 요구 25~37 실제 수정/검증 기록. 37의 역사 검사 실패를 삭제하거나 합격 처리하지 않음. 현 회귀·브라우저 PASS; 공개 배포 없음.

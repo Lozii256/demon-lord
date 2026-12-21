@@ -50,3 +50,9 @@
 - 공개 브라우저 실제 PC 화면(1363×936 캡처): 초기 쉬움 1R, 도감 버튼→도감 모달→닫기, 주사위 한 번 꽝 확정으로 행동력 5→4·표시 0→+10%·권능 5%; 전투 0.0/3.5초 화면에서 자막/타격횟수 없이 중앙 근접 교전·후열 고정·피해 숫자 관찰; 1R 승리(+3 행동력/+2 G), 실제 2R 준비(행동력 7·상승 +10%), 상점 희귀 마왕의 손바닥 이름/효과 표시. 유물 장착은 못 함. 게임 콘솔 오류 캡처 없음, 브라우저 확장 metadata 전송 오류는 별도 관찰. 시드 직접 수집하지 않았으며 실제 사람 샘플 1판/1R만 검증. 반복 녹화·다양한 보스·후반/완주 검증 미실행.
 - BLOCKED: 로컬 Playwright chromium.launch(/usr/bin/chromium) 실제 실패: /usr/lib/chromium/chromium 실행 파일 없음(exit 127). 공개 클라우드 브라우저로 데스크톱 확인했으나 로컬 4개 뷰포트/실제 모바일 터치, 유물 획득·장착 호버, 상세 저장/재접속 및 전체 원정·청감은 미검증. 향후 브라우저 환경 설정 후 TEST_PLAN C 재개. 저장/판정 단위 검증과 실제 UI 검증을 혼동하지 않는다.
 - `node tools/check-handoff.mjs` 기록 형식 검증; `--release`는 미완료 요구가 남아 있는 동안 의도적으로 차단됨. 신규 공개 배포 및 실제 밸런스 재실험은 요청/승인 없이 하지 않았다.
+
+## 검증 결과 영수증 — 2026-12-22 KST v0.12.23
+- 기준 86c7589, 게임 소스 후보 91085a2. [검증·CSV·실측 JSON](validation/v0.12.23/README.md).
+- GitHub Actions 50843536784 npm test 193/193, 추가 16/16, build 7,502,301 bytes. 실제 Chrome Playwright 1× 1600×900 PASS, float 41/41, 숫자-only 41/41, 콘솔/pageerror 0, PNG 3장 [artifact](https://github.com/Lozii256/demon-lord/actions/runs/50843536784/artifacts/17455527490). 로컬 build SHA256 42cf3aa6c529fca3fdc37f40ff1d5af6dc3f453ea2b63d36963cb67c0ebce4ef.
+- 자동 탐색 node --test --test-concurrency=2는 역사 UI 테스트의 play.html 미생성/과거 실행 경로 등으로 FAIL; 기준 concert87 재현 FAIL. 현 guard 목록 209개 모두 PASS. 전체 역사 테스트 정상화 별도 과제.
+- 독립 검수 실제 양방향 후열 추격 3평타 사거리 초과 0, 저장 충돌·쿼터 예외 보완, 게이지 문구/보존 확인. 50+50 최종 seed 정책 동일 기준 쉬움 60%, 노멀 20R 중앙값(클리어 2%). 공개 배포 없음.
