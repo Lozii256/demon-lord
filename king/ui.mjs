@@ -1,3 +1,4 @@
+import {mountDice,icon as dieIcon} from './dice-grid.mjs'
 import * as D from './dice.mjs'
 import { opener, openingPlan, openingTick } from './raids.mjs'
 import { guide, skillIcon } from './skill-guide.mjs'
@@ -619,7 +620,7 @@ function resources() {
   $('.gate').title = s.offer ? '선택 중인 후보 보기' : '소환 · ' + drawCost(s) + ' 행동력 (M)'
   $('#choices').hidden=true
   $('#gateCost').innerText='행동력 1 · '+s.mp+'회 가능'
-  $('#diceBoard').innerHTML=diceTiles(s.dice?.faces||s.lastDice||[0,1,2,3,4,5])
+  if(!rolling)diceView.show(s.lastDice||[0,1,4,2,3,5])
   $('#shop').innerHTML=ico('bag',30)+' 상점'+(D.shopRelic(s)&&!s.artifacts.includes(D.shopRelic(s))?' ✦':'')
   $('#settings').title = saveFail ? '저장 불가' : '설정'
 }
@@ -1398,7 +1399,27 @@ function summonEntrance(u, duration) {
   arena.append(scene)
   return scene
 }
-let rolling = false
+const diceView=mountDice($('#diceBoard'),()=>opt)
+let rolling = false, chargeStart=null, chargeFrame, power=0, resultTimer
+function cancelCharge(){
+ cancelAnimationFrame(chargeFrame)
+ chargeStart=null;diceView.charge(0)
+}
+function beginCharge(){
+ if(rolling||chargeStart!==null||s.offer||s.pending||!R.idle(s)||!s.mp)return
+ chargeStart=performance.now()
+ function tick(){
+  const n=Math.min(1,(performance.now()-chargeStart)/800)
+  diceView.charge(n)
+  if(n<1)chargeFrame=requestAnimationFrame(tick)
+ }
+ tick()
+}
+function releaseCharge(){
+ power=chargeStart===null?0:Math.min(1,(performance.now()-chargeStart)/800)
+ cancelCharge()
+ try{summon()}finally{power=0}
+}
 function summon(mode, repeatId) {
   if (rolling||s.dice) return
   if (mode && (s.offer || s.pending)) return toast('진화/후보 선택을 먼저 완료하세요')
@@ -1412,20 +1433,24 @@ function summon(mode, repeatId) {
 function diceTiles(faces,active=false,action='shake'){
  const groups=D.evaluate({...s,dice:{faces}}).counts
  return faces.map((o,i)=>{
-  const art=o===5?ico('gem',50):sprite(dress(C.undead(-10,o,0,0)))
-  const body=art+'<small>'+D.names[o]+'</small>'
-  const style='class="dieFace '+(groups[o]>=2?'linkedDice':'')+'" style="--n:'+i+';--tint:'+['#d8ddf1','#82e8c1','#ffe49c','#ff929b','#d7a4ff','#7ecfff'][o]+'"'
+  const body='<span style="width:66%;display:flex;color:'+dieIcon(o).color+'">'+dieIcon(o).svg+'</span>'
+  const style='aria-label="'+D.names[o]+'" class="dieFace '+(groups[o]>=2?'linkedDice':'')+'" style="--tint:'+dieIcon(o).color+'"'
   return active?'<button '+style+' data-act="'+action+':'+i+'">'+body+'</button>':'<span '+style+'>'+body+'</span>'
  }).join('')
 }
 function rollDice(){
- rolling=true;resources();sound('charge')
+ rolling=true;resources()
  $('#screen').inert=true
- $('#diceBoard').classList.toggle('rattling',!!opt.fx)
- setTimeout(()=>{
-  $('#screen').inert=false;rolling=false;$('#diceBoard').classList.remove('rattling')
+ function complete(){
+  clearTimeout(resultTimer);resultTimer=null
+  $('#screen').inert=false;rolling=false
   diceChoice()
- },opt.fx?(D.evaluate(s).grade>=2?930:560):0)
+ }
+ if(!opt.fx){diceView.show(s.dice.faces);return complete()}
+ diceView.play(s.dice.faces,power,delay=>{
+  if(!delay)return complete()
+  resultTimer=setTimeout(complete,delay)
+ })
 }
 function diceChoice(){
  if(!s.dice)return
@@ -2495,7 +2520,7 @@ ${row(btn('tips','초반 조작 안내 '+(opt.tips?'켜짐':'꺼짐'),'tool'))}
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">주사위 6개 · 한 번에 행동력 1. 한 쌍은 실패, 두 쌍은 먼저 나온 쌍, 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 두 쌍은 병사 우선. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.10.1 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.10.2 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -3606,9 +3631,25 @@ document.addEventListener('click', (e) => {
   const [k, ...args] = b.dataset.act.split(':')
   actions[k](...args.map(Number))
 })
-$('.gate').onclick = () => {
-  summon()
-}
+const diceGate=$('.gate')
+diceGate.onpointerdown=e=>{if(e.button===0&&e.isPrimary)beginCharge()}
+diceGate.onpointerleave=diceGate.onpointercancel=cancelCharge
+window.addEventListener('blur',cancelCharge)
+diceGate.onclick=releaseCharge
+window.addEventListener('pointerdown',e=>{
+ if(rolling&&e.button===0){e.preventDefault();e.stopImmediatePropagation();diceView.skip()}
+},true)
+window.addEventListener('keydown',e=>{
+ if(e.code!=='Space')return
+ if(rolling){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)diceView.skip();return}
+ if(!played&&!talk&&!veil.className&&!nodePane.open&&!$('#screen').inert&&!sideBack&&!drag&&!carrying&&s.phase==='prep'&&!s.offer&&!s.pending){
+  e.preventDefault();e.stopImmediatePropagation()
+  if(!e.repeat)beginCharge()
+ }
+},true)
+window.addEventListener('keyup',e=>{
+ if(e.code==='Space'&&chargeStart!==null){e.preventDefault();releaseCharge()}
+})
 $('#shop').onclick = () => (s.offer ? toast('먼저 소환 후보를 선택하세요') : shop())
 $('#settings').onclick = settings
 $('.library').onclick = library
