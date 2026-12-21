@@ -1,3 +1,4 @@
+import {mountHover} from './hover.mjs'
 import {crest} from './heraldry.mjs'
 import {gateCharge,choose} from './hand.mjs'
 import {gauge,promptHand,handImpact} from './hand-view.mjs'
@@ -589,7 +590,7 @@ function resources() {
   const buffs = C.counts(s)
     .map((n, i) =>
       C.tier(n)
-        ? '<span class="tag">' +
+        ? '<span class="tag" tabindex="0" data-bond="element" data-index="'+i+'">' +
           ico(signs[i], 21) +
           C.elements[i] +
           ' ' +
@@ -601,7 +602,7 @@ function resources() {
   const bonds = families
     .map((f, o) => {
       const n = s.army.filter((x) => x.origin === o).length
-      return kinship(n) ? '<span class="tag">' + f + ' ' + n + '</span>' : ''
+      return kinship(n) ? '<span class="tag" tabindex="0" data-bond="race" data-index="'+o+'">' + f + ' ' + n + '</span>' : ''
     })
     .join('')
   $('.buff').innerHTML = '조합 ' + (buffs + bonds || '<span class="tiny">없음</span>')
@@ -2430,7 +2431,7 @@ ${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolli
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">주사위 6개 · 한 번에 행동력 1. 한 쌍은 실패, 두 쌍은 먼저 나온 쌍, 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 두 쌍은 병사 우선. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.11.3 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.11.4 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -3691,3 +3692,5 @@ else if (!s.pending) promptPractice()
 else if (s.pending) get(s.pending).g === 4 && get(s.pending).lv < 3 ? actions.evolve(0) : evolution()
 
 if (interrupted) toast('중단된 전투를 같은 편성으로 계산해 결과를 확정했습니다.')
+
+mountHover(()=>s,()=>!!(carrying||drag?.active||veil.className||document.querySelector('dialog[open]')))
