@@ -1822,6 +1822,46 @@ img.pixel {
 .evolve .gain {
   min-height: 50px;
 }
+.window h2:has(.priestCount) {
+  padding-right: 0;
+  flex-wrap: wrap;
+}
+.priestCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  padding: 5px 12px;
+  border: 1px solid #607fa5;
+  border-radius: 7px;
+  background: #112541;
+  color: #f6f2e7;
+  font-size: 18px;
+}
+.evolve .card:has(.priestPath) {
+  display: flex;
+  flex-direction: column;
+}
+.evolve .info:has(.priestPath) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 6px;
+  flex: 1;
+}
+.evolve .info:has(.priestPath) > :is(.priestPath,.gain,.opts) { width: 100%; }
+.evolve .info:has(.priestPath) > .opts { align-self: flex-end; }
+.evolve .priestPath {
+  display: grid;
+  line-height: 1.45;
+  gap: 2px;
+}
+.priestRole.curse { color: #ffbe9d; }
+.priestRole.heal { color: #84f3cf; }
+.evolve .priestPath + .gain {
+  border-top: 1px solid #ffffff38;
+  padding-top: 7px;
+}
 .evolve img {
   max-height: 285px;
   object-fit: cover;
@@ -6930,6 +6970,13 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 .phone[data-phase=result] #screen #field #results{padding:16px 10px}
 .phone #results .resultHeading,.phone #results .rewardStrip,.phone #results .row,.phone #veil .window .row{flex-wrap:wrap;gap:6px}
 .phone #results button,.phone #veil .window button{min-height:54px}
+.phone:not(.widePhone) #veil .window:has(.priestCount) {width:420px;min-width:0;padding:12px}
+.phone:not(.widePhone) #veil h2:has(.priestCount) {font-size:21px;gap:6px}
+.phone:not(.widePhone) #veil .priestCount {margin-left:0}
+.phone:not(.widePhone) #veil .window:has(.priestCount) .evolve {flex-direction:column;gap:12px;margin:10px 0 0}
+.phone:not(.widePhone) .evolve .card:has(.priestPath) {width:100%}
+.phone #veil .evolve .card:has(.priestPath) .art {height:110px}
+.phone #veil .evolve .card:has(.priestPath) .art > img.pixel {width:105px;height:105px}
 .phone #veil .window:has(.expShop,.relicDraw,.diceChoice){width:480px;min-width:0;padding:16px}
 .phone #veil .expCards{grid-template-columns:minmax(0,1fr);width:auto;gap:9px}
 .phone #veil .expCards :is(.relic,.boon){padding:10px;gap:4px}

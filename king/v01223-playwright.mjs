@@ -147,3 +147,6 @@ try {
  console.log(JSON.stringify(metrics,null,2))
  await browser.close()
 }
+
+// 전직 선택과 저장 복귀는 독립 브라우저에서 검증한다.
+await import('../tools/priest-promotion-playwright.mjs')

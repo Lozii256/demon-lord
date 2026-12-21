@@ -313,11 +313,12 @@ function stats(u, army = s.army) {
     ) || spawn(u, 0, s.r, false,s.portal&&s.diceMode)
   )
 }
-function delta(a, b, after = s.army) {
+function delta(a, b, after = s.army, showDamage = false) {
   const x = stats(a, a.id < 0 ? after : s.army),
     y = stats(b, after)
-  const factors = x.offensiveDamage===y.offensiveDamage ? [] :
-    ['공격 피해 ×'+(x.offensiveDamage??1)+' → ×'+(y.offensiveDamage??1)]
+  const factors = x.offensiveDamage !== y.offensiveDamage
+    ? ['공격 피해 ×'+(x.offensiveDamage??1)+' → ×'+(y.offensiveDamage??1)]
+    : showDamage ? ['공격 피해 ×'+(y.offensiveDamage??1)] : []
   return (
     [
       ['체력', 'max'],
@@ -2199,27 +2200,36 @@ function promotionSkills(a,u) {
   if (extra) lines.push('해금 · '+now[activeCount(u)-1])
   return lines.join('<br>')
 }
+function priestPath(a, u) {
+  const [primary, secondary] = guide(u)
+  const healing = u.job === 2
+  return `<p class="priestPath">
+    <b class="priestRole ${healing ? 'heal' : 'curse'}">${healing ? '치유 · 보호' : '공격 · 약화'}</b>
+    <b>${skillText(a)[0]} → ${primary.name}</b>
+    <span>${primary.effect}</span>
+    <span>해금 · ${secondary.name}</span>
+  </p>`
+}
 function evolution() {
   const a = get(s.pending)
   if (a.lv === 3) return studyMenu(a.id)
+  const priest = a.origin === 2 && a.g !== 4 && a.lv === 1
+  const count = priest ? s.army.filter(u => u.origin === 2 && u.g !== 4 && [2,5,6].includes(u.job)).length : 0
   const cards = branches(a)
     .map((u, j) =>
       panelCard(
         u,
-        '<p>' +
-          role(u) +
-          '<br><b>' +
-          promotionSkills(a,u) +
-          '</b>' +
-          '</p><div class="gain">' +
-          delta(a, u) +
+        (priest ? priestPath(a, u) : '<p>' + role(u) + '<br><b>' + promotionSkills(a,u) + '</b></p>') +
+          '<div class="gain">' +
+          delta(a, u, s.army, priest) +
           '</div>' +
-          row(btn('evolve:' + j, u.g === 4 ? '성급 상승' : '이 방향으로 진화', 'hot')),
+          row(btn('evolve:' + j, priest ? u.title + ' 선택' : u.g === 4 ? '성급 상승' : '이 방향으로 진화', 'hot')),
       ),
     )
     .join('')
   modal(
-    '진화　' + a.title + ' · ' + level(a),
+    '진화　' + a.title + ' · ' + level(a) +
+      (priest ? `<span class="priestCount">${ico('heart', 20)}치유 전직 사제 ${count}명</span>` : ''),
     (a.lv === 2 && a.lastElement != null
       ? '<div class="runeGift">3성 룬 · ' +
         C.elements[a.lastElement] +

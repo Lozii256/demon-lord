@@ -1,0 +1,154 @@
+// 저장소 루트에서 node build.mjs 후 SHOTS=qa-artifact node tools/priest-promotion-playwright.mjs
+// 현행 저장 형식으로 전직 직전 상태를 준비한다. 실제 버튼·키보드·탭과 저장 후 재접속을 검사한다.
+import assert from 'node:assert/strict'
+import {readFileSync, mkdirSync, writeFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import {chromium} from 'playwright-core'
+import * as R from '../king/run.mjs'
+import {branches, dress} from '../king/roster.mjs'
+import {SAVE_KEY} from '../king/save-store.mjs'
+import {formation, damageFactor} from '../battle.mjs'
+
+const version = JSON.parse(readFileSync(new URL('../package.json', import.meta.url))).version
+const html = readFileSync(new URL('../dist/Demon-Lord-v' + version + '.html', import.meta.url), 'utf8')
+const out = (process.env.SHOTS || 'qa-artifact') + '/promotion'
+mkdirSync(out, {recursive:true})
+const browser = await chromium.launch({executablePath:process.env.CHROME || '/usr/bin/chromium',
+  args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']})
+const report = {version, browser:browser.version(), sha256:createHash('sha256').update(html).digest('hex'), cases:[], errors:[]}
+
+function fixture({grade=0, origin=2, job=0, peers=[]}) {
+  const s = Object.assign(R.fresh(29, undefined, 0, 'easy'), {diceMode:true, hand:0, mp:5, gold:5})
+  R.frontline(s)
+  const u = s.army.find(a=>a.origin===origin)
+  Object.assign(u, dress({...u, g:grade},job))
+  u.abs = R.goal(u)
+  u.lastElement = u.el
+  s.pending = u.id
+  assert.ok(R.ready(u))
+  // 직업 2·5·6만 집계하며, 다른 사제 및 타 종족은 집계에서 제외한다.
+  peers.forEach((j,i)=>{
+    const a = s.army.filter(x=>x.id!==u.id)[i]
+    Object.assign(a,dress({...a,origin:2,abs:j>=3?26:8},j))
+  })
+  return s
+}
+const snapshot = async page=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)).s,SAVE_KEY)
+async function check(page, spec) {
+  const {name, healers, pick, input} = spec
+  const s = fixture(spec)
+  const u = R.get(s,s.pending)
+  const options = branches(u)
+  const row = {name, viewport:page.viewportSize(), seed:s.seed, source:u.title, pick, input}
+  report.cases.push(row)
+  await page.evaluate(([key,s])=>{
+    localStorage.clear()
+    localStorage.setItem(key,JSON.stringify({s,opt:{fx:false,sound:false,auto:false}}))
+  }, [SAVE_KEY,s])
+  await page.reload({waitUntil:'domcontentloaded'})
+  const cards = page.locator('#veil .evolve .card')
+  await cards.first().waitFor({state:'visible'})
+  await page.evaluate(async()=>{
+    await document.fonts.ready
+    await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))
+  })
+  assert.deepEqual(await cards.locator('.info .unitName').allTextContents(),options.map(o=>o.title))
+  const buttons = cards.locator('button[data-act^="evolve:"]')
+  assert.deepEqual(await buttons.evaluateAll(bs=>bs.map(b=>b.dataset.act)),['evolve:0','evolve:1'])
+  row.roles = await cards.locator('.priestRole').allInnerTexts()
+  row.gains = await cards.locator('.gain').allInnerTexts()
+  row.counts = await page.locator('#veil .priestCount').allInnerTexts()
+  if(healers===undefined) {
+    assert.deepEqual(row.roles,[])
+    assert.deepEqual(row.counts,[])
+  } else {
+    assert.equal(row.counts.length,1)
+    assert.ok(row.counts[0].replace(/\s/g,'').includes('치유전직사제'+healers+'명'),row.counts[0])
+    assert.equal(row.roles.length,2)
+    assert.match(row.roles[0],/공격.*약화/)
+    assert.match(row.roles[1],/치유.*보호/)
+    assert.deepEqual(await buttons.allInnerTexts(),options.map(o=>o.title+' 선택'))
+    assert.ok(row.gains[1].replace(/\s/g,'').includes('×1'),row.gains[1])
+    const attacker = formation({...s,army:s.army.map(a=>a.id===u.id?options[0]:a)}).find(a=>!a.side&&a.id===u.id)
+    const info = (await cards.nth(0).innerText()).replace(/\s/g,'')
+    for(const kind of ['평타','저주']) assert.ok(info.includes('×'+damageFactor(attacker,kind)),info)
+    row.layout = await page.evaluate(()=>{
+      const dialog = document.querySelector('#veil .window')
+      const rects = Array.from(dialog.querySelectorAll('.priestCount,.priestRole,.priestPath span,.evolve .gain,.evolve button')).map(e=>{
+        const b=e.getBoundingClientRect()
+        return {cls:e.className, bounds:[b.left,b.top,b.right,b.bottom].map(n=>Math.round(n)), overflow:e.scrollWidth-e.clientWidth}
+      })
+      return {width:document.documentElement.clientWidth,height:document.documentElement.clientHeight,rects}
+    })
+    await page.screenshot({path:out+'/'+name+'.png'})
+    if(input==='tap' && pick===1) {
+      await buttons.nth(pick).scrollIntoViewIfNeeded()
+      await page.screenshot({path:out+'/'+name+'-healer.png'})
+    }
+    for(const {cls,bounds,overflow} of row.layout.rects) {
+      const [l,t,r,b] = bounds
+      assert.ok(r>l && b>t && l>=-1 && r<=row.layout.width+1, name+' 가로 '+cls+' '+bounds)
+      if(input!=='tap') assert.ok(t>=-1 && b<=row.layout.height+1, name+' 세로 '+cls+' '+bounds)
+      assert.ok(overflow<=2, name+' 넘침 '+cls+' '+overflow)
+    }
+  }
+  assert.equal((await snapshot(page)).pending,u.id)
+  if(input==='keyboard') {
+    // 키보드만으로 버튼에 도달할 수 있는지 검사한다.
+    for(let n=0;n<8;n++) {
+      if(await buttons.nth(pick).evaluate(b=>b===document.activeElement))break
+      await page.keyboard.press('Tab')
+    }
+    assert.ok(await buttons.nth(pick).evaluate(b=>b===document.activeElement))
+    await page.keyboard.press('Enter')
+  } else if(input==='tap') await buttons.nth(pick).tap()
+  else await buttons.nth(pick).click()
+  await page.waitForFunction(k=>!JSON.parse(localStorage.getItem(k)).s.pending,SAVE_KEY)
+  const expected = R.evolve(s,pick)
+  assert.ok(expected)
+  const inspect = state=>{
+    const chosen = R.get(state,u.id)
+    assert.ok(!state.pending)
+    for(const f of ['job','title','lv','abs','pos','mark','origin','g','rune']) assert.equal(chosen[f],expected[f],name+' '+f)
+    for(const f of ['r','seed','mp','gold','life']) assert.equal(state[f],s[f],name+' '+f)
+    return {job:chosen.job,title:chosen.title,lv:chosen.lv}
+  }
+  row.saved=inspect(await snapshot(page))
+  await page.reload({waitUntil:'domcontentloaded'})
+  await page.locator('#field .actor').first().waitFor({state:'visible'})
+  assert.equal(await cards.count(),0)
+  row.reloaded=inspect(await snapshot(page))
+  console.log('전직 검증',name,row.saved)
+}
+try {
+  for(const [width,height,phone] of [[1280,720,false],[1600,900,false],[390,844,true],[844,390,true]]) {
+    const page = await browser.newPage({viewport:{width,height}, isMobile:phone, hasTouch:phone})
+    page.on('pageerror',e=>report.errors.push(e.message))
+    page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text())})
+    page.setDefaultTimeout(30000)
+    await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:html}))
+    await page.goto('http://localhost:3153/',{waitUntil:'domcontentloaded'})
+    try {
+      for(const pick of [0,1]) {
+        await check(page,{name:width+'-'+pick,healers:pick,peers:pick?[2]:[],grade:pick?3:0,pick,
+          input:phone?'tap':width===1280?'keyboard':'click'})
+      }
+      if(width===1600) {
+        await check(page,{name:'two-healers',healers:2,peers:[5,6,1],pick:0,input:'click'})
+        await check(page,{name:'other-origin',origin:0,pick:1,input:'click'})
+        await check(page,{name:'third-star',job:1,pick:0,input:'click'})
+      }
+    }catch(e){
+      await page.screenshot({path:out+'/failure-'+width+'.png'}).catch(()=>{})
+      throw e
+    }finally{await page.close()}
+  }
+  assert.deepEqual(report.errors,[])
+  report.pass=true
+} catch(error) {
+  report.failure=error.stack
+  throw error
+} finally {
+  writeFileSync(out+'/promotion.json',JSON.stringify(report,null,2))
+  await browser.close()
+}
