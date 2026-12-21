@@ -41,7 +41,8 @@ try{
     await p.screenshot({path:process.env.SHOTS+'/front'+s.r+'.png'})
     await p.locator('#go').evaluate(n=>n.click())
   }
-  await p.click('[data-act=skipBattle]')
+  // At 3x a late volley can finish the encounter before the next click.
+  await p.evaluate(()=>document.querySelector('[data-act=skipBattle]')?.click())
   await p.waitForSelector('#results')
   assert(await p.isVisible('#results.victory')===b.win)
   console.log('PASS',s.r,i+1,label)

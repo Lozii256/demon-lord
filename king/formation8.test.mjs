@@ -1,4 +1,4 @@
-import {surround} from './contact.mjs'
+import {surround,supportAdvance} from './contact.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {pattern} from './raids.mjs'
@@ -90,4 +90,37 @@ test('Existing clone slots, darkness and crown empower the bearer without adding
   const b=fight(s,true)
   assert.equal(b.frames[0].units.filter(u=>!u.side).length,6)
   assert.deepEqual(b.stats,fight(s).stats)
+})
+
+test('Ranged support advances on either side only behind a live contact',()=>{
+  const a={x:1,y:2,side:0,range:4}, tank={x:4.5,y:2,range:1},
+    foe={x:5.4,y:2,range:1}, archer={x:9,y:2,range:4}
+  const aim=supportAdvance(a,[a,tank],[foe,archer])
+  assert.ok(aim.x>=3.5 && aim.x<=3.6)
+  assert.equal(aim.y,2)
+  const reflected=u=>({...u,x:10-u.x,side:1})
+  assert.equal(supportAdvance(reflected(a),[reflected(a),reflected(tank)],[reflected(foe),reflected(archer)]).x,10-aim.x)
+  assert.equal(supportAdvance({...a,x:4.1},[tank],[foe,archer]),undefined)
+  assert.equal(supportAdvance(a,[{...tank,x:3.5}],[foe,archer]),undefined)
+  const flank={...tank,x:6.3}
+  assert.ok(supportAdvance(a,[a,flank],[foe,archer]).x<=foe.x-1.25+.0001)
+})
+
+test('Opposed archers reach mutual range behind a stable melee duel',async()=>{
+  const {fresh}=await import('./run.mjs')
+  const s=fresh(11)
+  s.army=[dress({...s.army[0],id:1,origin:0,pos:23,mark:0},0),dress({...s.army[1],id:2,origin:1,pos:20,mark:0},0)]
+  s.enemy=[{id:100,k:0,g:0,lv:1,pos:26,title:'훈련병',pressure:[500,20]},
+    {id:101,k:1,g:0,lv:1,pos:29,title:'궁수',pressure:[500,20]}]
+  const b=fight(s,true), frames=b.frames.slice(80,200)
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+  for(const {units} of frames){
+    const get=id=>units.find(u=>u.id===id)
+    assert.ok(distance(get(2),get(101))<=4)
+    assert.ok(distance(get(2),get(1))>1 && distance(get(2),get(1))<1.65)
+    assert.ok(distance(get(1),get(100))<=.901)
+    assert.equal(get(1).x,frames[0].units.find(u=>u.id===1).x)
+    assert.equal(get(100).x,frames[0].units.find(u=>u.id===100).x)
+  }
+  assert.deepEqual(fight(s).stats,b.stats)
 })

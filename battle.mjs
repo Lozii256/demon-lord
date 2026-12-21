@@ -1,6 +1,6 @@
 import {applyPact} from './king/pacts.mjs'
 import { exposed, escort, secondSalvo, royalFront, raidTarget, lateField, salvoDelay } from './king/counters.mjs'
-import { surround } from './king/contact.mjs'
+import { surround, supportAdvance } from './king/contact.mjs'
 import { schedule, every } from './king/cadence.mjs'
 import { focus, singles } from './king/aim.mjs'
 import { empower, cast } from './king/mastery.mjs'
@@ -964,9 +964,10 @@ export function fight(s, record = false) {
           if (a.line === 8) b = reach.sort((x, y) => y.atk - x.atk)[0]
         }
       }
+      const engaged = s.portal && !ranged && a.target?.hp > 0 && D(a,a.target) <= a.range+.001
       if (a.king) {
-        if (ranged) b = a.focus || near
-        else if (!frontline(a) && a.anchor && a.anchor !== a) {
+        if (ranged) b = a.focus || (s.portal && b && D(a,b)<=a.range ? b : near)
+        else if (!engaged && !frontline(a) && a.anchor && a.anchor !== a) {
           const guard = a.anchor
           // Close the gap to the line, then fight from its flank. No back-line jumps.
           const nearGuard = closest(guard, foes)
@@ -978,7 +979,7 @@ export function fight(s, record = false) {
             a.waited = 0
           } else if (D(a, guard) > 1.6 || a.hold) {
             a.waited = (a.waited || 0) + 1
-            if (a.root <= t && D(a, guard) > 0.72)
+            if (a.root <= t && D(a, guard) > 0.72 && (!s.portal || guard.x>a.x))
               moves.push([a, guard, Math.min(D(a, guard) - 0.72, a.speed / 20)])
             a.target = null
             continue
@@ -987,7 +988,9 @@ export function fight(s, record = false) {
       }
       // A last survivor can still be attacked when all four preferred melee positions are taken.
       if (s.portal && !b && !ranged && !(a.guard && t <= 100)) b = near
-      if (a.until > t && a.taunt.hp > 0) b = a.taunt
+      if (engaged) b = a.target
+      else if (s.portal && !ranged && D(a,near)<=a.range+.001) b=near
+      if (a.until > t && a.taunt.hp > 0 && (!engaged || D(a,a.taunt)<=a.range+.001)) b = a.taunt
       a.target = b
       if (!b) continue
       if (!ranged) seats.set(b, (seats.get(b) || 0) + 1)
@@ -1000,7 +1003,13 @@ export function fight(s, record = false) {
             Math.min(dist - a.range, (a.speed * (a.pursuing ? 2 : 1) * (a.slow > t ? 0.9 : 1)) / 20),
           ])
         a.stuck = a.lastDist <= dist + 0.00001 ? (a.stuck || 0) + 1 : 0
-      } else a.stuck = 0
+      } else {
+        a.stuck = 0
+        if (s.portal && ranged && a.root <= t && !a.champion && !a.owner) {
+          const aim = supportAdvance(a, groups[a.side], foes)
+          if (aim) moves.push([a,aim,Math.min(D(a,aim),a.speed*.8/20)])
+        }
+      }
       a.lastDist = dist
     }
     if (s.portal) surround(groups[0], groups[1], t)
@@ -1014,9 +1023,9 @@ export function fight(s, record = false) {
     const planted = new Set()
     if (s.portal) for (const a of live) {
       const b = a.target
-      if (a.range < 2 && b?.hp > 0 && !b.ring?.jammed && D(a,b) <= a.range + 0.001) {
+      if (b?.hp > 0 && D(a,b) <= a.range + 0.001) {
         planted.add(a)
-        if (b.range >= 2 || D(a,b) <= b.range + 0.001) planted.add(b)
+        if (a.range<2 && (b.range >= 2 || D(a,b) <= b.range + 0.001)) planted.add(b)
       }
     }
     for (let i = 0; i < live.length; i++)
@@ -1025,13 +1034,17 @@ export function fight(s, record = false) {
           b = live[j]
         const pair = a.target?.ring
         const converge = pair && pair === b.target?.ring && pair.has(a) && pair.has(b)
+        // At a crowded approach, allies can squeeze past instead of forcing
+        // an engaged soldier to move backwards. The sprite layout still separates them.
+        const entering = u=>u.range<2 && u.target?.ring?.jammed && D(u,u.target)>u.range+.001
+        if(s.portal && a.side===b.side && (entering(a)||entering(b))) continue
         const gap = converge ? 0.55 : s.portal ? (a.champion || b.champion ? 0.87 : 0.69) : 0.56
         if (Math.abs(a.x - b.x) > gap || Math.abs(a.y - b.y) > gap) continue
         const d = D(a, b)
         if (d >= gap) continue
         // A newcomer yields to a planted fighter instead of shoving the line.
-        const heldA = s.portal && planted.has(a) && !converge
-        const heldB = s.portal && planted.has(b) && !converge
+        const heldA = s.portal && planted.has(a)
+        const heldB = s.portal && planted.has(b)
         if (heldA && heldB) continue
         const dx = (d ? (a.x - b.x) / d : 0) * (gap - d)
         const dy = (d ? (a.y - b.y) / d : 1) * (gap - d)
