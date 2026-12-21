@@ -72,6 +72,21 @@ async function check(page, spec) {
     const attacker = formation({...s,army:s.army.map(a=>a.id===u.id?options[0]:a)}).find(a=>!a.side&&a.id===u.id)
     const info = (await cards.nth(0).innerText()).replace(/\s/g,'')
     for(const kind of ['평타','저주']) assert.ok(info.includes('×'+damageFactor(attacker,kind)),info)
+    // 텍스트 내용이 맞아도 글꼴이 없으면 한글이 같은 네모로 표시된다.
+    row.korean = await page.locator('.priestCount').evaluate(label=>{
+      const canvas = document.createElement('canvas')
+      canvas.width=64
+      canvas.height=64
+      const ctx=canvas.getContext('2d')
+      ctx.font='36px '+getComputedStyle(label).fontFamily
+      function render(letter){
+        ctx.clearRect(0,0,64,64)
+        ctx.fillText(letter,4,46)
+        return canvas.toDataURL()
+      }
+      return new Set(['사','제','치','유'].map(render)).size===4
+    })
+    assert.ok(row.korean, name+' 한글 글꼴 확인 실패')
     row.layout = await page.evaluate(()=>{
       const dialog = document.querySelector('#veil .window')
       const rects = Array.from(dialog.querySelectorAll('.priestCount,.priestRole,.priestPath span,.evolve .gain,.evolve button')).map(e=>{
