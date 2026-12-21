@@ -1,0 +1,54 @@
+name: v0.12.23 2000-run composition audit
+on:
+  push:
+    branches: ['codex/demon-lord-v0.12.23']
+    paths:
+      - 'tools/composition-audit.mjs'
+      - '.github/workflows/composition-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cohort:
+    name: ${{ matrix.build }}-seed${{ matrix.first }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        build: [six0, six1, six2, six3, six4, four01, four02, four03, four04, four12, four13, four14, four23, four24, four34, mix0, mix1, mix2, mix3, mix4]
+        first: [1, 51]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run 50 actual campaigns
+        run: |
+          mkdir -p composition-data
+          first=${{ matrix.first }}
+          last=$((first+49))
+          node tools/composition-audit.mjs "${{ matrix.build }}" "$first" "$last" | tee "composition-data/${{ matrix.build }}-$first.jsonl"
+          test "$(wc -l < "composition-data/${{ matrix.build }}-$first.jsonl")" -eq 50
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: composition-${{ matrix.build }}-${{ matrix.first }}
+          path: composition-data/
+  merge:
+    needs: cohort
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: composition-*
+          merge-multiple: true
+          path: all-compositions
+      - run: python tools/aggregate-composition-audit.py all-compositions composition-report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: composition-2000
+          path: |
+            all-compositions/
+            composition-report/
