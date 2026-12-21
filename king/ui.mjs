@@ -1,4 +1,4 @@
-import {bonds} from './lineage.mjs'
+import {bonds,skillTier,linkSummary,bodyBonus} from './lineage.mjs'
 import {mountHover} from './hover.mjs'
 import {crest} from './heraldry.mjs'
 import {gateCharge,choose} from './hand.mjs'
@@ -604,7 +604,7 @@ function resources() {
   const bonds = families
     .map((f, o) => {
       const n = s.army.filter((x) => x.origin === o).length
-      return kinship(n) ? '<span class="tag" tabindex="0" data-bond="race" data-index="'+o+'">' + f + ' ' + n + '</span>' : ''
+      return kinship(n) ? '<span class="tag" tabindex="0" data-bond="race" data-index="'+o+'">' + f + ' ' + n + (skillTier(s,o,n)>Math.min(6,n)?' ⚑':'') + '</span>' : ''
     })
     .join('')
   $('.buff').innerHTML = '조합 ' + (buffs + bonds || '<span class="tiny">없음</span>')
@@ -771,7 +771,11 @@ function panels(n) {
       .join('')
   if (panel === 2) body += '<p>병종 2 · 4 · 6명　공격·체력 +5 · 9 · 13%</p>'+families.map((f,i)=>{
     const n=s.army.filter(u=>u.origin===i).length
-    return '<details class="bloodGuide"><summary>'+f+' '+n+'명'+(n>=4?' ✦':'')+'</summary>'+bonds[i].map((desc,k)=>'<p class="'+(n>=4+2*k?'lit':'')+'">'+(4+2*k)+'명 · '+desc+'</p>').join('')+'</details>'
+    const rank=skillTier(s,i,n)
+    const flag=rank>n?' ⚑ '+rank+'인 기술':''
+    return '<details class="bloodGuide"><summary>'+f+' '+n+'명'+flag+(rank>=4?' ✦':'')+'</summary>'+
+      (bodyBonus[i]?'<p class="'+(n>=4?'lit':'')+'">실제 4명 · '+bodyBonus[i]+'</p>':'')+
+      bonds[i].map((desc,k)=>'<p class="'+(rank>=4+2*k?'lit':'')+'">'+(4+2*k)+'인 기술 · '+desc+'</p>').join('')+'</details>'
   }).join('')
   if (panel === 3) body = report(s.history.at(-1))
   if (panel === 4) body = enemyMap(s.enemy) + '<p>왼쪽이 전열입니다. 병사를 누르면 정보를 확인합니다.</p>'
@@ -2441,7 +2445,7 @@ ${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolli
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">주사위 6개 · 한 번에 행동력 1. 기본 소환 40% · 유물 6% · 골드 14% · 꽝 40%. 꽝마다 다음 소환 확률이 10%p씩 올라 최대 80%가 됩니다. 보상을 받으면 40%로 돌아갑니다. 유물 효과와 재굴림은 표시 확률에 포함되지 않습니다.<br> 한 쌍은 꽝. 두 쌍은 보석이 딱 한 개면 골드 +1, 나머지는 꽝. 같은 병사 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 짝의 계약은 병사 한 쌍 + 보석 한 쌍만 일반 병사로 구제. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.10 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.11 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -3117,7 +3121,8 @@ function results(tab) {
     )
     .sort((a, b) => b.score - a.score)[0]
   const detail = tab === 3 && h
-  const note = mvp ? `<div class="heroLine">${mvp.role} MVP　${named(get(mvp.id))}</div>` : ''
+  const links=linkSummary(b.stats)
+  const note = mvp ? `<div class="heroLine">${mvp.role} MVP　${named(get(mvp.id))}${links?'<small style="display:block;font-size:12px;margin-top:4px;color:#ffdf95">연계　'+links+'</small>':''}</div>` : ''
   // Each EXP award is at most 100. A remainder below the award crossed a level.
   const leveled = s.army.filter((u) => u.lv < 3 && u.xp < b.xp)
   const wave =

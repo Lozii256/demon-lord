@@ -1,4 +1,4 @@
-import {bondText} from './lineage.mjs'
+import {bondText,skillTier,bodyBonus,bannerHint} from './lineage.mjs'
 import {elements,counts,tier} from '../campaign.mjs'
 import {families} from './roster.mjs'
 import {kinship} from './gate.mjs'
@@ -12,7 +12,7 @@ export function synergy(s,kind,i){
  const n=race?s.army.filter(u=>u.origin===i).length:counts(s)[i]
  const level=tier(n),name=(race?families:elements)[i]
  const at=k=>{
-  if(race)return '공격력·체력 +'+kinship(k)+'% · 다른 종족 공격력·체력 +'+(k>=4?8:1)+'% (가장 큰 지원만 적용)'+(k>=4?' · '+bondText(i,k):'')
+  if(race)return '공격력·체력 +'+kinship(k)+'% · 다른 종족 공격력·체력 +'+(k>=4?8:1)+'% (가장 큰 지원만 적용)'+(k>=4&&bodyBonus[i]?' · '+bodyBonus[i]:'')+(skillTier(s,i,k)>=4?' · '+(skillTier(s,i,k)>k?'⚑ ':'')+bondText(i,skillTier(s,i,k)):'')
   if(i===3&&k===4)return '직격 흡혈 15% · 초과 흡혈은 보호막'
   return affinityText[i][k/2-1]
  }
@@ -32,7 +32,7 @@ function details(el,s){
  if(el.matches('.owned')){
   const id=s.artifacts[Array.from(el.parentNode.querySelectorAll('.owned')).indexOf(el)]
   const r=relics[id]
-  if(r)return [r[0]+' · '+grades[r[3]],r[2],'클릭하면 보유 유물 확인']
+  if(r)return [r[0]+' · '+grades[r[3]],r[2],/^crest[0-4]$/.test(id)?bannerHint(s,+id.at(-1)):'클릭하면 보유 유물 확인']
  }
  if(el.matches('.bagGrid .empty'))return ['빈 유물 칸','최대 5개 장착 · 중복은 자동 판매']
  if(el.matches('#summons .card')&&s.offer){

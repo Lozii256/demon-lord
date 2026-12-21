@@ -1,3 +1,4 @@
+import {skillTier} from './king/lineage.mjs'
 import {applyPact} from './king/pacts.mjs'
 import { exposed, escort, secondSalvo, royalFront, raidTarget, lateField, salvoDelay } from './king/counters.mjs'
 import { surround, supportAdvance } from './king/contact.mjs'
@@ -158,7 +159,10 @@ export function formation(s) {
   for (const u of own) {
     if (!u.king && s.buffs?.includes(4)) u.def += 15
     const bond = s.portal ? kinship(own.filter((v) => v.origin === u.origin).length) : 0
-    if (s.diceMode && u.king && bond>=9) u.lineage=bond>=13?6:4
+    if (s.diceMode && u.king && bond) {
+      const rank=skillTier(s,u.origin,own.filter(v=>v.origin===u.origin).length)
+      if(rank>=4)u.lineage=rank
+    }
     if (bond) u.hp = u.max = Math.round(u.hp * (1 + bond / 100))
     u.affinity = tier(freq[u.el])
     u.atk = Math.round(
@@ -332,6 +336,7 @@ export function fight(s, record = false) {
     pending = [],
     opening = {}
   const emit = (kind, a, b, value = 0, detail) => {
+    if(kind==='종족 연계')countUse(a,detail.source,'links')
     if (record) events.push({ t, kind, a: a.id, b: b.id, value, ...detail })
   }
   function react(a,b,source,chain) {
