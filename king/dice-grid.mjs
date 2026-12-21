@@ -467,7 +467,7 @@ const dieElements=[];
 
 let busy=false,skipRoll=null,frame,skipping=false
 const bar=root.querySelector('#meter i')
-function play(faces,power,done,moving=[0,1,2,3,4,5]){
+function play(faces,power,done,moving=[0,1,2,3,4,5],miss=false){
  busy=true
  skipping=false
  cancelAnimationFrame(frame)
@@ -513,7 +513,7 @@ function play(faces,power,done,moving=[0,1,2,3,4,5]){
    const face=faces[i], group=revealed.get(face)||[]
    group.push(i)
    revealed.set(face,group)
-   if(group.length>1){
+   if(group.length>=3){
      for(const j of group){
        dieElements[j].style.borderColor=icons[face].color
        dieElements[j].style.boxShadow='0 0 16px '+icons[face].color+'88'
@@ -547,6 +547,16 @@ function play(faces,power,done,moving=[0,1,2,3,4,5]){
    })
    AudioFX.playClack(1.3-.55*power)
    const groups=colors.map((_,i)=>faces.flatMap((x,j)=>x===i?[j]:[])).filter(g=>g.length>1)
+   if(miss){
+     dieElements.forEach(cube=>{
+       cube.style.boxShadow='none'
+       cube.style.borderColor='#785865'
+       cube.classList.add('die-dimmed')
+     })
+     AudioFX.playMiss()
+     busy=false
+     return done(skipping?0:260)
+   }
    const straight=groups.length===0
    const matched=new Set(groups.flat())
    const max=Math.max(1,...groups.map(g=>g.length))

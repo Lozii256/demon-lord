@@ -1,3 +1,4 @@
+import {bonds} from './lineage.mjs'
 import {mountHover} from './hover.mjs'
 import {crest} from './heraldry.mjs'
 import {gateCharge,choose} from './hand.mjs'
@@ -17,7 +18,7 @@ import { drawCost } from './gate.mjs'
 import { priceFor, specials, royal, lateDiscount } from './expedition.mjs'
 import { united, compactTraining } from './march.mjs'
 import { deployment } from './deployment.mjs'
-import { artifacts, fieldBuffs, affinityText } from './expedition.mjs'
+import { artifacts as legacyCatalog, diceCatalog, fieldBuffs, affinityText } from './expedition.mjs'
 import { capacityOf, marks, slots as markSlots, planMarks, sockets, levelOf, effectText } from './imprint.mjs'
 import { sprite, pose, animateIdle, skin, pixel } from './pixels.mjs'
 import { lane, project, road, colors as gradeColors, map as enemyMap, report } from './field.mjs'
@@ -63,6 +64,7 @@ try {
 s ??= diceRun(seed(), undefined, 0, 'easy')
 if (![1,2,3].includes(opt.speed)) opt.speed=1
 R.upgrade(s)
+const artifacts = s.diceMode ? diceCatalog : legacyCatalog
 if(s.phase==="prep")gateCharge(s)
 // Keep the first five equipped relics from older saves and pay for excess.
 if(s.artifacts.length>5){
@@ -624,7 +626,7 @@ function resources() {
   $('.gate').classList.toggle('poor', s.mp < drawCost(s) && !s.offer)
   $('.gate').title = s.offer ? '선택 중인 후보 보기' : '소환 · ' + drawCost(s) + ' 행동력 (M)'
   $('#choices').hidden=true
-  $('#gateCost').innerText='행동력 1 · '+s.mp+'회 가능'
+  $('#gateCost').innerText='⚡ 1 · '+s.mp+'회 가능 · '+(s.artifacts.includes('wild')?'혼돈 적용':'기본 꽝 '+(s.artifacts.includes('pair')?'23.15':'34.72')+'%')
   if(!rolling)diceView.show(s.lastDice||[0,1,4,2,3,5])
   $('#shop').innerHTML=ico('bag',30)+' 상점'+(D.shopRelic(s)&&!s.artifacts.includes(D.shopRelic(s))?' ✦':'')
   $('#settings').title = saveFail ? '저장 불가' : '설정'
@@ -767,7 +769,10 @@ function panels(n) {
         ),
       )
       .join('')
-  if (panel === 2) body += '<p>같은 병종 2 · 4 · 6명 → 해당 병종 체력·공격 +5 · 9 · 13%</p>'
+  if (panel === 2) body += '<p>병종 2 · 4 · 6명　공격·체력 +5 · 9 · 13%</p>'+families.map((f,i)=>{
+    const n=s.army.filter(u=>u.origin===i).length
+    return '<details class="bloodGuide"><summary>'+f+' '+n+'명'+(n>=4?' ✦':'')+'</summary>'+bonds[i].map((desc,k)=>'<p class="'+(n>=4+2*k?'lit':'')+'">'+(4+2*k)+'명 · '+desc+'</p>').join('')+'</details>'
+  }).join('')
   if (panel === 3) body = report(s.history.at(-1))
   if (panel === 4) body = enemyMap(s.enemy) + '<p>왼쪽이 전열입니다. 병사를 누르면 정보를 확인합니다.</p>'
   $('#right').innerHTML =
@@ -1440,7 +1445,7 @@ function diceTiles(faces,active=false,action='shake'){
  return faces.map((o,i)=>{
   const body='<span style="width:66%;display:flex;color:'+dieIcon(o).color+'">'+dieIcon(o).svg+'</span>'
   const style='aria-label="'+D.names[o]+'" class="dieFace '+(groups[o]>=2?'linkedDice':'')+'" style="--tint:'+dieIcon(o).color+'"'
-  return active?'<button '+style+' data-act="'+action+':'+i+'">'+body+'</button>':'<span '+style+'>'+body+'</span>'
+  return active && !(action==='shake'&&i===s.dice?.pin)?'<button '+style+' data-act="'+action+':'+i+'">'+body+'</button>':'<span '+style+'>'+body+'</span>'
  }).join('')
 }
 function rollDice(){
@@ -1456,23 +1461,24 @@ function rollDice(){
   if(!delay)return complete()
   finishRoll=complete
   resultTimer=setTimeout(complete,delay)
- },s.dice.moving)
+ },s.dice.moving,D.evaluate(s).grade<0)
 }
 function diceChoice(){
  if(!s.dice)return
  const {choices,grade,pattern,bonus}=D.evaluate(s)
- const single=!s.dice.used&&s.artifacts.includes('finger')&&s.fingerWave!==s.r
+ const single=D.fingerReady(s)
  const line=!s.dice.used&&s.artifacts.includes('palm')&&s.mp>0
  const fate=D.fateReady(s)
  const pin=D.pinReady(s),wild=D.wildOptions(s)
  if(!pin&&!wild.length&&!fate&&!single&&!line&&choices.length<2)return takeDice(choices[0]??-1)
  const options=choices.length?choices:[-1]
- const text=choices.length===1&&choices[0]===5?'유물':grade<0?'실패':C.tiers[grade]
+ const text=choices.length===1&&choices[0]===5?'유물':grade<0?(pattern==='2211'?'꽝 · 보석 쌍 제외':'꽝 · 한 쌍'):C.tiers[grade]
  sound(grade>=2?'charged':'unseal')
  modal('악마의 주사위　⚡ '+s.mp,
   '<div class="diceChoice"><div class="diceGrid">'+diceTiles(s.dice.faces,single)+'</div>'+
   '<h3>'+pattern.split('').join(' + ')+'　·　'+text+(bonus?'　재료 +'+bonus+' LV':'')+'</h3>'+
-  (single?'<p>주사위 하나를 눌러 무료 재굴림 · 웨이브당 1회</p>':'')+
+  (single?(s.dice.used?'<p>핀 + 손가락 · 고정한 눈 외 1개 무료 재굴림</p>':'<p>주사위 하나를 눌러 무료 재굴림 · 웨이브당 1회</p>'):'')+
+  (pattern==='222'&&s.artifacts.includes('split')&&s.artifacts.includes('triple')&&s.splitWave!==s.r?'<p>삼중 공명 + 쌍극의 인장 · 확정 시 ⚡ +1</p>':'')+
   (line?row(btn('shake:6','윗줄 뒤집기 ⚡1'),btn('shake:7','아랫줄 뒤집기 ⚡1')):'')+
   (fate?row(btn('chooseFate','운명의 지배자 · 눈 지정','hot')):'')+
   (pin?row(btn('pinSelect:0','핀 · 하나 고정 후 5개 재굴림'),line?btn('pinSelect:1','핀 + 손바닥 · 같은 줄 2개 ⚡1'):''):'')+
@@ -1481,6 +1487,7 @@ function diceChoice(){
   '</div>',null)
 }
 function takeDice(i){
+ const failedPair=s.dice && D.evaluate(s).pattern==='2211'
  const repeatId=s.dice?.repeatId
  if(!D.settleDice(s,i))return
  close();save();paint()
@@ -1501,7 +1508,7 @@ function takeDice(i){
   return autoTrain(repeatId)
  }
  if(i===5||!opt.fx)sound(i===5?'relic':'miss')
- toast(i===5?'유물 수집 완료 · 골드 획득':'한 쌍 · 마왕의 손 '+s.hand+'%')
+ toast(i===5?'유물 수집 완료 · 골드 획득':(failedPair?'꽝 · 보석 쌍 제외':'꽝 · 한 쌍')+'　마왕의 손 '+s.hand+'%')
 }
 
 const panelCard = (u, body) =>
@@ -2332,6 +2339,7 @@ function codex(o, g = 0, id = 0) {
   )
 }
 function relicLabel(id,mini=false){
+ if(!D.relics[id] || !s.diceMode)return legacyCatalog[id]?.[0] || '구 유물'
  const [name,,,tier]=D.relics[id]
  return '<strong class="relicTier rt'+tier+'">'+(mini?name.slice(0,3):D.grades[tier]+' · '+name)+'</strong>'
 }
@@ -2429,9 +2437,9 @@ function settings() {
 ${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolling),btn('tips','초반 조작 안내 '+(opt.tips?'켜짐':'꺼짐'),'tool'))}
  <details class="combatGuide"><summary>3가지 기본 조작</summary><div class="notice">① M · 주사위에서 소환, 빈 자리에 끌어 영입<br>② 아군 위에 놓아 강화, ◆에 놓아 새 각인 전수. 동일 각인 자동 성장<br>③ F · 전투 시작 및 다음 웨이브, 보스 전술에서 표적 확인</div></details>
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
- <div class="notice">주사위 6개 · 한 번에 행동력 1. 한 쌍은 실패, 두 쌍은 먼저 나온 쌍, 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 두 쌍은 병사 우선. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
+ <div class="notice">주사위 6개 · 한 번에 행동력 1. 한 쌍과 병사 한 쌍 + 보석 한 쌍은 꽝(기본 34.72%). 병사 두 쌍은 먼저 나온 쌍, 세 개는 일반. 3+2+1은 재료 +1 LV. 네 개·세 쌍·모두 다른 눈은 고급. 4+2·3+3·다섯 개는 희귀 이상. 다섯 개는 50%(재굴림·지정·혼돈 적용 시 12%)로 전설 이상, 여섯 개는 전설 이상 확정. 전설 이상 중 18%는 무작위 신화. 유물은 3개 일치부터 획득. 일반·고급·희귀·전설 순 확률(%)<br>3개 85/15/0/0 · 4개 30/60/10/0 · 5개 0/30/65/5 · 6개 0/0/70/30<br>상점 60/30/9/1 · 지역 보스 0/65/33/2 (같은 등급 3택 1)<br> 두 쌍은 병사 우선. 중복은 자동 판매, 최대 5개 장착. 첫 두 지역 마지막 보스는 유물 3택 1.<br>승리 시 행동력 2(15웨이브까지 3), 관문 +1, 일반 패배 1, 최종전 0. 승리 골드 일반 2 / 관문 5. 상점에 ${s.nodes.includes('hunt')?30:25}% 확률로 유물 추첨, 이미 가진 상품은 제외됩니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.11.4 · 악마의 주사위</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.0 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }

@@ -71,12 +71,12 @@ export const artifacts = {
   fury: ['광전사의 깃발', '아군 병사가 쓰러질 때 남은 병사들의 공격 속도가 6% 증가합니다. 최대 3회.', 'flag'],
   elite: ['정예 부대', '다섯 명 이하로 출전하면 군단의 최대 체력과 공격력이 13% 증가합니다.', 'king'],
 }
-for(const [id,[name,,desc]] of Object.entries(relics))
-  Object.defineProperty(artifacts,id,{value:[name,desc,'gem'],enumerable:false})
+// Legacy and dice saves both use 'echo' but refer to different items.
+export const diceCatalog=Object.fromEntries(Object.entries(relics).map(([id,[name,,desc]])=>[id,[name,desc,'gem']]))
 export const affinityText = [
   ['공격 +10% · 화상', '주변 2명에게 화상 확산', '불붙은 적 처치 시 연쇄 폭발 · 보스 5타 폭발'],
-  ['공격 시 둔화', '5타마다 빙결 · 보스 방어 감소', '해빙 폭발 · 5초마다 눈보라'],
-  ['중독', '독 최대 5중첩', '처치 시 전염 · 보스에게 독 폭발'],
+  ['2초간 이동 −10% · 기본 공격 간격 +8%', '5타마다 빙결 · 보스 방어 감소', '해빙 폭발 · 5초마다 눈보라'],
+  ['4초 중독 · 최대 2중첩', '독 최대 5중첩', '처치 시 전염 · 보스에게 독 폭발'],
   ['직격 피해 5% 흡혈', '15% 흡혈 · 초과분 보호막', '5타마다 혈기 폭발과 흡혈'],
   ['치명타 10%', '치명타 피해 2배 · 4타마다 그림자 추격', '처형 · 시작 후 6초간 직격 피해 +20%'],
 ]

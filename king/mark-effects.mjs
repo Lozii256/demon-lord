@@ -16,7 +16,7 @@ export function markEffects() {
     if (!style) return
     const [shape,color]=style
     const key=name+e.b
-    if(e.t<(cooldown.get(key)??0))return
+    if(!e.chain && e.t<(cooldown.get(key)??0))return
     cooldown.set(key,e.t+7*speed)
     const node=fx('markFlash '+shape,tx,ty,[
       {transform:center+'scale(.48)',opacity:.6},
@@ -45,8 +45,17 @@ export function markEffects() {
       ],240)
       dash.style.background=color
     }
-    const chain = name==='전염' ? '중독 → 전염' : name==='약점 포착' ? '치명타 → 약점 포착' : ''
+    const chain = e.chain || (name==='전염' ? '중독 → 전염' : name==='약점 포착' ? '치명타 → 약점 포착' : '')
     const priority = chain ? 2 : ['과충전','최후의 발악','마력 역류'].includes(name) ? 1 : 0
+    if(e.chain && speed<3 && e.t-lastSound>14*speed){
+      const halo=fx('comboHalo',tx,ty,[
+        {transform:center+'scale(.4)',opacity:1},
+        {transform:center+'scale(1.45)',opacity:0}
+      ],470)
+      halo.style.color=color
+      sound('cast')
+      lastSound=e.t
+    }
     if(speed<3 && (e.t-lastLabel>=14*speed || priority>labelPriority)){
       caption?.remove()
       caption=fx(chain?'markCaption chain':'markCaption',tx,Math.max(32,ty-74),[

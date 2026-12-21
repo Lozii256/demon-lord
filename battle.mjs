@@ -157,6 +157,7 @@ export function formation(s) {
   for (const u of own) {
     if (!u.king && s.buffs?.includes(4)) u.def += 15
     const bond = s.portal ? kinship(own.filter((v) => v.origin === u.origin).length) : 0
+    if (s.diceMode && u.king && bond>=9) u.lineage=bond>=13?6:4
     if (bond) u.hp = u.max = Math.round(u.hp * (1 + bond / 100))
     u.affinity = tier(freq[u.el])
     u.atk = Math.round(
@@ -167,7 +168,7 @@ export function formation(s) {
         (u.el === 0 && u.affinity >= 2 ? 1.1 : 1),
     )
     if (u.king) {
-      const perks = s.artifacts || []
+      const perks = s.diceMode ? [] : s.artifacts || []
       const scale =
         (perks.includes('common') && u.g < 2 ? 1.09 : 1) *
         (perks.includes('elite') && own.length <= 5 ? 1.13 : 1)
@@ -191,18 +192,18 @@ export function formation(s) {
       // Opening bonuses belong to the equipped soldier, never to an extra body.
       u.openingPower = (u.traits?.선봉 || 0) * 0.20 +
         (u.el === 4 && u.affinity === 6 ? 0.20 : 0) +
-        (u.artifactBearer && s.artifacts?.includes('shade') ? 0.30 : 0)
-      if (s.artifacts?.includes('standard') && u.g < 2) {
+        (u.artifactBearer && !s.diceMode && s.artifacts?.includes('shade') ? 0.30 : 0)
+      if (!s.diceMode && s.artifacts?.includes('standard') && u.g < 2) {
         const k = 1 + Math.min(6, low) * 0.04
         u.hp = u.max = Math.round(u.max * k)
         u.atk = Math.round(u.atk * k)
       }
-      if (s.artifacts?.includes('chaos')) u.interval *= 1 - 0.04 * new Set(own.map((x) => x.el)).size
-      if (s.artifacts?.includes('resolve') && s.life === 1) u.shield += Math.round(u.max * 0.35)
+      if (!s.diceMode && s.artifacts?.includes('chaos')) u.interval *= 1 - 0.04 * new Set(own.map((x) => x.el)).size
+      if (!s.diceMode && s.artifacts?.includes('resolve') && s.life === 1) u.shield += Math.round(u.max * 0.35)
       if (s.fieldBuffs?.includes('drum')) u.hits = 1
     }
     if (s.escort && s.r % 5 === 0) for (const u of own) u.shield += 40
-    if (s.artifacts?.includes('banner')) own.reduce((a, b) => (a.max >= b.max ? a : b)).shield += 70
+    if (!s.diceMode && s.artifacts?.includes('banner')) own.reduce((a, b) => (a.max >= b.max ? a : b)).shield += 70
   }
   const foes = s.enemy.map((u) => spawn(u, 1, s.r))
   if (s.portal && s.mode === 'normal' && s.r === 20)
@@ -225,7 +226,9 @@ export function formation(s) {
   if (s.portal && s.mode === 'normal') {
     const boss = s.r % 10 === 0
     for (const u of [...own, ...foes]) {
-      const stamina = (boss ? 1 : 1.18) * (!u.side && s.r >= 10 && u.g <= 2 ? (boss ? 1.20 : 1.12) : 1)
+      // The first region and the 40/60 boss telegraphs retain their original tuning.
+      const late = s.diceMode && u.side && !boss && s.r>20 ? (s.r>40?1.08:1.04) : 1
+      const stamina = late * (boss ? 1 : 1.18) * (!u.side && s.r >= 10 && u.g <= 2 ? (boss ? 1.20 : 1.12) : 1)
       u.hp = u.max = Math.round(u.max * stamina)
     }
   }
@@ -273,7 +276,8 @@ export function fight(s, record = false) {
     win = false,
     echo = false
   const charges = new Set(s.fieldBuffs || []),
-    perks = new Set(s.artifacts || [])
+    perks = new Set(s.diceMode ? [] : s.artifacts || [])
+  let boneReturns = initial.find(u=>u.origin===0 && u.lineage)?.lineage===6 ? 2 : 1
   let pactLife = initial.some(u=>u.pactRevive),
     immortal = perks.has('return'),
     heart = perks.has('heart'),
@@ -300,9 +304,9 @@ export function fight(s, record = false) {
   const emit = (kind, a, b, value = 0, detail) => {
     if (record) events.push({ t, kind, a: a.id, b: b.id, value, ...detail })
   }
-  function react(a,b,source) {
+  function react(a,b,source,chain) {
     countUse(a,source)
-    emit('각인 발동',a,b,0,{source})
+    emit('각인 발동',a,b,0,chain?{source,chain}:{source})
   }
   const proc = (a, b, kind, mastery = false) => {
     if(kind==='왕관 흡수' && sealReport) sealReport.ward=a.sealWard
@@ -510,7 +514,7 @@ export function fight(s, record = false) {
         }
       }
       if (!transfer) b.infected = false
-      const limit = cap ?? (a.el === 2 && a.affinity < 4 ? 1 : 5)
+      const limit = cap ?? (a.el === 2 && a.affinity < 4 ? (s.diceMode?2:1) : 5)
       b.poison = Math.max(b.poison, Math.min(limit,b.poison+n))
       b.venom = a
       b.expire = t + 80
@@ -553,7 +557,10 @@ export function fight(s, record = false) {
           for (const x of targets) hit(a,x,0.62,0,'연쇄 번개',true)
         }
       }
-      if (a.el === 1 && level >= 2) b.slow = t + 40
+      if (a.el === 1 && level >= 2) {
+        b.slow = t + 40
+        if(s.diceMode)b.frostTempo=t+40
+      }
       if (a.el === 2 && level >= 2) poison(a, b)
       const ice = a.el === 1 && level >= 4 && h % 5 === 0,
         frost = a.rune === 1 && h % 5 === 0
@@ -1249,7 +1256,7 @@ export function fight(s, record = false) {
       if (rage && !a.raging) countUse(a, '광전사')
       if (rage && !a.raging) emit('광전사', a, a)
       a.raging = rage
-      a.cooldown = t + Math.round((a.interval * 20) / a.boost / (1 + rage * 0.24 + (a.hp<=a.max/2 ? (a.traits?.['피의 광란']||0)*0.1 : 0)))
+      a.cooldown = t + Math.round((a.interval * 20 * (a.frostTempo>t?1.08:1)) / a.boost / (1 + rage * 0.24 + (a.hp<=a.max/2 ? (a.traits?.['피의 광란']||0)*0.1 : 0)))
       const h = ++a.hits
       const sniper = a.line === 4
       hit(
@@ -1263,6 +1270,23 @@ export function fight(s, record = false) {
         false,
         k === 3 && a.side ? 0.35 : a.king && a.origin === 3 ? (a.g === 3 ? 0.24 : 0.12) : 0,
       )
+      if (a.lineage && a.origin===1 && h%4===0) {
+        hit(a,b,0.55,0,'달빛 화살',true)
+        const other=a.lineage===6 && foes.find(x=>x!==b && x.hp>0)
+        if(other)hit(a,other,0.55,0,'관통 화살',true)
+        emit('종족 연계',a,b,0,{source:other?'관통 화살':'달빛 화살'})
+      }
+      if(a.lineage && a.origin===2 && h%3===0){
+        b.judged=t+60
+        b.judge=a
+        emit('종족 연계',a,b,0,{source:'심판의 낙인'})
+      }
+      if(a.lineage && a.origin===3 && a.pool>=a.max*0.08){
+        a.pool-=a.max*0.08
+        area(a,b,2,a.lineage===6?1.1:0.7,0,'진홍 혈폭',true)
+        if(a.lineage===6)for(const x of nearby(groups[0],a,2))if(x.hp>0)heal(a,x,x.max*0.04,false,false,'진홍 혈폭')
+        emit('종족 연계',a,b,0,{source:'진홍 혈폭'})
+      }
       if (a.painStrike) {
         emit('각인 발동',a,b,0,{source:'고통의 축복'})
         a.painStrike=0
@@ -1390,7 +1414,7 @@ export function fight(s, record = false) {
         a.atk *
         p *
         (a.banner > t ? 1.1 : 1) *
-        (b.curse > t ? 1.2 : 1) *
+        (b.curse > t ? 1.2 : 1) * (b.judged>t && !a.side ? 1.08 : 1) *
         mult *
         (passive && kind !== '반격' ? 1 : 100 / (100 + defense))
       if (tactics === 'wall' && b.side && b.squad === tactics && [4,8].includes(b.k) &&
@@ -1427,7 +1451,7 @@ export function fight(s, record = false) {
           if (weak) {
             b.exposedUntil=t+60
             b.armorLoss=weak*0.2
-            react(a,b,'약점 포착')
+            react(a,b,'약점 포착',!baseCrit && precision?'정밀 → 약점 포착':null)
           }
           critical = true
           if (a.talents?.has('재장전') && a.cooldown > t + 5) {
@@ -1545,6 +1569,14 @@ export function fight(s, record = false) {
       // Guard damage can trigger reactions, but never another redirect or a reflection loop.
       const reactive = !passive || kind === '수호'
       if (b.king && actual) {
+        if(b.lineage && b.origin===4 && b.hp>0 && !passive && !(b.wrath>=5)){
+          b.wrath=(b.wrath||0)+1
+          b.boost+=0.04
+          if(b.wrath===5){
+            if(b.lineage===6)b.atk=Math.round(b.atk*1.15)
+            emit('종족 연계',b,b,0,{source:'분노 폭발'})
+          }
+        }
         if (b.hp > 0 && b.hp <= b.max * 0.5 && charges.delete('candle')) {
           b.shield += 55
           emit('수호의 촛불', b, b)
@@ -1569,6 +1601,12 @@ export function fight(s, record = false) {
             b.survived = true
             b.hp = Math.round(b.max * 0.4)
             proc(b, b, '불사의 밤', true)
+          } else if(b.lineage && b.origin===0 && !b.boneBack && boneReturns>0){
+            boneReturns--
+            b.boneBack=true
+            b.hp=Math.max(1,Math.round(b.max*0.25))
+            if(b.lineage===6)b.boost+=0.2
+            emit('종족 연계',b,b,b.hp,{source:'백골 귀환'})
           } else if (immortal) {
             trigger('return')
             immortal = false
@@ -1597,7 +1635,7 @@ export function fight(s, record = false) {
             if (last && foes.length) {
               const victim=closest(b,foes)
               const scale=0.5+0.3*last
-              react(b,victim,'최후의 발악')
+              react(b,victim,'최후의 발악',b.traits.자폭?'자폭 → 최후의 발악':null)
               if (b.lastAttack!=null) strike(b,victim,b.hits,foes,b.lastAttack,true,scale)
               else hit(b,victim,scale,0,'최후의 발악',true)
             }
@@ -1634,7 +1672,7 @@ export function fight(s, record = false) {
       if (actual) {
         if (a.traits?.맹독 && ['평타','저격','연쇄 번개','잔상'].includes(kind)) {
           poison(a,b,1,false,1+a.traits.맹독)
-          react(a,b,'맹독')
+          react(a,b,'맹독',kind==='연쇄 번개'?'연쇄 → 맹독':kind==='잔상'?'잔상 → 맹독':null)
         }
         emit(
           '피해',
@@ -1683,6 +1721,7 @@ export function fight(s, record = false) {
             ...(trained ? { study: true } : {}),
             critical: a.id !== u.id && u.hp <= u.max * 0.25 && u.hp + value > u.max * 0.25,
           })
+        if(drain && u.lineage && u.origin===3)u.pool=Math.min(u.max*0.16,(u.pool||0)+n)
         u.hp += value
         // A healer's mark must also work on allies. Preserve recipient-only
         // triggers and resolve the same heal once when both wear the mark.
@@ -1750,6 +1789,15 @@ export function fight(s, record = false) {
     }
     for (const u of groups[0].concat(groups[1]))
       if (u.hp <= 0) {
+        if(u.side && u.judged>t && u.judge?.lineage===6){
+          for(const x of groups[0])if(x.hp>0){
+            const amount=Math.min(x.max-x.hp,Math.round(x.max*0.04))
+            x.hp+=amount
+            u.judge.log.heal+=amount
+            if(amount)emit('회복',u.judge,x,amount,{source:'구원'})
+          }
+          emit('종족 연계',u.judge,u,0,{source:'낙인 구원'})
+        }
         if (u.king) {
           u.log.down = t / 20
           for (const ally of groups[0])

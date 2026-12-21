@@ -6840,3 +6840,8 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #screen .buff [data-bond]:is(:hover,:focus-visible){cursor:help;outline:2px solid #fbd686;background:#33425d}
 #screen :is(#mp,#hearts,#handMeter):hover{cursor:help;filter:brightness(1.18)}
 #hudTip em{white-space:pre-line}
+#field .comboHalo{position:absolute;pointer-events:none;width:78px;height:78px;border:3px double;border-radius:50%;box-shadow:0 0 13px currentColor,inset 0 0 8px currentColor}
+#right .bloodGuide{border-top:1px solid #536177;padding:6px;font-size:16px}
+#right .bloodGuide summary{cursor:pointer;color:#ffda84}
+#right .bloodGuide p{font-size:15px;word-break:keep-all}
+#right .bloodGuide .lit{color:#79edc3}

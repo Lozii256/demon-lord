@@ -46,6 +46,7 @@ const castName = {
   '새끼 거미': '추격대 호출',
 }
 export function timeline(clip, field, actors, column, sound, start = 0, showSkills = true) {
+  const seenBonds=new Set()
   const markFx=showSkills ? markEffects() : null
   const byTick = (clip.log = Array.from(clip.frames, () => []))
   project(
@@ -334,6 +335,14 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           rise('perkName',tx,ty-35,k)
         }
         if (showSkills && k==='박쥐 추격') fx('thornRing',tx,ty,pulse,380)
+        if(k==='종족 연계'){
+          if(showSkills && !seenBonds.has(e.source)){
+            seenBonds.add(e.source)
+            fx('guardBell',tx,ty,pulse,500)
+            rise('perkName',tx,Math.max(36,ty-46),e.source)
+          }
+          continue
+        }
         if (k==='각인 발동' || (k==='피해' && e.source==='가시 반사')) {
           markFx?.(e,x,y,tx,ty,fx,speed,sound)
           if(k==='각인 발동')continue

@@ -58,9 +58,10 @@ test('intermediate regions only and no second claim',()=>{
  }
  }
 })
-test('fate cannot stack with rerolls and paired relic faces favor the soldier',()=>{
+test('fate cannot stack with rerolls and paired relic faces require the contract',()=>{
  const s=fresh();s.artifacts=['fate','finger'];D.begin(s)
- s.dice.faces=[5,5,0,0,1,3];assert.deepEqual(D.evaluate(s).choices,[0])
+ s.dice.faces=[5,5,0,0,1,3];assert.deepEqual(D.evaluate(s).choices,[])
+ s.artifacts.push('pair');assert.deepEqual(D.evaluate(s).choices,[0]);s.artifacts.pop()
  assert.ok(D.setFace(s,5,0));assert.ok(!D.reroll(s,0));D.settleDice(s,0);R.recruit(s,0);D.begin(s)
  assert.ok(!D.fateReady(s));s.r=6;assert.ok(D.fateReady(s))
 })

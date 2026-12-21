@@ -47,11 +47,12 @@ export function pinRoll(s,index,rowOnly=false){
 export function wildOptions(s){
  const d=s.dice
  if(!d||s.wildWave===s.r||!s.artifacts.includes('wild')||d.fated||d.faces.filter(v=>v===5).length<2)return []
+ if(!d.faces.some((v,i)=>v===5&&i!==d.pin))return []
  return [...new Set(d.faces.filter(v=>v!==5))]
 }
 export function convertGem(s,face){
  if(!wildOptions(s).includes(face))return false
- const d=s.dice,i=d.faces.lastIndexOf(5)
+ const d=s.dice,i=d.faces.findLastIndex((v,j)=>v===5&&j!==d.pin)
  d.faces[i]=face;d.moving=[i];d.used=true;d.converted=true;s.wildWave=s.r
  return true
 }
@@ -61,11 +62,14 @@ export function setFace(s,i,face){
  s.dice.fated=true;s.dice.moving=[i];s.dice.faces[i]=face;s.dice.used=true;s.fateStage=Math.ceil(s.r/5)
  return true
 }
+// Only a pinned throw can be corrected once. Gem conversion ends the chain.
+export const fingerReady=s=>!!s.dice && s.artifacts.includes('finger') && s.fingerWave!==s.r &&
+ (!s.dice.used || (Number.isInteger(s.dice.pin) && !s.dice.converted && !s.dice.fated))
 export function reroll(s,i){
  const d=s.dice
- if(!d||d.used||!Number.isInteger(i)||i<0||i>7)return false
+ if(!d||!Number.isInteger(i)||i<0||i>7||(d.used && i>=6))return false
  if(i<6){
-  if(!s.artifacts.includes('finger')||s.fingerWave===s.r)return false
+  if(!fingerReady(s)||i===d.pin)return false
   s.fingerWave=s.r
  }else{
   if(!s.artifacts.includes('palm')||s.mp<1)return false
@@ -86,7 +90,11 @@ export function evaluate(s){
  let choices=counts.flatMap((n,i)=>n===+pattern[0]?[i]:[])
  if(pattern==='21111')choices=[]
  if(pattern==='222')choices=choices.filter(i=>i!==5)
- if(pattern==='2211')choices=[faces.find(i=>i!==5&&choices.includes(i))]
+ if(pattern==='2211'){
+  // A relic pair is not a soldier pair unless the contract is equipped.
+  if(counts[5]===2&&!owns('pair')){grade=-1;choices=[]}
+  else choices=[faces.find(i=>i!==5&&choices.includes(i))]
+ }
  if(pattern==='111111')choices=[0,1,2,3,4]
  if((pattern==='222'&&owns('triple'))||(pattern==='111111'&&owns('reverse')))grade=2
  if(pattern==='411'&&owns('quartet'))grade=2
@@ -107,7 +115,10 @@ export function settleDice(s,i){
  delete s.soldRelic
  if(pattern==='6'&&s.artifacts.includes('greed'))s.mp+=2
  s.lastDice=s.dice.faces;delete s.dice
- if(pattern==='33'&&s.artifacts.includes('split'))s.mp++
+ if(s.artifacts.includes('split') && (pattern==='33'||(pattern==='222'&&s.artifacts.includes('triple')&&s.splitWave!==s.r))){
+  s.mp++
+  if(pattern==='222')s.splitWave=s.r
+ }
  if(i===-1){
   s.hand=Math.min(100,(s.hand||0)+20)
   s.misses++;s.waveMisses++

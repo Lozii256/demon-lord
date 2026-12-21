@@ -1,3 +1,4 @@
+import {bondText} from './lineage.mjs'
 import {elements,counts,tier} from '../campaign.mjs'
 import {families} from './roster.mjs'
 import {kinship} from './gate.mjs'
@@ -11,8 +12,7 @@ export function synergy(s,kind,i){
  const n=race?s.army.filter(u=>u.origin===i).length:counts(s)[i]
  const level=tier(n),name=(race?families:elements)[i]
  const at=k=>{
-  if(race)return '공격력·체력 +'+kinship(k)+'%'
-  if(i===1&&k===2)return '공격 시 2초간 이동 속도 −10%'
+  if(race)return '공격력·체력 +'+kinship(k)+'%'+(k>=4?' · '+bondText(i,k):'')
   if(i===3&&k===4)return '직격 흡혈 15% · 초과 흡혈은 보호막'
   return affinityText[i][k/2-1]
  }
@@ -43,7 +43,7 @@ function details(el,s){
  if(el.matches('.rosterActions button'))return actions[el.dataset.act.split(':')[0]]
  switch(el.id){
  case 'buffList':return ['전장 버프 · '+s.fieldBuffs.length,...(s.fieldBuffs.length?s.fieldBuffs.map(id=>fieldBuffs[id][0]):['상점에서 구매한 버프가 여기에 표시됩니다.']),'클릭하면 상세 효과 확인']
- case 'handMeter':return ['마왕의 손 · '+(s.hand||0)+'%','100%에서 전투 위기 시 한 번 개입','한 쌍 실패 +20% · 관문 +20%','보스 +30% · 지역 최종 보스 +50%']
+ case 'handMeter':return ['마왕의 손 · '+(s.hand||0)+'%','100%에서 전투 위기 시 한 번 개입','꽝 확정 +20% · 관문 +20%','보스 +30% · 지역 최종 보스 +50%']
  case 'mp':return ['행동력 '+s.mp+'  ·  골드 '+s.gold,'주사위 한 번에 행동력 1','골드는 상점에서 버프·유물 구매에 사용']
  case 'hearts':return ['남은 생명 · '+s.life,'패배하면 생명을 잃습니다.']
  case 'stoneBank':return ['군단 노드 · N','마석으로 원정에 적용할 효과를 해금합니다.']
