@@ -1,5 +1,6 @@
 {
   "stage": "train",
+  "revision": 2,
   "train": {"first": 51001, "policy": 20, "composition": 4},
   "holdout": {"first": 52001, "policy": 100, "composition": 100},
   "newGuardSeeds": [53001,53002,53003,53004,53005,53006,53007,53008,53009,53010,53011,53012,53013,53014,53015,53016],
