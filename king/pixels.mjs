@@ -1,3 +1,4 @@
+import rest4 from './art/rest4.mjs'
 import act0 from './art/act0.mjs'
 import act1 from './art/act1.mjs'
 import act2 from './art/act2.mjs'
@@ -9,7 +10,7 @@ import rest3 from './art/rest3.mjs'
 
 // The plates are in visual order. Combat job numbers must remain compatible with existing saves.
 const sheets = [act0, act1, act2, act3, act4]
-const idleSheets = [rest0, rest1, null, rest3, null]
+const idleSheets = [rest0, rest1, null, rest3, rest4]
 const artRows = [
   [0,1,2,3,4,5,6],
   [0,1,2,3,4,5,6],
@@ -18,6 +19,23 @@ const artRows = [
   [0,1,2,3,4,6,5],
 ]
 const allyId = 1000
+// Visible art heights (transparent padding excluded), keyed by plate, then idle/strike.
+// Anchor every pose at its feet; scale both axes equally even for wide blades.
+const heights = [
+  [[71,71,71,71,71,71,71,71,71,71,71,71,71,70,71,70,71,71,70,71,71,71,71,71,71,71,71,71],[51,51,46,45,46,50,47,46,47,49,46,45,45,49,48,44,41,46,42,40,50,52,50,43,57,57,52,48]],
+  [[71,71,71,71,71,71,70,71,71,71,70,70,71,71,69,71,71,71,71,71,71,71,71,71,70,70,70,70],[68,67,65,62,55,55,54,53,59,56,55,53,45,44,48,45,42,45,45,44,48,48,47,47,57,56,54,55]],
+  [[71,71,71,71,71,71,71,71,71,71,71,67,71,71,70,66,69,63,64,59,71,71,71,63,70,70,70,70],[71,71,71,71,71,71,71,71,71,71,71,67,71,71,70,66,69,63,64,59,71,71,71,63,70,70,70,70]],
+  [[70,70,70,71,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,71,70,70,70,70],[71,71,71,64,61,63,63,59,70,70,70,62,54,56,56,56,61,58,62,54,69,69,69,62,71,70,70,70]],
+  [[74,74,74,74,74,74,73,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,75,75,75,74],[46,51,51,51,47,52,52,50,47,52,52,51,45,48,48,47,41,45,45,44,48,49,48,49,56,60,61,57]]
+]
+function sizeFor(id,n=0) {
+  const index=(id-allyId)%140
+  const origin=Math.floor(index/28)
+  const attack=Number(n===5 && !!idleSheets[origin])
+  const target=attack ? 66 : 71
+  return (target / heights[origin][attack][index%28]).toFixed(4)
+}
+
 function artwork(id, frame) {
   const index = (id - allyId) % 140
   const family = Math.floor(index / 28)
@@ -514,6 +532,7 @@ export function pixel(id, pose = 0) {
 export const sprite = (u, extra = '') =>
   '<img class="pixel ' +
   extra +
+  (skin(u)>=allyId ? '" style="transform-origin:50% 95%;scale:'+sizeFor(skin(u)) : '') +
   '" alt="" draggable="false" data-skin="' +
   skin(u) +
   '" src="' +
@@ -524,6 +543,8 @@ export function pose(img, n) {
   const id = +img.dataset.skin
   if (id >= allyId) {
     const index = (id - allyId) % 140
+    img.style.transformOrigin = "50% 95%"
+    img.style.scale = sizeFor(id,n)
     const floating = index === 23 || index === 27
     const frame = [[0,0,0],[0,-1,0],[1,-2,2],[-1,0,-2],[-3,-1,-6],[5,-1,6],[-4,1,-7],[-2,6,-17],[0,15,-48]][n] || [0,0,0]
     img.style.translate = frame[0] + '% ' + (frame[1] - (floating ? (n===1 ? 9 : 6) : 0)) + '%'
