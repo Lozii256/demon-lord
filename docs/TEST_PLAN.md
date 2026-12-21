@@ -76,3 +76,10 @@
 - 기준 7b771ed6e9c105db6e98dbd420708335524a1ca3, 실측 후보 a19ff425d2f4e458212c89df6ecd84d40d5a7ecb. REQ-47~50, [실측·재현 및 원시 artifact SHA](validation/v0.12.24/README.md). 독립 balance_review: 전체 149 형태, 치유 적용, 모든 모드 보스 범위 검토. 신규 4개 테스트 PASS.
 - Guard 50868466381 성공 2/2 jobs, npm test 및 최신 명시 테스트 PASS; standalone 7,505,615 bytes / v0.12.24, 브라우저 PC 실제 숫자 42/42, 오류 0, 저장 이전 true, 돌격, 마왕의 손 및 기존 layout/8인 검사 PASS. 역사 전체 node --test 미해결 REQ-37 별도 유지.
 - Pilot 50867577975 성공 1200판; Final 50868466394 성공 2600판; ZIP 검증 및 로컬 26판 전체 JSON exact. 20/40R 목표 35~45% 충족. 전체 승률 변화/잔존 편차·이전 목표 차이 기록. 실제 사람 플레이 및 노드 성장 미검증, 사용자 배포 요청 없음.
+
+## 2026-12-22 · v0.12.25 REQ-51~53
+
+- [검증 기록](validation/v0.12.25/README.md). 10ea2e0에서 분기한 9473273. 별도 검수에서 역할 한정, 외부 효과와 회복 보존, 저장·화면 연동을 확인했고 심판 설명 보완 제안을 반영했다.
+- Node 24.24.0에서 `npm test` 193/193. `node --test king/presentation.test.mjs king/choreo.test.mjs king/roster-art.test.mjs king/v01223.test.mjs tools/bot-audit-zero.test.mjs king/v01224.test.mjs king/v01225.test.mjs` 25/25. 기존 149형태 검사의 비사제 공격력 불변 조건을 새로 승인된 데몬 12형태에 한해서 바꾸고 기존 사제 31형태와 체력 20형태, 미대상 수치, 실제 중독·직격과 스킵 동등성을 검증했다.
+- `node build.mjs` 결과 v0.12.25 단일 HTML 7,507,679 bytes. Development guard 50878488202 두 작업과 밸런스 50878488158 통과. PC 오류 0건, 숫자 42/42, 호버·돌격·마왕의 손·이전 저장 재접속 확인. 사용자 실제 완주와 Steam 패키지 검증은 하지 않았다.
+- 과거 검사 전체의 정상화는 REQ-37로 남아 있다. 구형 concert87 단독 재현은 play.html ENOENT. 미완료로 인한 출시 차단은 유지한다.
