@@ -5,7 +5,7 @@ export const relics={}
 const add=(id,tier,name,desc)=>{relics[id]=[name,[8,14,24,38][tier],desc,tier]}
 add('mercy',0,'패자의 은화','소환 실패 시 골드 +1')
 add('pair',0,'짝의 계약','두 쌍 중 한 쌍이 보석이면 다른 쌍의 병사 소환 · 재료 +1 LV')
-;['해골','다크엘프','이단심문관','뱀파이어','데몬'].forEach((race,i)=>{
+;['해골','다크엘프','사제','뱀파이어','데몬'].forEach((race,i)=>{
  add('seal'+i,0,race+' 부적',race+' 셋 이상 일치로 소환 시 재료 +1 LV')
  add('coin'+i,0,race+' 주화',race+' 소환 시 골드 +1')
  add('crest'+i,1,race+' 깃발',race+' 일반 소환 시 40% 확률로 고급 승급 · 2명으로 4인 기술, 4명으로 6인 기술')

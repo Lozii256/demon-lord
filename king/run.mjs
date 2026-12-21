@@ -244,6 +244,9 @@ export function upgrade(s) {
   delete s.deepMisses // Retire the legacy counter without rerolling an open offer.
   for (const u of [...s.army, ...(s.offer || []), s.held, s.twin])
     if (u) {
+      // Refresh display names only. Preserve saved combat stats and pending decisions.
+      if (!u.side && u.origin != null && u.g != null && !u.owner)
+        u.title = dress(u, u.job ?? 0).title
       delete u.keepMark
       if (u.inherited != null || u.transfers) normalizeMarks(u)
     }

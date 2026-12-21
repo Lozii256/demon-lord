@@ -1,3 +1,30 @@
+import act0 from './art/act0.mjs'
+import act1 from './art/act1.mjs'
+import act2 from './art/act2.mjs'
+import act3 from './art/act3.mjs'
+import act4 from './art/act4.mjs'
+import rest0 from './art/rest0.mjs'
+import rest1 from './art/rest1.mjs'
+import rest3 from './art/rest3.mjs'
+
+// The plates are in visual order. Combat job numbers must remain compatible with existing saves.
+const sheets = [act0, act1, act2, act3, act4]
+const idleSheets = [rest0, rest1, null, rest3, null]
+const artRows = [
+  [0,1,2,3,4,5,6],
+  [0,1,2,3,4,5,6],
+  [0,2,1,6,5,3,4],
+  [0,1,2,4,3,5,6],
+  [0,1,2,3,4,6,5],
+]
+const allyId = 1000
+function artwork(id, frame) {
+  const index = (id - allyId) % 140
+  const family = Math.floor(index / 28)
+  const tile = index % 28
+  const sheet = frame === 5 ? sheets[family] : idleSheets[family] || sheets[family]
+  return sheet[tile]
+}
 // 48 × 48 costume atlas. Columns: helm, weapon, back/off-hand, enamel, stance.
 // Body plans are shared, with separate equipment for every promotion.
 const costumes = [
@@ -20,8 +47,12 @@ const baseSkin = (u) =>
     ? (u.costume ?? 73 + (u.owner ? 2 : u.k))
     : u.g === 4
       ? 70 + u.origin / 2
-      : (u.g === 3 ? 35 : 0) + u.origin * 7 + (u.job || 0)
-export const skin = (u) => baseSkin(u) + (u.paths?.length === 3 ? (u.paths[2] ? 200 : 100) : 0)
+      : allyId + u.origin * 28 + artRows[u.origin][u.job || 0] * 4 + (u.g ?? 0)
+export function skin(u) {
+  const base = baseSkin(u)
+  if (u.paths?.length !== 3) return base
+  return base + (base >= allyId ? 140 : 100) * (u.paths[2] ? 2 : 1)
+}
 const palette = {
   cobalt: '283153 475881 819ac3 d8f5ff',
   blue: '1c3262 265ab0 429cff 9ee9ff',
@@ -39,6 +70,7 @@ const palette = {
 for (const k in palette) palette[k] = palette[k].split(' ').map((x) => '#' + x)
 const cache = new Map()
 export function pixel(id, pose = 0) {
+  if (id >= allyId) return artwork(id, pose)
   const key = id * 16 + pose
   if (cache.has(key)) return cache.get(key)
   const awakened = id >= 100
@@ -489,7 +521,18 @@ export const sprite = (u, extra = '') =>
   '">'
 export function pose(img, n) {
   if (img.dataset.pose === String(n)) return
-  img.src = pixel(+img.dataset.skin, n)
+  const id = +img.dataset.skin
+  if (id >= allyId) {
+    const index = (id - allyId) % 140
+    const floating = index === 23 || index === 27
+    const frame = [[0,0,0],[0,-1,0],[1,-2,2],[-1,0,-2],[-3,-1,-6],[5,-1,6],[-4,1,-7],[-2,6,-17],[0,15,-48]][n] || [0,0,0]
+    img.style.translate = frame[0] + '% ' + (frame[1] - (floating ? (n===1 ? 9 : 6) : 0)) + '%'
+    img.style.rotate = frame[2] + 'deg'
+    const tier = Math.floor((id - allyId) / 140)
+    img.style.filter = tier ? 'drop-shadow(0 0 3px ' + (tier===1?'#66deff':'#ffce57') + ')' : ''
+  }
+  const src = pixel(id, n)
+  if (img.getAttribute('src') !== src) img.src = src
   img.dataset.pose = n
 }
 export function animateIdle() {
