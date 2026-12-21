@@ -93,6 +93,7 @@ const exactLV = (u) => points(u.abs + (u.xp || 0) / 100)
 const leftLV = (u) => points(R.goal(u) - exactLV(u))
 function bonus(a, b) {
   const q = R.trainingGain(s, b, a)
+  if (q.bank) return (q.same?'동족 · ':'')+'숙련 +'+q.bank/100
   return q.match ? '동일 각인 보너스' : q.same ? '동족 보너스' : ''
 }
 function amount(a, next) {
@@ -352,7 +353,7 @@ function addActor(u) {
   return a
 }
 const nodePane = $('#nodePane')
-let utilityTab = false
+let selectedNode = 0
 let resumeAfterNodes = false,
   refreshOffer = false
 function updateBank() {
@@ -371,26 +372,36 @@ function nodeStatus(n) {
   if (n.requires && !R.has(s, n.requires)) return n.cost + '개 · 잠김'
   return s.stones >= n.cost ? n.cost + '개 · 해금' : n.cost + '개 · ' + (n.cost - s.stones) + '개 부족'
 }
-function nodeButtons(track, heading, summary) {
-  return (
-    '<section><h3>' +
-    heading +
-    '<b>' +
-    summary +
-    '</b></h3><div class="nodes">' +
-    track
-      .map((n) => {
-        const i = R.allNodes.indexOf(n)
-        return btn(
-          'learn:' + i,
-          `<span class="nodeName">${n.name}<small>${n.effect}</small></span><b>${nodeStatus(n)}</b>`,
-          'tool' + (R.has(s, n.id) ? ' learned' : ''),
-          !R.canLearn(s, i),
-        )
-      })
-      .join('') +
-    '</div></section>'
-  )
+// The two horizontal paths have prerequisites. The six spokes are independent.
+const branchesMap = [
+  [39,50,'flag'],[28,50,'flag'],[17,50,'flag'],[6,50,'flag'],
+  [61,50,'sword'],[72,50,'sword'],[83,50,'sword'],[94,50,'sword'],
+  [32,16,'dark'],[50,16,'scroll'],[68,16,'map'],
+  [32,84,'gem'],[50,84,'bag'],[68,84,'book'],
+]
+function nodeMap() {
+  const links=[], buttons=[]
+  R.allNodes.forEach((n,i)=>{
+    const [x,y,icon]=branchesMap[i]
+    const parent=R.allNodes.findIndex(p=>p.id===n.requires)
+    const [fromX,fromY]=branchesMap[parent]||[50,50]
+    const owned=R.has(s,n.id)
+    const state=owned?'lit':R.canLearn(s,i)?'open':n.requires&&!R.has(s,n.requires)?'locked':'short'
+    const name=i<4?(i+5)+'명':i<8?'훈련 '+['Ⅰ','Ⅱ','Ⅲ','Ⅳ'][i-4]:n.name
+    links.push(`<line class="${state}" x1="${fromX}" y1="${fromY}" x2="${x}" y2="${y}"/>`)
+    buttons.push(`<button class="talent ${state}" data-act="inspectNode:${i}" style="left:${x}%;top:${y}%" aria-pressed="${i===selectedNode}" aria-label="${n.name} · ${nodeStatus(n)}">
+      <span>${ico(icon,30)}<b>${owned?'✓':n.cost}</b></span>${name}</button>`)
+  })
+  return `<div class="realmMap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${links.join('')}</svg>
+    <div class="realmHeart">${ico('king',52)}</div>${buttons.join('')}</div>`
+}
+function nodeDetail(){
+  const n=R.allNodes[selectedNode]
+  const parent=R.allNodes.find(p=>p.id===n.requires)
+  const status=parent&&!R.has(s,parent.id)?parent.name+' 필요':nodeStatus(n)
+  return `<div class="realmDetail" aria-live="polite"><div><strong>${n.name}</strong> · ${n.effect}
+    <small>${selectedNode>=4&&selectedNode<8?'훈련 적립 '+s.trainingCredit+' / 100 · 100마다 강화 재료 +1 LV':'원정이 끝나도 유지 · 종료 후 무료 초기화 가능'}</small></div>
+    ${btn('learn:'+selectedNode,status,'hot',!R.canLearn(s,selectedNode))}</div>`
 }
 function stoneGuide() {
   if (!nodePane.open) {
@@ -398,24 +409,13 @@ function stoneGuide() {
     if (resumeAfterNodes) pause()
     refreshOffer = false
   }
-  const tabs = row(
-    btn('nodeTab:0', '확장 · 훈련', utilityTab ? 'tool' : 'hot'),
-    btn('nodeTab:1', '원정 특성', utilityTab ? 'hot' : 'tool'),
-  )
-  nodePane.innerHTML = `<h2>${ico('stone', 32)} 군단 노드 <b>마석 ${s.stones}개</b></h2>
- <div class="nodeTabs">${tabs}</div>
- ${
-   utilityTab
-     ? '<div class="nodePaths extra">' +
-       nodeButtons(R.utilityNodes.slice(0, 3), '소환과 각인', '') +
-       nodeButtons(R.utilityNodes.slice(3), '운영과 특화', '') +
-       '</div><p>특성은 각각 한 번 해금할 수 있습니다. 원정 종료 후 모든 노드를 무료로 초기화할 수 있습니다.</p>'
-     : `<div class="nodePaths">
- ${nodeButtons(R.nodes, '출전 한도', s.army.length + ' / ' + s.level + '명')}
- ${nodeButtons(R.trainingNodes, '소환 병사로 강화할 때', '현재 +' + R.trainingRate(s) + '%')}
- </div>
- <div class="trainingNote"><strong>훈련 적립 ${s.trainingCredit} / 100</strong> <span>기본 전달 LV × 훈련 비율을 적립해 100점마다 +1 LV<br>소환한 병사로 직접 강화할 때 적용 · 두 계열 모두 다음 원정에도 유지</span></div>`
- }
+  if (!nodePane.open) {
+    const available=R.allNodes.findIndex((n,i)=>R.canLearn(s,i))
+    selectedNode=available<0?0:available
+  }
+  nodePane.innerHTML = `<h2>${ico('stone',32)} 군단의 별자리 <b>마석 ${s.stones}개</b></h2>
+  <div class="realmHead"><span>출전 ${s.army.length} / ${s.level}명</span>노드를 선택해 효과 확인<span>훈련 +${R.trainingRate(s)}%</span></div>
+  ${nodeMap()}${nodeDetail()}
  <div class="stoneRewards"><span>일반전 <b>+1</b></span><span>중간 보스 <b>+5</b></span><span>지역 보스 <b>+15</b></span><span>최종 보스 <b>+30</b></span></div>
  ${s.phase === 'end' && s.nodes.length ? btn('refundNodes', '전체 초기화', 'tool') : ''} ${btn('closeNodes', '돌아가기', 'tool')}`
   if (!nodePane.open) nodePane.showModal()
@@ -876,7 +876,7 @@ function unit(id) {
     `<li>${ico(icon,26)}<div><b>${name}</b>${period ? '<em>'+(current ? (wait ? '기본 공격 '+wait+'회 남음':'조건 대기') : '기본 공격 '+period+'회')+'</em>':''}<p>${effect}</p></div></li>`).join('')
   const mastery=M.learned(u).map(([name,effect])=>`<li>${ico(skillIcon(name),24)}<div><b>${name}</b><p>${effect}</p></div></li>`).join('')
   panel.innerHTML=`<header>${face(u)}<div>${grade(u)} · ${element(u)}<strong>${named(u)} ${stars(u)}</strong></div>${btn('clear','×','tool')}</header>
-    <section><h3>보유 스킬</h3><ul>${skills}</ul>
+    <section>${u.preStudy?'<small>미리 쌓은 숙련 '+u.preStudy/100+'/14 · 지금 전투력에 반영되고 3성 때 특화에 쓰여요.</small>':''}<h3>보유 스킬</h3><ul>${skills}</ul>
     <small>사용 후 표시된 횟수만큼 기본 공격하면 다시 쓸 수 있어요. 한 번에 한 기술만 발동해요.</small>
     ${mastery?'<h3>특화</h3><ul>'+mastery+'</ul>':''}
     <details><summary>각인 ${sockets(u).length}/${capacityOf(u)} · ${markNames(u)}</summary>${imprints(u)}</details></section>
@@ -1162,7 +1162,7 @@ function showGrowth(before, unit, kind, from) {
         ? M.ready(s, unit)
           ? '하단에서 ' + M.stepName(unit) + ' 선택'
           : '숙련 ' + points(unit.practice) + ' / ' + M.target(s, unit)
-        : ''
+        : unit.preStudy ? '3성 준비 · 숙련 '+unit.preStudy/100+'/14' : ''
   const banner = document.createElement('div')
   banner.className =
     'growthCall' +
@@ -1448,7 +1448,7 @@ function dropInfo(e) {
           advance(u, next) +
           ' / ' +
           M.target(s, u) +
-          '</span>' +
+          '</span>' + dragStats(u,card,inherit) +
           preview(u, card,inherit),
       }
     if (u.lv === 3)
@@ -1507,7 +1507,9 @@ function follow(e) {
   ghost.style.top = y + 'px'
   const tip = ghost.lastElementChild
   if (carrying.label !== v.label) {
-    tip.innerHTML = v.label
+    const card=s.offer?.[carrying.i]
+    const compare=v.u && card && !swapping && card.mark!=null
+    tip.innerHTML = (compare ? `<div class="carryMarks"><div>보유 각인 ${sockets(v.u).length}/${capacityOf(v.u)}<b>${markNames(v.u)||'없음'}</b></div><div>재료 각인<b>${sign(card.mark)}</b></div></div>` : '') + v.label
     carrying.label = v.label
   }
   tip.style.left = (x + tip.offsetWidth + 76 > 1600 ? -tip.offsetWidth - 24 : 66) + 'px'
@@ -1757,7 +1759,7 @@ function routes(card) {
       el != null
         ? C.elements[el] + ' 룬 · ' + C.runes[el]
         : ready
-          ? '강화 후 ' + (u.lv === 3 ? '특화 선택' : u.g === 4 ? '성급 상승' : '직업 선택')
+          ? u.lv===3 ? M.choices(u).map(x=>x[0]).join(' / ') : '강화 후 '+(u.g===4?'성급 상승':'직업 선택')
           : u.lv === 3
             ? M.stepName(u) + '까지 숙련 ' + points(M.target(s, u) - next.practice)
             : '진화까지 ' + leftLV(next) + ' LV'
@@ -1787,6 +1789,10 @@ function routes(card) {
 }
 function gainLabel(card) {
   const { total, extra, credit } = R.trainingGain(s, card)
+  if (s.mode==='normal' && s.army.some(u=>R.trainingGain(s,card,u).bank))
+    return ico('gem',20)+' 기본 +'+total+' LV · <span>2성은 LV·숙련 분배</span>'
+  if (s.army.length && s.army.every(u=>u.lv===3))
+    return ico('gem',20)+' 기본 숙련 +'+points(total*M.practiceRate(s))+' · <span>동족 ×1.5 · 둘 다 ×2</span>'
   return (
     ico('gem', 20) +
     ' 타종족 +' +
@@ -2011,6 +2017,7 @@ function setReview() {
       ? '출전 ' + s.army.length + ' → ' + (s.army.length - 1) + '명'
       : ''
   const warning = [
+    b.preStudy ? '미리 쌓은 숙련 '+b.preStudy/100+' 소멸' : '',
     b.lv === 3 ? '숙련 ' + points(b.practice) + ' · 특화 초기화' : '',
     !oldId && b.g >= 2 ? C.tiers[b.g] + ' ' + b.title + ' 사용 · 되돌릴 수 없음' : '',
   ].filter(Boolean).join(' · ')
@@ -2290,6 +2297,7 @@ function evolution() {
         C.runes[a.lastElement] +
         '</div>'
       : '') +
+      (a.preStudy ? '<small>3성 시작 숙련 '+points((a.preStudy+(a.xp||0))/100)+'</small>' : '') +
       imprints(a) +
       '<div class="cards evolve">' +
       cards +
@@ -2451,7 +2459,7 @@ function settings() {
       )
       .join('')}</table>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.8 · 군단의 서곡</p>
+ <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.9.9-dev.9 · 군단의 서곡</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -3438,9 +3446,11 @@ const actions = {
   },
   restart,
   stoneGuide,
-  nodeTab(i) {
-    utilityTab = !!i
-    stoneGuide()
+  inspectNode(i) {
+    selectedNode=i
+    for (const node of nodePane.querySelectorAll('.talent'))
+      node.setAttribute('aria-pressed',String(node.dataset.act==='inspectNode:'+i))
+    nodePane.querySelector('.realmDetail').outerHTML=nodeDetail()
   },
   refundNodes() {
     if (s.phase !== 'end') return

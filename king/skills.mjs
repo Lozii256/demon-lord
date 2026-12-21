@@ -1,7 +1,7 @@
 import { cluster, focus } from './aim.mjs'
-import { limits } from './gate.mjs'
+import { combatLevel, limits } from './gate.mjs'
 export function recovery(u,i) {
-  const trained = u.lv===2 && u.abs>=Math.ceil(limits[u.g][0]*0.6+limits[u.g][1]*0.4)
+  const trained = u.lv===2 && combatLevel(u)>=Math.ceil(limits[u.g][0]*0.6+limits[u.g][1]*0.4)
   return (i===2 ? 4 : u.lv===3 || trained ? 2 : 3)
 }
 // Cast one ready technique per strike. Healing and crowd control can wait for a useful target.

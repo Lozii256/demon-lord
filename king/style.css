@@ -6599,3 +6599,49 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #field .markCaption.chain {font-size:18px;border:1px solid currentColor;padding:1px 7px}
 .actor .sealLive {top:-22px;right:0;box-shadow:0 0 0 2px #341524}
 #field .rainBolt {width:3px;height:24px;background:#c4f5ff;box-shadow:0 0 5px 2px #2191fa;rotate:15deg}
+
+/* Permanent army progression */
+#nodePane {
+  width:min(1040px,97vw);padding:16px 22px;background:#101627;color:#ebf4ff;
+  border:2px solid #a5895e;box-shadow:inset 0 0 0 4px #252633,0 18px 60px #03051199
+}
+#nodePane h2 {margin:0 0 6px}
+.realmHead {display:flex;justify-content:space-between;font-size:15px;color:#adbad4}
+.realmHead span {color:#93e4ee;font-weight:700}
+.realmMap {height:clamp(270px,45vh,414px);position:relative;margin:6px 0;
+  background:radial-gradient(ellipse at center,#2b3258,transparent 72%),radial-gradient(#b5cff342 1px,transparent 1.4px) 0 0/39px 43px;
+  border-block:1px solid #48506e}
+.realmMap svg {position:absolute;inset:0;width:100%;height:100%;stroke:#687397;stroke-width:3px}
+.realmMap line {vector-effect:non-scaling-stroke}
+.realmMap .lit {stroke:#65f1cd}
+.realmMap .open {stroke:#f5c86c}
+.realmMap .locked {stroke-dasharray:4 5;stroke:#595e79}
+.realmHeart,.realmMap .talent {position:absolute;transform:translate(-50%,-50%)}
+.realmHeart {top:50%;left:50%;border:2px solid #ecc878;border-radius:50%;background:#261d36;padding:10px;box-shadow:0 0 32px #ffc25e73}
+.realmMap .talent,.realmMap .talent:hover {width:10.8%;display:grid;place-items:center;gap:3px;background:transparent;padding:0;box-shadow:none;
+  border:0;color:#dde6ff;font-size:15px;font-weight:700;line-height:1.2;text-shadow:0 1px 4px #050719;white-space:nowrap;transform:translate(-50%,-39%)}
+.realmMap .talent span {position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:11px;
+  background:#172444;border:2px solid #697897;box-shadow:inset 0 0 0 3px #101628,0 3px 0 #060d1f}
+.realmMap .talent b {position:absolute;right:-11px;bottom:-4px;border:1px solid #7b8dac;background:#101626;border-radius:6px;min-width:23px;padding:1px 4px;font-size:13px}
+.realmMap .talent.locked img {filter:grayscale(1);opacity:.55}
+.realmMap .talent.lit span {background:#13504c;border-color:#65f1cd;color:#76ffde}
+.realmMap .talent.open span {border-color:#eab956;color:#ffe198}
+.realmMap .talent:is(:hover,[aria-pressed=true]) span {outline:2px solid #fff4bd;outline-offset:3px;box-shadow:0 0 21px #f4bf5873}
+.realmDetail {display:flex;align-items:center;justify-content:space-between;text-align:left;padding:10px 16px;background:#202c47;border-radius:8px;font-size:17px}
+.realmDetail strong {color:#ffdc86}
+.realmDetail small {display:block;color:#bfcce5}
+.realmDetail button {min-width:175px}
+#nodePane .stoneRewards {margin:6px 0}
+#nodePane .stoneRewards span {padding:4px}
+#carry .carryMarks {display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-bottom:6px;max-width:425px;white-space:normal}
+#carry .carryMarks div {padding:6px 9px;background:#19233b;border-left:3px solid #72d4ca;color:#bdd3df;font-size:14px;line-height:1.35}
+#carry .carryMarks div+div {border-color:#f3c875}
+#carry .carryMarks b {display:block;color:#fff;font-size:15px;white-space:normal}
+@media(max-width:850px){.realmMap .talent,.realmMap .talent:hover{font-size:12px}.realmMap .talent span{width:40px;height:40px}.realmHeart{padding:4px}.realmHeart img{width:38px;height:38px}.realmDetail{font-size:14px}}
+#nodePane .realmDetail .hot {border:1px solid #ffdf91;background:linear-gradient(#ffdf91,#daa24a);color:#291904;font-weight:800;border-radius:8px;padding:10px;cursor:pointer}
+#nodePane .realmDetail .hot:disabled {background:#172238;border-color:#465772;color:#ccd5e8;cursor:default;opacity:1}
+#nodePane .realmMap img {image-rendering:pixelated}
+#nodePane .realmDetail .hot:enabled:hover {filter:brightness(1.12)}
+#nodePane .talent.lit[aria-pressed=true] span {animation:nodePulse .35s ease-out}
+@keyframes nodePulse {from{box-shadow:0 0 38px #80ffe4}to{box-shadow:0 0 12px #80ffe4}}
+@media(prefers-reduced-motion:reduce){#nodePane .talent.lit[aria-pressed=true] span{animation:none}}

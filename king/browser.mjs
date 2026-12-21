@@ -145,7 +145,10 @@ const run = async (width, height, seed, full, difficulty = 'normal') => {
     assert.equal((await state()).mode, difficulty)
     if (training) {
       await click('#stoneBank')
-      for (let i = 0; i < training; i++) await click('learn:' + (nodes.length + i))
+      for (let i = 0; i < training; i++) {
+        await click('inspectNode:' + (nodes.length + i))
+        await click('learn:' + (nodes.length + i))
+      }
       await click('closeNodes')
       assert.equal(trainingRank(await state()), training)
       assert.equal((await state()).stones, bank)
@@ -196,6 +199,7 @@ const run = async (width, height, seed, full, difficulty = 'normal') => {
       if (expansion < nodes.length && canLearn(s, expansion)) {
         const before = s
         await click('#stoneBank')
+        await click('inspectNode:' + expansion)
         await click('learn:' + expansion)
         await click('closeNodes')
         s = await state()

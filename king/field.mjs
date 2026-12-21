@@ -2,7 +2,8 @@ import { rng } from '../game.mjs'
 import { sprite } from './pixels.mjs'
 import { tiers } from '../campaign.mjs'
 export const colors = ['#cdd7e4', '#51edab', '#cf94ff', '#ffca54', '#ff797e']
-// Project all world positions through the same lanes, including spell radii and deployment.
+// Keep spacious deployment rows. During combat use one narrower projection for actors and spells.
+export const combatLane = y => Math.min(82, Math.max(51, 52 + y * 7.25))
 export const lane = (y) => Math.min(83, Math.max(39, 40 + y * 10.6))
 export function road(canvas, region = 1) {
   const w = (canvas.width = 576),
@@ -186,7 +187,7 @@ export function project(frames, bosses, column, w, h) {
     for (const u of units) {
       const last = previous.get(u.id)
       u.baseX = (column(u.x - 0.5) * w) / 100
-      u.baseY = (lane(u.y - 0.5) * h) / 100
+      u.baseY = (combatLane(u.y - 0.5) * h) / 100
       u.px = u.baseX + (last ? (last.px - last.baseX) * 0.75 : 0)
       u.py = u.baseY + (last ? (last.py - last.baseY) * 0.75 : 0)
     }
@@ -199,8 +200,8 @@ export function project(frames, bosses, column, w, h) {
           const extra = bosses.has(a.id) || bosses.has(b.id) ? 27 : a.giant || b.giant ? 13 : 0
           const dx = a.px - b.px,
             dy = a.py - b.py
-          if (Math.abs(dx) >= 85 + extra || Math.abs(dy) >= 107 + extra) continue
-          const d = Math.hypot(dx / (85 + extra), dy / (107 + extra))
+          if (Math.abs(dx) >= 78 + extra || Math.abs(dy) >= 90 + extra) continue
+          const d = Math.hypot(dx / (78 + extra), dy / (90 + extra))
           if (d >= 0.999) continue
           const factor = d ? ((1 - d) * 0.5) / d : 0
           const x = d ? dx * factor : 43,
@@ -215,7 +216,7 @@ export function project(frames, bosses, column, w, h) {
       for (const u of units) {
         const margin = bosses.has(u.id) ? 74 : 49
         u.px = bound(u.px, margin, w - margin)
-        u.py = bound(u.py, 0.38 * h, 0.83 * h)
+        u.py = bound(u.py, 0.50 * h, 0.83 * h)
       }
       if (!move) break
     }

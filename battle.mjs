@@ -9,7 +9,7 @@ const countUse = (u, k, group = 'marks') => {
 }
 import { united } from './king/march.mjs'
 import { applyMarks } from './king/imprint.mjs'
-import { kinship, limits } from './king/gate.mjs'
+import { kinship, limits, combatLevel } from './king/gate.mjs'
 import { pattern, sealRule, sealIds } from './king/raids.mjs'
 import { prepare, orders, frontline } from './king/tactics.mjs'
 import { technique } from './king/skills.mjs'
@@ -52,7 +52,7 @@ function kingPromotion(u) {
   if (u.lv === 1) return 1
   if (u.lv === 3) return kingThird[u.g]
   const [from, to] = limits[u.g]
-  const progress = Math.max(0, Math.min(1, (u.abs - from) / (to - from)))
+  const progress = Math.max(0, Math.min(1, (combatLevel(u) - from) / (to - from)))
   return kingSecond[u.g] + (kingThird[u.g] - 0.01 - kingSecond[u.g]) * progress
 }
 export function spawn(u, side, r, ink = false) {
@@ -61,7 +61,7 @@ export function spawn(u, side, r, ink = false) {
   const ratio = player
     ? (u.king ? kingScale[u.g] : scale[u.g]) *
       (u.king ? kingPromotion(u) : [0, 1, 1.39, finalStar[u.g]][u.lv]) *
-      (1 + (u.king ? 0.01 : 0.006) * (Math.min(u.abs, (u.king ? limits : thresholds)[u.g][1]) - 1))
+      (1 + (u.king ? 0.01 : 0.006) * (Math.min(u.king ? combatLevel(u) : u.abs, (u.king ? limits : thresholds)[u.g][1]) - 1))
     : 1
   const elite = 1 + [0, 0.1, 0.2, 0.5, 0.65, 0][u.g]
   const [life, damage] =
@@ -195,7 +195,10 @@ export function formation(s) {
   }
   const foes = s.enemy.map((u) => spawn(u, 1, s.r))
   if (s.portal && s.mode === 'normal' && s.r === 20)
-    for (const u of foes) if (u.champion === 20) u.rageDelay = 60
+    for (const u of foes) if (u.champion === 20) {
+      u.rageDelay = 60
+      u.atk = Math.round(u.atk * 0.90)
+    }
   const frontIds = royalFront(s,own).map(u=>u.id)
   if (frontIds.length) foes.find(u=>u.command===3).frontIds = frontIds
   const rule = s.portal && sealRule(s)

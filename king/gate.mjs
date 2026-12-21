@@ -24,6 +24,9 @@ export const limits = [
   [16, 41],
   [22, 50],
 ]
+// Two-star practice counts toward combat readiness but cannot promote a unit.
+export const combatLevel = u => u.lv===2 && u.preStudy
+  ? Math.min(limits[u.g][1]-1,u.abs+Math.floor(u.preStudy/100)) : u.abs
 export const goal = (u) => (u?.origin != null ? limits[u.g][u.lv - 1] : undefined)
 export const baseGain = (u) => (2 + u.g) * (u.id === -11 && u.naturalTwin && u.g < 3 ? 0.5 : 1)
 export const gain = (u) => baseGain(u) + (u.bonusLV || 0) + Math.floor((u.abs - 1 - (u.unearned || 0)) * 0.9)

@@ -25,7 +25,7 @@ test('Every grade uses origin across evolutions; mark membership precedes transf
           const copy = structuredClone(s)
           const v = R.estimate(s, 1, -10, inherit)
           assert.deepEqual(s, copy)
-          assert.equal(R.invested(v) - R.invested(u), expected)
+          assert.equal(R.invested(v) - R.invested(u) + (v.preStudy || 0), expected)
           assert.deepEqual(R.feed(s, 1, -10, inherit), v)
           assert.equal(levelOf(u, 0), mark === 0 ? 2 : 1)
           assert.equal(levelOf(u, 7), 3)
@@ -196,4 +196,38 @@ test('Recruit grade determines retention for both destinations, including fracti
       assert(!R.replace(s, 0, 1, target))
     }
   }
+})
+
+test('Normal two-star training conserves EXP, survives reload and pays practice once',()=>{
+  const s=R.fresh(72,{},0,'normal')
+  const a=s.army[0]=dress({...s.army[0],g:0,abs:8,xp:0,mark:1},1)
+  const b=card(2,0,7)
+  assert.equal(R.trainingGain(s,b,a).bank,126)
+  assert.equal(R.trainingGain(s,card(0,0,7),a).bank,84)
+  assert.equal(R.trainingGain(s,card(0,0,1),a).bank,undefined)
+  for (const mode of ['easy','hard']) assert.equal(R.trainingGain({...s,mode},b,a).exp,168)
+  for (const g of [3,4]) assert.equal(R.trainingGain(s,b,{...a,g}).exp,168)
+  for (const lv of [1,3]) assert.equal(R.trainingGain(s,b,{...a,lv}).exp,168)
+  s.offer=[b]
+  const preview=R.estimate(s,a.id,b.id,false)
+  assert.equal(preview.xp,42)
+  assert.equal(preview.preStudy,126)
+  assert.deepEqual(R.feed(s,a.id,b.id,false),preview)
+  const loaded=JSON.parse(JSON.stringify(s))
+  R.upgrade(loaded)
+  const u=loaded.army[0]
+  assert.equal(u.preStudy,126)
+  assert.equal(R.transfer(loaded,u,card(2,2,0)).budget,742)
+  Object.assign(u,{preStudy:1390,abs:25,xp:52})
+  loaded.offer=[b]
+  assert.equal(R.trainingGain(loaded,b,u).bank,10)
+  R.feed(loaded,u.id,b.id,false)
+  assert.equal(u.preStudy,1400)
+  assert.equal(u.abs,27)
+  assert.equal(u.xp,10)
+  assert.ok(R.evolve(loaded,0))
+  assert.equal(u.practice,14.1)
+  assert.equal(u.preStudy,undefined)
+  assert.equal(R.evolve(loaded,0),false)
+  assert.equal(u.practice,14.1)
 })

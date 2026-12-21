@@ -252,9 +252,13 @@ export function trainingGain(s, b, a) {
   const old = gain(b)
   const material = b.id < 0 ? old : baseGain(b) + (b.bonusLV || 0)
   const multiplier = match ? 2 : same ? 1.5 : 1
-  const exp =
-    (material + extra) * BASE_PERCENT * multiplier + (b.id < 0 ? 0 : Math.floor((invested(b) * 9) / 10))
-  return { total: exp / 100, extra, credit: credit % 100, exp, same, match }
+  const base = (material + extra) * BASE_PERCENT * multiplier
+  // Train a second-star soldier for their future specialty. A full bank
+  // routes the entire next material back to promotion, including overflow.
+  const split = s.mode==='normal' && a?.lv===2 && a.g<3 && b.id<0 && !match
+  const bank = split ? Math.min(Math.max(0,1400-(a.preStudy||0)), Math.floor(base*(same ? 1/3 : 0.75))) : 0
+  const exp = base-bank + (b.id < 0 ? 0 : Math.floor((invested(b) * 9) / 10))
+  return { total: exp / 100, extra, credit: credit % 100, exp, same, match, ...(bank ? {bank} : {}) }
 }
 // Route one and the same investment to the new recruit OR one remaining
 // ally. No grade grant, mastery recycling or second multiplier on a swap.
@@ -302,7 +306,10 @@ export function estimate(s, id, donor, inherit = true) {
     (!M.canTrain(s, a) && !trainingMarks(a,b,inherit).changed)
   )
     return
-  return previewGrowth(s, a, b, trainingGain(s, b, a).exp, inherit)
+  const q = trainingGain(s,b,a)
+  const next = previewGrowth(s,a,b,q.exp,inherit)
+  if(q.bank) next.preStudy = (a.preStudy||0)+q.bank
+  return next
 }
 function commitProgress(s, u, next) {
   // choose() has already assigned an ID and board position to a recruit.
@@ -372,6 +379,10 @@ export function evolve(s, index) {
   remember(s, u)
   if (u.lv === 3) {
     u.rune = u.lastElement
+    if (u.preStudy) {
+      u.practice = u.preStudy/100
+      delete u.preStudy
+    }
     if (u.xp) {
       u.practice = precision((u.practice || 0) + u.xp / 100)
       delete u.xp

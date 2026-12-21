@@ -4,7 +4,7 @@ import { salute, stance } from './spectacle.mjs'
 import { awakeningFx, awakeningHit } from './awakening-fx.mjs'
 import { slots } from './imprint.mjs'
 import { burst, wave, impact } from './effects.mjs'
-import { lane, project } from './field.mjs'
+import { combatLane as lane, project } from './field.mjs'
 import { pose, cue } from './pixels.mjs'
 // Coordinates, victims and timing come from the recorded fight, including delayed and missed hits.
 const center = 'translate(-50%,-50%) '
