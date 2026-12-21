@@ -1,3 +1,4 @@
+import {relics} from './dice-relics.mjs'
 import { rng } from '../game.mjs'
 
 // Stable string IDs also serve as save keys. Charges live only inside fight().
@@ -70,6 +71,8 @@ export const artifacts = {
   fury: ['광전사의 깃발', '아군 병사가 쓰러질 때 남은 병사들의 공격 속도가 6% 증가합니다. 최대 3회.', 'flag'],
   elite: ['정예 부대', '다섯 명 이하로 출전하면 군단의 최대 체력과 공격력이 13% 증가합니다.', 'king'],
 }
+for(const [id,[name,,desc]] of Object.entries(relics))
+  Object.defineProperty(artifacts,id,{value:[name,desc,'gem'],enumerable:false})
 export const affinityText = [
   ['공격 +10% · 화상', '주변 2명에게 화상 확산', '불붙은 적 처치 시 연쇄 폭발 · 보스 5타 폭발'],
   ['공격 시 둔화', '5타마다 빙결 · 보스 방어 감소', '해빙 폭발 · 5초마다 눈보라'],
@@ -99,7 +102,7 @@ export function stock(s) {
   s.attempted = false
   s.refunds = 0
 }
-export const remaining = (s) => Object.keys(artifacts).filter((id) => !s.artifacts.includes(id))
+export const remaining = (s) => Object.keys(s.diceMode?relics:artifacts).filter((id) => !s.artifacts.includes(id))
 export const gatePool = (s) => remaining(s).filter((id) => !royal.includes(id))
 export const dropRate = (s) => (s.r % 5 ? 0 : s.r % 10 ? (s.nodes?.includes('hunt') ? 25 : 20) : 100)
 // Keep the probability visible before combat without leaking the actual roll.
@@ -140,7 +143,7 @@ export function award(s) {
     const primary = s.r % { easy: 10, normal: 20, hard: 30 }[s.mode] === 0 ? rare : common
     const rand = rng(s.seed, s.r, 8110)
     b.draft = pick(Object.fromEntries(primary.map((k) => [k, true])), [], rand, 3)
-    b.draft.push(...pick(artifacts, [...s.artifacts, ...b.draft], rand, 3 - b.draft.length))
+    b.draft.push(...pick(s.diceMode?relics:artifacts, [...s.artifacts, ...b.draft], rand, 3 - b.draft.length))
     if (b.draft.length === 1) chooseRelic(s, 0)
     return
   }
@@ -209,10 +212,10 @@ export function equip(s, i) {
     !Number.isInteger(i) ||
     !fieldBuffs[id] ||
     s.fieldBuffs.includes(id) ||
-    s.mp < priceFor(s, id) + (s.army.length ? 0 : 3)
+    s.dice || (s.diceMode?s.gold:s.mp) < priceFor(s, id) + (s.diceMode||s.army.length ? 0 : 3)
   )
     return false
-  s.mp -= priceFor(s, id)
+  s[s.diceMode?"gold":"mp"] -= priceFor(s, id)
   s.fieldBuffs.push(id)
   return true
 }

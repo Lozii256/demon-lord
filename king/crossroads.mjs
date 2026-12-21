@@ -7,7 +7,7 @@ export const tales = [
     '도망쳐 온 농민',
     '용사들이 저희 마을의 겨울 식량까지 가져갔어요. 마계에서 지내도 될까요?',
     '정착을 돕는다',
-    '다음 세 웨이브에 각각 2 MP',
+    '다음 세 웨이브에 각각 2 행동력',
     '호위병을 붙인다',
     '다음 관문에서 모든 아군에게 보호막 40',
   ],
@@ -23,9 +23,9 @@ export const tales = [
     '수도에서 온 밀서',
     '왕국의 세금 장부입니다. 이대로 두면 마을이 또 불탈 겁니다.',
     '마을을 대피시킨다',
-    '생명 1 회복 · 가득 찼으면 3 MP',
+    '생명 1 회복 · 가득 찼으면 3 행동력',
     '마법으로 장부를 복제한다',
-    '즉시 5 MP',
+    '즉시 5 행동력',
   ],
 ]
 export function story(s, b) {
@@ -47,7 +47,7 @@ export function describeStory(s) {
   const { type, id, m } = s.history.at(-1).story
   const data = [...tales[type]]
   if (type === 2 && s.life >= 3) {
-    data[3] = '즉시 3 MP'
+    data[3] = '즉시 3 행동력'
     data[4] = '밀서로 적의 습격에 대비한다'
     data[5] = '다음 관문에서 모든 아군에게 보호막 40'
   }
@@ -56,8 +56,8 @@ export function describeStory(s) {
     const p = planMarks(u, m)
     data[3] = u.title + ' · 숙련 +6 (3성부터 사용)'
     if (!p.changed) {
-      data[4] = '마력을 회수한다'
-      data[5] = '각인 변경 없이 3 MP 획득'
+      data[4] = '행동력을 회수한다'
+      data[5] = '각인 변경 없이 3 행동력 획득'
       return data
     }
     const before =

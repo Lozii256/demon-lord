@@ -37,7 +37,7 @@ export function result(row, n) {
   }
   throw Error('Invalid summon distribution')
 }
-export const drawCost = (s) => cost - Number((!s.attempted && s.artifacts?.includes('coupon')) || false)
+export const drawCost = (s) => s.diceMode?1:cost - Number((!s.attempted && s.artifacts?.includes('coupon')) || false)
 // First arrivals never carry legendary or mythic grades.
 export const twinGrades = [4000,3846,2000,125,29] // basis points
 export function twinGrade(n, safe=false) {

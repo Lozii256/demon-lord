@@ -61,7 +61,7 @@ const escort = [
 export const get = C.get
 export const ready = (u) => u && u.lv < 3 && u.abs >= goal(u)
 export const free = (s) => s.army.length < s.level
-export const idle = (s) => s.phase === 'prep' && !s.offer && !s.pending
+export const idle = (s) => s.phase === 'prep' && !s.dice && !s.offer && !s.pending
 export const order = (a, b) => b.g - a.g || b.lv - a.lv || b.abs - a.abs || a.id - b.id
 export const fodder = (u) => C.food(u)
 function remember(s, u) {
@@ -140,7 +140,7 @@ export function fresh(seed, last, trait = 0, mode = last?.mode ?? 'normal') {
   return readyRun
 }
 export function draw(s, mode) {
-  return idle(s) && rollGate(s, mode)
+  return !s.diceMode && idle(s) && rollGate(s, mode)
 }
 function revealTwin(s) {
   if (s.twin) {
@@ -439,6 +439,7 @@ export function rewardMP(s, win) {
 }
 export function rewards(s, win = true) {
   const kind = win ? loot(s) : 'none'
+  if(s.diceMode)return {mp:s.r===limit(s)?0:win?(s.r<=15?3:2)+Number(s.r%5===0):1,stones:stoneReward(s,win),kind}
   return { mp: rewardMP(s, win), stones: stoneReward(s, win), kind }
 }
 export const battleXP = (wave, win) => (!win ? 15 : wave % 10 === 0 ? 100 : wave % 5 === 0 ? 50 : 30)
@@ -446,7 +447,9 @@ export const progressReady = (s, u) => ready(u) || M.ready(s, u)
 export function settle(s, b) {
   if (s.phase !== 'battle' || !b || b.r !== s.r) return false
   const { mp, stones } = rewards(s, b.win)
-  C.settleRound(s, b, () => ({ mp, stones }), limit(s))
+  const gold=s.diceMode&&b.win?(s.r%5===0?5:2):0
+  if(s.diceMode)s.gold+=gold
+  C.settleRound(s, b, () => s.diceMode?{mp,stones,gold}:{mp,stones}, limit(s))
   if (s.phase === 'end') delete s.held
   s.stones += stones
   s.history.at(-1).relics = b.relics || {}

@@ -6727,3 +6727,14 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #carry .dragProgress {color:#acbcd3;font-size:13px}
 #carry .dragMark {color:#a0e4d3;font-size:13px}
 #carry .dragMark:empty {display:none}
+#diceBoard,.diceGrid{display:grid;grid-template-columns:repeat(3,102px);gap:14px;justify-content:center;padding:15px}
+#screen .dieFace{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;width:102px;height:106px;color:var(--tint);background:linear-gradient(145deg,#414057,#171a29);border:2px solid #76718c;border-radius:15px;box-shadow:inset 0 3px #ffffff22,0 6px #101121;padding:3px}
+#screen .dieFace img{width:68px;height:68px;image-rendering:pixelated;object-fit:contain}
+#screen .dieFace small{font-size:15px;white-space:nowrap;color:inherit}
+#screen .linkedDice{border-color:var(--tint);box-shadow:inset 0 0 15px #ffffff19,0 4px #101121,0 0 12px var(--tint)}
+#screen button.dieFace:hover{outline:3px solid #ffec9b}
+#screen .diceChoice{text-align:center;display:grid;gap:10px}
+#screen .diceChoice .opts{flex-wrap:wrap}
+#screen .gateArt .cardBack,#automation[hidden]{display:none!important}
+.rattling .dieFace{animation:tossDice .38s ease-out both;animation-delay:calc(var(--n)*30ms)}
+@keyframes tossDice{from{transform:translateY(-22px) rotateX(250deg) rotateZ(35deg);opacity:.2}70%{transform:translateY(5px) rotateX(-24deg)}to{transform:none;opacity:1}}

@@ -7,11 +7,11 @@ export const trainingNodes = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ'].map((rank, i) => ({
   requires: i ? 'training' + i : null,
 }))
 export const utilityNodes = [
-  ['luck', '마계의 문', 1, '일반 → 고급 확률 1%p 이동'],
+  ['luck', '행운의 눈', 1, '일반 → 고급 확률 1%p 이동'],
   ['ink', '각인 연구', 1, '능력치 각인의 이점 10% 강화'],
-  ['hunt', '유물 탐색', 2, '문 유물 +1%p · 중간 보스 +5%p'],
-  ['refund', '마력 제어', 2, '실패 시 12% 확률로 1 MP 환급'],
-  ['trade', '상인 협약', 1, '상품 4개 · 각각 1 MP 할인'],
+  ['hunt', '유물 탐색', 2, '중간 보스 +5%p'],
+  ['refund', '행동력 회수', 2, '실패 시 12% 확률로 행동력 1 환급'],
+  ['trade', '상인 협약', 1, '상품 4개 · 각각 1 골드 할인'],
   ['manual', '전투 교본', 3, '특화·각성 14 / 32 / 54 · 쉬움 13 / 25 / 36'],
 ].map(([id, name, cost, effect]) => ({ id, name, cost, effect }))
 export const coreNodes = [...trainingNodes, ...utilityNodes]
