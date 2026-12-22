@@ -1,0 +1,547 @@
+{
+  "build": "9b84fe697ff140b767f063334e0fc7e3dc5a59e658767850d36813659f5daf8a",
+  "browser": "156.0.8078.129",
+  "seed": 20261222,
+  "mode": "normal",
+  "initialMP": 5,
+  "errors": [],
+  "tests": [
+    {
+      "name": "Control+f",
+      "width": 1280,
+      "expected": "prep",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "Control+m",
+      "width": 1280,
+      "expected": "prep",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "Control+n",
+      "width": 1280,
+      "expected": "prep",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "Control+s",
+      "width": 1280,
+      "expected": "prep",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "Meta+b",
+      "width": 1280,
+      "expected": "prep",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "Alt+f",
+      "width": 1280,
+      "expected": "prep",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "Control+Space",
+      "width": 1280,
+      "expected": "prep",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "IME composition",
+      "width": 1280,
+      "expected": "prep",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "IME keyCode 229",
+      "width": 1280,
+      "expected": "prep",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "Korean physical M",
+      "width": 1280,
+      "expected": "roll",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 4,
+        "dice": true,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": false,
+      "ok": true
+    },
+    {
+      "name": "Korean physical F",
+      "width": 1280,
+      "expected": "battle",
+      "actual": {
+        "mode": "normal",
+        "phase": "battle",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": false,
+      "ok": true
+    },
+    {
+      "name": "hold Space / n / release",
+      "width": 1280,
+      "expected": "nodes",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": true,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "hold Space / b / release",
+      "width": 1280,
+      "expected": "book",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "도감",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "hold Space / s / release",
+      "width": 1280,
+      "expected": "shop",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "마왕군 상점　5 G",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "hold Space / Tab / release",
+      "width": 1280,
+      "expected": "prep",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "hold Space / Escape / release",
+      "width": 1280,
+      "expected": "prep",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "hold Space / mouse / release",
+      "width": 1280,
+      "expected": "settings",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "설정 · 마계 방어전",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "hold Space / focus moves / release",
+      "width": 1280,
+      "expected": "prep",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "hold Space / blur / release",
+      "width": 1280,
+      "expected": "prep",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "Tab to button / Space",
+      "width": 1280,
+      "expected": "difficulty",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "난이도 선택",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "Tab to shop / Space",
+      "width": 1600,
+      "expected": "shop",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "마왕군 상점　5 G",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "settings slider / N",
+      "width": 1600,
+      "expected": "settings",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "설정 · 마계 방어전",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "plain s",
+      "width": 1600,
+      "expected": "shop",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "마왕군 상점　5 G",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "plain b",
+      "width": 1600,
+      "expected": "book",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "도감",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "plain n",
+      "width": 1600,
+      "expected": "nodes",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": true,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "plain m",
+      "width": 1600,
+      "expected": "roll",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 4,
+        "dice": true,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": false,
+      "ok": true
+    },
+    {
+      "name": "plain Space",
+      "width": 1600,
+      "expected": "roll",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 4,
+        "dice": true,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": false,
+      "ok": true
+    },
+    {
+      "name": "plain f",
+      "width": 1600,
+      "expected": "battle",
+      "actual": {
+        "mode": "normal",
+        "phase": "battle",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": false,
+      "ok": true
+    },
+    {
+      "name": "battle / Ctrl+Space",
+      "width": 1600,
+      "expected": "battle",
+      "actual": {
+        "mode": "normal",
+        "phase": "battle",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": false,
+      "ok": true
+    },
+    {
+      "name": "battle / Space",
+      "width": 1600,
+      "expected": "paused",
+      "actual": {
+        "mode": "normal",
+        "phase": "battle",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": true
+      },
+      "runUnchanged": false,
+      "ok": true
+    },
+    {
+      "name": "battle / Escape / Space",
+      "width": 1600,
+      "expected": "battle",
+      "paused": "▶　전투 재개",
+      "actual": {
+        "mode": "normal",
+        "phase": "battle",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": false,
+      "ok": true
+    },
+    {
+      "name": "nodes / tabs and pacts / Escape",
+      "width": 1600,
+      "expected": "prep",
+      "focus": [
+        "nodeTab:1",
+        "pickPact:2",
+        "pickPact:4",
+        "nodeTab:0",
+        "nodeTab:1"
+      ],
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "shop / Escape",
+      "width": 1280,
+      "expected": "prep",
+      "actual": {
+        "mode": "normal",
+        "phase": "prep",
+        "mp": 5,
+        "dice": false,
+        "nodes": false,
+        "title": "",
+        "paused": false
+      },
+      "runUnchanged": true,
+      "ok": true
+    }
+  ],
+  "meetsTarget": 33
+}

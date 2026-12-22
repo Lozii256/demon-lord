@@ -3202,6 +3202,22 @@ footer #go {
   font-size: 19px;
   height: 56px;
 }
+#playback .tool:has(small) {
+  flex-direction: column;
+  justify-content: center;
+  padding: 2px 14px;
+  line-height: 1.2;
+}
+#playback .tool small {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+#screen #playback [data-act=skipToHand] {
+  background: linear-gradient(#ffe19b,#e6a950);
+  color: #271922;
+  border-color: #ffe7a3;
+}
 #boss {
   position: absolute;
   top: 101px;
@@ -4246,6 +4262,23 @@ footer #go {
   background: #102541;
   margin: 8px 0;
 }
+#handDialog[open] {
+  max-height: calc(100dvh - 18px);
+  overflow: auto;
+}
+#handDialog[open] p {margin-bottom: 5px}
+#handDialog[open] h2:focus {outline: none; text-shadow: 0 2px 5px #080413}
+#handDialog[open]::backdrop {background: #060412de}
+#handDialog .handWait {
+  margin-bottom: 14px;
+  color: #ffdf99;
+  font-size: 17px;
+  font-weight: 700;
+  word-break: keep-all;
+}
+.phone #handDialog .handWait {font-size: 14px; margin-bottom: 8px}
+.phone.widePhone #handDialog[open] {padding: 4px 12px}
+.phone.widePhone #handDialog[open] .eye {display: none}
 #handDialog .handResume {
   margin-bottom: 6px;
   color: #98ffdc;
@@ -7024,7 +7057,7 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 .phone.widePhone #handDialog .eye{width:52px}
 .phone.widePhone #handDialog p{margin-bottom:10px}
 .phone.widePhone #handDialog .powers button{padding:7px 10px}
-.phone.widePhone #handDialog [data-power=hold]{grid-column:auto;justify-self:stretch}
+.phone #handDialog [data-power=hold]{grid-column:auto;justify-self:stretch}
 .phone #screen #field #hint{display:none}
 .phone #screen .side.sheet #tray{overflow-y:auto}
 .phone #screen .side.drawn .rosterActions button,.phone #screen .side.sheet button{min-height:55px}

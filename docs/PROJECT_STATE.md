@@ -1,6 +1,6 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신일 2026-12-22 KST · v0.12.25 P13 · PC 조작 및 전략 선택 편의성을 우선한다. 같은 특화의 반복 확인을 선택적으로 생략하고 새 단계는 안내한다. 공개판 v0.12.22 유지.
+갱신일 2026-12-22 KST · v0.12.25 P13 · PC 조작 및 전략 선택 편의성을 우선한다. 권능까지 스킵, 수동 배속·복귀 및 오입력 보호를 적용했다. 공개판 v0.12.22 유지.
 
 | 구분 | 확인한 상태 |
 |---|---|
@@ -8,17 +8,24 @@
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
 | 현재 작업 기준 | `codex/demon-lord-v0.12.25` — 최신 v0.12.24의 10ea2e0에서 분기한 개발 후보, 공개판 아님 |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.24` / `10ea2e0d4ada509bc0928299b25fe256c48f9034` |
-| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) → 26~29R 안내 (0d27730 기준, REQ-164~170) → 31~40R 안내 (332cf00 기준, REQ-171~177) → PC 조작·성장 표시 (7d5cadc 기준, REQ-178~182) → 특화 재확인 개선 (66bc9da 기준, REQ-183~187) |
-| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 특화 개선 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/pc-deferral/verify.sh` |
+| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) → 26~29R 안내 (0d27730 기준, REQ-164~170) → 31~40R 안내 (332cf00 기준, REQ-171~177) → PC 조작·성장 표시 (7d5cadc 기준, REQ-178~182) → 특화 재확인 개선 (66bc9da 기준, REQ-183~187) → 재생·권능 조작 (d2fb69a 기준, REQ-188~193) |
+| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 재생·권능 개선 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/pc-skip/verify.sh` |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,537,108 bytes, SHA256 7f3ccb001bd87e0ec3f069940054827e631759af6c9f59c7ffadd0d90d2b37e6) |
+| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,540,752 bytes, SHA256 9b84fe697ff140b767f063334e0fc7e3dc5a59e658767850d36813659f5daf8a) |
 | 과거 v0.12.22 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
-| 검수 상태 | 기본 199·추가 26·탐색 39 통과, 전투 전 특화 독립 검수 13건·PC 입력 65건 통과. 사람 PC 체감 미검증, 출시 차단 |
+| 검수 상태 | 기본 199·추가 26·탐색 39 통과, 권능 독립 검수 17건·PC 입력 65건 통과. 사람 PC 체감 미검증, 출시 차단 |
 
+
+## 전투 스킵·배속·마왕의 손 · REQ-188~193 · 2026-12-22 KST
+
+- [기준 d2fb69a](https://github.com/Lozii256/demon-lord/commit/d2fb69a737363ea2765aec4f853b72f7b2c488ec)에서 king/ui.mjs, king/hand-view.mjs, king/style.css를 수정했다. [실행 원본과 재현 명령](validation/v0.12.25/pc-skip/README.md)을 기록했다. 증거 대조는 `bash tools/pc-skip/verify.sh`.
+- 100% 충전 상태에서는 ‘권능까지 스킵’으로 첫 위기에서 정지한다. 승리 시 권능을 생략하는 기존 기능은 ‘바로 스킵’으로 유지한다. 권능 자동 소비와 재접속 후 일시정지 불가, 31R 이후 수동 배속 초기화를 수정했다. 숫자키 1·2·3으로 직접 속도를 바꿀 수 있다.
+- 쉬움·보통 0노드 3원정씩 각 90전에서 충전 28전 중 첫 위기 10회 모두 시점·선택 일치, 위기 없는 18전에서 추가 확인창 없음. 보스·전투·보상 수치와 공개판 v0.12.22 유지.
+- 활성 193건 중 VERIFIED 165건. TODO 5, IN_PROGRESS 1, IMPLEMENTED 10, BLOCKED 12. 사람의 PC 체감·실제 모바일·보통 60R UI 완주 미검증. REQ-90 진행 중과 REQ-139 차단 유지. 다음 점검 후보는 노드 누적 단계별 성장 경로와 조합 선택 다양성이다. 이번 차수에서 추가 노드나 밸런스 변경을 확정하지 않았다.
 
 ## 전투 전 특화 재확인 개선 · REQ-183~187 · 2026-12-22 KST
 

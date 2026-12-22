@@ -193,6 +193,12 @@
 | REQ-20261222-185 | VERIFIED | 미룬 특화의 수동 선택과 숙련, 닫기·필수 진화·저장 복구·새 원정 분리를 검증한다. | king/ui.mjs 특화 메뉴·저장 | [검수](validation/v0.12.25/pc-deferral/qa/results.json) 숙련·직접 선택·개별 다시 알림, 닫기·진화·관문·이전 슬롯·새 원정과 최종판 10회 복구 확인 |
 | REQ-20261222-186 | VERIFIED | 수정 전후 PC 동일 시드에서 확인 수와 전투 결과를 대조하고 화면·입력 회귀를 점검한다. | pc-deferral/play 및 layout | [검산](validation/v0.12.25/pc-deferral/play/README.md) 보통 13→1회·쉬움 9→1회, 대조 원정 0회 유지. 전투 90쌍·복구 12쌍 일치. 화면별 각 10건 통과 |
 | REQ-20261222-187 | VERIFIED | 독립 검수와 자동 회귀를 수행하고 근거·잔여 과제를 관리 문서에 기록한다. | pc-deferral/qa, tools/pc-deferral, TEST_PLAN | [종합 검증](validation/v0.12.25/pc-deferral/README.md) 독립 13건·교본 4건·PC 입력 65건·자동 회귀 264건 통과. 107개 모듈 중 UI만 변경, 공개판 보존 |
+| REQ-20261222-188 | VERIFIED | 권능 100%의 위기 선택이 스킵 시점에 따라 달라지는 경로를 실제 게임에서 재현한다. | PC 보통 5R·15R | [재현](validation/v0.12.25/pc-skip/play/README.md) 시드 1 15R, 즉시 스킵은 생략, 재생은 첫 위기 22틱. 5R Enter 연타와 Space 오발 재현 |
+| REQ-20261222-189 | VERIFIED | 기존 승리 스킵을 유지하면서, 빠른 진행으로도 첫 권능 선택에 멈추는 수단과 구별되는 안내를 제공한다. | king/ui.mjs, king/style.css | [검수](validation/v0.12.25/pc-skip/qa/README.md) 권능까지 스킵은 5R 승리 22틱과 6R 패배 467틱에 정지, 기존 스킵·미충전·위기 없음 유지 |
+| REQ-20261222-190 | VERIFIED | 배속을 명확히 표시하고 1·2·3배 및 31R 이후 직접 고른 속도가 권능 결정 뒤에도 유지되도록 한다. | king/ui.mjs 전투 재생 | [31R](validation/v0.12.25/pc-skip/speed.json) 숫자키와 버튼, 수동 1배 유지와 1·2·3배 복구, 재접속 후 정지·재개. 8회 정산 상태 해시 일치 |
+| REQ-20261222-191 | VERIFIED | 권능 선택 대기 중 연타·오입력·중복 정산을 예방하고, 선택·취소 제한·재접속·리플레이를 검증한다. | king/hand-view.mjs, king/ui.mjs | [독립 검수](validation/v0.12.25/pc-skip/qa/final.json) 17건 통과. 입력 오발 방지, 대기 복원 5회, 결과 복원 15회, 다시보기 8회 및 중복 정산 방지 |
+| REQ-20261222-192 | VERIFIED | 쉬움과 보통 PC에서 실제 게임 조작으로 수정 전후의 권능·승패·전투 결과·보상을 같은 조건에서 대조한다. | pc-skip/play | [원정 검산](validation/v0.12.25/pc-skip/play/README.md) 3배속 보통·쉬움 각 빌드 90전. 100%인 28전 중 선택 10회 일치, 위기 없음 18회, 복구 12쌍 일치 |
+| REQ-20261222-193 | VERIFIED | 독립 QA, PC·터치 조작·화면과 기존 특화·입력·자동 회귀를 확인하고 미검증 항목을 기록한다. | pc-skip 및 tools/pc-skip | [종합 검증](validation/v0.12.25/pc-skip/README.md) 독립 17건·최종 화면 12건·일반 입력 65건·이전 PC 26건·자동 264건 및 특화 보류 결합 시험 통과 |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.

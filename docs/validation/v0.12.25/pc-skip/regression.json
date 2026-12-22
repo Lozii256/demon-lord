@@ -1,0 +1,58 @@
+{
+  "build": "9b84fe697ff140b767f063334e0fc7e3dc5a59e658767850d36813659f5daf8a",
+  "runs": {
+    "basic": [
+      "ℹ tests 199",
+      "ℹ suites 0",
+      "ℹ pass 199",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 129896.226298"
+    ],
+    "extra": [
+      "ℹ tests 26",
+      "ℹ suites 0",
+      "ℹ pass 26",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 1667.00174"
+    ],
+    "series": [
+      "ℹ tests 39",
+      "ℹ suites 0",
+      "ℹ pass 39",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 36839.482319"
+    ],
+    "hand": [
+      "winning boss skip",
+      "reload + hold",
+      "revive reversed loss",
+      "boss interrupted, reload committed",
+      "guard + reskip",
+      "live hold and rage",
+      "misses 334 20 []"
+    ],
+    "grid": [
+      "Grid: prefix, miss oscillator, chord, tension, skip passed"
+    ],
+    "old": {
+      "jobVariants": 149,
+      "allRanged": 71,
+      "roundModeChecks": 720,
+      "moveSequences": 6,
+      "actualMoves": 18,
+      "testedSelections": 1008,
+      "blocked": 4,
+      "extra": 16,
+      "incomingSuppressed": true
+    }
+  }
+}

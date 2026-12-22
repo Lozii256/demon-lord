@@ -47,13 +47,15 @@ export function gauge(s){
  meter.classList.toggle('full',amount===100)
  meter.innerHTML=eye+'<span class="powerTrack"><i><b>'+amount+'%</b></i></span>'
 }
-export function promptHand(c,commit,restored=false){
+export function promptHand(c,commit,restored=false,skip=false){
  const d=document.createElement('dialog')
  d.id='handDialog'
  d.setAttribute('aria-label','마왕의 손')
  const powers=choices(c)
+ const hold=powers.find(([key])=>key==='hold')
+ hold[2]=skip?'100% 유지 · 결과로 이동':'100% 유지 · 전투 계속'
  if(!c.casting)powers.unshift(powers.splice(1,1)[0])
- d.innerHTML='<div class="eye">'+eye+'</div><h2>마왕의 손 · '+c.reason+'</h2><p>아군 생존 '+c.alive+' / '+c.total+'　·　남은 적 체력 '+Math.ceil(c.hp).toLocaleString('ko-KR')+'</p><div class="powers">'+powers.map(([key,name,detail])=>'<button data-power="'+key+'"><strong>'+name+'</strong>'+detail+'</button>').join('')+'</div>'
+ d.innerHTML='<div class="eye">'+eye+'</div><h2 tabindex="-1" autofocus>마왕의 손 · '+c.reason+'</h2><p>아군 생존 '+c.alive+' / '+c.total+'　·　남은 적 체력 '+Math.ceil(c.hp).toLocaleString('ko-KR')+'</p><div class="handWait">선택할 때까지 정지 · 권능 사용 시 100% 소모</div><div class="powers">'+powers.map(([key,name,detail])=>'<button data-power="'+key+'"><strong>'+name+'</strong>'+detail+'</button>').join('')+'</div>'
  if(restored){
   const notice=document.createElement('div')
   notice.className='handResume'
@@ -63,7 +65,12 @@ export function promptHand(c,commit,restored=false){
   d.querySelector('h2').after(notice)
  }
  d.oncancel=e=>e.preventDefault()
- d.onkeydown=e=>e.stopPropagation()
+ // Enter held on Skip and Space intended for Pause must never spend the gauge.
+ d.onkeydown=e=>{
+  e.stopPropagation()
+  if((e.key==='Enter'||e.code==='Space') &&
+     (e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||!e.target.closest('button')))e.preventDefault()
+ }
  d.onclick=e=>{
   e.stopPropagation()
   const b=e.target.closest('button')

@@ -1,0 +1,877 @@
+{
+  "version": "final",
+  "build": "9b84fe697ff140b767f063334e0fc7e3dc5a59e658767850d36813659f5daf8a",
+  "browser": "156.0.8078.129",
+  "seed": 1,
+  "tests": [
+    {
+      "name": "won / ordinary skip",
+      "round": 5,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 1,
+      "skip": "skipBattle",
+      "power": null,
+      "actions": [
+        "#go",
+        "skipTalk",
+        "!Space",
+        "skipBattle",
+        "replayBattle",
+        "skipBattle",
+        "reload"
+      ],
+      "unassisted": {
+        "win": true,
+        "at": 22,
+        "reason": "보스 궁극기 직전"
+      },
+      "pausedBeforeSkip": true,
+      "result": {
+        "win": true,
+        "hand": 100,
+        "used": null,
+        "life": 3,
+        "mp": 9,
+        "gold": 10,
+        "stones": 1,
+        "time": 51.25,
+        "history": 1,
+        "sha256": "069f2c4a4a3c9089336b513204fecb6e1f4e5025b500c2a92cd1acf4e6b53f17"
+      },
+      "replayUnchanged": true,
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1280
+    },
+    {
+      "name": "won / live hold",
+      "round": 5,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 3,
+      "skip": null,
+      "power": "hold",
+      "actions": [
+        "#go",
+        "skipTalk",
+        "!Escape",
+        "!f",
+        "!n",
+        "@hold",
+        "skipBattle",
+        "replayBattle",
+        "skipBattle",
+        "reload"
+      ],
+      "unassisted": {
+        "win": true,
+        "at": 22,
+        "reason": "보스 궁극기 직전"
+      },
+      "waiting": {
+        "skip": false,
+        "at": 22
+      },
+      "powers": [
+        "break",
+        "guard",
+        "rage",
+        "hold"
+      ],
+      "initialPowerFocus": null,
+      "decision": {
+        "key": "hold",
+        "at": 22,
+        "casting": true
+      },
+      "result": {
+        "win": true,
+        "hand": 100,
+        "used": "hold",
+        "life": 3,
+        "mp": 9,
+        "gold": 10,
+        "stones": 1,
+        "time": 51.25,
+        "history": 1,
+        "sha256": "106c20357ff0871a292ecbc9f547fb74d50c3d02bb6ce4d7298807e498c14f46"
+      },
+      "replayUnchanged": true,
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1600
+    },
+    {
+      "name": "lost / ordinary skip",
+      "round": 6,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 3,
+      "skip": "skipBattle",
+      "power": "hold",
+      "actions": [
+        "#go",
+        "skipBattle",
+        "reload",
+        "!Escape",
+        "!f",
+        "!n",
+        "@hold",
+        "reload"
+      ],
+      "unassisted": {
+        "win": false,
+        "at": 467,
+        "reason": "전열 붕괴"
+      },
+      "waiting": {
+        "skip": true,
+        "at": 467
+      },
+      "powers": [
+        "raise",
+        "break",
+        "rage",
+        "hold"
+      ],
+      "restored": true,
+      "goEnabledOnRestore": true,
+      "initialPowerFocus": null,
+      "result": {
+        "win": false,
+        "hand": 100,
+        "used": "hold",
+        "life": 2,
+        "mp": 6,
+        "gold": 5,
+        "stones": 0,
+        "time": 33.15,
+        "history": 1,
+        "sha256": "229ddd566bac9a4d373cec89d590d0cb1c358196df8257066b82ae4c9465a385"
+      },
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1280
+    },
+    {
+      "name": "lost / revive",
+      "round": 6,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 3,
+      "skip": "skipBattle",
+      "power": "raise",
+      "actions": [
+        "#go",
+        "skipBattle",
+        "!Escape",
+        "!f",
+        "!n",
+        "@raise",
+        "skipBattle",
+        "replayBattle",
+        "skipBattle",
+        "reload"
+      ],
+      "unassisted": {
+        "win": false,
+        "at": 467,
+        "reason": "전열 붕괴"
+      },
+      "waiting": {
+        "skip": true,
+        "at": 467
+      },
+      "powers": [
+        "raise",
+        "break",
+        "rage",
+        "hold"
+      ],
+      "initialPowerFocus": null,
+      "decision": {
+        "key": "raise",
+        "at": 467,
+        "casting": false
+      },
+      "result": {
+        "win": true,
+        "hand": 0,
+        "used": "raise",
+        "life": 3,
+        "mp": 8,
+        "gold": 7,
+        "stones": 0,
+        "time": 43.65,
+        "history": 1,
+        "sha256": "2281abbece74fe8c9e9e45c83879f5f1996cded233d82b0296792a56a9a42998"
+      },
+      "replayUnchanged": true,
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1600
+    },
+    {
+      "name": "uncharged / 95",
+      "round": 6,
+      "mode": "normal",
+      "charge": 95,
+      "speed": 3,
+      "skip": "skipBattle",
+      "power": null,
+      "actions": [
+        "#go",
+        "skipBattle",
+        "reload"
+      ],
+      "unassisted": {
+        "win": false,
+        "at": null,
+        "reason": null
+      },
+      "result": {
+        "win": false,
+        "hand": 95,
+        "used": null,
+        "life": 2,
+        "mp": 6,
+        "gold": 5,
+        "stones": 0,
+        "time": 33.15,
+        "history": 1,
+        "sha256": "191a3a4f53d3318483c0d95811b6f69918dd57853125bc2e2eb0abebd25d2b62"
+      },
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1280
+    },
+    {
+      "name": "no crisis / ordinary skip",
+      "round": 1,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 3,
+      "skip": "skipBattle",
+      "power": null,
+      "actions": [
+        "#go",
+        "skipBattle",
+        "reload"
+      ],
+      "unassisted": {
+        "win": true,
+        "at": null,
+        "reason": null
+      },
+      "result": {
+        "win": true,
+        "hand": 100,
+        "used": null,
+        "life": 3,
+        "mp": 8,
+        "gold": 7,
+        "stones": 0,
+        "time": 7.35,
+        "history": 1,
+        "sha256": "6f4498f0bfaa5cef7350959d5fcf4fd6f3aacf62af7bcc53f0573cb59e1c7b20"
+      },
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1600
+    },
+    {
+      "name": "Enter auto-repeat on open",
+      "round": 5,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 3,
+      "skip": null,
+      "power": null,
+      "actions": [
+        "#go",
+        "Enter down",
+        "skipTalk",
+        "Enter repeat",
+        "Enter up"
+      ],
+      "unassisted": {
+        "win": true,
+        "at": 22,
+        "reason": "보스 궁극기 직전"
+      },
+      "waiting": {
+        "skip": false,
+        "at": 22
+      },
+      "powers": [
+        "break",
+        "guard",
+        "rage",
+        "hold"
+      ],
+      "initialPowerFocus": null,
+      "afterKey": {
+        "dialog": true,
+        "hand": 100,
+        "decision": null
+      },
+      "ok": true,
+      "width": 1280
+    },
+    {
+      "name": "Space on open",
+      "round": 5,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 3,
+      "skip": null,
+      "power": null,
+      "actions": [
+        "#go",
+        "skipTalk",
+        "!Space"
+      ],
+      "unassisted": {
+        "win": true,
+        "at": 22,
+        "reason": "보스 궁극기 직전"
+      },
+      "waiting": {
+        "skip": false,
+        "at": 22
+      },
+      "powers": [
+        "break",
+        "guard",
+        "rage",
+        "hold"
+      ],
+      "initialPowerFocus": null,
+      "afterKey": {
+        "dialog": true,
+        "hand": 100,
+        "decision": null
+      },
+      "ok": true,
+      "width": 1600
+    },
+    {
+      "name": "won / stop and hold",
+      "round": 5,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 1,
+      "skip": "skipToHand",
+      "power": "hold",
+      "actions": [
+        "#go",
+        "skipTalk",
+        "!Space",
+        "skipToHand",
+        "reload",
+        "!Escape",
+        "!f",
+        "!n",
+        "@hold",
+        "replayBattle",
+        "skipBattle",
+        "reload"
+      ],
+      "unassisted": {
+        "win": true,
+        "at": 22,
+        "reason": "보스 궁극기 직전"
+      },
+      "pausedBeforeSkip": true,
+      "waiting": {
+        "skip": true,
+        "at": 22
+      },
+      "powers": [
+        "break",
+        "guard",
+        "rage",
+        "hold"
+      ],
+      "restored": true,
+      "goEnabledOnRestore": true,
+      "initialPowerFocus": null,
+      "result": {
+        "win": true,
+        "hand": 100,
+        "used": "hold",
+        "life": 3,
+        "mp": 9,
+        "gold": 10,
+        "stones": 1,
+        "time": 51.25,
+        "history": 1,
+        "sha256": "106c20357ff0871a292ecbc9f547fb74d50c3d02bb6ce4d7298807e498c14f46"
+      },
+      "replayUnchanged": true,
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1280
+    },
+    {
+      "name": "won / break",
+      "round": 5,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 1,
+      "skip": "skipToHand",
+      "power": "break",
+      "actions": [
+        "#go",
+        "skipTalk",
+        "!Space",
+        "skipToHand",
+        "!Escape",
+        "!f",
+        "!n",
+        "@break",
+        "skipBattle",
+        "replayBattle",
+        "skipBattle",
+        "reload"
+      ],
+      "unassisted": {
+        "win": true,
+        "at": 22,
+        "reason": "보스 궁극기 직전"
+      },
+      "pausedBeforeSkip": true,
+      "waiting": {
+        "skip": true,
+        "at": 22
+      },
+      "powers": [
+        "break",
+        "guard",
+        "rage",
+        "hold"
+      ],
+      "initialPowerFocus": null,
+      "decision": {
+        "key": "break",
+        "at": 22,
+        "casting": true
+      },
+      "result": {
+        "win": true,
+        "hand": 0,
+        "used": "break",
+        "life": 3,
+        "mp": 9,
+        "gold": 10,
+        "stones": 1,
+        "time": 45.25,
+        "history": 1,
+        "sha256": "a66f111efff7c244243d085b191b3cfbf723200ddccbe139dafbdd81698e6f71"
+      },
+      "replayUnchanged": true,
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1600
+    },
+    {
+      "name": "lost / stop and hold",
+      "round": 6,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 3,
+      "skip": "skipToHand",
+      "power": "hold",
+      "actions": [
+        "#go",
+        "skipToHand",
+        "reload",
+        "!Escape",
+        "!f",
+        "!n",
+        "@hold",
+        "replayBattle",
+        "skipBattle",
+        "reload"
+      ],
+      "unassisted": {
+        "win": false,
+        "at": 467,
+        "reason": "전열 붕괴"
+      },
+      "waiting": {
+        "skip": true,
+        "at": 467
+      },
+      "powers": [
+        "raise",
+        "break",
+        "rage",
+        "hold"
+      ],
+      "restored": true,
+      "goEnabledOnRestore": true,
+      "initialPowerFocus": null,
+      "result": {
+        "win": false,
+        "hand": 100,
+        "used": "hold",
+        "life": 2,
+        "mp": 6,
+        "gold": 5,
+        "stones": 0,
+        "time": 33.15,
+        "history": 1,
+        "sha256": "229ddd566bac9a4d373cec89d590d0cb1c358196df8257066b82ae4c9465a385"
+      },
+      "replayUnchanged": true,
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1280
+    },
+    {
+      "name": "lost / revive after reload",
+      "round": 6,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 3,
+      "skip": "skipToHand",
+      "power": "raise",
+      "actions": [
+        "#go",
+        "skipToHand",
+        "reload",
+        "!Escape",
+        "!f",
+        "!n",
+        "@raise",
+        "#go",
+        "#go",
+        "skipBattle",
+        "replayBattle",
+        "skipBattle",
+        "reload"
+      ],
+      "unassisted": {
+        "win": false,
+        "at": 467,
+        "reason": "전열 붕괴"
+      },
+      "waiting": {
+        "skip": true,
+        "at": 467
+      },
+      "powers": [
+        "raise",
+        "break",
+        "rage",
+        "hold"
+      ],
+      "restored": true,
+      "goEnabledOnRestore": true,
+      "initialPowerFocus": null,
+      "decision": {
+        "key": "raise",
+        "at": 467,
+        "casting": false
+      },
+      "goPauseResume": true,
+      "result": {
+        "win": true,
+        "hand": 0,
+        "used": "raise",
+        "life": 3,
+        "mp": 8,
+        "gold": 7,
+        "stones": 0,
+        "time": 43.65,
+        "history": 1,
+        "sha256": "2281abbece74fe8c9e9e45c83879f5f1996cded233d82b0296792a56a9a42998"
+      },
+      "replayUnchanged": true,
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1600
+    },
+    {
+      "name": "lost / rage",
+      "round": 6,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 3,
+      "skip": "skipToHand",
+      "power": "rage",
+      "actions": [
+        "#go",
+        "!Space",
+        "skipToHand",
+        "!Escape",
+        "!f",
+        "!n",
+        "@rage",
+        "skipBattle",
+        "reload"
+      ],
+      "unassisted": {
+        "win": false,
+        "at": 467,
+        "reason": "전열 붕괴"
+      },
+      "pausedBeforeSkip": true,
+      "waiting": {
+        "skip": true,
+        "at": 467
+      },
+      "powers": [
+        "raise",
+        "break",
+        "rage",
+        "hold"
+      ],
+      "initialPowerFocus": null,
+      "decision": {
+        "key": "rage",
+        "at": 467,
+        "casting": false
+      },
+      "result": {
+        "win": false,
+        "hand": 0,
+        "used": "rage",
+        "life": 2,
+        "mp": 6,
+        "gold": 5,
+        "stones": 0,
+        "time": 33.15,
+        "history": 1,
+        "sha256": "a5dd3fa243066e817c21d3186b6e6242edb294dd96626cf938b397e6300dd590"
+      },
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1280
+    },
+    {
+      "name": "lost / guard",
+      "round": 10,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 1,
+      "skip": "skipToHand",
+      "power": "guard",
+      "actions": [
+        "#go",
+        "skipTalk",
+        "!Space",
+        "skipToHand",
+        "!Escape",
+        "!f",
+        "!n",
+        "@guard",
+        "skipBattle",
+        "replayBattle",
+        "skipBattle",
+        "reload"
+      ],
+      "unassisted": {
+        "win": false,
+        "at": 22,
+        "reason": "보스 궁극기 직전"
+      },
+      "pausedBeforeSkip": true,
+      "waiting": {
+        "skip": true,
+        "at": 22
+      },
+      "powers": [
+        "break",
+        "guard",
+        "rage",
+        "hold"
+      ],
+      "initialPowerFocus": null,
+      "decision": {
+        "key": "guard",
+        "at": 22,
+        "casting": true
+      },
+      "result": {
+        "win": false,
+        "hand": 0,
+        "used": "guard",
+        "life": 2,
+        "mp": 6,
+        "gold": 5,
+        "stones": 0,
+        "time": 22.5,
+        "history": 1,
+        "sha256": "dbbfedd45e06d8a40fd80d95da0aa48fae4840e506c672d104109e277bc6d0ef"
+      },
+      "replayUnchanged": true,
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1600
+    },
+    {
+      "name": "lost / break then refresh",
+      "round": 10,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 1,
+      "skip": "skipToHand",
+      "power": "break",
+      "actions": [
+        "#go",
+        "skipTalk",
+        "!Space",
+        "skipToHand",
+        "!Escape",
+        "!f",
+        "!n",
+        "@break",
+        "reload",
+        "reload"
+      ],
+      "unassisted": {
+        "win": false,
+        "at": 22,
+        "reason": "보스 궁극기 직전"
+      },
+      "pausedBeforeSkip": true,
+      "waiting": {
+        "skip": true,
+        "at": 22
+      },
+      "powers": [
+        "break",
+        "guard",
+        "rage",
+        "hold"
+      ],
+      "initialPowerFocus": null,
+      "decision": {
+        "key": "break",
+        "at": 22,
+        "casting": true
+      },
+      "result": {
+        "win": false,
+        "hand": 0,
+        "used": "break",
+        "life": 2,
+        "mp": 6,
+        "gold": 5,
+        "stones": 0,
+        "time": 19.85,
+        "history": 1,
+        "sha256": "2f35b964568d8bf235735d29ffd646b2f63b7e6946a9fd648d35f1c85c2d63c0"
+      },
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1280
+    },
+    {
+      "name": "no crisis / stop",
+      "round": 1,
+      "mode": "normal",
+      "charge": 100,
+      "speed": 3,
+      "skip": "skipToHand",
+      "power": null,
+      "actions": [
+        "#go",
+        "skipToHand",
+        "reload"
+      ],
+      "unassisted": {
+        "win": true,
+        "at": null,
+        "reason": null
+      },
+      "result": {
+        "win": true,
+        "hand": 100,
+        "used": null,
+        "life": 3,
+        "mp": 8,
+        "gold": 7,
+        "stones": 0,
+        "time": 7.35,
+        "history": 1,
+        "sha256": "6f4498f0bfaa5cef7350959d5fcf4fd6f3aacf62af7bcc53f0573cb59e1c7b20"
+      },
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1600
+    },
+    {
+      "name": "easy / break with keyboard",
+      "round": 20,
+      "mode": "easy",
+      "charge": 100,
+      "speed": 1,
+      "skip": "skipToHand",
+      "power": "break",
+      "actions": [
+        "#go",
+        "skipTalk",
+        "!Space",
+        "skipToHand",
+        "reload",
+        "!Escape",
+        "!f",
+        "!n",
+        "!Tab",
+        "!Control+Enter",
+        "!Alt+Space",
+        "!Enter",
+        "#go",
+        "#go",
+        "skipBattle",
+        "reload"
+      ],
+      "unassisted": {
+        "win": false,
+        "at": 22,
+        "reason": "보스 궁극기 직전"
+      },
+      "pausedBeforeSkip": true,
+      "waiting": {
+        "skip": true,
+        "at": 22
+      },
+      "powers": [
+        "break",
+        "guard",
+        "rage",
+        "hold"
+      ],
+      "restored": true,
+      "goEnabledOnRestore": true,
+      "initialPowerFocus": null,
+      "decision": {
+        "key": "break",
+        "at": 22,
+        "casting": true
+      },
+      "goPauseResume": true,
+      "result": {
+        "win": false,
+        "hand": 0,
+        "used": "break",
+        "life": 2,
+        "mp": 6,
+        "gold": 5,
+        "stones": 0,
+        "time": 12.95,
+        "history": 1,
+        "sha256": "a43498d947f9e4f136d8a8177b767581c20b9313df1859f7c0714be546328f20"
+      },
+      "reloadUnchanged": true,
+      "ok": true,
+      "width": 1280
+    }
+  ],
+  "errors": [],
+  "passed": 17
+}

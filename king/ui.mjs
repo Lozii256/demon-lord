@@ -2447,6 +2447,7 @@ function settings() {
     ` ${row(btn('sound', '소리 ' + (opt.sound ? '켜짐' : '꺼짐')), btn('speed', '전투 ×' + opt.speed), btn('effects', '소환·진화 연출 ' + (opt.fx ? '켜짐' : '꺼짐')), btn('toggleAuto', '연속 소환 ' + (opt.auto ? '켜짐' : '꺼짐')))}
  ${row(btn('marchFast','31R부터 빠른 진행 '+(opt.marchFast===false?'꺼짐':'켜짐'),'tool'))}
  <p>일반전 기본 2배속 · 일반전 승리 결과 자동 넘김 · 일반 주사위 연출 단축. 관문과 선택 보상은 직접 확인합니다.</p>
+ <p>권능 100%에서 ‘권능까지 스킵’은 첫 위기에 멈춥니다. ‘바로 스킵’은 승리할 때 권능 선택을 건너뜁니다. 위기가 없으면 둘 다 결과로 넘어갑니다.</p>
  <div class="soundLevels">${[
    ['music', '배경 음악'],
    ['sfx', '효과음'],
@@ -2460,7 +2461,7 @@ ${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolli
  <details class="combatGuide"><summary>3가지 기본 조작</summary><div class="notice"><span class="pcHelp">① M · 주사위에서 소환, 빈 자리에 끌어 영입<br>② 아군 위에 놓아 강화, ◆에 놓아 새 각인 전수. 동일 각인 자동 성장<br>③ F · 전투 시작 및 다음 웨이브</span><span class="tapHelp">① 굴리기로 병사 소환 · 위치 지정으로 영입<br>② 강화 · 전수에서 대상을 선택하고 확정<br>③ 배치에서 병사와 목적지를 차례로 탭</span></div></details>
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">한 번에 행동력 1을 사용합니다. 꽝이 나오면 소환 확률이 올라갑니다. 같은 병사나 보석이 세 개 이상 모이면 병사나 유물을 얻습니다.</div></details>
- <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　전투 중 일시 정지 Space</p>
+ <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　일시 정지 Space　·　배속 1 / 2 / 3</p>
  <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.25 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
@@ -2477,10 +2478,11 @@ let clock = 0,
   tick = 0,
   anim = 0
 function pace(){return fastMarch()&&!clip.replay&&s.r%5!==0&&opt.speed===1&&!clip.manualPace?2:opt.speed}
-function speed() {
-  opt.speed = { 1: 2, 2: 3, 3: 1 }[played?pace():opt.speed] || 1
+function speed(requested) {
+  opt.speed = requested ?? (played ? pace() : opt.speed) % 3 + 1
+  if (played) clip.manualPace = true
   save()
-  if (played) {clip.manualPace=true; $('[data-act=speed]').innerText = '×' + opt.speed}
+  if (played) $('#playback [data-act=speed]').innerText = '×' + pace()
   else settings()
 }
 export function runTrial(state) {
@@ -2628,8 +2630,6 @@ function replayBattle(moment = 0) {
   $('#screen').classList.remove('summary')
   summons.hidden = true
   summons.replaceChildren()
-  go.disabled = false
-
   playClip(lastFight, false, true, Math.max(0, moment - 40))
 }
 // Keep the confirmation tied to the displayed soldiers, even if N opens the node panel.
@@ -2672,11 +2672,22 @@ function battle(afterIntro = false, defer = false) {
   lastFight = { initial: formation(s), ...R.resumeBattle(s) }
   playClip(lastFight, afterIntro, false)
 }
-function playClip(record, afterIntro, replay, seek = 0) {
+// Full charge always offers both routes, without revealing the simulated outcome.
+function canSkipToHand() {
+  return !clip.replay && s.hand === 100 && !s.handDecision
+}
+function skipButtons() {
+  if (clip.replay) return btn('skipBattle', '결과로 돌아가기', 'tool')
+  if (!canSkipToHand()) return btn('skipBattle', '전투 스킵 ▸▸', 'tool')
+  return btn('skipBattle', '바로 스킵<small>승리 시 권능 생략</small>', 'tool') +
+    btn('skipToHand', '권능까지 스킵<small>첫 위기에서 정지</small>', 'tool')
+}
+function playClip(record, afterIntro, replay, seek = 0, manualPace = false) {
   arena.querySelector('.growthCall')?.remove()
   clip?.dispose?.()
   clip = {
     replay,
+    manualPace,
     stop: 0,
     ...record,
   }
@@ -2727,13 +2738,15 @@ function playClip(record, afterIntro, replay, seek = 0) {
   updateBoss(boss)
   if (boss && !afterIntro) sound('boss')
   $('#shop').after(go)
+  // Restoring a pending choice starts from a disabled preparation button.
+  go.disabled = false
   go.setAttribute('aria-label', '일시 정지')
 
   $('#shop').insertAdjacentHTML(
     'afterend',
     '<div class="row" id="playback"><small id="playTime"></small>' +
-      btn('speed', '×' + pace(), 'tool') +
-      btn('skipBattle', replay ? '결과로 돌아가기' : '전투 스킵 ▸▸', 'tool') +
+      btn('speed', '×' + pace(), 'tool', false, '전투 배속 · 숫자키 1 / 2 / 3') +
+      skipButtons() +
       '</div>',
   )
   $('#shop').hidden = true
@@ -2746,7 +2759,7 @@ function playClip(record, afterIntro, replay, seek = 0) {
   drawFrame(seek)
   clip.perform(seek)
   if (seek) {
-    clip.readout(0, seek, opt.speed, new Map())
+    clip.readout(0, seek, pace(), new Map())
     clip.slow = 480
     clip.firstFall = clip.events.some((e) => e.t <= seek && e.kind === '사망' && icons.has(e.b))
     clip.visual(seek, seek, pace())
@@ -2862,7 +2875,7 @@ function drawFrame(n) {
     }
 }
 function availableCrisis(){
- return !clip.replay&&!s.handDecision&&s.hand===100&&clip.crisis
+ return canSkipToHand() && clip.crisis
 }
 function intervene(skip,restored=false){
  const c=availableCrisis()
@@ -2873,6 +2886,7 @@ function intervene(skip,restored=false){
  if(frame!==clip.frames[tick])drawFrame(tick)
   clip.perform(tick)
  s.handWindow={skip,at:c.at}
+ if(clip.manualPace && fastMarch() && opt.speed===1 && s.r%5!==0) s.handWindow.manualPace=true
  save()
  sound('bossWindup')
  promptHand(c,key=>{
@@ -2886,12 +2900,14 @@ function intervene(skip,restored=false){
    gauge(s)
    if(key==='hold'){
     if(skip)return endBattle()
+    $('#playback [data-act=skipToHand]').remove()
+    $('#playback [data-act=skipBattle]').textContent='전투 스킵 ▸▸'
     return pause()
    }
    lastFight={initial:formation(s),...R.resumeBattle(s)}
    $('#playback').remove()
    arena.querySelectorAll('.vfx,.float,.bolt').forEach(el=>el.remove())
-   playClip(lastFight,true,false,c.at)
+   playClip(lastFight,true,false,c.at,clip.manualPace)
    if(opt.fx){
     clip.stop=420
     audio?.silence()
@@ -2899,7 +2915,7 @@ function intervene(skip,restored=false){
    }
    else sound('bossImpact-quake')
   }
- },restored)
+ },restored,skip)
 }
 function loop(now) {
   if (!played || paused) return
@@ -3550,6 +3566,11 @@ const actions = {
   studyMenu,
   trialPaths,
   replayBattle,
+  skipToHand() {
+    if (!played || !canSkipToHand() || $('#handDialog')) return
+    if (availableCrisis()) return intervene(true)
+    endBattle()
+  },
   skipBattle: endBattle,
   recap,
   results,
@@ -3657,6 +3678,10 @@ document.addEventListener('keydown', (e) => {
     return
   }
   if (played) {
+    if (!e.shiftKey && /^[123]$/.test(e.key)) {
+      e.preventDefault()
+      return speed(Number(e.key))
+    }
     if (e.code === 'Space') {
       e.preventDefault()
       pause()
@@ -3682,7 +3707,7 @@ delete s.refundedMP
 save()
 if(s.legacySale){toast('기존 유물 초과분 '+s.legacySale+'개 판매');delete s.legacySale;save()}
 if(restoreHand){
- playClip(lastFight,true,false,lastFight.crisis.at)
+ playClip(lastFight,true,false,lastFight.crisis.at,s.handWindow?.manualPace)
  intervene(s.handWindow?.skip??true,true)
 }
 else if(s.incoming)chooseSlot()
@@ -3799,12 +3824,15 @@ function attachPhone(){
   const result=!!$('#results')&&!summons.hidden
   const sheet=$('.side').classList.contains('sheet')
   const stage=result?'result':played?'play':talk?'talk':sheet?'sheet':s.offer?'offer':s.dice||rolling?'roll':'prep'
-  const key=[stage,s.r,s.mp,s.gold,s.life,s.hand,selected,panel,!!s.pending,paused,opt.speed,!!veil.className].join('/')
+  const key=[stage,s.r,s.mp,s.gold,s.life,s.hand,!!s.handDecision,selected,panel,!!s.pending,paused,played?pace():opt.speed,!!veil.className].join('/')
   if(key!==last){
    last=key
    const blocked=sheet||rolling||!!s.dice||!!s.pending
    const status='<div class="mStatus"><b>'+R.modeOf(s).name+' '+s.r+'/'+R.limit(s)+'</b>'+(stage==='prep'?mb('book','도감','mobileBook'):'')+'<span>♥ '+s.life+'</span><span>⚡ '+s.mp+'</span><span>'+s.gold+' G</span><span>손 '+(s.hand||0)+'%</span></div>'
-   let buttons=played?mb('go',paused?'계속':'정지')+mb('speed','× '+pace())+mb('skipBattle','전투 스킵','gold'):result?mb('next',s.phase==='end'?'원정 결과':'다음으로','gold'):stage==='offer'?mb('join','위치 지정','',!R.free(s))+mb('use','강화 · 전수','gold'):talk?mb('skipTalk','대화 건너뛰기'):blocked?'':mb('move','배치')+mb('roll','⚄ 굴리기','gold',s.mp<1)+mb('go','전투')+mb('menu','메뉴')
+   const skip=played && canSkipToHand()
+    ? mb('skipBattle','바로 스킵')+mb('skipToHand','권능까지 스킵','gold')
+    : mb('skipBattle',played && clip.replay?'결과로':'전투 스킵','gold')
+   let buttons=played?mb('go',paused?'계속':'정지')+mb('speed','× '+pace())+skip:result?mb('next',s.phase==='end'?'원정 결과':'다음으로','gold'):stage==='offer'?mb('join','위치 지정','',!R.free(s))+mb('use','강화 · 전수','gold'):talk?mb('skipTalk','대화 건너뛰기'):blocked?'':mb('move','배치')+mb('roll','⚄ 굴리기','gold',s.mp<1)+mb('go','전투')+mb('menu','메뉴')
    bar.innerHTML=status+(buttons?'<div class="mRow">'+buttons+'</div>':'')
    document.documentElement.dataset.phase=stage
    if(stage!==previous){

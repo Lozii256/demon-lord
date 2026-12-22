@@ -1,0 +1,49 @@
+[
+  {
+    "build": "a3b18ed7e0217a152e39a11cd56ec04d565a8131dc920c1836f06effb355bfd2",
+    "width": 1280,
+    "height": 720,
+    "seed": 1,
+    "mode": "normal",
+    "round": 6,
+    "idle": {
+      "text": "rgb(39, 25, 34)",
+      "background": [
+        "rgb(36, 41, 54)"
+      ],
+      "contrast": 1.16
+    },
+    "hover": {
+      "text": "rgb(39, 25, 34)",
+      "background": [
+        "rgb(255, 225, 155)",
+        "rgb(230, 169, 80)"
+      ],
+      "contrast": 8.13
+    }
+  },
+  {
+    "build": "de3efacd981355b0dac70db1d0ff6c70218585c751f9b04647889de576395a3c",
+    "width": 1280,
+    "height": 720,
+    "seed": 1,
+    "mode": "normal",
+    "round": 6,
+    "idle": {
+      "text": "rgb(39, 25, 34)",
+      "background": [
+        "rgb(255, 225, 155)",
+        "rgb(230, 169, 80)"
+      ],
+      "contrast": 8.13
+    },
+    "hover": {
+      "text": "rgb(39, 25, 34)",
+      "background": [
+        "rgb(255, 225, 155)",
+        "rgb(230, 169, 80)"
+      ],
+      "contrast": 8.13
+    }
+  }
+]

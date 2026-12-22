@@ -1,0 +1,105 @@
+{
+  "build": "9b84fe697ff140b767f063334e0fc7e3dc5a59e658767850d36813659f5daf8a",
+  "browser": "156.0.8078.129",
+  "seed": 20261222,
+  "events": [
+    {
+      "button": ".gate",
+      "key": "Control+Enter",
+      "phase": "prep",
+      "mp": 5,
+      "unchanged": true,
+      "dice": false,
+      "clicks": [],
+      "menu": "",
+      "nodes": false,
+      "ok": true
+    },
+    {
+      "button": ".gate",
+      "key": "Control+Space",
+      "phase": "prep",
+      "mp": 5,
+      "unchanged": true,
+      "dice": false,
+      "clicks": [],
+      "menu": "",
+      "nodes": false,
+      "ok": true
+    },
+    {
+      "button": "#go",
+      "key": "Control+Enter",
+      "phase": "prep",
+      "mp": 5,
+      "unchanged": true,
+      "dice": false,
+      "clicks": [],
+      "menu": "",
+      "nodes": false,
+      "ok": true
+    },
+    {
+      "button": "#go",
+      "key": "Control+Space",
+      "phase": "prep",
+      "mp": 5,
+      "unchanged": true,
+      "dice": false,
+      "clicks": [],
+      "menu": "",
+      "nodes": false,
+      "ok": true
+    },
+    {
+      "button": "#shop",
+      "key": "Control+Enter",
+      "phase": "prep",
+      "mp": 5,
+      "unchanged": true,
+      "dice": false,
+      "clicks": [],
+      "menu": "",
+      "nodes": false,
+      "ok": true
+    },
+    {
+      "button": "#shop",
+      "key": "Control+Space",
+      "phase": "prep",
+      "mp": 5,
+      "unchanged": true,
+      "dice": false,
+      "clicks": [],
+      "menu": "",
+      "nodes": false,
+      "ok": true
+    },
+    {
+      "button": "#stoneBank",
+      "key": "Control+Enter",
+      "phase": "prep",
+      "mp": 5,
+      "unchanged": true,
+      "dice": false,
+      "clicks": [],
+      "menu": "",
+      "nodes": false,
+      "ok": true
+    },
+    {
+      "button": "#stoneBank",
+      "key": "Control+Space",
+      "phase": "prep",
+      "mp": 5,
+      "unchanged": true,
+      "dice": false,
+      "clicks": [],
+      "menu": "",
+      "nodes": false,
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "meetsTarget": 8
+}

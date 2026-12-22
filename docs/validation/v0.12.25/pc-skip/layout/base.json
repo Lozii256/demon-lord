@@ -1,0 +1,3094 @@
+{
+ "build": "7f3ccb001bd87e0ec3f069940054827e631759af6c9f59c7ffadd0d90d2b37e6",
+ "browser": "156.0.8078.129",
+ "version": "base",
+ "seed": 1,
+ "mode": "normal",
+ "errors": [],
+ "cases": [
+  {
+   "width": 1600,
+   "height": 900,
+   "touch": false,
+   "round": 6,
+   "speeds": [
+    "×1",
+    "×2",
+    "×3"
+   ],
+   "play": [
+    {
+     "key": "speed",
+     "label": "×3",
+     "box": [
+      1157,
+      820,
+      62.2,
+      56
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵 ▸▸",
+     "box": [
+      1231.3,
+      820,
+      132.6,
+      56
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "go",
+     "label": "▶ 전투 재개",
+     "box": [
+      1385.8,
+      817,
+      185.2,
+      62
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "power": [
+    {
+     "key": "raise",
+     "label": "귀환 전사자 2명 · 체력 100%로 부활",
+     "box": [
+      395,
+      432.5,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "break",
+     "label": "파멸 적 전체 1.2초 기절 · 3초간 방어력 50% 감소",
+     "box": [
+      669,
+      432.5,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      943,
+      432.5,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기이번 전투 넘기기 · 100% 유지",
+     "box": [
+      637.1,
+      578.5,
+      325.8,
+      45
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "waiting": {
+    "skip": true,
+    "at": 467
+   },
+   "resume": [
+    {
+     "key": "raise",
+     "label": "귀환 전사자 2명 · 체력 100%로 부활",
+     "box": [
+      395,
+      448.1,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "break",
+     "label": "파멸 적 전체 1.2초 기절 · 3초간 방어력 50% 감소",
+     "box": [
+      669,
+      448.1,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      943,
+      448.1,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기이번 전투 넘기기 · 100% 유지",
+     "box": [
+      637.1,
+      594.1,
+      325.8,
+      45
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "note": [
+    {
+     "key": "handResume",
+     "label": "전투를 불러왔어요. 마왕의 손을 선택해 주세요.",
+     "box": [
+      395,
+      369.7,
+      810,
+      25.2
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "decision": {
+    "key": "raise",
+    "at": 467,
+    "casting": false
+   },
+   "after": [
+    {
+     "key": "speed",
+     "label": "×3",
+     "box": [
+      1157,
+      820,
+      62.2,
+      56
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵 ▸▸",
+     "box": [
+      1231.3,
+      820,
+      132.6,
+      56
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "go",
+     "label": "Ⅱ 일시 정지",
+     "box": [
+      1385.8,
+      817,
+      185.2,
+      62
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "speedAfter": "×3",
+   "end": {
+    "phase": "result",
+    "hand": 0,
+    "history": 1,
+    "win": true
+   },
+   "fit": {
+    "play": true,
+    "power": true,
+    "resume": true,
+    "note": true,
+    "after": true
+   },
+   "completed": true
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "touch": false,
+   "round": 6,
+   "speeds": [
+    "×1",
+    "×2",
+    "×3"
+   ],
+   "play": [
+    {
+     "key": "speed",
+     "label": "×3",
+     "box": [
+      925.6,
+      656,
+      49.8,
+      44.8
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵 ▸▸",
+     "box": [
+      985,
+      656,
+      106,
+      44.8
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "go",
+     "label": "▶ 전투 재개",
+     "box": [
+      1108.7,
+      653.6,
+      148.1,
+      49.6
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "power": [
+    {
+     "key": "raise",
+     "label": "귀환 전사자 2명 · 체력 100%로 부활",
+     "box": [
+      235,
+      338.4,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "break",
+     "label": "파멸 적 전체 1.2초 기절 · 3초간 방어력 50% 감소",
+     "box": [
+      509,
+      338.4,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      783,
+      338.4,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기이번 전투 넘기기 · 100% 유지",
+     "box": [
+      477.1,
+      484.4,
+      325.8,
+      45
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "waiting": {
+    "skip": true,
+    "at": 467
+   },
+   "resume": [
+    {
+     "key": "raise",
+     "label": "귀환 전사자 2명 · 체력 100%로 부활",
+     "box": [
+      235,
+      354,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "break",
+     "label": "파멸 적 전체 1.2초 기절 · 3초간 방어력 50% 감소",
+     "box": [
+      509,
+      354,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      783,
+      354,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기이번 전투 넘기기 · 100% 유지",
+     "box": [
+      477.1,
+      500,
+      325.8,
+      45
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "note": [
+    {
+     "key": "handResume",
+     "label": "전투를 불러왔어요. 마왕의 손을 선택해 주세요.",
+     "box": [
+      235,
+      275.6,
+      810,
+      25.2
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "decision": {
+    "key": "raise",
+    "at": 467,
+    "casting": false
+   },
+   "after": [
+    {
+     "key": "speed",
+     "label": "×3",
+     "box": [
+      925.6,
+      656,
+      49.8,
+      44.8
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵 ▸▸",
+     "box": [
+      985,
+      656,
+      106,
+      44.8
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "go",
+     "label": "Ⅱ 일시 정지",
+     "box": [
+      1108.7,
+      653.6,
+      148.1,
+      49.6
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "speedAfter": "×3",
+   "end": {
+    "phase": "result",
+    "hand": 0,
+    "history": 1,
+    "win": true
+   },
+   "fit": {
+    "play": true,
+    "power": true,
+    "resume": true,
+    "note": true,
+    "after": true
+   },
+   "completed": true
+  },
+  {
+   "width": 1024,
+   "height": 576,
+   "touch": false,
+   "round": 6,
+   "speeds": [
+    "×1",
+    "×2",
+    "×3"
+   ],
+   "play": [
+    {
+     "key": "speed",
+     "label": "×3",
+     "box": [
+      740.5,
+      524.8,
+      39.8,
+      35.8
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵 ▸▸",
+     "box": [
+      788,
+      524.8,
+      84.8,
+      35.8
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "go",
+     "label": "▶ 전투 재개",
+     "box": [
+      886.9,
+      522.9,
+      118.5,
+      39.7
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "power": [
+    {
+     "key": "raise",
+     "label": "귀환 전사자 2명 · 체력 100%로 부활",
+     "box": [
+      107,
+      262.8,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "break",
+     "label": "파멸 적 전체 1.2초 기절 · 3초간 방어력 50% 감소",
+     "box": [
+      381,
+      262.8,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      655,
+      262.8,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기이번 전투 넘기기 · 100% 유지",
+     "box": [
+      349.1,
+      408.8,
+      325.8,
+      45
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "waiting": {
+    "skip": true,
+    "at": 467
+   },
+   "resume": [
+    {
+     "key": "raise",
+     "label": "귀환 전사자 2명 · 체력 100%로 부활",
+     "box": [
+      107,
+      278.4,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "break",
+     "label": "파멸 적 전체 1.2초 기절 · 3초간 방어력 50% 감소",
+     "box": [
+      381,
+      278.4,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      655,
+      278.4,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기이번 전투 넘기기 · 100% 유지",
+     "box": [
+      349.1,
+      424.4,
+      325.8,
+      45
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "note": [
+    {
+     "key": "handResume",
+     "label": "전투를 불러왔어요. 마왕의 손을 선택해 주세요.",
+     "box": [
+      107,
+      200,
+      810,
+      25.2
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "decision": {
+    "key": "raise",
+    "at": 467,
+    "casting": false
+   },
+   "after": [
+    {
+     "key": "speed",
+     "label": "×3",
+     "box": [
+      740.5,
+      524.8,
+      39.8,
+      35.8
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵 ▸▸",
+     "box": [
+      788,
+      524.8,
+      84.8,
+      35.8
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "go",
+     "label": "Ⅱ 일시 정지",
+     "box": [
+      886.9,
+      522.9,
+      118.5,
+      39.7
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "speedAfter": "×3",
+   "end": {
+    "phase": "result",
+    "hand": 0,
+    "history": 1,
+    "win": true
+   },
+   "fit": {
+    "play": true,
+    "power": true,
+    "resume": true,
+    "note": true,
+    "after": true
+   },
+   "completed": true
+  },
+  {
+   "width": 844,
+   "height": 390,
+   "touch": true,
+   "round": 6,
+   "speeds": [
+    "× 1",
+    "× 2",
+    "× 3"
+   ],
+   "play": [
+    {
+     "key": "go",
+     "label": "계속",
+     "box": [
+      402.8,
+      6,
+      140.1,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "speed",
+     "label": "× 3",
+     "box": [
+      548.9,
+      6,
+      140.1,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵",
+     "box": [
+      694.9,
+      6,
+      140.1,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "power": [
+    {
+     "key": "raise",
+     "label": "귀환 전사자 2명 · 체력 100%로 부활",
+     "box": [
+      56.2,
+      172.8,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "break",
+     "label": "파멸 적 전체 1.2초 기절 · 3초간 방어력 50% 감소",
+     "box": [
+      426,
+      172.8,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      56.2,
+      252.3,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기 이번 전투 넘기기 · 100% 유지",
+     "box": [
+      426,
+      252.3,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "waiting": {
+    "skip": true,
+    "at": 467
+   },
+   "resume": [
+    {
+     "key": "raise",
+     "label": "귀환 전사자 2명 · 체력 100%로 부활",
+     "box": [
+      56.2,
+      188.4,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "break",
+     "label": "파멸 적 전체 1.2초 기절 · 3초간 방어력 50% 감소",
+     "box": [
+      426,
+      188.4,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      56.2,
+      267.9,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기 이번 전투 넘기기 · 100% 유지",
+     "box": [
+      426,
+      267.9,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "note": [
+    {
+     "key": "handResume",
+     "label": "전투를 불러왔어요. 마왕의 손을 선택해 주세요.",
+     "box": [
+      56.2,
+      122,
+      731.6,
+      25.2
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "decision": {
+    "key": "raise",
+    "at": 467,
+    "casting": false
+   },
+   "after": [
+    {
+     "key": "go",
+     "label": "정지",
+     "box": [
+      402.8,
+      6,
+      140.1,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "speed",
+     "label": "× 3",
+     "box": [
+      548.9,
+      6,
+      140.1,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵",
+     "box": [
+      694.9,
+      6,
+      140.1,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "speedAfter": "× 3",
+   "end": {
+    "phase": "result",
+    "hand": 0,
+    "history": 1,
+    "win": true
+   },
+   "fit": {
+    "play": true,
+    "power": true,
+    "resume": true,
+    "note": true,
+    "after": true
+   },
+   "completed": true
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "touch": true,
+   "round": 6,
+   "speeds": [
+    "× 1",
+    "× 2",
+    "× 3"
+   ],
+   "play": [
+    {
+     "key": "go",
+     "label": "계속",
+     "box": [
+      9,
+      40,
+      120,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "speed",
+     "label": "× 3",
+     "box": [
+      135,
+      40,
+      120,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵",
+     "box": [
+      261,
+      40,
+      120,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "power": [
+    {
+     "key": "raise",
+     "label": "귀환 전사자 2명 · 체력 100%로 부활",
+     "box": [
+      35,
+      309,
+      156,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "break",
+     "label": "파멸 적 전체 1.2초 기절 · 3초간 방어력 50% 감소",
+     "box": [
+      199,
+      309,
+      156,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      35,
+      455.5,
+      156,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기 이번 전투 넘기기 · 100% 유지",
+     "box": [
+      35,
+      602,
+      320,
+      73.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "waiting": {
+    "skip": true,
+    "at": 467
+   },
+   "resume": [
+    {
+     "key": "raise",
+     "label": "귀환 전사자 2명 · 체력 100%로 부활",
+     "box": [
+      35,
+      337.2,
+      156,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "break",
+     "label": "파멸 적 전체 1.2초 기절 · 3초간 방어력 50% 감소",
+     "box": [
+      199,
+      337.2,
+      156,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      35,
+      483.7,
+      156,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기 이번 전투 넘기기 · 100% 유지",
+     "box": [
+      35,
+      630.2,
+      320,
+      73.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "note": [
+    {
+     "key": "handResume",
+     "label": "전투를 불러왔어요. 마왕의 손을 선택해 주세요.",
+     "box": [
+      35,
+      233.7,
+      320,
+      50.4
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "decision": {
+    "key": "raise",
+    "at": 467,
+    "casting": false
+   },
+   "after": [
+    {
+     "key": "go",
+     "label": "정지",
+     "box": [
+      9,
+      40,
+      120,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "speed",
+     "label": "× 3",
+     "box": [
+      135,
+      40,
+      120,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵",
+     "box": [
+      261,
+      40,
+      120,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "speedAfter": "× 3",
+   "end": {
+    "phase": "result",
+    "hand": 0,
+    "history": 1,
+    "win": true
+   },
+   "fit": {
+    "play": true,
+    "power": true,
+    "resume": true,
+    "note": true,
+    "after": true
+   },
+   "completed": true
+  },
+  {
+   "width": 360,
+   "height": 740,
+   "touch": true,
+   "round": 6,
+   "speeds": [
+    "× 1",
+    "× 2",
+    "× 3"
+   ],
+   "play": [
+    {
+     "key": "go",
+     "label": "계속",
+     "box": [
+      9,
+      40,
+      110,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "speed",
+     "label": "× 3",
+     "box": [
+      125,
+      40,
+      110,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵",
+     "box": [
+      241,
+      40,
+      110,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "power": [
+    {
+     "key": "raise",
+     "label": "귀환 전사자 2명 · 체력 100%로 부활",
+     "box": [
+      35,
+      269.6,
+      141,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "break",
+     "label": "파멸 적 전체 1.2초 기절 · 3초간 방어력 50% 감소",
+     "box": [
+      184,
+      269.6,
+      141,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      35,
+      416.1,
+      141,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기 이번 전투 넘기기 · 100% 유지",
+     "box": [
+      35,
+      562.6,
+      290,
+      73.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "waiting": {
+    "skip": true,
+    "at": 467
+   },
+   "resume": [
+    {
+     "key": "raise",
+     "label": "귀환 전사자 2명 · 체력 100%로 부활",
+     "box": [
+      35,
+      297.8,
+      141,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "break",
+     "label": "파멸 적 전체 1.2초 기절 · 3초간 방어력 50% 감소",
+     "box": [
+      184,
+      297.8,
+      141,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      35,
+      444.3,
+      141,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기 이번 전투 넘기기 · 100% 유지",
+     "box": [
+      35,
+      590.8,
+      290,
+      73.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "note": [
+    {
+     "key": "handResume",
+     "label": "전투를 불러왔어요. 마왕의 손을 선택해 주세요.",
+     "box": [
+      35,
+      169.1,
+      290,
+      50.4
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "decision": {
+    "key": "raise",
+    "at": 467,
+    "casting": false
+   },
+   "after": [
+    {
+     "key": "go",
+     "label": "정지",
+     "box": [
+      9,
+      40,
+      110,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "speed",
+     "label": "× 3",
+     "box": [
+      125,
+      40,
+      110,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵",
+     "box": [
+      241,
+      40,
+      110,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "speedAfter": "× 3",
+   "end": {
+    "phase": "result",
+    "hand": 0,
+    "history": 1,
+    "win": true
+   },
+   "fit": {
+    "play": true,
+    "power": true,
+    "resume": true,
+    "note": true,
+    "after": true
+   },
+   "completed": true
+  },
+  {
+   "width": 1600,
+   "height": 900,
+   "touch": false,
+   "round": 5,
+   "power": [
+    {
+     "key": "break",
+     "label": "파멸 적 전체 최대 체력 40% 피해 · 시전 차단",
+     "box": [
+      395,
+      432.5,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "guard",
+     "label": "수호 아군 전체 최대 체력 25% 보호막",
+     "box": [
+      669,
+      432.5,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      943,
+      432.5,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기이번 전투 넘기기 · 100% 유지",
+     "box": [
+      637.1,
+      578.5,
+      325.8,
+      45
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "waiting": {
+    "skip": false,
+    "at": 22
+   },
+   "resume": [
+    {
+     "key": "break",
+     "label": "파멸 적 전체 최대 체력 40% 피해 · 시전 차단",
+     "box": [
+      395,
+      448.1,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "guard",
+     "label": "수호 아군 전체 최대 체력 25% 보호막",
+     "box": [
+      669,
+      448.1,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      943,
+      448.1,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기이번 전투 넘기기 · 100% 유지",
+     "box": [
+      637.1,
+      594.1,
+      325.8,
+      45
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "note": [
+    {
+     "key": "handResume",
+     "label": "전투를 불러왔어요. 마왕의 손을 선택해 주세요.",
+     "box": [
+      395,
+      369.7,
+      810,
+      25.2
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "decision": {
+    "key": "break",
+    "at": 22,
+    "casting": true
+   },
+   "after": [
+    {
+     "key": "speed",
+     "label": "×1",
+     "box": [
+      1157,
+      820,
+      62.2,
+      56
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵 ▸▸",
+     "box": [
+      1231.3,
+      820,
+      132.6,
+      56
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "go",
+     "label": "Ⅱ 일시 정지",
+     "box": [
+      1385.8,
+      817,
+      185.2,
+      62
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "speedAfter": "×1",
+   "end": {
+    "phase": "result",
+    "hand": 0,
+    "history": 1,
+    "win": true
+   },
+   "fit": {
+    "power": true,
+    "resume": true,
+    "note": true,
+    "after": true
+   },
+   "completed": true
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "touch": false,
+   "round": 5,
+   "power": [
+    {
+     "key": "break",
+     "label": "파멸 적 전체 최대 체력 40% 피해 · 시전 차단",
+     "box": [
+      235,
+      338.4,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "guard",
+     "label": "수호 아군 전체 최대 체력 25% 보호막",
+     "box": [
+      509,
+      338.4,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      783,
+      338.4,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기이번 전투 넘기기 · 100% 유지",
+     "box": [
+      477.1,
+      484.4,
+      325.8,
+      45
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "waiting": {
+    "skip": false,
+    "at": 22
+   },
+   "resume": [
+    {
+     "key": "break",
+     "label": "파멸 적 전체 최대 체력 40% 피해 · 시전 차단",
+     "box": [
+      235,
+      354,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "guard",
+     "label": "수호 아군 전체 최대 체력 25% 보호막",
+     "box": [
+      509,
+      354,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      783,
+      354,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기이번 전투 넘기기 · 100% 유지",
+     "box": [
+      477.1,
+      500,
+      325.8,
+      45
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "note": [
+    {
+     "key": "handResume",
+     "label": "전투를 불러왔어요. 마왕의 손을 선택해 주세요.",
+     "box": [
+      235,
+      275.6,
+      810,
+      25.2
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "decision": {
+    "key": "break",
+    "at": 22,
+    "casting": true
+   },
+   "after": [
+    {
+     "key": "speed",
+     "label": "×1",
+     "box": [
+      925.6,
+      656,
+      49.8,
+      44.8
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵 ▸▸",
+     "box": [
+      985,
+      656,
+      106,
+      44.8
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "go",
+     "label": "Ⅱ 일시 정지",
+     "box": [
+      1108.7,
+      653.6,
+      148.1,
+      49.6
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "speedAfter": "×1",
+   "end": {
+    "phase": "result",
+    "hand": 0,
+    "history": 1,
+    "win": true
+   },
+   "fit": {
+    "power": true,
+    "resume": true,
+    "note": true,
+    "after": true
+   },
+   "completed": true
+  },
+  {
+   "width": 1024,
+   "height": 576,
+   "touch": false,
+   "round": 5,
+   "power": [
+    {
+     "key": "break",
+     "label": "파멸 적 전체 최대 체력 40% 피해 · 시전 차단",
+     "box": [
+      107,
+      262.8,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "guard",
+     "label": "수호 아군 전체 최대 체력 25% 보호막",
+     "box": [
+      381,
+      262.8,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      655,
+      262.8,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기이번 전투 넘기기 · 100% 유지",
+     "box": [
+      349.1,
+      408.8,
+      325.8,
+      45
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "waiting": {
+    "skip": false,
+    "at": 22
+   },
+   "resume": [
+    {
+     "key": "break",
+     "label": "파멸 적 전체 최대 체력 40% 피해 · 시전 차단",
+     "box": [
+      107,
+      278.4,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "guard",
+     "label": "수호 아군 전체 최대 체력 25% 보호막",
+     "box": [
+      381,
+      278.4,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      655,
+      278.4,
+      262,
+      134
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기이번 전투 넘기기 · 100% 유지",
+     "box": [
+      349.1,
+      424.4,
+      325.8,
+      45
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "note": [
+    {
+     "key": "handResume",
+     "label": "전투를 불러왔어요. 마왕의 손을 선택해 주세요.",
+     "box": [
+      107,
+      200,
+      810,
+      25.2
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "decision": {
+    "key": "break",
+    "at": 22,
+    "casting": true
+   },
+   "after": [
+    {
+     "key": "speed",
+     "label": "×1",
+     "box": [
+      740.5,
+      524.8,
+      39.8,
+      35.8
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵 ▸▸",
+     "box": [
+      788,
+      524.8,
+      84.8,
+      35.8
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "go",
+     "label": "Ⅱ 일시 정지",
+     "box": [
+      886.9,
+      522.9,
+      118.5,
+      39.7
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "speedAfter": "×1",
+   "end": {
+    "phase": "result",
+    "hand": 0,
+    "history": 1,
+    "win": true
+   },
+   "fit": {
+    "power": true,
+    "resume": true,
+    "note": true,
+    "after": true
+   },
+   "completed": true
+  },
+  {
+   "width": 844,
+   "height": 390,
+   "touch": true,
+   "round": 5,
+   "power": [
+    {
+     "key": "break",
+     "label": "파멸 적 전체 최대 체력 40% 피해 · 시전 차단",
+     "box": [
+      56.2,
+      172.8,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "guard",
+     "label": "수호 아군 전체 최대 체력 25% 보호막",
+     "box": [
+      426,
+      172.8,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      56.2,
+      252.3,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기 이번 전투 넘기기 · 100% 유지",
+     "box": [
+      426,
+      252.3,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "waiting": {
+    "skip": false,
+    "at": 22
+   },
+   "resume": [
+    {
+     "key": "break",
+     "label": "파멸 적 전체 최대 체력 40% 피해 · 시전 차단",
+     "box": [
+      56.2,
+      188.4,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "guard",
+     "label": "수호 아군 전체 최대 체력 25% 보호막",
+     "box": [
+      426,
+      188.4,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      56.2,
+      267.9,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기 이번 전투 넘기기 · 100% 유지",
+     "box": [
+      426,
+      267.9,
+      361.8,
+      71.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "note": [
+    {
+     "key": "handResume",
+     "label": "전투를 불러왔어요. 마왕의 손을 선택해 주세요.",
+     "box": [
+      56.2,
+      122,
+      731.6,
+      25.2
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "decision": {
+    "key": "break",
+    "at": 22,
+    "casting": true
+   },
+   "after": [
+    {
+     "key": "go",
+     "label": "정지",
+     "box": [
+      402.8,
+      6,
+      140.1,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "speed",
+     "label": "× 1",
+     "box": [
+      548.9,
+      6,
+      140.1,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵",
+     "box": [
+      694.9,
+      6,
+      140.1,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "speedAfter": "× 1",
+   "end": {
+    "phase": "result",
+    "hand": 0,
+    "history": 1,
+    "win": true
+   },
+   "fit": {
+    "power": true,
+    "resume": true,
+    "note": true,
+    "after": true
+   },
+   "completed": true
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "touch": true,
+   "round": 5,
+   "power": [
+    {
+     "key": "break",
+     "label": "파멸 적 전체 최대 체력 40% 피해 · 시전 차단",
+     "box": [
+      35,
+      309,
+      156,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "guard",
+     "label": "수호 아군 전체 최대 체력 25% 보호막",
+     "box": [
+      199,
+      309,
+      156,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      35,
+      455.5,
+      156,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기 이번 전투 넘기기 · 100% 유지",
+     "box": [
+      35,
+      602,
+      320,
+      73.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "waiting": {
+    "skip": false,
+    "at": 22
+   },
+   "resume": [
+    {
+     "key": "break",
+     "label": "파멸 적 전체 최대 체력 40% 피해 · 시전 차단",
+     "box": [
+      35,
+      337.2,
+      156,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "guard",
+     "label": "수호 아군 전체 최대 체력 25% 보호막",
+     "box": [
+      199,
+      337.2,
+      156,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      35,
+      483.7,
+      156,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기 이번 전투 넘기기 · 100% 유지",
+     "box": [
+      35,
+      630.2,
+      320,
+      73.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "note": [
+    {
+     "key": "handResume",
+     "label": "전투를 불러왔어요. 마왕의 손을 선택해 주세요.",
+     "box": [
+      35,
+      233.7,
+      320,
+      50.4
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "decision": {
+    "key": "break",
+    "at": 22,
+    "casting": true
+   },
+   "after": [
+    {
+     "key": "go",
+     "label": "정지",
+     "box": [
+      9,
+      40,
+      120,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "speed",
+     "label": "× 1",
+     "box": [
+      135,
+      40,
+      120,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵",
+     "box": [
+      261,
+      40,
+      120,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "speedAfter": "× 1",
+   "end": {
+    "phase": "result",
+    "hand": 0,
+    "history": 1,
+    "win": true
+   },
+   "fit": {
+    "power": true,
+    "resume": true,
+    "note": true,
+    "after": true
+   },
+   "completed": true
+  },
+  {
+   "width": 360,
+   "height": 740,
+   "touch": true,
+   "round": 5,
+   "power": [
+    {
+     "key": "break",
+     "label": "파멸 적 전체 최대 체력 40% 피해 · 시전 차단",
+     "box": [
+      35,
+      269.6,
+      141,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "guard",
+     "label": "수호 아군 전체 최대 체력 25% 보호막",
+     "box": [
+      184,
+      269.6,
+      141,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      35,
+      416.1,
+      141,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기 이번 전투 넘기기 · 100% 유지",
+     "box": [
+      35,
+      562.6,
+      290,
+      73.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "waiting": {
+    "skip": false,
+    "at": 22
+   },
+   "resume": [
+    {
+     "key": "break",
+     "label": "파멸 적 전체 최대 체력 40% 피해 · 시전 차단",
+     "box": [
+      35,
+      297.8,
+      141,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "guard",
+     "label": "수호 아군 전체 최대 체력 25% 보호막",
+     "box": [
+      184,
+      297.8,
+      141,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "rage",
+     "label": "광폭 생존 아군 전체 공격속도 +100% · 3초",
+     "box": [
+      35,
+      444.3,
+      141,
+      138.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "hold",
+     "label": "아끼기 이번 전투 넘기기 · 100% 유지",
+     "box": [
+      35,
+      590.8,
+      290,
+      73.5
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "note": [
+    {
+     "key": "handResume",
+     "label": "전투를 불러왔어요. 마왕의 손을 선택해 주세요.",
+     "box": [
+      35,
+      169.1,
+      290,
+      50.4
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "decision": {
+    "key": "break",
+    "at": 22,
+    "casting": true
+   },
+   "after": [
+    {
+     "key": "go",
+     "label": "정지",
+     "box": [
+      9,
+      40,
+      110,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "speed",
+     "label": "× 1",
+     "box": [
+      125,
+      40,
+      110,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "skipBattle",
+     "label": "전투 스킵",
+     "box": [
+      241,
+      40,
+      110,
+      44
+     ],
+     "visible": true,
+     "hit": true,
+     "overflow": [
+      0,
+      0
+     ]
+    }
+   ],
+   "speedAfter": "× 1",
+   "end": {
+    "phase": "result",
+    "hand": 0,
+    "history": 1,
+    "win": true
+   },
+   "fit": {
+    "power": true,
+    "resume": true,
+    "note": true,
+    "after": true
+   },
+   "completed": true
+  }
+ ]
+}
