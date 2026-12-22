@@ -1,6 +1,6 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신일 2026-12-22 KST · v0.12.25 P13 개발판 보스전 근접 공격·피해 표시·복귀 안내·사제 카드 개선 및 자동 밸런스 재검증. 공개판 v0.12.22 유지.
+갱신일 2026-12-22 KST · v0.12.25 P13 개발판 보통 17~19R 조합 검증. 게임 소스 c4c893b 유지. 공개판 v0.12.22 유지.
 
 | 구분 | 확인한 상태 |
 |---|---|
@@ -9,7 +9,7 @@
 | 현재 작업 기준 | `codex/demon-lord-v0.12.25` — 최신 v0.12.24의 10ea2e0에서 분기한 개발 후보, 공개판 아님 |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.24` / `10ea2e0d4ada509bc0928299b25fe256c48f9034` |
 | 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b (REQ-116~120) |
-| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 이번 수정 결과 SHA는 `git log -1 --format=%H -- docs/validation/v0.12.25/pc-fixes/README.md`로 확인 |
+| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 보스전 수정 결과 SHA는 `git log -1 --format=%H -- docs/validation/v0.12.25/pc-fixes/README.md`로 확인 |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
@@ -19,6 +19,12 @@
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
 | 검수 상태 | 기본 199·추가 26·탐색 9·브라우저 26 통과. 400쌍 재검증. 사람 PC 난이도 평가 미완료, 출시 검사 차단 |
 
+
+## 다크엘프 4·사제 4 검증 · REQ-121~124 · 2026-12-22 KST
+
+- 시작 HEAD d7945db. 결과는 `git log -1 --format=%H -- docs/validation/v0.12.25/four12/README.md`로 확인. [실험 결과](validation/v0.12.25/four12/README.md)와 [재현 절차](validation/v0.12.25/four12/METHOD.md). 활성 124건 중 검증 97건, 기존 미완료 27건. REQ-20·43·92 전체 완료로 확대하지 않는다.
+- 보통 0노드 무서약 숙련 봇 11정책 × 동일 200시드. 다크엘프 4·사제 4는 41판만 20R 도달, 0완주. 다크엘프 4·사제 2와 데몬 2, 해골 2, 뱀파이어 2는 각각 197·184·6완주. 실제 PC 브라우저에 준비본 2건 재생. 사람 난이도 평가는 남아 있다.
+- 다음 검토는 방어 전열 공백 안내와 보통 조합별 격차다. 마지막 근접 또는 방어 전열이 빠지는 상황을 구분하고, 데몬과 뱀파이어의 보호·추격 행동 및 성장 차이를 비교한다. 제안 단계로 수치·기획·UI·저장·공개판 변경 없음. 기존 배포 차단 유지.
 
 ## 보스전 접근과 UI 개선 · REQ-116~120 · 2026-12-22 KST
 

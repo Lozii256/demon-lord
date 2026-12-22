@@ -1,0 +1,1568 @@
+{
+  "source": "보통 숙련 봇 시드 1 four12. 보관된 두 준비본을 별도 프로필에서 재생. 사람의 플레이가 아님.",
+  "base": "d7945db0b1ff15e4a9d97b6544c5479f0fcbde69",
+  "sha256": "9677f6f16e9e7e9825017c8ba20c00d16cf34df81e7910d90e3c9f5cd14ab47e",
+  "chromium": "158.0.8127.0",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "opt": {
+    "speed": 3,
+    "sound": false,
+    "fx": true,
+    "auto": false
+  },
+  "skipped": false,
+  "errors": [],
+  "warnings": [],
+  "rounds": [
+    {
+      "r": 18,
+      "inputSHA256": "827d2100837fe8d422c47633960e44494ec02e14dc940f08ad76a13df53d6a76",
+      "screenshots": {
+        "r18-prep.png": "e32741d69a322385f538c53d042ea9452fab5d19a35c7b2cd6d322766d88df29",
+        "r18-combat.png": "e86516c7823a1df425e7bdad70ddedf5d8bd4a82d69911fd87fc56d0ef276822",
+        "r18-result.png": "e64d11cee6dc77de39af365a4fee223ec0c819439319e8100406379631cd70c1",
+        "r18-recap.png": "0fe5749dfebf0a623857043938e7a88c97daf6137a5e30404765ddc87683027c"
+      },
+      "prepExact": true,
+      "army": [
+        {
+          "id": 2,
+          "title": "다크엘프 메이지",
+          "origin": 1,
+          "job": 2,
+          "lv": 2,
+          "g": 0,
+          "abs": 12,
+          "pos": 10
+        },
+        {
+          "id": 3,
+          "title": "클레릭",
+          "origin": 2,
+          "job": 2,
+          "lv": 2,
+          "g": 0,
+          "abs": 8,
+          "pos": 2
+        },
+        {
+          "id": 5,
+          "title": "이단심문관",
+          "origin": 2,
+          "job": 1,
+          "lv": 2,
+          "g": 0,
+          "abs": 8,
+          "pos": 0
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "origin": 2,
+          "job": 0,
+          "lv": 1,
+          "g": 0,
+          "abs": 6,
+          "pos": 40
+        },
+        {
+          "id": 10,
+          "title": "나이트엘프 아처",
+          "origin": 1,
+          "job": 1,
+          "lv": 2,
+          "g": 1,
+          "abs": 14,
+          "pos": 13
+        },
+        {
+          "id": 11,
+          "title": "다크엘프 아처",
+          "origin": 1,
+          "job": 1,
+          "lv": 2,
+          "g": 0,
+          "abs": 11,
+          "pos": 42
+        },
+        {
+          "id": 12,
+          "title": "템플러",
+          "origin": 2,
+          "job": 2,
+          "lv": 2,
+          "g": 1,
+          "abs": 18,
+          "pos": 33
+        },
+        {
+          "id": 13,
+          "title": "쉐도우 엘프",
+          "origin": 1,
+          "job": 0,
+          "lv": 1,
+          "g": 2,
+          "abs": 8,
+          "pos": 21
+        }
+      ],
+      "result": "패배\n↻ 다시보기\n보통　1지역 18 / 20 웨이브\n+1 행동력 · +0 G\n1~2성 +15 EXP\n공격 MVP　다크엘프 메이지\n가한 피해\n받은 피해\n회복량\n활약상\n전투 상세\n1\n다크엘프 메이지\n1,680\n2\n다크엘프 아처\n946\n3\n이단심문관\n512\n다음 라운드　›",
+      "recap": "공격　다크엘프 메이지\n보호막 흡수　템플러\n회복　클레릭\n\n첫 전사　나이트엘프 아처 · 4.2초　 |　 유물　—\n\n병사\t피해\t받음\t경감\t보호막\t대신 받음\t회복\n다크엘프 메이지\t1680\t277\t17\t33\t0\t0\n기술　황혼 구체 ×4　마력탄 ×4　 ·　각인　—\n클레릭\t271\t551\t29\t26\t0\t132\n기술　쇠약 ×2　집중 치유 ×2　 ·　각인　—\n이단심문관\t512\t434\t22\t0\t0\t0\n기술　저주 ×3　쇠약 ×3　 ·　각인　흡혈 ×15\n사제\t164\t319\t16\t0\t0\t45\n기술　응급 치유 ×3　 ·　각인　희생 ×1\n나이트엘프 아처\t198\t653\t32\t0\t0\t0\n기술　저격 ×2　집중 사격 ×1　약점 사격 ×1　 ·　각인　—\n다크엘프 아처\t946\t507\t25\t0\t0\t17\n기술　저격 ×7　집중 사격 ×3　약점 사격 ×2　 ·　각인　흡혈 ×12\n템플러\t219\t794\t38\t35\t0\t75\n기술　쇠약 ×2　집중 치유 ×1　 ·　각인　복수 ×1\n쉐도우 엘프\t483\t439\t22\t0\t0\t0\n기술　이중 사격 ×3　 ·　각인　—\n경감은 방어와 무효화로 막은 추정량입니다. 보호막은 흡수량, 회복은 실제 회복량입니다. 각인은 조건부 발동만 집계합니다.",
+      "resultRecord": {
+        "r": 18,
+        "mp": 1,
+        "stones": 0,
+        "gold": 0,
+        "unlock": false,
+        "win": false,
+        "stats": [
+          {
+            "inherit": false,
+            "id": 2,
+            "label": "다크엘프 메이지",
+            "side": 0,
+            "stopped": 17,
+            "absorbed": 33,
+            "shared": 0,
+            "damage": 1680,
+            "taken": 277,
+            "heal": 0,
+            "kills": 0,
+            "casts": 8,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 2,
+            "line": 6,
+            "el": 0,
+            "skills": {
+              "황혼 구체": 4,
+              "마력탄": 4
+            },
+            "links": {
+              "달빛 화살": 3
+            },
+            "down": 13.9
+          },
+          {
+            "inherit": false,
+            "id": 3,
+            "label": "클레릭",
+            "side": 0,
+            "stopped": 29,
+            "absorbed": 26,
+            "shared": 0,
+            "damage": 271,
+            "taken": 551,
+            "heal": 132,
+            "kills": 0,
+            "casts": 4,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 2,
+            "line": null,
+            "el": 4,
+            "skills": {
+              "쇠약": 2,
+              "집중 치유": 2
+            },
+            "links": {
+              "심판의 낙인": 2
+            },
+            "down": 9.35
+          },
+          {
+            "inherit": false,
+            "id": 5,
+            "label": "이단심문관",
+            "side": 0,
+            "stopped": 22,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 512,
+            "taken": 434,
+            "heal": 0,
+            "kills": 0,
+            "casts": 6,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 2,
+            "line": 8,
+            "el": 2,
+            "skills": {
+              "저주": 3,
+              "쇠약": 3
+            },
+            "marks": {
+              "흡혈": 15
+            },
+            "links": {
+              "심판의 낙인": 3
+            },
+            "down": 15.6
+          },
+          {
+            "inherit": false,
+            "id": 8,
+            "label": "사제",
+            "side": 0,
+            "stopped": 16,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 164,
+            "taken": 319,
+            "heal": 45,
+            "kills": 0,
+            "casts": 3,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1,
+            "line": null,
+            "el": 1,
+            "skills": {
+              "응급 치유": 3
+            },
+            "links": {
+              "심판의 낙인": 2
+            },
+            "marks": {
+              "희생": 1
+            },
+            "down": 13
+          },
+          {
+            "inherit": false,
+            "id": 10,
+            "label": "나이트엘프 아처",
+            "side": 0,
+            "stopped": 32,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 198,
+            "taken": 653,
+            "heal": 0,
+            "kills": 0,
+            "casts": 4,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 2,
+            "line": 4,
+            "el": 3,
+            "skills": {
+              "저격": 2,
+              "집중 사격": 1,
+              "약점 사격": 1
+            },
+            "down": 4.2
+          },
+          {
+            "inherit": false,
+            "id": 11,
+            "label": "다크엘프 아처",
+            "side": 0,
+            "stopped": 25,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 946,
+            "taken": 507,
+            "heal": 17,
+            "kills": 0,
+            "casts": 12,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 2,
+            "line": 4,
+            "el": 2,
+            "skills": {
+              "저격": 7,
+              "집중 사격": 3,
+              "약점 사격": 2
+            },
+            "marks": {
+              "흡혈": 12
+            },
+            "links": {
+              "달빛 화살": 1
+            },
+            "down": 9.15
+          },
+          {
+            "inherit": false,
+            "id": 12,
+            "label": "템플러",
+            "side": 0,
+            "stopped": 38,
+            "absorbed": 35,
+            "shared": 0,
+            "damage": 219,
+            "taken": 794,
+            "heal": 75,
+            "kills": 0,
+            "casts": 3,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 2,
+            "line": null,
+            "el": 0,
+            "skills": {
+              "쇠약": 2,
+              "집중 치유": 1
+            },
+            "marks": {
+              "복수": 1
+            },
+            "links": {
+              "심판의 낙인": 1
+            },
+            "down": 5.5
+          },
+          {
+            "inherit": false,
+            "id": 13,
+            "label": "쉐도우 엘프",
+            "side": 0,
+            "stopped": 22,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 483,
+            "taken": 439,
+            "heal": 0,
+            "kills": 0,
+            "casts": 3,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1,
+            "line": null,
+            "el": 0,
+            "skills": {
+              "이중 사격": 3
+            },
+            "links": {
+              "달빛 화살": 1
+            },
+            "down": 11.1
+          },
+          {
+            "inherit": false,
+            "id": 100,
+            "label": "근위대장",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 621,
+            "taken": 2864,
+            "heal": 0,
+            "kills": 1,
+            "casts": 1,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1,
+            "skills": {
+              "지면 강타": 1
+            }
+          },
+          {
+            "inherit": false,
+            "id": 101,
+            "label": "왕국 보병",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 450,
+            "taken": 404,
+            "heal": 0,
+            "kills": 0,
+            "casts": 3,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1,
+            "skills": {
+              "기절": 3
+            }
+          },
+          {
+            "inherit": false,
+            "id": 102,
+            "label": "중갑기사",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 475,
+            "taken": 1205,
+            "heal": 870,
+            "kills": 2,
+            "casts": 0,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1
+          },
+          {
+            "inherit": false,
+            "id": 103,
+            "label": "왕국 궁수",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 814,
+            "taken": 0,
+            "heal": 0,
+            "kills": 1,
+            "casts": 3,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1,
+            "skills": {
+              "관통": 3
+            }
+          },
+          {
+            "inherit": false,
+            "id": 104,
+            "label": "왕국 사제",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 353,
+            "taken": 0,
+            "heal": 0,
+            "kills": 2,
+            "casts": 0,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1
+          },
+          {
+            "inherit": false,
+            "id": 105,
+            "label": "화염술사",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 672,
+            "taken": 0,
+            "heal": 0,
+            "kills": 1,
+            "casts": 0,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1
+          },
+          {
+            "inherit": false,
+            "id": 106,
+            "label": "독화살 사수",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 589,
+            "taken": 0,
+            "heal": 0,
+            "kills": 1,
+            "casts": 0,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1
+          }
+        ],
+        "time": 15.6,
+        "first": {
+          "id": 10,
+          "by": 100,
+          "label": "나이트엘프 아처",
+          "killer": "근위대장",
+          "cause": "평타",
+          "time": 4.2,
+          "pos": 13
+        },
+        "formation": [
+          {
+            "id": 2,
+            "title": "다크엘프 메이지",
+            "pos": 10,
+            "el": 0
+          },
+          {
+            "id": 3,
+            "title": "클레릭",
+            "pos": 2,
+            "el": 4
+          },
+          {
+            "id": 5,
+            "title": "이단심문관",
+            "pos": 0,
+            "el": 2
+          },
+          {
+            "id": 8,
+            "title": "사제",
+            "pos": 40,
+            "el": 1
+          },
+          {
+            "id": 10,
+            "title": "나이트엘프 아처",
+            "pos": 13,
+            "el": 3
+          },
+          {
+            "id": 11,
+            "title": "다크엘프 아처",
+            "pos": 42,
+            "el": 2
+          },
+          {
+            "id": 12,
+            "title": "템플러",
+            "pos": 33,
+            "el": 0
+          },
+          {
+            "id": 13,
+            "title": "쉐도우 엘프",
+            "pos": 21,
+            "el": 0
+          }
+        ],
+        "soul": null,
+        "relics": {},
+        "highlights": {
+          "rows": [
+            {
+              "id": 11,
+              "feats": [
+                "저격 493 피해",
+                "흡혈로 17 회복 (각인 17)"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%",
+                "독 1단계"
+              ]
+            },
+            {
+              "id": 2,
+              "feats": [
+                "황혼 구체 421 피해"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%",
+                "화염 1단계"
+              ]
+            },
+            {
+              "id": 5,
+              "feats": [
+                "중독 147 피해"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%",
+                "독 1단계"
+              ]
+            },
+            {
+              "id": 10,
+              "feats": [
+                "저격 142 피해"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%"
+              ]
+            },
+            {
+              "id": 13,
+              "feats": [
+                "화상 92 피해"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%",
+                "화염 1단계"
+              ]
+            },
+            {
+              "id": 3,
+              "feats": [
+                "템플러 회복 66"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%"
+              ]
+            },
+            {
+              "id": 12,
+              "feats": [
+                "화상 17 피해"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%",
+                "화염 1단계"
+              ]
+            },
+            {
+              "id": 8,
+              "feats": [
+                "템플러 회복 15"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%"
+              ]
+            }
+          ],
+          "remaining": null
+        },
+        "moments": [
+          {
+            "t": 84,
+            "name": "평타",
+            "detail": "나이트엘프 아처 전사",
+            "importance": 6
+          },
+          {
+            "t": 110,
+            "name": "평타",
+            "detail": "템플러 전사",
+            "importance": 1
+          },
+          {
+            "t": 183,
+            "name": "평타",
+            "detail": "다크엘프 아처 전사",
+            "importance": 1
+          },
+          {
+            "t": 278,
+            "name": "최후의 생존자",
+            "detail": "이단심문관",
+            "importance": 3
+          },
+          {
+            "t": 312,
+            "name": "군단 전멸",
+            "detail": "생존 적 7명",
+            "importance": 8
+          }
+        ],
+        "xp": 15
+      },
+      "after": {
+        "hand": 10,
+        "phase": "result",
+        "life": 1,
+        "history": 18
+      },
+      "measured": {
+        "r": 18,
+        "win": false,
+        "handAction": null,
+        "hand": 10,
+        "life": 2,
+        "actual": "04400",
+        "t": 15.6,
+        "down": 8,
+        "firstDown": 4.2,
+        "firstCause": "평타",
+        "stars3": 0,
+        "rare": 1,
+        "myth": 0,
+        "damage": 4473,
+        "heal": 269,
+        "taken": 3974,
+        "absorbed": 94,
+        "handDamage": 0,
+        "enemyDamage": 3974,
+        "enemyHeal": 870,
+        "enemyCount": 7,
+        "enemyKilled": 0,
+        "byRace": [
+          {
+            "n": 0,
+            "damage": 0,
+            "heal": 0,
+            "taken": 0,
+            "absorbed": 0,
+            "links": 0
+          },
+          {
+            "n": 4,
+            "damage": 3307,
+            "heal": 17,
+            "taken": 1876,
+            "absorbed": 33,
+            "links": 5
+          },
+          {
+            "n": 4,
+            "damage": 1166,
+            "heal": 252,
+            "taken": 2098,
+            "absorbed": 61,
+            "links": 8
+          },
+          {
+            "n": 0,
+            "damage": 0,
+            "heal": 0,
+            "taken": 0,
+            "absorbed": 0,
+            "links": 0
+          },
+          {
+            "n": 0,
+            "damage": 0,
+            "heal": 0,
+            "taken": 0,
+            "absorbed": 0,
+            "links": 0
+          }
+        ],
+        "relics": [
+          "coin0",
+          "crest2",
+          "reverse",
+          "coin4",
+          "seal2"
+        ]
+      },
+      "matchedFields": 24,
+      "pass": true
+    },
+    {
+      "r": 19,
+      "inputSHA256": "ef23ed0c9797c5189c9422d86ce8622d056477c876fe9e1d3b338708b64451f5",
+      "screenshots": {
+        "r19-prep.png": "3550daf8a85271c4d44e2b1c062e3fb2afaa66bbd7c910e68bc0f198e8296548",
+        "r19-combat.png": "983d0f0ce03e0688519785ccc04b19582200e74d0c2e9392faa258507bc0c46e",
+        "r19-result.png": "8db2d3bf98804669a8fda286df872283106aa935bb0abff716c6d0f89a03a3d2",
+        "r19-recap.png": "28233890d4598f176f591bc5e95fef51e1c4af7d9ecabbe34c5d37c06e43969c"
+      },
+      "prepExact": true,
+      "army": [
+        {
+          "id": 2,
+          "title": "다크엘프 메이지",
+          "origin": 1,
+          "job": 2,
+          "lv": 2,
+          "g": 0,
+          "abs": 12,
+          "pos": 10
+        },
+        {
+          "id": 3,
+          "title": "클레릭",
+          "origin": 2,
+          "job": 2,
+          "lv": 2,
+          "g": 0,
+          "abs": 8,
+          "pos": 2
+        },
+        {
+          "id": 5,
+          "title": "이단심문관",
+          "origin": 2,
+          "job": 1,
+          "lv": 2,
+          "g": 0,
+          "abs": 8,
+          "pos": 0
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "origin": 2,
+          "job": 0,
+          "lv": 1,
+          "g": 0,
+          "abs": 6,
+          "pos": 40
+        },
+        {
+          "id": 10,
+          "title": "나이트엘프 아처",
+          "origin": 1,
+          "job": 1,
+          "lv": 2,
+          "g": 1,
+          "abs": 14,
+          "pos": 13
+        },
+        {
+          "id": 11,
+          "title": "다크엘프 아처",
+          "origin": 1,
+          "job": 1,
+          "lv": 2,
+          "g": 0,
+          "abs": 11,
+          "pos": 42
+        },
+        {
+          "id": 12,
+          "title": "템플러",
+          "origin": 2,
+          "job": 2,
+          "lv": 2,
+          "g": 1,
+          "abs": 18,
+          "pos": 33
+        },
+        {
+          "id": 13,
+          "title": "쉐도우 엘프",
+          "origin": 1,
+          "job": 0,
+          "lv": 1,
+          "g": 2,
+          "abs": 8,
+          "pos": 21
+        }
+      ],
+      "result": "패배\n↻ 다시보기\n보통　1지역 19 / 20 웨이브\nLV ↑\n9\n9\n+1 행동력 · +0 G\n1~2성 +15 EXP\n공격 MVP　다크엘프 메이지\n가한 피해\n받은 피해\n회복량\n활약상\n전투 상세\n1\n다크엘프 메이지\n1,576\n2\n다크엘프 아처\n833\n3\n쉐도우 엘프\n554\n원정 결과",
+      "recap": "공격　다크엘프 메이지\n보호막 흡수　템플러\n회복　클레릭\n\n첫 전사　템플러 · 4.95초　 |　 유물　—\n\n병사\t피해\t받음\t경감\t보호막\t대신 받음\t회복\n다크엘프 메이지\t1576\t277\t18\t33\t0\t0\n기술　황혼 구체 ×4　마력탄 ×3　 ·　각인　—\n클레릭\t269\t500\t26\t0\t0\t132\n기술　쇠약 ×2　집중 치유 ×2　 ·　각인　약점 포착 ×1\n이단심문관\t462\t438\t23\t0\t0\t4\n기술　저주 ×3　쇠약 ×3　 ·　각인　흡혈 ×14\n사제\t177\t304\t15\t0\t0\t30\n기술　응급 치유 ×2　 ·　각인　희생 ×1\n나이트엘프 아처\t489\t653\t33\t0\t0\t0\n기술　저격 ×4　집중 사격 ×2　약점 사격 ×1　 ·　각인　—\n다크엘프 아처\t833\t556\t28\t27\t0\t15\n기술　저격 ×6　집중 사격 ×2　약점 사격 ×2　 ·　각인　흡혈 ×10\n템플러\t265\t815\t40\t35\t0\t96\n기술　쇠약 ×2　집중 치유 ×1　 ·　각인　—\n쉐도우 엘프\t554\t439\t22\t0\t0\t0\n기술　이중 사격 ×3　 ·　각인　—\n경감은 방어와 무효화로 막은 추정량입니다. 보호막은 흡수량, 회복은 실제 회복량입니다. 각인은 조건부 발동만 집계합니다.",
+      "resultRecord": {
+        "r": 19,
+        "mp": 1,
+        "stones": 0,
+        "gold": 0,
+        "unlock": false,
+        "win": false,
+        "stats": [
+          {
+            "inherit": false,
+            "id": 2,
+            "label": "다크엘프 메이지",
+            "side": 0,
+            "stopped": 18,
+            "absorbed": 33,
+            "shared": 0,
+            "damage": 1576,
+            "taken": 277,
+            "heal": 0,
+            "kills": 0,
+            "casts": 7,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 2,
+            "line": 6,
+            "el": 0,
+            "skills": {
+              "황혼 구체": 4,
+              "마력탄": 3
+            },
+            "links": {
+              "달빛 화살": 2
+            },
+            "down": 12.25
+          },
+          {
+            "inherit": false,
+            "id": 3,
+            "label": "클레릭",
+            "side": 0,
+            "stopped": 26,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 269,
+            "taken": 500,
+            "heal": 132,
+            "kills": 0,
+            "casts": 4,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 2,
+            "line": null,
+            "el": 4,
+            "skills": {
+              "쇠약": 2,
+              "집중 치유": 2
+            },
+            "marks": {
+              "약점 포착": 1
+            },
+            "links": {
+              "심판의 낙인": 1
+            },
+            "down": 8.65
+          },
+          {
+            "inherit": false,
+            "id": 5,
+            "label": "이단심문관",
+            "side": 0,
+            "stopped": 23,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 462,
+            "taken": 438,
+            "heal": 4,
+            "kills": 0,
+            "casts": 6,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 2,
+            "line": 8,
+            "el": 2,
+            "skills": {
+              "저주": 3,
+              "쇠약": 3
+            },
+            "marks": {
+              "흡혈": 14
+            },
+            "links": {
+              "심판의 낙인": 2
+            },
+            "down": 13.35
+          },
+          {
+            "inherit": false,
+            "id": 8,
+            "label": "사제",
+            "side": 0,
+            "stopped": 15,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 177,
+            "taken": 304,
+            "heal": 30,
+            "kills": 0,
+            "casts": 2,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1,
+            "line": null,
+            "el": 1,
+            "skills": {
+              "응급 치유": 2
+            },
+            "links": {
+              "심판의 낙인": 2
+            },
+            "marks": {
+              "희생": 1
+            },
+            "down": 11.15
+          },
+          {
+            "inherit": false,
+            "id": 10,
+            "label": "나이트엘프 아처",
+            "side": 0,
+            "stopped": 33,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 489,
+            "taken": 653,
+            "heal": 0,
+            "kills": 0,
+            "casts": 7,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 2,
+            "line": 4,
+            "el": 3,
+            "skills": {
+              "저격": 4,
+              "집중 사격": 2,
+              "약점 사격": 1
+            },
+            "links": {
+              "달빛 화살": 1
+            },
+            "down": 5.25
+          },
+          {
+            "inherit": false,
+            "id": 11,
+            "label": "다크엘프 아처",
+            "side": 0,
+            "stopped": 28,
+            "absorbed": 27,
+            "shared": 0,
+            "damage": 833,
+            "taken": 556,
+            "heal": 15,
+            "kills": 0,
+            "casts": 10,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 2,
+            "line": 4,
+            "el": 2,
+            "skills": {
+              "저격": 6,
+              "집중 사격": 2,
+              "약점 사격": 2
+            },
+            "marks": {
+              "흡혈": 10
+            },
+            "links": {
+              "달빛 화살": 1
+            },
+            "down": 8.2
+          },
+          {
+            "inherit": false,
+            "id": 12,
+            "label": "템플러",
+            "side": 0,
+            "stopped": 40,
+            "absorbed": 35,
+            "shared": 0,
+            "damage": 265,
+            "taken": 815,
+            "heal": 96,
+            "kills": 0,
+            "casts": 3,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 2,
+            "line": null,
+            "el": 0,
+            "skills": {
+              "쇠약": 2,
+              "집중 치유": 1
+            },
+            "links": {
+              "심판의 낙인": 1
+            },
+            "down": 4.95
+          },
+          {
+            "inherit": false,
+            "id": 13,
+            "label": "쉐도우 엘프",
+            "side": 0,
+            "stopped": 22,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 554,
+            "taken": 439,
+            "heal": 0,
+            "kills": 0,
+            "casts": 3,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1,
+            "line": null,
+            "el": 0,
+            "skills": {
+              "이중 사격": 3
+            },
+            "links": {
+              "달빛 화살": 1
+            },
+            "down": 10.05
+          },
+          {
+            "inherit": false,
+            "id": 100,
+            "label": "왕국 보병",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 564,
+            "taken": 2192,
+            "heal": 0,
+            "kills": 1,
+            "casts": 3,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1,
+            "skills": {
+              "기절": 3
+            }
+          },
+          {
+            "inherit": false,
+            "id": 101,
+            "label": "중갑기사",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 341,
+            "taken": 279,
+            "heal": 279,
+            "kills": 1,
+            "casts": 0,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1
+          },
+          {
+            "inherit": false,
+            "id": 102,
+            "label": "왕국 사제",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 270,
+            "taken": 0,
+            "heal": 0,
+            "kills": 1,
+            "casts": 0,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1
+          },
+          {
+            "inherit": false,
+            "id": 103,
+            "label": "암살자",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 574,
+            "taken": 356,
+            "heal": 188,
+            "kills": 0,
+            "casts": 0,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1
+          },
+          {
+            "inherit": false,
+            "id": 104,
+            "label": "왕국 궁수",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 675,
+            "taken": 0,
+            "heal": 0,
+            "kills": 2,
+            "casts": 3,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1,
+            "skills": {
+              "관통": 3
+            }
+          },
+          {
+            "inherit": false,
+            "id": 105,
+            "label": "중갑기사",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 331,
+            "taken": 929,
+            "heal": 754,
+            "kills": 2,
+            "casts": 0,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1
+          },
+          {
+            "inherit": false,
+            "id": 106,
+            "label": "독화살 사수",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 567,
+            "taken": 0,
+            "heal": 0,
+            "kills": 0,
+            "casts": 0,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1
+          },
+          {
+            "inherit": false,
+            "id": 107,
+            "label": "암살자",
+            "side": 1,
+            "stopped": 0,
+            "absorbed": 0,
+            "shared": 0,
+            "damage": 660,
+            "taken": 869,
+            "heal": 147,
+            "kills": 1,
+            "casts": 0,
+            "mark": 0,
+            "markHeal": 0,
+            "markN": 0,
+            "gift": 0,
+            "giftN": 0,
+            "lv": 1
+          }
+        ],
+        "time": 13.35,
+        "first": {
+          "id": 12,
+          "by": 104,
+          "label": "템플러",
+          "killer": "왕국 궁수",
+          "cause": "평타",
+          "time": 4.95,
+          "pos": 33
+        },
+        "formation": [
+          {
+            "id": 2,
+            "title": "다크엘프 메이지",
+            "pos": 10,
+            "el": 0
+          },
+          {
+            "id": 3,
+            "title": "클레릭",
+            "pos": 2,
+            "el": 4
+          },
+          {
+            "id": 5,
+            "title": "이단심문관",
+            "pos": 0,
+            "el": 2
+          },
+          {
+            "id": 8,
+            "title": "사제",
+            "pos": 40,
+            "el": 1
+          },
+          {
+            "id": 10,
+            "title": "나이트엘프 아처",
+            "pos": 13,
+            "el": 3
+          },
+          {
+            "id": 11,
+            "title": "다크엘프 아처",
+            "pos": 42,
+            "el": 2
+          },
+          {
+            "id": 12,
+            "title": "템플러",
+            "pos": 33,
+            "el": 0
+          },
+          {
+            "id": 13,
+            "title": "쉐도우 엘프",
+            "pos": 21,
+            "el": 0
+          }
+        ],
+        "soul": null,
+        "relics": {},
+        "highlights": {
+          "rows": [
+            {
+              "id": 2,
+              "feats": [
+                "황혼 구체 492 피해"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%",
+                "화염 1단계"
+              ]
+            },
+            {
+              "id": 11,
+              "feats": [
+                "저격 436 피해",
+                "흡혈로 15 회복 (각인 15)"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%",
+                "독 1단계"
+              ]
+            },
+            {
+              "id": 10,
+              "feats": [
+                "저격 339 피해"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%"
+              ]
+            },
+            {
+              "id": 13,
+              "feats": [
+                "화상 127 피해"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%",
+                "화염 1단계"
+              ]
+            },
+            {
+              "id": 5,
+              "feats": [
+                "중독 121 피해",
+                "흡혈로 4 회복 (각인 4)"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%",
+                "독 1단계"
+              ]
+            },
+            {
+              "id": 3,
+              "feats": [
+                "빈사 아군 회복 1회",
+                "템플러 회복 66",
+                "치명타 1회"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%"
+              ]
+            },
+            {
+              "id": 12,
+              "feats": [
+                "화상 51 피해"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%",
+                "화염 1단계"
+              ]
+            },
+            {
+              "id": 8,
+              "feats": [
+                "템플러 회복 15"
+              ],
+              "synergies": [
+                "병종 체력·공격 +9%"
+              ]
+            }
+          ],
+          "remaining": null
+        },
+        "moments": [
+          {
+            "t": 99,
+            "name": "평타",
+            "detail": "템플러 전사",
+            "importance": 6
+          },
+          {
+            "t": 105,
+            "name": "평타",
+            "detail": "나이트엘프 아처 전사",
+            "importance": 1
+          },
+          {
+            "t": 144,
+            "name": "긴급 치유",
+            "detail": "다크엘프 아처 +66",
+            "importance": 2
+          },
+          {
+            "t": 245,
+            "name": "최후의 생존자",
+            "detail": "이단심문관",
+            "importance": 3
+          },
+          {
+            "t": 267,
+            "name": "군단 전멸",
+            "detail": "생존 적 8명",
+            "importance": 8
+          }
+        ],
+        "xp": 15
+      },
+      "after": {
+        "hand": 10,
+        "phase": "end",
+        "life": 0,
+        "history": 19
+      },
+      "measured": {
+        "r": 19,
+        "win": false,
+        "handAction": null,
+        "hand": 10,
+        "life": 1,
+        "actual": "04400",
+        "t": 13.35,
+        "down": 8,
+        "firstDown": 4.95,
+        "firstCause": "평타",
+        "stars3": 0,
+        "rare": 1,
+        "myth": 0,
+        "damage": 4625,
+        "heal": 277,
+        "taken": 3982,
+        "absorbed": 95,
+        "handDamage": 0,
+        "enemyDamage": 3982,
+        "enemyHeal": 1368,
+        "enemyCount": 8,
+        "enemyKilled": 0,
+        "byRace": [
+          {
+            "n": 0,
+            "damage": 0,
+            "heal": 0,
+            "taken": 0,
+            "absorbed": 0,
+            "links": 0
+          },
+          {
+            "n": 4,
+            "damage": 3452,
+            "heal": 15,
+            "taken": 1925,
+            "absorbed": 60,
+            "links": 5
+          },
+          {
+            "n": 4,
+            "damage": 1173,
+            "heal": 262,
+            "taken": 2057,
+            "absorbed": 35,
+            "links": 6
+          },
+          {
+            "n": 0,
+            "damage": 0,
+            "heal": 0,
+            "taken": 0,
+            "absorbed": 0,
+            "links": 0
+          },
+          {
+            "n": 0,
+            "damage": 0,
+            "heal": 0,
+            "taken": 0,
+            "absorbed": 0,
+            "links": 0
+          }
+        ],
+        "relics": [
+          "coin0",
+          "crest2",
+          "reverse",
+          "coin4",
+          "seal2"
+        ]
+      },
+      "matchedFields": 24,
+      "pass": true
+    }
+  ]
+}

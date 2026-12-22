@@ -1,0 +1,124 @@
+{
+  "roles": [
+    {
+      "family": "해골",
+      "count": 31,
+      "melee": 19,
+      "anchors": 19,
+      "ranges": [
+        0.9,
+        4
+      ],
+      "endurance": [
+        1.7,
+        2.3,
+        3
+      ]
+    },
+    {
+      "family": "다크엘프",
+      "count": 28,
+      "melee": 0,
+      "anchors": 0,
+      "ranges": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "endurance": [
+        1.7,
+        1.8
+      ]
+    },
+    {
+      "family": "사제",
+      "count": 31,
+      "melee": 0,
+      "anchors": 0,
+      "ranges": [
+        4
+      ],
+      "endurance": [
+        1.7,
+        1.9
+      ]
+    },
+    {
+      "family": "뱀파이어",
+      "count": 28,
+      "melee": 28,
+      "anchors": 0,
+      "ranges": [
+        1.4
+      ],
+      "endurance": [
+        2.05
+      ]
+    },
+    {
+      "family": "데몬",
+      "count": 31,
+      "melee": 31,
+      "anchors": 19,
+      "ranges": [
+        1,
+        1.4
+      ],
+      "endurance": [
+        2.3,
+        3
+      ]
+    }
+  ],
+  "roundFactors": [
+    {
+      "r": 16,
+      "beforeElite": [
+        7,
+        8
+      ],
+      "challenge": 1.2679166666666668,
+      "enemyTempo": [
+        0.94,
+        0.94
+      ]
+    },
+    {
+      "r": 17,
+      "beforeElite": [
+        8,
+        9
+      ],
+      "challenge": 1.3289713541666668,
+      "enemyTempo": [
+        0.94,
+        0.94
+      ]
+    },
+    {
+      "r": 18,
+      "beforeElite": [
+        8,
+        9
+      ],
+      "challenge": 1.39078125,
+      "enemyTempo": [
+        1.08,
+        1.05
+      ]
+    },
+    {
+      "r": 19,
+      "beforeElite": [
+        8,
+        9
+      ],
+      "challenge": 1.400859375,
+      "enemyTempo": [
+        0.94,
+        0.94
+      ]
+    }
+  ]
+}
