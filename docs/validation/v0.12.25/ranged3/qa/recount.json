@@ -1,0 +1,225 @@
+{
+  "status": "PASS",
+  "train": {
+    "sha256": "36b85142788d5f34fec9be4f925f721c3b053601184cdd31cf2a8587f9ddeee2",
+    "seedGoals": 300,
+    "cases": 12150,
+    "battles": 31574,
+    "active": 25930,
+    "boss": 0,
+    "activeBoss": 0,
+    "late": 0,
+    "storyHearts": 0
+  },
+  "historical": {
+    "routes": 600,
+    "battles": 1147
+  },
+  "ranking": {
+    "pick": "d30h2k15p60-keep",
+    "candidates": 48,
+    "viable": 12,
+    "inBand": 0
+  },
+  "holdout": {
+    "sha256": "0bd2bf3dabc49201a277539088cf2dc1afa65197de16b59a6205da908783ff0b",
+    "seedGoals": 300,
+    "cases": 2164,
+    "battles": 14493,
+    "active": 6486,
+    "boss": 2448,
+    "activeBoss": 0,
+    "late": 2213,
+    "storyHearts": 103
+  },
+  "mixed": {
+    "sha256": "3e2698251511d7847d5f21ac4c9f311eca9f851bd348e624475ed69f3df90f42",
+    "seedGoals": 120,
+    "cases": 477,
+    "battles": 15852,
+    "active": 0,
+    "boss": 3188,
+    "activeBoss": 0,
+    "late": 0,
+    "storyHearts": 36,
+    "nonidentical": 0
+  },
+  "waveRows": 3442,
+  "campaignRows": 43,
+  "pairRows": 264,
+  "outcomes": {
+    "04400-d30h2k15p0-keep": {
+      "battles": 230,
+      "wins": 172,
+      "sweep": 35,
+      "r20": 66,
+      "w20": 24,
+      "r30": 0,
+      "r60": 0,
+      "clear": 0
+    },
+    "04400-d30h2k15p60-keep": {
+      "battles": 234,
+      "wins": 180,
+      "sweep": 38,
+      "r20": 66,
+      "w20": 24,
+      "r30": 0,
+      "r60": 0,
+      "clear": 0
+    },
+    "04400-d30h2k15p60-keep-late": {
+      "battles": 234,
+      "wins": 180,
+      "sweep": 38,
+      "r20": 66,
+      "w20": 24,
+      "r30": 32,
+      "r60": 9,
+      "clear": 2
+    },
+    "04400-live": {
+      "battles": 198,
+      "wins": 15,
+      "sweep": 0,
+      "r20": 13,
+      "w20": 6,
+      "r30": 0,
+      "r60": 0,
+      "clear": 0
+    },
+    "02600-d30h2k15p0-keep": {
+      "battles": 101,
+      "wins": 41,
+      "sweep": 2,
+      "r20": 21,
+      "w20": 5,
+      "r30": 0,
+      "r60": 0,
+      "clear": 0
+    },
+    "02600-d30h2k15p60-keep": {
+      "battles": 106,
+      "wins": 53,
+      "sweep": 4,
+      "r20": 23,
+      "w20": 5,
+      "r30": 0,
+      "r60": 0,
+      "clear": 0
+    },
+    "02600-d30h2k15p60-keep-late": {
+      "battles": 106,
+      "wins": 53,
+      "sweep": 4,
+      "r20": 23,
+      "w20": 5,
+      "r30": 1,
+      "r60": 0,
+      "clear": 0
+    },
+    "02600-live": {
+      "battles": 79,
+      "wins": 0,
+      "sweep": 1,
+      "r20": 7,
+      "w20": 4,
+      "r30": 0,
+      "r60": 0,
+      "clear": 0
+    },
+    "06200-d30h2k15p0-keep": {
+      "battles": 252,
+      "wins": 200,
+      "sweep": 49,
+      "r20": 80,
+      "w20": 42,
+      "r30": 3,
+      "r60": 0,
+      "clear": 0
+    },
+    "06200-d30h2k15p60-keep": {
+      "battles": 252,
+      "wins": 200,
+      "sweep": 49,
+      "r20": 80,
+      "w20": 42,
+      "r30": 3,
+      "r60": 0,
+      "clear": 0
+    },
+    "06200-d30h2k15p60-keep-late": {
+      "battles": 252,
+      "wins": 200,
+      "sweep": 49,
+      "r20": 80,
+      "w20": 42,
+      "r30": 44,
+      "r60": 19,
+      "clear": 9
+    },
+    "06200-live": {
+      "battles": 225,
+      "wins": 30,
+      "sweep": 3,
+      "r20": 35,
+      "w20": 16,
+      "r30": 0,
+      "r60": 0,
+      "clear": 0
+    }
+  },
+  "confirm": {
+    "sha256": "c79ac21f6a2ee039cd451883403d400fc85e407dc1b731c0e72a764d56bc4b39",
+    "rows": 100,
+    "cases": 244,
+    "battles": 909,
+    "outcomes": {
+      "live": {
+        "w18": 0,
+        "n": 100,
+        "r18": 52,
+        "exact18_wins": 0,
+        "exact18_battles": 43,
+        "r20": 8,
+        "r30": 0,
+        "r60": 0,
+        "clear": 0,
+        "gain20": 0,
+        "drop20": 37,
+        "newWins": 0,
+        "newLosses": 21
+      },
+      "d30h2k15p0-keep": {
+        "w18": 27,
+        "n": 100,
+        "r18": 68,
+        "exact18_wins": 27,
+        "exact18_battles": 59,
+        "r20": 45,
+        "r30": 1,
+        "r60": 0,
+        "clear": 0,
+        "gain20": 0,
+        "drop20": 0,
+        "newWins": 0,
+        "newLosses": 0
+      },
+      "d30h2k15p60-keep": {
+        "w18": 31,
+        "n": 100,
+        "r18": 68,
+        "exact18_wins": 31,
+        "exact18_battles": 59,
+        "r20": 50,
+        "r30": 1,
+        "r60": 0,
+        "clear": 0,
+        "gain20": 5,
+        "drop20": 0,
+        "newWins": 4,
+        "newLosses": 0
+      }
+    }
+  }
+}

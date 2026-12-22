@@ -1,0 +1,17 @@
+{
+ "source":"0dbf41e6fe4ffca0ca5b9744ba6b88c83eef280c",
+ "train":[74001,74100],
+ "holdout":[75001,75100],
+ "mixed":[75001,75030],
+ "groups":["04400","02600","06200"],
+ "controls":["04220","04202","24200","flex"],
+ "defense":[20,30],
+ "recovery":[1,2],
+ "elf":[15,30],
+ "priest":[0,30,60],
+ "placement":["keep","near"],
+ "nearFloor":0.90,
+ "target":[45,55],
+ "rank":"minimize maximum per-group gap of pooled active 17-19 win rate to the research band, then minimize sum of gaps plus excess mean seconds vs A3 per group times 2, then total mean duration and distance from A3, then id. Rank viable options first: in each group do not lose more than 2 R20 arrivals vs A3, no increase beyond A3+2 seconds in pooled mean time or A3+5 percentage points in early deaths. Report if none qualify.",
+ "duration":"20R and later are excluded from the primary intervention. One separate diagnostic also tests ordinary non-boss stages after 20."
+}

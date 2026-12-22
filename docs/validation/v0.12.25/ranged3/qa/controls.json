@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "routeSHA256": "21aa13d44f21b4838f68cd1b375ce03dbd4ab7c8d3f8c8a3767caa17f4327b47",
+  "enumerations": 144,
+  "synthetic": true,
+  "hits": {
+    "job2-grade0-unmodified": 15,
+    "job6-grade1-unmodified": 26,
+    "job1-grade0-boosted": 4,
+    "job5-grade1-unmodified": 18,
+    "job4-grade1-unmodified": 1,
+    "job4-grade1-boosted": 50,
+    "job0-grade0-unmodified": 9,
+    "job3-grade1-boosted": 29,
+    "job3-grade4-unmodified": 40
+  }
+}

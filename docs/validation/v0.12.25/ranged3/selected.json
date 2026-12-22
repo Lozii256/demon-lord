@@ -1,0 +1,11 @@
+{
+  "pick": "d30h2k15p60-keep",
+  "viable": 12,
+  "inBand": 0,
+  "candidates": 48,
+  "train": [
+    74001,
+    74100
+  ],
+  "source": "0dbf41e6fe4ffca0ca5b9744ba6b88c83eef280c"
+}

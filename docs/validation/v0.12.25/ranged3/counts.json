@@ -1,0 +1,26 @@
+{
+  "train": {
+    "starts": 300,
+    "options": 51,
+    "evaluated": 12150,
+    "reusedEarlyExits": 63,
+    "loggedBattles": 31574,
+    "active": 25930
+  },
+  "holdout": {
+    "starts": 300,
+    "options": 9,
+    "evaluated": 2164,
+    "reusedEarlyExits": 67,
+    "loggedBattles": 14493,
+    "active": 6486
+  },
+  "mixed": {
+    "starts": 120,
+    "options": 4,
+    "evaluated": 477,
+    "reusedEarlyExits": 1,
+    "loggedBattles": 15852,
+    "active": 0
+  }
+}
