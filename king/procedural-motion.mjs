@@ -22,7 +22,7 @@ export function performPixel(img, state) {
   }
   pose(img, frame)
 
-  const float = [71, 87].includes(Number(img.dataset.skin) % 100)
+  const float = Number(img.dataset.skin)<1000 && [71, 87].includes(Number(img.dataset.skin) % 100)
   const breath = frozen ? 0 : Math.sin(time * .15 + offset) * (float ? 2 : .52)
   const lift = (float ? Math.sin(phase) : Math.sin(phase) ** 2) * walk
   const effort = skill ? 1.14 : 1

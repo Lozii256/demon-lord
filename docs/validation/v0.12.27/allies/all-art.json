@@ -1,0 +1,13 @@
+{
+  "candidate": "1ab3344d0fd792e269676daf5a6b062136b9edc864a1d7168c4dfcef558f582e",
+  "reference": "94723d0a5e55607e778d1d413a79402c0ac644d3e81864e2791b1a3072f84099",
+  "browser": "156.0.8078.129",
+  "frames": 3861,
+  "ids": 429,
+  "baseIdle": 143,
+  "baseAttack": 143,
+  "idle": 429,
+  "attack": 429,
+  "enemyFramesMatched": 189,
+  "errors": []
+}

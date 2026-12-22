@@ -1,7 +1,5 @@
 import { smoothTracks } from './field.mjs'
-import { pixel, sizeFor } from './pixels.mjs'
 import { performPixel } from './procedural-motion.mjs'
-import { makePuppet } from './puppet.mjs'
 
 const clamp = x => Math.min(1, Math.max(0, x))
 const ease = x => { x = clamp(x); return x*x*(3-2*x) }
@@ -56,14 +54,8 @@ export function sample(cues, time, frozen=false) {
   }
 }
 
-function image(src) {
-  const img = new Image()
-  img.src = src
-  return img
-}
-
 export function choreograph(clip, actors, fx, reduced=false) {
-  const rigs = new Map(), sheets = new Map()
+  const rigs = new Map()
   const info = new Map(clip.initial.map(u=>[u.id,u]))
   const fallen = new Map(), hurt = new Map()
   for (const e of clip.events) {
@@ -76,40 +68,25 @@ export function choreograph(clip, actors, fx, reduced=false) {
   function mount(u,el) {
     const img = el.querySelector(':scope > img.pixel')
     if (!img) return
-    const id = +img.dataset.skin
     const data = info.get(u.id) || u
     const ranged = data.range>=2 || [1,5,7,9,10,13,14].includes(data.k)
     const bow = ranged && [1,5,13].includes(data.k)
     const rig = { img, el, ranged, bow, cast:ranged&&!bow, side:!!u.side }
-    if (id>=1000) {
-      const key=(id-1000)%140
-      let sheet=sheets.get(key)
-      if(!sheet) {
-        sheet = { idle:image(pixel(id)), attack:image(pixel(id,5)),
-          idleScale:+sizeFor(id), attackScale:+sizeFor(id,5),
-          family:Math.floor(key/28), row:Math.floor(key/4)%7, grade:key%4 }
-        sheets.set(key,sheet)
-      }
-      rig.puppet = makePuppet(el,img,sheet,fx)
-    }
     rigs.set(u.id,rig)
     return rig
   }
   function clear(rig) {
     rig.el.classList.remove('hitWhite')
-    rig.puppet?.dispose()
-    if (!rig.puppet) {
-      rig.img.style.translate=''
-      rig.img.style.rotate=''
-      rig.img.style.transformOrigin=''
-      delete rig.img.dataset.motion
-    }
+
+    rig.img.style.translate=''
+    rig.img.style.rotate=''
+    rig.img.style.transformOrigin=''
+    delete rig.img.dataset.motion
   }
   clip.dispose = () => {
     clip.clearImpacts?.()
     for(const rig of rigs.values()) clear(rig)
     rigs.clear()
-    sheets.clear()
   }
   clip.perform = (n,fraction=0,arrival=0) => {
     const time = n + fraction
@@ -152,8 +129,7 @@ export function choreograph(clip, actors, fx, reduced=false) {
         state.drive*=.4
         state.follow*=.3
       }
-      if (rig.puppet) rig.puppet.draw(state)
-      else performPixel(rig.img,state)
+      performPixel(rig.img,state)
     }
   }
 }

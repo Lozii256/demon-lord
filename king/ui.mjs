@@ -23,7 +23,6 @@ import { united, compactTraining } from './march.mjs'
 
 import { artifacts as legacyCatalog, diceCatalog, fieldBuffs, affinityText } from './expedition.mjs'
 import { capacityOf, marks, slots as markSlots, planMarks, sockets, levelOf, effectText } from './imprint.mjs'
-import portraits from './art/portraits.mjs'
 import { choreograph } from './choreo.mjs'
 import { sprite, animateIdle, skin, pixel } from './pixels.mjs'
 import { boardSize, lane, project, road, colors as gradeColors, map as enemyMap, report, handLine } from './field.mjs'
@@ -1448,7 +1447,7 @@ function summonEntrance(u, duration) {
   scene.style.setProperty('--entrance', duration + 'ms')
   scene.innerHTML = `<div class="summonCrest">
     <div class="gateLight"></div>
-    <div class="summonHero">${recruitArt(u)}</div>
+    <div class="summonHero">${sprite(u)}</div>
     ${mythic ? '<i class="doorLeaf"></i><i class="doorLeaf rightLeaf"></i>' : ''}
   </div><div class="summonTitle"><small>◆　${C.tiers[u.g]}　◆</small>${u.title}</div>`
   arena.append(scene)
@@ -1927,18 +1926,12 @@ function compareCard(card) {
   tray.innerHTML = rows.length ? '<div class="compareHead">'+crest('spark',22)+' 특별 강화</div><div class="chanceList">'+rows.sort((a,b)=>b.priority-a.priority).map(r=>r.html).join('')+'</div>' : ''
   syncSelection()
 }
-function recruitArt(u) {
-  // Use the original grade plate only for a matching recruit, never a promotion.
-  if (u.job || u.origin==null) return sprite(u)
-  const src = u.g===4 ? pixel(skin(u),0,true) : portraits[u.origin*4+(u.g??0)]
-  return src ? '<img alt="" draggable="false" class="pixel portraitHD" src="'+src+'">' : sprite(u)
-}
 function portalSoldier(u) {
 
   return `<span class="portrait unit95">
 
     <span class="rank95">${rankPlate(u)}</span><em class="element95">${element(u)}</em>
-    <span class="walk95">${recruitArt(u)}</span>
+    <span class="walk95">${sprite(u)}</span>
 
   </span>`
 }

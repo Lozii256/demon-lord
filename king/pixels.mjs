@@ -19,23 +19,7 @@ const artRows = [
   [0,1,2,3,4,6,5],
 ]
 const allyId = 1000
-// Visible art heights (transparent padding excluded), keyed by plate, then idle/strike.
-// Anchor every pose at its feet; scale both axes equally even for wide blades.
-const heights = [
-  [[71,71,71,71,71,71,71,71,71,71,71,71,71,70,71,70,71,71,70,71,71,71,71,71,71,71,71,71],[51,51,46,45,46,50,47,46,47,49,46,45,45,49,48,44,41,46,42,40,50,52,50,43,57,57,52,48]],
-  [[71,71,71,71,71,71,70,71,71,71,70,70,71,71,69,71,71,71,71,71,71,71,71,71,70,70,70,70],[68,67,65,62,55,55,54,53,59,56,55,53,45,44,48,45,42,45,45,44,48,48,47,47,57,56,54,55]],
-  [[71,71,71,71,71,71,71,71,71,71,71,67,71,71,70,66,69,63,64,59,71,71,71,63,70,70,70,70],[71,71,71,71,71,71,71,71,71,71,71,67,71,71,70,66,69,63,64,59,71,71,71,63,70,70,70,70]],
-  [[70,70,70,71,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,71,70,70,70,70],[71,71,71,64,61,63,63,59,70,70,70,62,54,56,56,56,61,58,62,54,69,69,69,62,71,70,70,70]],
-  [[74,74,74,74,74,74,73,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,75,75,75,74],[46,51,51,51,47,52,52,50,47,52,52,51,45,48,48,47,41,45,45,44,48,49,48,49,56,60,61,57]]
-]
-export function sizeFor(id,n=0) {
-  const index=(id-allyId)%140
-  const origin=Math.floor(index/28)
-  const attack=Number(n===5 && !!idleSheets[origin])
-  const target=attack ? 66 : 71
-  return (target / heights[origin][attack][index%28]).toFixed(4)
-}
-
+// The legacy plates remain available for non-DOM asset inventory checks.
 function artwork(id, frame) {
   const index = (id - allyId) % 140
   const family = Math.floor(index / 28)
@@ -68,6 +52,7 @@ const baseSkin = (u) =>
       : allyId + u.origin * 28 + artRows[u.origin][u.job || 0] * 4 + (u.g ?? 0)
 export function skin(u) {
   const base = baseSkin(u)
+  if (base>=70 && base<=72 && !u.side && u.g===4) return base+100*(u.job>=3?2:u.job>=1?1:0)
   if (u.paths?.length !== 3) return base
   return base + (base >= allyId ? 140 : 100) * (u.paths[2] ? 2 : 1)
 }
@@ -86,6 +71,9 @@ const palette = {
   white: '414267 8586a9 c7d0e4 ffffff',
 }
 for (const k in palette) palette[k] = palette[k].split(' ').map((x) => '#' + x)
+const elfSkin=['#4b295f','#8d549e','#c08bd5','#ffd4fc']
+const ivory=['#52445e','#c5bacc','#fff2da','#ffffff']
+const silver=['#454568','#9298c2','#d3def7','#ffffff']
 const cache = new Map()
 // Mythics are drawn procedurally, so there is no separate recruitment plate.
 // Double the contour resolution before scaling the portrait, preserving flat fills.
@@ -105,22 +93,29 @@ function enlarge(ink,ctx) {
   return out
 }
 export function pixel(id, pose = 0, portrait = false) {
-  if (id >= allyId) return artwork(id, pose)
+  if (id >= allyId && typeof document==='undefined') return artwork(id, pose)
   const key = portrait ? -1-id : id * 128 + pose
   if (cache.has(key)) return cache.get(key)
-  const awakened = id >= 100
-  const crest = id >= 200
-  id %= 100
+  // Keep saved art keys and the explicit per-family plate order. The procedural
+  // wardrobe uses logical job order instead of the old plate order.
+  const slot=id>=allyId?(id-allyId)%140:-1
+  const grade=slot<0 ? -1 : slot%4
+  const tier=slot<0 ? Math.floor(id/100) : Math.floor((id-allyId)/140)
+  const awakened=tier>=1, crest=tier>=2
+  if(slot>=0){
+    const origin=Math.floor(slot/28)
+    id=origin*7+artRows[origin].indexOf(Math.floor(slot/4)%7)+(grade===3?35:0)
+  }else id%=100
   const [hat, weapon, back, color, stance] = costumes[id]
   const family = id >= 73 ? 5 : id >= 70 ? [0, 2, 4][id - 70] : Math.floor((id % 35) / 7),
     legend = id >= 35 && id < 73
   const { night: N, white: W, amber: G, bone: B } = palette,
-    C = palette[color],
-    M = legend ? G : W,
-    S = [B, palette.ash, palette.skin, W, palette.red, palette.skin][family],
+    C = family===2 && id===14 ? ivory : palette[color],
+    M = legend || family===2 ? G : W,
+    S = [B, elfSkin, palette.skin, W, palette.red, palette.skin][family],
     D = '#110f23',
     L = '#ffffef',
-    A = legend ? N : palette.cobalt
+    A = family===2 && !legend ? W : legend ? N : grade===1 ? palette.green : grade===2 ? palette.violet : palette.cobalt
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 48
   const ctx = canvas.getContext('2d'),
@@ -224,10 +219,14 @@ export function pixel(id, pose = 0, portrait = false) {
   X = dx
   Y = dy
   // Capes, wings and off-hand silhouettes
+  if(family===3){
+    poly(palette.red[0],17,24,4,16,9,28,2,39,15,35,23,38,30,23,35,16)
+    line(palette.red[2],15,24,5,17,10,29,3,38,14,34)
+  }
   const hem = air ? 41 + Math.round(2 * amplitude * Math.cos(cycle)) : 38
   if (!is(back, 'tail', 'ribs', 'quiver', 'chains')) {
-    poly(C[0], 19, 20, 12, 24, 5, hem - 4, 2, hem, 15, hem - 1, 19, hem - 5, 29, hem, 27, 24)
-    poly(C[1], 15, 24, 11, hem - 5, 4, hem - 1, 12, hem - 2, 19, 29)
+    poly(family===3?palette.red[0]:C[0], 19, 20, 12, 24, 5, hem - 4, 2, hem, 15, hem - 1, 19, hem - 5, 29, hem, 27, 24)
+    poly(family===3?palette.red[1]:C[1], 15, 24, 11, hem - 5, 4, hem - 1, 12, hem - 2, 19, 29)
     line(M[2], 5, hem, 14, hem - 2, 17, hem - 5)
   }
   if (is(back, 'wings', 'bats', 'inferno', 'stars', 'feathers') || id === 70) {
@@ -262,7 +261,7 @@ export function pixel(id, pose = 0, portrait = false) {
   if (back === 'pelt')
     for (let i = 0; i < 4; i++) poly(B[2], 11 + i * 2, 22, 5 + i * 2, 26 + i, 12 + i * 2, 27 + i)
   if (air || is(back, 'robe', 'tome', 'mantle', 'royal')) {
-    poly(N[1], 15, 26, 9, hem, 20, hem - 2, 28, hem, 26, 25)
+    poly(family===2?W[2]:N[1], 15, 26, 9, hem, 20, hem - 2, 28, hem, 26, 25)
     line(M[2], 18, 28, 14, hem - 2, 22, hem - 3, 27, hem - 1)
     line(C[2], 23, 28, 24, hem - 4)
   }
@@ -281,8 +280,22 @@ export function pixel(id, pose = 0, portrait = false) {
     line(M[2], x - 1, 26, x + 4, 26, x + 5, 25)
     if (wide || legend) poly(M[2], x, 24, x - 2, 19, x + 3, 23)
   }
+  // Tier silhouettes: paired studs, swept pauldrons, then the legendary kit.
+  if(grade===1 || grade===2){
+    for(const dir of [-1,1]){
+      const x=22+dir*(wide?11:9)
+      if(grade===1){
+        plate(x-3,22,7,6,palette.green)
+        gem(x,24,palette.cyan,2)
+      }else{
+        poly(N[0],x-dir*5,25,x+dir*6,17,x+dir*4,28,x,30)
+        line(palette.violet[2],x-dir*4,25,x+dir*5,19,x+dir*3,27)
+        gem(x,25,palette.violet,3)
+      }
+    }
+  }
   // Faces and headgear
-  const hair = family === 1 ? W : family === 3 ? N : C
+  const hair = family === 1 ? silver : family === 3 ? N : C
   if (is(hat, 'hair', 'tail', 'slick', 'band', 'blind', 'hawk', 'wolf', 'visor', 'oracle')) {
     poly(hair[1], 23, 9, 15, 9, 10, 17, 8, 28, 14, 23, 16, 25, 20, 19)
     line(hair[3], 11, 20, 14, 13, 19, 11)
@@ -350,7 +363,7 @@ export function pixel(id, pose = 0, portrait = false) {
   if (family === 4 || is(hat, 'dragon', 'ram', 'horn', 'abyss', 'stag', 'emperor')) {
     for (const sign of [-1, 1]) {
       const x = 21 + sign * 7,
-        y = is(hat, 'bull', 'ram') ? 7 : 3,
+        y = family===4 ? (is(hat,'bull','ram')?5:2) : is(hat, 'bull', 'ram') ? 7 : 3,
         p = hat === 'flame' ? palette.red : M
       poly(p[0], x, 16, x + sign * 7, 11, x + sign * 8, y, x + sign * 4, 9, x, 10)
       line(p[2], x, 12, x + sign * 5, 10, x + sign * 8, y)
@@ -550,6 +563,22 @@ export function pixel(id, pose = 0, portrait = false) {
     line(L, 8, 27, 15, 27)
     box(11, 24, 2, 9, L)
   }
+  // Head ornaments remain legible when a shield covers the shoulder.
+  if(grade===1){
+    poly(palette.green[0],16,13,5,10,3,4,11,6,17,10)
+    line(palette.green[2],4,5,10,7,16,12)
+    gem(15,12,palette.green)
+  }else if(grade===2){
+    for(const d of [-1,1]){
+      poly(N[0],21,13,21+d*11,6,21+d*8,13)
+      line(palette.violet[2],21,12,21+d*10,7)
+    }
+    gem(21,10,palette.violet,4)
+  }
+  if(family===2 && id===14){
+    box(18,10,8,2,G[2]);box(21,8,2,6,G[2])
+    line(G[2],14,29,11,37,19,36,27,37)
+  }
   if (crest) {
     X = Y = 0
     for (const dir of [-1, 1]) {
@@ -587,29 +616,13 @@ export function pixel(id, pose = 0, portrait = false) {
   cache.set(key, uri)
   return uri
 }
-export const sprite = (u, extra = '') =>
-  '<img class="pixel ' +
-  extra +
-  (skin(u)>=allyId ? '" style="transform-origin:50% 95%;scale:'+sizeFor(skin(u)) : '') +
-  '" alt="" draggable="false" data-skin="' +
-  skin(u) +
-  '" src="' +
-  pixel(skin(u)) +
-  '">'
+export function sprite(u,extra=''){
+  const id=skin(u)
+  return '<img class="pixel '+extra+'" alt="" draggable="false" data-skin="'+id+'" src="'+pixel(id)+'">'
+}
 export function pose(img, n) {
   if (img.dataset.pose === String(n)) return
   const id = +img.dataset.skin
-  if (id >= allyId) {
-    const index = (id - allyId) % 140
-    img.style.transformOrigin = "50% 95%"
-    img.style.scale = sizeFor(id,n)
-    const floating = index === 23 || index === 27
-    const frame = [[0,0,0],[0,-1,0],[1,-2,2],[-1,0,-2],[-3,-1,-6],[5,-1,6],[-4,1,-7],[-2,6,-17],[0,15,-48]][n] || [0,0,0]
-    img.style.translate = frame[0] + '% ' + (frame[1] - (floating ? (n===1 ? 9 : 6) : 0)) + '%'
-    img.style.rotate = frame[2] + 'deg'
-    const tier = Math.floor((id - allyId) / 140)
-    img.style.filter = tier ? 'drop-shadow(0 0 3px ' + (tier===1?'#66deff':'#ffce57') + ')' : ''
-  }
   const src = pixel(id, n)
   if (img.getAttribute('src') !== src) img.src = src
   img.dataset.pose = n

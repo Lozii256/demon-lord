@@ -6931,7 +6931,7 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #screen #field #bondGoal:not(:empty){top:193px}
 #screen .side.drawn .compareHead{justify-content:flex-start;gap:8px}
 #screen .side.drawn #summons .arrival .card .walk95 img.pixel,
-#screen .summonHero img.portraitHD{image-rendering:auto}
+#screen .summonHero img.portraitHD{image-rendering:pixelated}
 #field .actor > .fighterMotion {
   position:absolute; bottom:-4px; left:50%; translate:-50% 0;
   width:115.2px; height:83.2px; pointer-events:none;
