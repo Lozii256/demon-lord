@@ -1,6 +1,6 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신일 2026-12-22 KST · v0.12.25 P13 보통 원거리 26~29R 선택형 배치 안내 반영. 60R 완주 3→6/600, 표본 추가 필요. 공개판 v0.12.22 유지.
+갱신일 2026-12-22 KST · v0.12.25 P13 보통 31~39R 성장·권능 표시와 4·4 수동 배치 반영. 별도 1,800판에서 40R 23/67→47/70승, 60R 12→16완주. 공개판 v0.12.22 유지.
 
 | 구분 | 확인한 상태 |
 |---|---|
@@ -8,17 +8,24 @@
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
 | 현재 작업 기준 | `codex/demon-lord-v0.12.25` — 최신 v0.12.24의 10ea2e0에서 분기한 개발 후보, 공개판 아님 |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.24` / `10ea2e0d4ada509bc0928299b25fe256c48f9034` |
-| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) → 26~29R 안내 (0d27730 기준, REQ-164~170) |
-| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 26~29R 반영 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/balance-search/passage28/plan.json` |
+| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) → 26~29R 안내 (0d27730 기준, REQ-164~170) → 31~40R 안내 (332cf00 기준, REQ-171~177) |
+| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 31~40R 반영 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/balance-search/growth40/plan.json` |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,528,944 bytes, SHA256 23f136eca5d5b86f3b2f6c2c92bb431b9a61e5ef8aa2654d65ca5f3614d84a57) |
+| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,531,376 bytes, SHA256 ba45177fc082c7563b7bed8890015b25406af6901b9edf72848ba0785316cb93) |
 | 과거 v0.12.22 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
-| 검수 상태 | 기본 199·추가 26·탐색 32 통과, PC 자동 조작 11건 통과. 사람 PC 체감 미검증, 출시 차단 |
+| 검수 상태 | 기본 199·추가 26·탐색 39 통과, PC 자동 조작 17건 통과. 사람 PC 체감 미검증, 출시 차단 |
 
+
+## 31~39R 성장과 40R 카인전 · REQ-171~177 · 2026-12-22 KST
+
+- 기준 332cf00fdfdba723437b70358eeb1e544b5ec0f4. [비교와 적용 근거](validation/v0.12.25/growth40/README.md) · [독립 QA](validation/v0.12.25/growth40/qa/README.md) · [PC](validation/v0.12.25/growth40/pc/README.md).
+- 보통 원거리 4·4 및 6·2의 31~39R 일반전에서 종족별 3성 수와 40R 관문 충전 예고. 실제 4·4만 일반전과 카인전 추천 칸을 제공한다. 자동 변경 없음. 보스·전투·P13·저장·공개판 유지.
+- 신규 1,200쌍에서 근접 유지·공격수 집중·병행을 비교했다. 직접 영입과 강화 고정은 권하지 않는다. 후속 1,800쌍에서 4·4 수동 배치만 따를 때 41R 진입 40→58판, 60R 완주 12→16판. 추가 완주 4건은 두 번째 묶음에 집중됐다. 사람 체감과 원거리 전반의 난이도는 미확정이다.
+- 활성 177개 중 VERIFIED 149개. 기존 TODO 5, IN_PROGRESS 1, IMPLEMENTED 10, BLOCKED 12. REQ-139 차단 유지. 다음은 보스 고정 하에 47R 위기 개입과 48~49R 연패(55판 중 21판 탈락)를 분리하고, 이후 55R 진입 목숨·권능(34판 중 12판 탈락)을 비교한다.
 
 ## 26~29R 배치와 60R 검증 · REQ-164~170 · 2026-12-22 KST
 

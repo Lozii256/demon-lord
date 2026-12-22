@@ -1,0 +1,8 @@
+{
+  "scope":"Second study after stratifying initial validation by goal. Test only one new candidate. Freeze before 94001+. Do not pool with the first 1200 or rerank.",
+  "rule":"Only actual 4 elves and 4 priests with eight ranged units. Use wings/elf 31-39 except 35, flank/bulk at 40. No changes to training, swap or dice.",
+  "replicaA":[94001,94600],
+  "replicaB":[95001,95600],
+  "otherGoals":150,
+  "gate":"Each replica must win more 40R, lose no entries or clears, and no goal loses wins or clears. Mixed control unchanged. Require parity with actual UI code, independent verification and desktop checks before enabling optional guidance."
+}

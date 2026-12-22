@@ -1,0 +1,142 @@
+{
+  "runs": 26,
+  "matches": 884,
+  "orders": {
+    "base": {
+      "wins": 10,
+      "moves": 0
+    },
+    "40/wings/elf": {
+      "wins": 3,
+      "moves": 198
+    },
+    "40/wings/priest": {
+      "wins": 4,
+      "moves": 168
+    },
+    "40/wings/bulk": {
+      "wins": 7,
+      "moves": 130
+    },
+    "40/wall/elf": {
+      "wins": 4,
+      "moves": 186
+    },
+    "40/wall/priest": {
+      "wins": 6,
+      "moves": 193
+    },
+    "40/wall/bulk": {
+      "wins": 6,
+      "moves": 182
+    },
+    "40/cross/elf": {
+      "wins": 4,
+      "moves": 202
+    },
+    "40/cross/priest": {
+      "wins": 4,
+      "moves": 184
+    },
+    "40/cross/bulk": {
+      "wins": 3,
+      "moves": 182
+    },
+    "40/spread/elf": {
+      "wins": 5,
+      "moves": 198
+    },
+    "40/spread/priest": {
+      "wins": 3,
+      "moves": 168
+    },
+    "40/spread/bulk": {
+      "wins": 3,
+      "moves": 130
+    },
+    "40/side/elf": {
+      "wins": 6,
+      "moves": 201
+    },
+    "40/side/priest": {
+      "wins": 6,
+      "moves": 208
+    },
+    "40/side/bulk": {
+      "wins": 5,
+      "moves": 208
+    },
+    "40/deep/elf": {
+      "wins": 5,
+      "moves": 203
+    },
+    "40/deep/priest": {
+      "wins": 3,
+      "moves": 208
+    },
+    "40/deep/bulk": {
+      "wins": 4,
+      "moves": 208
+    },
+    "40/offset/elf": {
+      "wins": 9,
+      "moves": 198
+    },
+    "40/offset/priest": {
+      "wins": 9,
+      "moves": 168
+    },
+    "40/offset/bulk": {
+      "wins": 7,
+      "moves": 130
+    },
+    "40/forward/elf": {
+      "wins": 9,
+      "moves": 206
+    },
+    "40/forward/priest": {
+      "wins": 13,
+      "moves": 187
+    },
+    "40/forward/bulk": {
+      "wins": 9,
+      "moves": 182
+    },
+    "40/split/elf": {
+      "wins": 6,
+      "moves": 196
+    },
+    "40/split/priest": {
+      "wins": 4,
+      "moves": 185
+    },
+    "40/split/bulk": {
+      "wins": 5,
+      "moves": 182
+    },
+    "40/flank/elf": {
+      "wins": 12,
+      "moves": 188
+    },
+    "40/flank/priest": {
+      "wins": 15,
+      "moves": 195
+    },
+    "40/flank/bulk": {
+      "wins": 15,
+      "moves": 208
+    },
+    "40/reach/elf": {
+      "wins": 10,
+      "moves": 152
+    },
+    "40/reach/priest": {
+      "wins": 12,
+      "moves": 93
+    },
+    "40/reach/bulk": {
+      "wins": 10,
+      "moves": 0
+    }
+  }
+}

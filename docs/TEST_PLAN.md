@@ -284,3 +284,22 @@ node build.mjs
 node tools/check-handoff.mjs
 node tools/check-handoff.mjs --release
 ```
+
+## 2026-12-22 KST · v0.12.25 · REQ-171~177
+
+기준 332cf00fdfdba723437b70358eeb1e544b5ec0f4. 보통 31~39R 선택과 40R 배치 검증. [재현 절차](validation/v0.12.25/growth40/README.md) · [독립 QA](validation/v0.12.25/growth40/qa/README.md) · [PC 17건](validation/v0.12.25/growth40/pc/README.md).
+
+- 기존 600판 기준 28건 재현, 신규 1,200쌍, 별도 후속 1,800쌍, 혼합·유동 120쌍. 실제 도움말 경로로 31R 진입 73+89건 재실행, 581라운드 4,648개 위치 및 종료 결과 일치. 원본에서 보스 6,245전 대조. 실제 게임 전투 및 저장 코드 불변.
+- 기본 199건, 추가 26건, 탐색 39건 통과. 기존 26~29R 모듈 범위는 유지하고 31R 4·4의 신규 위치 표시와 6·2 위치 미표시를 구분했다. 기존 전열 안내 1,008건 회귀와 새 0~100% 권능 표시 12,928회 독립 대조 통과.
+- Chromium 156, 1280×720·1600×900, 3배속. 선택 56회, 드래그 16회, 전투 5회, 저장 복구·빠른 진행 및 수동 진행 확인. 표시 54건 넘침 0, 끔 2건 미표시, 페이지 예외·콘솔 오류·경고 0건. 39→40R 예고 90%·100% 일치. PC 카인전 3회 중 1승 2패를 원정 통계에 합산하지 않는다.
+- 인간 플레이 체감 및 출시 검증 보류. 다음 회귀는 47~49R과 55R 진입 자원을 추적한다.
+
+```bash
+npm test
+node --test king/presentation.test.mjs king/choreo.test.mjs king/roster-art.test.mjs king/v01223.test.mjs tools/bot-audit-zero.test.mjs king/v01224.test.mjs king/v01225.test.mjs
+node --test tools/balance-search/*.test.mjs tools/balance-search/{split,ranged18,ranged3,front-focus,growth26,passage28,streak19,growth40}/*.test.mjs
+node docs/validation/v0.12.25/frontline/tip-check.mjs
+bash tools/balance-search/growth40/verify.sh
+node build.mjs
+node tools/check-handoff.mjs
+```

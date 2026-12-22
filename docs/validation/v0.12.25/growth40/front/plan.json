@@ -1,0 +1,14 @@
+{
+  "base":"332cf00fdfdba723437b70358eeb1e544b5ec0f4",
+  "old":[85001,85100,86001,86100],
+  "test":[90001,90100],
+  "confirm":[91001,91100],
+  "extraA":[92001,92100],
+  "extraB":[93001,93100],
+  "extension":"Two additional cohorts retained separately because only 16 entrants reached R31 in test + confirm. No change to threshold or policy.",
+  "retainUntil":39,
+  "excluded":[35],
+  "oldComparison":["base","first","rare"],
+  "selected":"rare",
+  "rationale":"In the first 28 entrants, first has 15/27 wins but loses one net clear, rare has 12/26 with all six original clears. Freeze rare, retain first as a diagnostic only. No change to game rules or advice in this experiment."
+}

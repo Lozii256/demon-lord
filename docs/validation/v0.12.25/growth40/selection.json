@@ -1,0 +1,17 @@
+{
+  "growth": "save",
+  "formation": "40/flank/bulk",
+  "test": [
+    "base",
+    "keep",
+    "focus",
+    "both",
+    "save",
+    "back",
+    "guard",
+    "match",
+    "40/flank/bulk",
+    "save40/flank/bulk",
+    "back40/flank/bulk"
+  ]
+}

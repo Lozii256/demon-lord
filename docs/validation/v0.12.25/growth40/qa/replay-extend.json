@@ -1,0 +1,33 @@
+{
+  "phase": "extend",
+  "paths": [
+    [
+      85051,
+      "04400.2",
+      "40/flank/bulk",
+      60,
+      1
+    ],
+    [
+      86016,
+      "04400.2",
+      "save40/flank/bulk",
+      60,
+      1
+    ],
+    [
+      86016,
+      "04400.2",
+      "back40/flank/bulk",
+      60,
+      1
+    ]
+  ],
+  "waves": 180,
+  "waves31": 90,
+  "gates": 18,
+  "kept": 0,
+  "reassigned": 0,
+  "declined": 3,
+  "moved": 88
+}

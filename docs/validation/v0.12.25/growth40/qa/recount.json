@@ -1,0 +1,2443 @@
+{
+  "train": {
+    "starts": 600,
+    "distinct31": 23,
+    "arms": {
+      "base": {
+        "n": 28,
+        "enter40": 26,
+        "win40": 10,
+        "after40": 22,
+        "enter60": 6,
+        "clear": 6,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "keep": {
+        "n": 28,
+        "enter40": 26,
+        "win40": 11,
+        "after40": 24,
+        "enter60": 6,
+        "clear": 6,
+        "changed": 1,
+        "acts": 2,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "focus": {
+        "n": 28,
+        "enter40": 25,
+        "win40": 8,
+        "after40": 20,
+        "enter60": 3,
+        "clear": 3,
+        "changed": 27,
+        "acts": 200,
+        "paired": [
+          2,
+          4,
+          1,
+          4
+        ]
+      },
+      "both": {
+        "n": 28,
+        "enter40": 25,
+        "win40": 9,
+        "after40": 22,
+        "enter60": 3,
+        "clear": 3,
+        "changed": 27,
+        "acts": 201,
+        "paired": [
+          3,
+          4,
+          1,
+          4
+        ]
+      },
+      "match": {
+        "n": 28,
+        "enter40": 26,
+        "win40": 10,
+        "after40": 22,
+        "enter60": 6,
+        "clear": 6,
+        "changed": 18,
+        "acts": 29,
+        "paired": [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "finish": {
+        "n": 28,
+        "enter40": 26,
+        "win40": 10,
+        "after40": 22,
+        "enter60": 6,
+        "clear": 6,
+        "changed": 2,
+        "acts": 2,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "carry": {
+        "n": 28,
+        "enter40": 25,
+        "win40": 8,
+        "after40": 19,
+        "enter60": 4,
+        "clear": 4,
+        "changed": 26,
+        "acts": 173,
+        "paired": [
+          2,
+          4,
+          1,
+          3
+        ]
+      },
+      "keepMatch": {
+        "n": 28,
+        "enter40": 26,
+        "win40": 11,
+        "after40": 24,
+        "enter60": 6,
+        "clear": 6,
+        "changed": 19,
+        "acts": 31,
+        "paired": [
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      "keepFinish": {
+        "n": 28,
+        "enter40": 26,
+        "win40": 11,
+        "after40": 24,
+        "enter60": 6,
+        "clear": 6,
+        "changed": 3,
+        "acts": 4,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "keepCarry": {
+        "n": 28,
+        "enter40": 25,
+        "win40": 9,
+        "after40": 22,
+        "enter60": 4,
+        "clear": 4,
+        "changed": 26,
+        "acts": 171,
+        "paired": [
+          3,
+          4,
+          1,
+          3
+        ]
+      },
+      "save": {
+        "n": 28,
+        "enter40": 26,
+        "win40": 12,
+        "after40": 24,
+        "enter60": 7,
+        "clear": 7,
+        "changed": 8,
+        "acts": 18,
+        "paired": [
+          2,
+          0,
+          1,
+          0
+        ]
+      },
+      "back": {
+        "n": 28,
+        "enter40": 26,
+        "win40": 12,
+        "after40": 25,
+        "enter60": 6,
+        "clear": 6,
+        "changed": 26,
+        "acts": 1596,
+        "paired": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "n": 28,
+        "enter40": 26,
+        "win40": 12,
+        "after40": 25,
+        "enter60": 6,
+        "clear": 6,
+        "changed": 26,
+        "acts": 1656,
+        "paired": [
+          2,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "checks": {
+      "alias": 135,
+      "waves": 4064,
+      "stats": 697,
+      "rescue": 17,
+      "bosses": 770,
+      "uniqueBosses": 86
+    }
+  },
+  "extend": {
+    "starts": 600,
+    "distinct31": 23,
+    "arms": {
+      "base": {
+        "n": 28,
+        "enter40": 26,
+        "win40": 10,
+        "after40": 22,
+        "enter60": 6,
+        "clear": 6,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "40/flank/bulk": {
+        "n": 28,
+        "enter40": 26,
+        "win40": 15,
+        "after40": 27,
+        "enter60": 7,
+        "clear": 7,
+        "changed": 26,
+        "acts": 208,
+        "paired": [
+          5,
+          0,
+          1,
+          0
+        ]
+      },
+      "save40/flank/bulk": {
+        "n": 28,
+        "enter40": 26,
+        "win40": 16,
+        "after40": 28,
+        "enter60": 7,
+        "clear": 7,
+        "changed": 27,
+        "acts": 226,
+        "paired": [
+          6,
+          0,
+          1,
+          0
+        ]
+      },
+      "back40/flank/bulk": {
+        "n": 28,
+        "enter40": 26,
+        "win40": 19,
+        "after40": 32,
+        "enter60": 8,
+        "clear": 7,
+        "changed": 26,
+        "acts": 1804,
+        "paired": [
+          9,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "checks": {
+      "alias": 0,
+      "waves": 2136,
+      "stats": 348,
+      "rescue": 15,
+      "bosses": 404,
+      "layout": 78,
+      "screenMatch": 26,
+      "uniqueBosses": 94
+    }
+  },
+  "test": {
+    "starts": 300,
+    "distinct31": 6,
+    "arms": {
+      "base": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 2,
+        "after40": 7,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "keep": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 2,
+        "after40": 7,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "focus": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 3,
+        "after40": 8,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 8,
+        "acts": 59,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "both": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 3,
+        "after40": 8,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 8,
+        "acts": 59,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "save": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 3,
+        "after40": 8,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 4,
+        "acts": 19,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "back": {
+        "n": 8,
+        "enter40": 8,
+        "win40": 2,
+        "after40": 8,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 6,
+        "acts": 374,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "n": 8,
+        "enter40": 8,
+        "win40": 2,
+        "after40": 8,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 6,
+        "acts": 384,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "match": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 2,
+        "after40": 7,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 4,
+        "acts": 8,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "40/flank/bulk": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 2,
+        "after40": 7,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 4,
+        "acts": 32,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "save40/flank/bulk": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 3,
+        "after40": 8,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 6,
+        "acts": 51,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "back40/flank/bulk": {
+        "n": 8,
+        "enter40": 8,
+        "win40": 2,
+        "after40": 8,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 6,
+        "acts": 422,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "checks": {
+      "layoutAlias": 10,
+      "alias": 26,
+      "waves": 1077,
+      "stats": 188,
+      "rescue": 0,
+      "bosses": 209,
+      "layout": 14,
+      "uniqueBosses": 20
+    }
+  },
+  "confirm": {
+    "starts": 300,
+    "distinct31": 8,
+    "arms": {
+      "base": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 2,
+        "after40": 5,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "keep": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 3,
+        "after40": 6,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 1,
+        "acts": 4,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "focus": {
+        "n": 8,
+        "enter40": 7,
+        "win40": 3,
+        "after40": 6,
+        "enter60": 3,
+        "clear": 3,
+        "changed": 8,
+        "acts": 54,
+        "paired": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "both": {
+        "n": 8,
+        "enter40": 7,
+        "win40": 4,
+        "after40": 7,
+        "enter60": 3,
+        "clear": 3,
+        "changed": 8,
+        "acts": 58,
+        "paired": [
+          2,
+          0,
+          1,
+          0
+        ]
+      },
+      "save": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 2,
+        "after40": 5,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 3,
+        "acts": 19,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "back": {
+        "n": 8,
+        "enter40": 8,
+        "win40": 2,
+        "after40": 5,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 8,
+        "acts": 509,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "n": 8,
+        "enter40": 8,
+        "win40": 2,
+        "after40": 5,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 8,
+        "acts": 512,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "match": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 2,
+        "after40": 5,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 2,
+        "acts": 2,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "40/flank/bulk": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 4,
+        "after40": 7,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 6,
+        "acts": 48,
+        "paired": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "save40/flank/bulk": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 4,
+        "after40": 7,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 8,
+        "acts": 67,
+        "paired": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "back40/flank/bulk": {
+        "n": 8,
+        "enter40": 8,
+        "win40": 5,
+        "after40": 8,
+        "enter60": 2,
+        "clear": 2,
+        "changed": 8,
+        "acts": 573,
+        "paired": [
+          3,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "checks": {
+      "alias": 18,
+      "waves": 1327,
+      "stats": 215,
+      "rescue": 9,
+      "bosses": 256,
+      "layout": 20,
+      "layoutAlias": 4,
+      "uniqueBosses": 35
+    }
+  },
+  "extraA": {
+    "starts": 300,
+    "distinct31": 7,
+    "arms": {
+      "base": {
+        "n": 8,
+        "enter40": 7,
+        "win40": 1,
+        "after40": 4,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "keep": {
+        "n": 8,
+        "enter40": 7,
+        "win40": 1,
+        "after40": 4,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 1,
+        "acts": 5,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "focus": {
+        "n": 8,
+        "enter40": 7,
+        "win40": 1,
+        "after40": 3,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 8,
+        "acts": 49,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "both": {
+        "n": 8,
+        "enter40": 7,
+        "win40": 1,
+        "after40": 3,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 8,
+        "acts": 58,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "save": {
+        "n": 8,
+        "enter40": 7,
+        "win40": 1,
+        "after40": 4,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 6,
+        "acts": 13,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "back": {
+        "n": 8,
+        "enter40": 8,
+        "win40": 2,
+        "after40": 5,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 8,
+        "acts": 486,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "n": 8,
+        "enter40": 8,
+        "win40": 2,
+        "after40": 5,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 8,
+        "acts": 504,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "match": {
+        "n": 8,
+        "enter40": 6,
+        "win40": 1,
+        "after40": 3,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 5,
+        "acts": 5,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "40/flank/bulk": {
+        "n": 8,
+        "enter40": 7,
+        "win40": 2,
+        "after40": 5,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 7,
+        "acts": 56,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "save40/flank/bulk": {
+        "n": 8,
+        "enter40": 7,
+        "win40": 2,
+        "after40": 5,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 8,
+        "acts": 69,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "back40/flank/bulk": {
+        "n": 8,
+        "enter40": 8,
+        "win40": 4,
+        "after40": 7,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 8,
+        "acts": 550,
+        "paired": [
+          3,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "checks": {
+      "layoutAlias": 2,
+      "alias": 16,
+      "waves": 1118,
+      "stats": 207,
+      "rescue": 0,
+      "bosses": 203,
+      "layout": 22,
+      "uniqueBosses": 24
+    }
+  },
+  "extraB": {
+    "starts": 300,
+    "distinct31": 6,
+    "arms": {
+      "base": {
+        "n": 6,
+        "enter40": 5,
+        "win40": 1,
+        "after40": 2,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "keep": {
+        "n": 6,
+        "enter40": 5,
+        "win40": 2,
+        "after40": 4,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 1,
+        "acts": 3,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "focus": {
+        "n": 6,
+        "enter40": 5,
+        "win40": 1,
+        "after40": 2,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 6,
+        "acts": 46,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "both": {
+        "n": 6,
+        "enter40": 5,
+        "win40": 2,
+        "after40": 4,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 6,
+        "acts": 50,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "save": {
+        "n": 6,
+        "enter40": 6,
+        "win40": 2,
+        "after40": 3,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 2,
+        "acts": 8,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "back": {
+        "n": 6,
+        "enter40": 5,
+        "win40": 2,
+        "after40": 4,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 5,
+        "acts": 314,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "n": 6,
+        "enter40": 5,
+        "win40": 2,
+        "after40": 4,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 5,
+        "acts": 320,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "match": {
+        "n": 6,
+        "enter40": 5,
+        "win40": 1,
+        "after40": 2,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 5,
+        "acts": 9,
+        "paired": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "40/flank/bulk": {
+        "n": 6,
+        "enter40": 5,
+        "win40": 2,
+        "after40": 3,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 5,
+        "acts": 40,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "save40/flank/bulk": {
+        "n": 6,
+        "enter40": 6,
+        "win40": 2,
+        "after40": 3,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 6,
+        "acts": 48,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "back40/flank/bulk": {
+        "n": 6,
+        "enter40": 5,
+        "win40": 3,
+        "after40": 5,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 5,
+        "acts": 354,
+        "paired": [
+          2,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "checks": {
+      "alias": 13,
+      "waves": 813,
+      "stats": 157,
+      "rescue": 13,
+      "bosses": 156,
+      "layout": 15,
+      "layoutAlias": 3,
+      "uniqueBosses": 24
+    }
+  },
+  "mixed": {
+    "starts": 120,
+    "distinct31": 30,
+    "arms": {
+      "base": {
+        "n": 89,
+        "enter40": 89,
+        "win40": 87,
+        "after40": 254,
+        "enter60": 89,
+        "clear": 89,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "keep": {
+        "n": 89,
+        "enter40": 89,
+        "win40": 87,
+        "after40": 254,
+        "enter60": 89,
+        "clear": 89,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "focus": {
+        "n": 89,
+        "enter40": 89,
+        "win40": 86,
+        "after40": 253,
+        "enter60": 89,
+        "clear": 89,
+        "changed": 84,
+        "acts": 636,
+        "paired": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "both": {
+        "n": 89,
+        "enter40": 89,
+        "win40": 86,
+        "after40": 253,
+        "enter60": 89,
+        "clear": 89,
+        "changed": 84,
+        "acts": 636,
+        "paired": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "save": {
+        "n": 89,
+        "enter40": 89,
+        "win40": 87,
+        "after40": 254,
+        "enter60": 89,
+        "clear": 89,
+        "changed": 11,
+        "acts": 38,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "back": {
+        "n": 89,
+        "enter40": 89,
+        "win40": 87,
+        "after40": 254,
+        "enter60": 89,
+        "clear": 89,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "n": 89,
+        "enter40": 89,
+        "win40": 87,
+        "after40": 254,
+        "enter60": 89,
+        "clear": 89,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "match": {
+        "n": 89,
+        "enter40": 89,
+        "win40": 87,
+        "after40": 254,
+        "enter60": 89,
+        "clear": 89,
+        "changed": 44,
+        "acts": 74,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "40/flank/bulk": {
+        "n": 89,
+        "enter40": 89,
+        "win40": 87,
+        "after40": 254,
+        "enter60": 89,
+        "clear": 89,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "save40/flank/bulk": {
+        "n": 89,
+        "enter40": 89,
+        "win40": 87,
+        "after40": 254,
+        "enter60": 89,
+        "clear": 89,
+        "changed": 11,
+        "acts": 38,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "back40/flank/bulk": {
+        "n": 89,
+        "enter40": 89,
+        "win40": 87,
+        "after40": 254,
+        "enter60": 89,
+        "clear": 89,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "checks": {
+      "layoutAlias": 267,
+      "alias": 445,
+      "waves": 16020,
+      "stats": 2136,
+      "rescue": 13,
+      "bosses": 3204,
+      "uniqueBosses": 180
+    }
+  },
+  "replicaA": {
+    "starts": 900,
+    "distinct31": 31,
+    "arms": {
+      "base": {
+        "n": 31,
+        "enter40": 30,
+        "win40": 10,
+        "after40": 23,
+        "enter60": 8,
+        "clear": 7,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "four": {
+        "n": 31,
+        "enter40": 31,
+        "win40": 19,
+        "after40": 35,
+        "enter60": 8,
+        "clear": 7,
+        "changed": 29,
+        "acts": 2059,
+        "paired": [
+          10,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "checks": {
+      "fourAlias": 2,
+      "alias": 2,
+      "waves": 1149,
+      "stats": 194,
+      "rescue": 9,
+      "bosses": 218,
+      "uniqueBosses": 117
+    },
+    "played": {
+      "rounds": 261,
+      "cain": 29,
+      "tips": 2088
+    }
+  },
+  "replicaB": {
+    "starts": 900,
+    "distinct31": 38,
+    "arms": {
+      "base": {
+        "n": 42,
+        "enter40": 37,
+        "win40": 13,
+        "after40": 36,
+        "enter60": 5,
+        "clear": 5,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "four": {
+        "n": 42,
+        "enter40": 39,
+        "win40": 28,
+        "after40": 53,
+        "enter60": 9,
+        "clear": 9,
+        "changed": 36,
+        "acts": 2488,
+        "paired": [
+          15,
+          0,
+          4,
+          0
+        ]
+      }
+    },
+    "checks": {
+      "alias": 6,
+      "waves": 1546,
+      "stats": 235,
+      "rescue": 24,
+      "bosses": 291,
+      "fourAlias": 6,
+      "uniqueBosses": 159
+    },
+    "played": {
+      "rounds": 320,
+      "cain": 34,
+      "tips": 2560
+    }
+  },
+  "replicaMixed": {
+    "starts": 120,
+    "distinct31": 30,
+    "arms": {
+      "base": {
+        "n": 89,
+        "enter40": 89,
+        "win40": 87,
+        "after40": 254,
+        "enter60": 89,
+        "clear": 89,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "four": {
+        "n": 89,
+        "enter40": 89,
+        "win40": 87,
+        "after40": 254,
+        "enter60": 89,
+        "clear": 89,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "checks": {
+      "fourAlias": 89,
+      "alias": 89,
+      "waves": 2670,
+      "stats": 356,
+      "rescue": 2,
+      "bosses": 534,
+      "uniqueBosses": 180
+    },
+    "played": {
+      "rounds": 0,
+      "cain": 0,
+      "tips": 0
+    }
+  },
+  "combined": {
+    "base": {
+      "n": 30,
+      "enter40": 24,
+      "win40": 6,
+      "after40": 18,
+      "enter60": 5,
+      "clear": 5,
+      "changed": 0,
+      "acts": 0,
+      "paired": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "keep": {
+      "n": 30,
+      "enter40": 24,
+      "win40": 8,
+      "after40": 21,
+      "enter60": 5,
+      "clear": 5,
+      "changed": 3,
+      "acts": 12,
+      "paired": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "focus": {
+      "n": 30,
+      "enter40": 25,
+      "win40": 8,
+      "after40": 19,
+      "enter60": 6,
+      "clear": 6,
+      "changed": 30,
+      "acts": 208,
+      "paired": [
+        2,
+        0,
+        1,
+        0
+      ]
+    },
+    "both": {
+      "n": 30,
+      "enter40": 25,
+      "win40": 10,
+      "after40": 22,
+      "enter60": 6,
+      "clear": 6,
+      "changed": 30,
+      "acts": 225,
+      "paired": [
+        4,
+        0,
+        1,
+        0
+      ]
+    },
+    "save": {
+      "n": 30,
+      "enter40": 25,
+      "win40": 8,
+      "after40": 20,
+      "enter60": 5,
+      "clear": 5,
+      "changed": 15,
+      "acts": 59,
+      "paired": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "back": {
+      "n": 30,
+      "enter40": 29,
+      "win40": 8,
+      "after40": 22,
+      "enter60": 5,
+      "clear": 5,
+      "changed": 27,
+      "acts": 1683,
+      "paired": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "guard": {
+      "n": 30,
+      "enter40": 29,
+      "win40": 8,
+      "after40": 22,
+      "enter60": 5,
+      "clear": 5,
+      "changed": 27,
+      "acts": 1720,
+      "paired": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "match": {
+      "n": 30,
+      "enter40": 23,
+      "win40": 6,
+      "after40": 17,
+      "enter60": 4,
+      "clear": 4,
+      "changed": 16,
+      "acts": 24,
+      "paired": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "40/flank/bulk": {
+      "n": 30,
+      "enter40": 24,
+      "win40": 10,
+      "after40": 22,
+      "enter60": 5,
+      "clear": 5,
+      "changed": 22,
+      "acts": 176,
+      "paired": [
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    "save40/flank/bulk": {
+      "n": 30,
+      "enter40": 25,
+      "win40": 11,
+      "after40": 23,
+      "enter60": 5,
+      "clear": 5,
+      "changed": 28,
+      "acts": 235,
+      "paired": [
+        5,
+        0,
+        0,
+        0
+      ]
+    },
+    "back40/flank/bulk": {
+      "n": 30,
+      "enter40": 29,
+      "win40": 14,
+      "after40": 28,
+      "enter60": 5,
+      "clear": 5,
+      "changed": 27,
+      "acts": 1899,
+      "paired": [
+        8,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "byGoal": {
+    "04400.2": {
+      "base": {
+        "n": 17,
+        "enter40": 15,
+        "win40": 5,
+        "after40": 11,
+        "enter60": 4,
+        "clear": 4,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "keep": {
+        "n": 17,
+        "enter40": 15,
+        "win40": 5,
+        "after40": 11,
+        "enter60": 4,
+        "clear": 4,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "focus": {
+        "n": 17,
+        "enter40": 15,
+        "win40": 6,
+        "after40": 11,
+        "enter60": 5,
+        "clear": 5,
+        "changed": 17,
+        "acts": 120,
+        "paired": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "both": {
+        "n": 17,
+        "enter40": 15,
+        "win40": 6,
+        "after40": 11,
+        "enter60": 5,
+        "clear": 5,
+        "changed": 17,
+        "acts": 120,
+        "paired": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "save": {
+        "n": 17,
+        "enter40": 15,
+        "win40": 5,
+        "after40": 11,
+        "enter60": 4,
+        "clear": 4,
+        "changed": 6,
+        "acts": 19,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "back": {
+        "n": 17,
+        "enter40": 17,
+        "win40": 7,
+        "after40": 13,
+        "enter60": 4,
+        "clear": 4,
+        "changed": 16,
+        "acts": 1018,
+        "paired": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "n": 17,
+        "enter40": 17,
+        "win40": 7,
+        "after40": 13,
+        "enter60": 4,
+        "clear": 4,
+        "changed": 16,
+        "acts": 1024,
+        "paired": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "match": {
+        "n": 17,
+        "enter40": 15,
+        "win40": 5,
+        "after40": 11,
+        "enter60": 3,
+        "clear": 3,
+        "changed": 7,
+        "acts": 13,
+        "paired": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "40/flank/bulk": {
+        "n": 17,
+        "enter40": 15,
+        "win40": 9,
+        "after40": 15,
+        "enter60": 4,
+        "clear": 4,
+        "changed": 14,
+        "acts": 112,
+        "paired": [
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      "save40/flank/bulk": {
+        "n": 17,
+        "enter40": 15,
+        "win40": 9,
+        "after40": 15,
+        "enter60": 4,
+        "clear": 4,
+        "changed": 16,
+        "acts": 131,
+        "paired": [
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      "back40/flank/bulk": {
+        "n": 17,
+        "enter40": 17,
+        "win40": 13,
+        "after40": 19,
+        "enter60": 4,
+        "clear": 4,
+        "changed": 16,
+        "acts": 1146,
+        "paired": [
+          8,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "02600.3": {
+      "base": {
+        "n": 1,
+        "enter40": 0,
+        "win40": 0,
+        "after40": 0,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "keep": {
+        "n": 1,
+        "enter40": 0,
+        "win40": 0,
+        "after40": 0,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "focus": {
+        "n": 1,
+        "enter40": 0,
+        "win40": 0,
+        "after40": 0,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 1,
+        "acts": 4,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "both": {
+        "n": 1,
+        "enter40": 0,
+        "win40": 0,
+        "after40": 0,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 1,
+        "acts": 4,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "save": {
+        "n": 1,
+        "enter40": 1,
+        "win40": 0,
+        "after40": 0,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 1,
+        "acts": 1,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "back": {
+        "n": 1,
+        "enter40": 0,
+        "win40": 0,
+        "after40": 0,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "n": 1,
+        "enter40": 0,
+        "win40": 0,
+        "after40": 0,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "match": {
+        "n": 1,
+        "enter40": 0,
+        "win40": 0,
+        "after40": 0,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 1,
+        "acts": 1,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "40/flank/bulk": {
+        "n": 1,
+        "enter40": 0,
+        "win40": 0,
+        "after40": 0,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "save40/flank/bulk": {
+        "n": 1,
+        "enter40": 1,
+        "win40": 0,
+        "after40": 0,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 1,
+        "acts": 1,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "back40/flank/bulk": {
+        "n": 1,
+        "enter40": 0,
+        "win40": 0,
+        "after40": 0,
+        "enter60": 0,
+        "clear": 0,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "06200.2": {
+      "base": {
+        "n": 12,
+        "enter40": 9,
+        "win40": 1,
+        "after40": 7,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 0,
+        "acts": 0,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "keep": {
+        "n": 12,
+        "enter40": 9,
+        "win40": 3,
+        "after40": 10,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 3,
+        "acts": 12,
+        "paired": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "focus": {
+        "n": 12,
+        "enter40": 10,
+        "win40": 2,
+        "after40": 8,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 12,
+        "acts": 84,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "both": {
+        "n": 12,
+        "enter40": 10,
+        "win40": 4,
+        "after40": 11,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 12,
+        "acts": 101,
+        "paired": [
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      "save": {
+        "n": 12,
+        "enter40": 9,
+        "win40": 3,
+        "after40": 9,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 8,
+        "acts": 39,
+        "paired": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "back": {
+        "n": 12,
+        "enter40": 12,
+        "win40": 1,
+        "after40": 9,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 11,
+        "acts": 665,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "guard": {
+        "n": 12,
+        "enter40": 12,
+        "win40": 1,
+        "after40": 9,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 11,
+        "acts": 696,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "match": {
+        "n": 12,
+        "enter40": 8,
+        "win40": 1,
+        "after40": 6,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 8,
+        "acts": 10,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "40/flank/bulk": {
+        "n": 12,
+        "enter40": 9,
+        "win40": 1,
+        "after40": 7,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 8,
+        "acts": 64,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "save40/flank/bulk": {
+        "n": 12,
+        "enter40": 9,
+        "win40": 2,
+        "after40": 8,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 11,
+        "acts": 103,
+        "paired": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "back40/flank/bulk": {
+        "n": 12,
+        "enter40": 12,
+        "win40": 1,
+        "after40": 9,
+        "enter60": 1,
+        "clear": 1,
+        "changed": 11,
+        "acts": 753,
+        "paired": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "selection": {
+    "growth": {
+      "arm": "save",
+      "n40": 26,
+      "win": 12,
+      "clear": 7,
+      "life": 24,
+      "edits": 18,
+      "eligible": 1
+    },
+    "screen": {
+      "arm": "40/flank/bulk",
+      "win": 15,
+      "lost": 0,
+      "before": 1,
+      "moves": 208
+    }
+  },
+  "initialGate": {
+    "keep": {
+      "cohorts": false,
+      "mixed": true,
+      "goals": true
+    },
+    "focus": {
+      "cohorts": false,
+      "mixed": false,
+      "goals": true
+    },
+    "both": {
+      "cohorts": false,
+      "mixed": false,
+      "goals": true
+    },
+    "save": {
+      "cohorts": false,
+      "mixed": false,
+      "goals": true
+    },
+    "back": {
+      "cohorts": false,
+      "mixed": true,
+      "goals": true
+    },
+    "guard": {
+      "cohorts": false,
+      "mixed": true,
+      "goals": true
+    },
+    "match": {
+      "cohorts": false,
+      "mixed": false,
+      "goals": false
+    },
+    "40/flank/bulk": {
+      "cohorts": false,
+      "mixed": true,
+      "goals": true
+    },
+    "save40/flank/bulk": {
+      "cohorts": true,
+      "mixed": false,
+      "goals": true
+    },
+    "back40/flank/bulk": {
+      "cohorts": false,
+      "mixed": true,
+      "goals": true
+    }
+  },
+  "followByGoal": {
+    "replicaA": {
+      "04400.2": {
+        "base": {
+          "n": 29,
+          "enter40": 28,
+          "win40": 10,
+          "after40": 23,
+          "enter60": 8,
+          "clear": 7,
+          "changed": 0,
+          "acts": 0,
+          "paired": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "four": {
+          "n": 29,
+          "enter40": 29,
+          "win40": 19,
+          "after40": 35,
+          "enter60": 8,
+          "clear": 7,
+          "changed": 29,
+          "acts": 2059,
+          "paired": [
+            10,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "02600.3": {
+        "base": {
+          "n": 0,
+          "enter40": 0,
+          "win40": 0,
+          "after40": 0,
+          "enter60": 0,
+          "clear": 0,
+          "changed": 0,
+          "acts": 0,
+          "paired": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "four": {
+          "n": 0,
+          "enter40": 0,
+          "win40": 0,
+          "after40": 0,
+          "enter60": 0,
+          "clear": 0,
+          "changed": 0,
+          "acts": 0,
+          "paired": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "06200.2": {
+        "base": {
+          "n": 2,
+          "enter40": 2,
+          "win40": 0,
+          "after40": 0,
+          "enter60": 0,
+          "clear": 0,
+          "changed": 0,
+          "acts": 0,
+          "paired": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "four": {
+          "n": 2,
+          "enter40": 2,
+          "win40": 0,
+          "after40": 0,
+          "enter60": 0,
+          "clear": 0,
+          "changed": 0,
+          "acts": 0,
+          "paired": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "replicaB": {
+      "04400.2": {
+        "base": {
+          "n": 36,
+          "enter40": 32,
+          "win40": 11,
+          "after40": 29,
+          "enter60": 5,
+          "clear": 5,
+          "changed": 0,
+          "acts": 0,
+          "paired": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "four": {
+          "n": 36,
+          "enter40": 34,
+          "win40": 26,
+          "after40": 46,
+          "enter60": 9,
+          "clear": 9,
+          "changed": 36,
+          "acts": 2488,
+          "paired": [
+            15,
+            0,
+            4,
+            0
+          ]
+        }
+      },
+      "02600.3": {
+        "base": {
+          "n": 2,
+          "enter40": 1,
+          "win40": 1,
+          "after40": 3,
+          "enter60": 0,
+          "clear": 0,
+          "changed": 0,
+          "acts": 0,
+          "paired": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "four": {
+          "n": 2,
+          "enter40": 1,
+          "win40": 1,
+          "after40": 3,
+          "enter60": 0,
+          "clear": 0,
+          "changed": 0,
+          "acts": 0,
+          "paired": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "06200.2": {
+        "base": {
+          "n": 4,
+          "enter40": 4,
+          "win40": 1,
+          "after40": 4,
+          "enter60": 0,
+          "clear": 0,
+          "changed": 0,
+          "acts": 0,
+          "paired": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "four": {
+          "n": 4,
+          "enter40": 4,
+          "win40": 1,
+          "after40": 4,
+          "enter60": 0,
+          "clear": 0,
+          "changed": 0,
+          "acts": 0,
+          "paired": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "followGate": {
+    "replicaA": {
+      "cohort": true,
+      "goals": true
+    },
+    "replicaB": {
+      "cohort": true,
+      "goals": true
+    }
+  },
+  "sharedBosses": 632,
+  "mixedDifferentWaves": {
+    "base": 0,
+    "keep": 0,
+    "focus": 84,
+    "both": 84,
+    "save": 5,
+    "back": 0,
+    "guard": 0,
+    "match": 44,
+    "40/flank/bulk": 0,
+    "save40/flank/bulk": 5,
+    "back40/flank/bulk": 0
+  },
+  "tables": {
+    "runs": 10,
+    "summary": 377,
+    "waves": 1230,
+    "actors": 5878
+  }
+}

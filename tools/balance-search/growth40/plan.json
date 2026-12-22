@@ -1,0 +1,12 @@
+{
+ "commit":"332cf00fdfdba723437b70358eeb1e544b5ec0f4",
+ "groups":["04400.2","02600.3","06200.2"],
+ "train":[85001,85100,86001,86100],"test":[90001,90100],"confirm":[91001,91100],
+ "extraA":[92001,92100],"extraB":[93001,93100],
+ "controls":["04220.2","04202.2","24200.2","flex.2"],"mixed":[91001,91030],
+ "extension":"After base eligibility was counted (8 entries per initial set), add two more 100-seed cohorts before any validation policy comparison. Keep cohorts separate.",
+ "core":["base","keep","focus","both"],
+ "optional":["match","finish","carry","keepMatch","keepFinish","keepCarry","save","back","guard"],
+ "screen":"Keep 40R entries and 60R clears at least at base. Maximize 40R wins, then 60R clears, then total life after 40, then fewer changed decisions. No reselection on validation.",
+ "gate":"Apply advice only with more 40R wins in each untouched cohort, no fewer 40R entries or 60R clears in either, no net loss of 40R wins or clears by goal, unchanged mixed control, independent QA and PC verification. Preserve player choice and boss stats."
+}

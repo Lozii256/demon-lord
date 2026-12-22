@@ -1,0 +1,19 @@
+{
+  "phase": "replicaMixed",
+  "paths": [
+    [
+      91001,
+      "04202.2",
+      "four",
+      60,
+      1
+    ]
+  ],
+  "waves": 60,
+  "waves31": 30,
+  "gates": 6,
+  "kept": 0,
+  "reassigned": 0,
+  "declined": 0,
+  "moved": 0
+}

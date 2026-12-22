@@ -1,0 +1,53 @@
+{
+  "excluded": {
+    "keep": [
+      "test/win40",
+      "extraA/win40"
+    ],
+    "focus": [
+      "extraA/win40",
+      "extraB/win40",
+      "mixed"
+    ],
+    "both": [
+      "extraA/win40",
+      "mixed"
+    ],
+    "save": [
+      "confirm/win40",
+      "extraA/win40",
+      "mixed"
+    ],
+    "back": [
+      "test/win40",
+      "confirm/win40"
+    ],
+    "guard": [
+      "test/win40",
+      "confirm/win40"
+    ],
+    "match": [
+      "test/win40",
+      "confirm/win40",
+      "extraA/n40",
+      "extraA/win40",
+      "extraB/win40",
+      "extraB/clear",
+      "04400.2/clear",
+      "mixed"
+    ],
+    "40/flank/bulk": [
+      "test/win40"
+    ],
+    "save40/flank/bulk": [
+      "mixed"
+    ],
+    "back40/flank/bulk": [
+      "test/win40"
+    ]
+  },
+  "followFailures": [],
+  "played": 162,
+  "displayRounds": 581,
+  "positions": 4648
+}

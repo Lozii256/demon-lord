@@ -35,11 +35,14 @@ test('late positions exactly match tested priority and are stable across swaps',
   for(const id of targets.keys())assert.match(formationTip(s,id),/지금 칸/)
  }
 })
-test('do not extend the promotion, hand, boss or six-priest tips',()=>{
+test('keep the 26-29 layout scoped and distinguish the separate 31R four-and-four tip',()=>{
  for(const r of [20,21,22,23,24,25,30,31,40,60]){
   const s=state(4,r)
   assert.equal(suggestedCells(s,formation(s)),undefined)
-  assert.doesNotMatch(formationTip(s,1),/추천/)
+  if(r===31){
+   assert.match(formationTip(s,1),/40R 진입 시 권능 .*추천/)
+   assert.doesNotMatch(formationTip(state(2,r),1),/추천/)
+  }else assert.doesNotMatch(formationTip(s,1),/추천/)
  }
  for(const r of [26,27,28,29]){
   const s=state(4,r),u={...s.army[0],lv:1}
