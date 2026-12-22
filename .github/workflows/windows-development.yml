@@ -8,6 +8,12 @@ permissions:
   contents: read
 jobs:
   windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [fresh, update]
+    env:
+      INSTALL_CASE: ${{ matrix.scenario }}
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
@@ -22,6 +28,8 @@ jobs:
         shell: pwsh
         run: |
           $game = (Get-ChildItem dist/*.html).FullName
+          python tools/windows/test_build.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python tools/windows/build.py $game Windows.zip
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./tools/windows/verify.ps1
