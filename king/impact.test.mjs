@@ -48,3 +48,28 @@ test('3x playback keeps brief contact visible and expires after skipped frames',
   view.paint(7,el,40,true)
   assert.equal(el.classes.size,0)
 })
+test('rescue healing, absorbed and zero damage never trigger critical damage feedback',()=>{
+  for(const kind of ['회복','흡수','보호막 흡수','피해']){
+    const view=impactCues(true),el=target()
+    view.record({...event(kind,8,kind==='피해'?0:7),critical:true},1)
+    view.paint(7,el,8,true)
+    assert(!el.classes.has('criticalImpact'))
+  }
+})
+test('critical accent expires independently of ordinary hits and respects FX settings',()=>{
+  for(const enabled of [true,false])for(const speed of [1,3]){
+    const view=impactCues(enabled),el=target()
+    view.record({...event('피해'),critical:true},speed)
+    view.record(event('피해'),speed)
+    view.paint(7,el,8,true)
+    assert.equal(el.classes.has('criticalImpact'),enabled)
+    assert.equal(el.classes.has('damageImpact'),enabled)
+    const end=8+Math.ceil(6*Math.sqrt(speed))
+    view.record(event('피해',end),speed)
+    view.paint(7,el,end,true)
+    assert(!el.classes.has('criticalImpact'))
+    assert.equal(el.classes.has('damageImpact'),enabled)
+    view.paint(7,el,end,false)
+    assert.equal(el.classes.size+el.props.size,0)
+  }
+})

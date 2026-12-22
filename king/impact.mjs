@@ -8,6 +8,9 @@ export function impactCues(enabled) {
     if (!cues.has(e.b)) cues.set(e.b, new Map())
     const duration = Math.ceil((type === 'damageImpact' ? 4 : 6)*Math.sqrt(speed))
     cues.get(e.b).set(type, {start:e.t,duration})
+    // Rescue healing also sets critical. Only actual health damage earns the gold cue.
+    if (type === "damageImpact" && e.critical)
+      cues.get(e.b).set("criticalImpact", {start:e.t,duration:Math.ceil(6*Math.sqrt(speed))})
   }
   function paint(id, el, tick, alive) {
     const active = cues.get(id)

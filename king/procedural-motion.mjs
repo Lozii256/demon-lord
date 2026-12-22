@@ -35,6 +35,7 @@ export function performPixel(img, state) {
   const y = breath * (1 - walk) - 1.55 * lift + (casting ? -2 : .9) * wind +
     (casting ? -.7 : 1.25) * drive + .75 * hurt
   img.style.transformOrigin = '50% 92%'
-  img.style.translate = (dir * x).toFixed(2) + '% ' + y.toFixed(2) + '%'
+  const dx = (dir * x).toFixed(2) + '%'
+  img.style.translate = (img.parentElement?.classList.contains('damageImpact') ? 'calc(' + dx + ' + var(--kick, 0px))' : dx) + ' ' + y.toFixed(2) + '%'
   img.style.rotate = (dir * pitch).toFixed(2) + 'deg'
 }

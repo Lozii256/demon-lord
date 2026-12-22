@@ -620,7 +620,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             fx('wallEcho', tx + 23, ty, pulse, 480)
           }
           if (e.critical || (e.study && party.get(e.a)?.talents?.size === 3))
-            fx('hitStar deepHit', tx, ty, pulse, 290)
+            fx(showSkills && e.critical && e.value > 0 ? 'hitStar deepHit criticalSpark' : 'hitStar deepHit', tx, ty, pulse, 290)
           if (e.source === '가시 반사') {
             fx('thornRing', x, y + 10, pulse, 370)
             fx(

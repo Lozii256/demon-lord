@@ -7267,3 +7267,23 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
   opacity:var(--damageImpact);
   pointer-events:none;
 }
+
+/* Recoil only the body. Keep the centered rig, health and grid anchor fixed. */
+#screen.playing #field .actor.damageImpact {
+  --push:-2px;
+  --kick:calc(var(--push) * var(--damageImpact));
+}
+#screen.playing #field .actor.foe.damageImpact {--push:2px}
+#screen.playing #field .actor.damageImpact.criticalImpact {
+  --kick:calc(var(--push) * var(--damageImpact) * (1 + var(--criticalImpact)));
+}
+#screen.playing #field .actor.damageImpact > .fighterMotion {translate:calc(-50% + var(--kick)) 0}
+#screen.playing #field .actor.damageImpact > img {translate:var(--kick) 0}
+#field .deepHit.criticalSpark {
+  background:radial-gradient(circle,#fff 0 12%,#fff4a5 19%,#ffbd37 46%,#ff8227 70%);
+  clip-path:polygon(0 57%,37% 46%,17% 18%,45% 38%,56% 0,55% 38%,96% 6%,64% 45%,100% 48%,62% 55%,81% 81%,54% 62%,44% 100%,44% 63%,4% 94%,36% 54%);
+  pointer-events:none;
+}
+#screen.playing #field .actor.criticalImpact .health {
+  box-shadow:0 0 0 1px rgb(255 198 65 / var(--criticalImpact)),0 0 5px rgb(255 174 32 / var(--criticalImpact));
+}
