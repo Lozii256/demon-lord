@@ -1,0 +1,10 @@
+10 3 4b5a8d2a {'bossTrees': 143.5, 'bossNodes': 0, 'status': 382.5, 'hidden': 22, 'disabled': 25} {'frames': 174.5, 'p95': 33.4, 'long': 3, 'layout': 210, 'style': 251, 'script': 0.4813, 'task': 2.774}
+10 3 e9934b3c {'bossTrees': 0, 'bossNodes': 50.5, 'status': 21, 'hidden': 22, 'disabled': 25} {'frames': 185.5, 'p95': 33.3, 'long': 2, 'layout': 210, 'style': 256.5, 'script': 0.4694, 'task': 2.75}
+3 3 4b5a8d2a {'bossTrees': 0, 'bossNodes': 0, 'status': 159, 'hidden': 397.5, 'disabled': 21} {'frames': 156, 'p95': 33.3, 'long': 1.5, 'layout': 135, 'style': 193.5, 'script': 0.5607, 'task': 2.4182}
+3 3 e9934b3c {'bossTrees': 0, 'bossNodes': 0, 'status': 16, 'hidden': 82, 'disabled': 21} {'frames': 154, 'p95': 25.1, 'long': 1.5, 'layout': 130.5, 'style': 191.5, 'script': 0.5084, 'task': 2.3331}
+10 1 4b5a8d2a {'bossTrees': 173, 'bossNodes': 0, 'status': 432.5, 'hidden': 22, 'disabled': 25} {'frames': 522.5, 'p95': 25.05, 'long': 4, 'layout': 388.5, 'style': 631, 'script': 0.931, 'task': 6.3597}
+10 1 e9934b3c {'bossTrees': 0, 'bossNodes': 54, 'status': 21, 'hidden': 22, 'disabled': 25} {'frames': 498, 'p95': 33.3, 'long': 6, 'layout': 384, 'style': 618, 'script': 1.0735, 'task': 6.846}
+repeat 4b5a8d2a {'frames': 460, 'p95': 33.4, 'long': 9, 'layout': 367, 'script': 1.5719, 'task': 7.3533} status 413
+repeat e9934b3c {'frames': 466.5, 'p95': 33.35, 'long': 9, 'layout': 353.5, 'script': 1.3368, 'task': 7.222} status 21
+combined 4b5a8d2a {'frames': 491.25, 'p95': 29.225, 'long': 6.5, 'layout': 377.75, 'script': 1.2515, 'task': 6.8565} status 422.75
+combined e9934b3c {'frames': 482.25, 'p95': 33.325, 'long': 7.5, 'layout': 368.75, 'script': 1.2051, 'task': 7.034} status 21

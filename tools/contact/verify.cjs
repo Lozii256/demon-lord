@@ -50,5 +50,5 @@ const file=process.argv[2],sha=createHash('sha256').update(fs.readFileSync(file)
    Object.assign(row,data)
   }catch(e){errors.push(String(e).slice(0,200))}finally{console.log(JSON.stringify(row));await p.close()}
  }
- try{for(const group of [[['pause',3,1],['fast',3,3],['ward',11,3]],[['skip',3,1],['muted',3,3,true,false],['noFX',3,3,false]]])await Promise.all(group.map(run))}finally{await browser.close()}
+ try{for(const group of [[['pause',3,1],['fast',3,3],['ward',11,3]],[['skip',3,1],['muted',3,3,true,false],['noFX',3,3,false]]])if(process.argv.includes('--serial')){for(const entry of group)await run(entry)}else await Promise.all(group.map(run))}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

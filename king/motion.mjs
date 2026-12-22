@@ -865,7 +865,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
             }
           }
         }
-        el.hidden = t > 7
+        if (el.hidden !== (t > 7)) el.hidden = t > 7
         el.style.setProperty('--hp', '0%')
         el.style.setProperty('--shield', '0%')
         el.style.opacity = String(Math.max(0, 1 - t / 8))

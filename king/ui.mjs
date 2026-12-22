@@ -2497,22 +2497,31 @@ export function runTrial(state) {
   battle()
 }
 let entry = 0
+// Keep the boss bar mounted across playback ticks. Store primitives because
+// the same combatant object may be updated in place.
+let bossHud
 function updateBoss(b) {
   const bar = $('#boss')
-  bar.hidden = !b
+  if (bar.hidden !== !b) bar.hidden = !b
   if (!b) return
-  const pct = Math.max(0, Math.min(100, (100 * b.hp) / b.max))
-  bar.innerHTML =
-    '<b>♛　' +
-    b.title +
-    '</b><div><i style="width:' +
-    pct +
-    '%"></i><span>' +
-    Math.max(0, b.hp).toLocaleString() +
-    ' / ' +
-    b.max.toLocaleString() +
-    (b.shield ? '　◆ ' + Math.round(b.shield) : '') +
-    '</span></div>'
+  if (bossHud?.name.parentNode !== bar) {
+    bar.innerHTML = '<b></b><div><i></i><span></span></div>'
+    bossHud = {name:bar.firstElementChild, fill:bar.querySelector('i'), label:bar.querySelector('span')}
+  }
+  const hud = bossHud
+  if (hud.title !== b.title) {
+    hud.title = b.title
+    hud.name.textContent = '♛　' + b.title
+  }
+  const hp = Math.max(0,b.hp)
+  const shield = b.shield ? '　◆ ' + Math.round(b.shield) : ''
+  if (hud.hp === hp && hud.max === b.max && hud.shield === shield) return
+  if (hud.hp !== hp || hud.max !== b.max)
+    hud.fill.style.width = Math.min(100,100*hp/b.max) + '%'
+  hud.label.textContent = hp.toLocaleString() + ' / ' + b.max.toLocaleString() + shield
+  hud.hp = hp
+  hud.max = b.max
+  hud.shield = shield
 }
 function crownEffects() {
   return opt.fx && !matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -2792,7 +2801,10 @@ function playClip(record, afterIntro, replay, seek = 0, manualPace = false) {
   pause()
 }
 function drawFrame(n) {
-  if (played) $('#playTime').textContent = (n / 20).toFixed(1) + '초'
+  if (played) {
+    const clockLabel = $('#playTime'), time = (n / 20).toFixed(1) + '초'
+    if (clockLabel.textContent !== time) clockLabel.textContent = time
+  }
   const prev = frame
   frame = clip.frames[n]
   for (const a of frame.units)
@@ -2826,12 +2838,12 @@ function drawFrame(n) {
   clip.stepTick = n
   for (const [id, el] of actors) {
     const u = live.get(id)
-    el.hidden = !u
+    if (el.hidden !== !u) el.hidden = !u
     const icon = icons.get(id)
     if (icon) {
       icon.classList.toggle('out', !u)
       icon.style.setProperty('--hp', u ? (100 * u.hp) / u.max + '%' : '0%')
-      icon.disabled = !u
+      if (icon.disabled !== !u) icon.disabled = !u
     }
     el.style.translate = u?.lift ? '0px '+(-u.lift)+'px' : ''
     if (!u) continue
@@ -2851,7 +2863,8 @@ function drawFrame(n) {
     el.style.setProperty('--shield', Math.min(100, (100 * u.shield) / u.max) + '%')
     el.style.zIndex = u.py > height * .685 ? '2' : '1'
     el.style.setProperty('--hp', (100 * u.hp) / u.max + '%')
-    el.querySelector('small').textContent = u.curse
+    const status = el.querySelector('small')
+    const symbol = u.curse
       ? '☠'
       : u.frozen
         ? '❄'
@@ -2866,6 +2879,7 @@ function drawFrame(n) {
                 : u.burning
                   ? '♨'
                   : ''
+    if (status.textContent !== symbol) status.textContent = symbol
     el.classList.toggle('giant', !!u.giant)
   }
   const boss = clip.initial.find((x) => x.champion)
