@@ -14,28 +14,39 @@ export function readSave(storage, onUnreadable) {
     if (key === SAVE_KEY) onUnreadable?.(raw)
   }
 }
-export function backupHard(storage,data){
-  const key=SAVE_KEY+'-hard-backup'
-  const value=JSON.stringify(data)
-  if(storage.getItem(key)===value)return
-  if(!storage.getItem(key)){storage.setItem(key,value);return}
-  for(let n=2;;n++){
-    const slot=key+'-'+n, prior=storage.getItem(slot)
-    if(prior===value)return
-    if(!prior){storage.setItem(slot,value);return}
+// Legacy snapshots are immutable. A single atomic write rotates only new snapshots.
+function archive(storage,base,raw){
+  const ring=base+'-recent-v27'
+  const prior=storage.getItem(ring)
+  const recent=prior===null?[]:JSON.parse(prior)
+  if(!Array.isArray(recent)||!recent.every(x=>typeof x==='string'))throw Error('Invalid backup')
+  if(recent.includes(raw))return
+  const legacy=k=>k===base||k.startsWith(base+'-')&&/^\d+$/.test(k.slice(base.length+1))
+  for(let i=0;i<storage.length;i++){
+    const k=storage.key(i)
+    if(k&&legacy(k)&&storage.getItem(k)===raw)return
   }
+  // Preserve compatibility with older readers and minimal storage adapters.
+  if(typeof storage.key!=='function')for(const slot of [base,base+'-2']){
+    const value=storage.getItem(slot)
+    if(value===raw)return
+    if(value===null&&prior===null){storage.setItem(slot,raw);return}
+  }
+  storage.setItem(ring,JSON.stringify([...recent.slice(-4),raw]))
 }
-
-// Preserve the same bytes that failed validation, without re-reading the slot.
-export function preserveUnreadable(storage, raw) {
-  const base = SAVE_KEY + '-unreadable'
-  for (let n = 1; ; n++) {
-    const slot = n === 1 ? base : base + '-' + n
-    const prior = storage.getItem(slot)
-    if (prior === raw) return
-    if (prior === null) {
-      storage.setItem(slot, raw)
-      return
+export function backupHard(storage,data){
+  archive(storage,SAVE_KEY+'-hard-backup',JSON.stringify(data))
+}
+export function preserveUnreadable(storage,raw){
+  archive(storage,SAVE_KEY+'-unreadable',raw)
+}
+export function storageWarning(storage){
+  try{
+    let bytes=0
+    for(let i=0;i<storage.length;i++){
+      const k=storage.key(i)
+      bytes+=2*(k.length+(storage.getItem(k)||'').length)
     }
-  }
+    return bytes>=4*1024*1024
+  }catch{return true}
 }

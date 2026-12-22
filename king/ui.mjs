@@ -1,11 +1,11 @@
 import {healthLayout} from './health-layout.mjs'
-import {SAVE_KEY as key,readSave,backupHard,preserveUnreadable} from './save-store.mjs'
+import {SAVE_KEY as key,readSave,storageWarning,backupHard,preserveUnreadable} from './save-store.mjs'
 import { relicIcon } from './relic-art.mjs'
 import {bonds,skillTier,bodyBonus} from './lineage.mjs'
 import {mountHover} from './hover.mjs'
 import {crest} from './heraldry.mjs'
 import {gateCharge,choose} from './hand.mjs'
-import {gauge,promptHand,handImpact} from './hand-view.mjs'
+import {gauge,promptHand,showStudyUnlock,studyImpact,handImpact} from './hand-view.mjs'
 import {mountDice,icon as dieIcon} from './dice-grid.mjs'
 import * as D from './dice.mjs'
 import { opener, openingPlan, openingTick } from './raids.mjs'
@@ -70,7 +70,7 @@ const deferredStudies = new Map()
 const studyDeferred = (u) => deferredStudies.get(u.id) === M.rank(u)
 let s,
   opt = { music: 62, sfx: 78, speed: 1, fx: true, auto: false, sound: true, tips: true },
-  saveFail = false, migrationBlocked = false
+  nearQuota = false, checkedQuota = 0, saveFail = false, migrationBlocked = false
 try {
   const data = readSave(localStorage, raw => {
     try { preserveUnreadable(localStorage, raw) } catch { migrationBlocked = saveFail = true }
@@ -106,8 +106,13 @@ if(s.artifacts.length>5){
  for(const id of extra)s.gold+=D.value(id)
  s.legacySale=extra.length
 }
+function refreshStorageWarning(){
+  const saveWarning=saveFail?'저장 불가':nearQuota?'저장 공간 확인 · 설정에서 백업':''
+  $('#settings').title=saveWarning||'설정'
+  $('#settings').classList.toggle('warnStorage',!!saveWarning)
+}
 function save(candidate = s) {
-  if(migrationBlocked){saveFail=true;return false}
+  if(migrationBlocked){saveFail=true;refreshStorageWarning();return false}
   try {
     for (const [id, rank] of deferredStudies) {
       const u = R.get(s, id)
@@ -116,11 +121,17 @@ function save(candidate = s) {
     const data = { s:candidate, opt }
     if (deferredStudies.size) data.deferredStudies = [...deferredStudies]
     localStorage.setItem(key, JSON.stringify(data))
+    if(Date.now()-checkedQuota>30000){
+      checkedQuota=Date.now()
+      nearQuota=storageWarning(localStorage)
+    }
     saveFail = false
     return true
   } catch {
     saveFail = true
     return false
+  } finally {
+    refreshStorageWarning()
   }
 }
 const signs = ['fire', 'ice', 'poison', 'drop', 'dark']
@@ -490,7 +501,7 @@ function studyMap(){
   const action=owned?btn('equipStudy:'+i,on?'장착 중 · 해제':'장착',on?'tool':'hot',!change):
     btn('learn:'+j,status,'hot',!!played||!R.canLearn(s,j))
   return `<div class="${on?'activeStudy':''}"><span><b>${n.name}</b> · ${n.keys.map(k=>handLabels[k]).join(' / ')}
-    <small>${['기초','기초','전문','전문','궁극'][n.rank]} · ${n.cost}마석 ${owned?'· 보유':''}</small></span><span>${n.effect}</span>${action}</div>`
+    <small>${['기초','기초','전문','전문','궁극'][n.rank]} · ${n.cost}마석 ${owned?'· 보유':''}</small></span><span>${['residue','burst','judgment','warp','roar','dominate'].includes(n.key)?'<strong class="onlyMob">일반 적 전용 · 보스 미적용</strong>':''}${n.effect}</span>${action}</div>`
  }).join('')
  return `<p class="legend17">${hint}</p><div class="realmHead studyTabs">${tabs}</div><div class="oathInfo studyRows">${rows}</div>`
 }
@@ -737,7 +748,14 @@ function resources() {
     '<span class="rollBonus">소환 확률 상승 <b>'+(bonus?'+'+bonus:'0')+'%</b></span>'
   if(!rolling)diceView.show(s.lastDice||[0,1,4,2,3,5])
   $('#shop').innerHTML=ico('bag',30)+' 상점'+(D.shopRelic(s)&&!s.artifacts.includes(D.shopRelic(s))?' ✦':'')
-  $('#settings').title = saveFail ? '저장 불가' : '설정'
+  refreshStorageWarning()
+  const meter=$('#pityMeter')
+  if(meter){
+    const n=bonus/10
+    meter.dataset.step=n
+    meter.title='연속 꽝 '+n+'회 · 기본 굴림 소환 '+(40+bonus)+'% · 꽝마다 손 +5%p (최대 100%)'
+    meter.innerHTML=[1,2,3,4].map(i=>'<i class="'+(i<=n?'lit':'')+'"></i>').join('')+(n===4?'다음 기본 굴림 보상 확정':'소환 '+(40+bonus)+'%')
+  }
 }
 function railMarks(u) {
   const rows = sockets(u)
@@ -1516,12 +1534,27 @@ function diceChoice(){
   '</div>',null)
 }
 function takeDice(i){
- const previousGold=s.gold
+ const previousGold=s.gold, previousHand=s.hand, priorBonus=D.summonBonus(s)
  const outcome=s.dice && D.evaluate(s)
  const failedPair=outcome?.pattern==='2211'
  const repeatId=s.dice?.repeatId
  if(!D.settleDice(s,i))return
  close();save();paint()
+ if(s.missStreak){
+  sound('pity'+s.missStreak)
+  const a=$('#pityMeter')?.getBoundingClientRect(), b=$('#handMeter')?.getBoundingClientRect()
+  if(a?.width&&b?.width&&s.hand>previousHand&&opt.fx&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const dot=document.createElement('b')
+   dot.className='pityFlight'
+   dot.textContent='+'+(s.hand-previousHand)+'%'
+   document.body.append(dot)
+   const at=r=>'translate('+r.x+'px,'+r.y+'px)'
+   dot.animate([{transform:at(a)},{transform:at(b)}],{duration:620/opt.speed,easing:'ease-out'}).finished.finally(()=>dot.remove())
+  }
+ }else if(priorBonus>=20){
+  sound('pityWin')
+  $('#pityMeter')?.animate([{color:'#ffea72',textShadow:'0 0 9px gold'},{color:'#cfedff'}],800/opt.speed)
+ }
  if(s.offer?.[0]?.g>=2||['6','51','33','42'].includes(outcome.pattern)){
   const unit=s.offer?.[0]
   const match=({'6':'여섯 눈 일치','51':'다섯 눈 일치','33':'세 눈 두 쌍','42':'네 눈과 한 쌍'})[outcome.pattern]||'희귀 소환'
@@ -1545,8 +1578,8 @@ function takeDice(i){
   return autoTrain(repeatId)
  }
  if(outcome?.gold)return toast('두 쌍 + 보석 한 개 · 골드 +'+(s.gold-previousGold))
- if(i===5||!opt.fx)sound(i===5?'relic':'miss')
- toast(i===5?'유물 수집 완료 · 골드 획득':(failedPair?'꽝 · 두 쌍':'꽝 · 한 쌍')+'　마왕의 손 '+s.hand+'%')
+ if(i===5)sound('relic')
+ toast(i===5?'유물 수집 완료 · 골드 획득':(failedPair?'꽝 · 두 쌍':'꽝 · 한 쌍')+' · 손 '+(s.hand>previousHand?'+'+(s.hand-previousHand)+'%p':'충전 완료')+' · '+(s.missStreak===4?'다음 기본 굴림 보상 확정':'소환 '+D.summonChance(s)+'%'))
 }
 
 const panelCard = (u, body) =>
@@ -2519,7 +2552,8 @@ ${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolli
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">한 번에 행동력 1을 사용합니다. 꽝이 나오면 소환 확률이 올라갑니다. 같은 병사나 보석이 세 개 이상 모이면 병사나 유물을 얻습니다.</div></details>
  <p>출전 한도 ${s.level}명　·　군단 훈련 ${R.trainingRank(s)}단계　·　강화 +${R.trainingRate(s)}%</p><p>노드 N　·　소환 M　·　상점 S　·　도감 B　·　다음/전투 시작 F　·　닫기 Esc　·　일시 정지 Space　·　배속 1 / 2 / 3</p>
- <p class="tiny">${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.26 · 악마의 주사위</p>
+ ${row(btn('exportSave','저장 사본 내보내기','tool'))}
+ <p class="tiny">${nearQuota?'저장 공간 부족 가능성 · 사본을 보관하세요. ':''}${saveFail ? '자동 저장 실패 · 저장 권한을 확인하세요.' : '이 브라우저에 자동 저장됩니다.'}　v0.12.27 · 악마의 주사위</p>
  ${row(btn('restart', '새 게임'), btn('back', '돌아가기', 'hot'))}`,
   )
 }
@@ -2993,6 +3027,7 @@ function intervene(skip,restored=false){
    $('#playback').remove()
    arena.querySelectorAll('.vfx,.float,.bolt').forEach(el=>el.remove())
    playClip(lastFight,true,false,c.at,clip.manualPace)
+   if(studyImpact(selectedStudy(),key,c,sound,opt.fx,opt.speed,skip))return
    if(opt.fx){
     clip.stop=420
     audio?.silence()
@@ -3596,6 +3631,17 @@ const actions = {
     settings()
   },
   restart,
+  exportSave(){
+    try{
+      const entries=Object.keys(localStorage).filter(k=>k.startsWith('demon-lord-')).map(k=>[k,localStorage.getItem(k)])
+      if(!entries.length)return toast('저장 사본이 없습니다.')
+      const a=document.createElement('a')
+      a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.fromEntries(entries))],{type:'application/json'}))
+      a.download='demon-lord-'+Date.now()+'.json'
+      a.click()
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+    }catch{toast('저장소 접근 불가')}
+  },
   stoneGuide,
   studyGroup(i){studyGroup=i;stoneGuide('studyGroup:'+i)},
   equipStudy(i){
@@ -3656,6 +3702,8 @@ const actions = {
       refreshOffer = true
       stoneGuide(realmTab===2?'studyGroup:'+studyGroup:realmTab===1 ? 'pickPact:' + selectedPact : 'inspectNode:' + selectedNode)
       if (s.phase === 'end') restartEnd()
+      const learned=handStudies.find(n=>n.id===R.allNodes[i].id)
+      if(learned?.rank===4)showStudyUnlock(learned,sound,opt.fx)
     } else restartEnd()
   },
   fresh(trait, i) {

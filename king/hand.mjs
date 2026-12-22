@@ -42,7 +42,10 @@ export function choose(s,c,key){
 // Keep research effects off bosses and special commanders, including summoned
 // bosses that may have no champion metadata.
 export const regularFoe=u=>u.side&&u.hp>0&&!u.champion&&!u.command&&!u.lord&&u.k<12
-const afterBreak=(s,u,interrupt)=>u.hp-(interrupt?Math.max(0,Math.ceil(u.max*(breakDamage(s)/100))-u.shield):0)
+const guardAmount=u=>Math.ceil(u.max*.25)
+const revivalHP=(s,u)=>s.diceMode&&s.mode==='normal'?u.max:Math.ceil(u.max*(s.diceMode&&s.mode==='easy' ? .75 : .5))
+export const breakHit=(s,u)=>Math.ceil(u.max*(breakDamage(s)/100))
+const afterBreak=(s,u,interrupt)=>u.hp-(interrupt?Math.max(0,breakHit(s,u)-u.shield):0)
 const roarReach=(u,enemy)=>Math.hypot(u.x-enemy.x,u.y-enemy.y)<=2.501
 const raisedTeam=(team,s)=>team.filter(u=>u.hp<=0)
  .sort((a,b)=>b.max-a.max||a.id-b.id).slice(0,s.diceMode&&s.mode==='normal'?3:2)
@@ -73,7 +76,16 @@ export function handController(s,initial,commander,openingTick){
     regularCount++
     if(hp<=u.max*.12)judgmentCount++
    }
-   previous={breakDamage:breakDamage(s),easyDice:s.diceMode&&s.mode==='easy',normalDice:s.diceMode&&s.mode==='normal',at:t-1,alive,total:team.length,dead:team.length-alive,
+   // Snapshot before the next tick. Exclude research, other hits and overkill.
+   const preview={breakHP:0,breakShield:0,guardShield:0,raiseHP:0,rageAttackers:alive}
+   if(interrupt)for(const u of live)if(u.side&&u.hp>0){
+    const hit=breakHit(s,u),absorbed=Math.min(hit,u.shield)
+    preview.breakShield+=absorbed
+    preview.breakHP+=Math.min(u.hp,hit-absorbed)
+   }
+   for(const u of team)if(u.hp>0)preview.guardShield+=guardAmount(u)
+   for(const u of raised)preview.raiseHP+=revivalHP(s,u)
+   previous={preview,breakDamage:breakDamage(s),easyDice:s.diceMode&&s.mode==='easy',normalDice:s.diceMode&&s.mode==='normal',at:t-1,alive,total:team.length,dead:team.length-alive,
     raiseIds:raised.map(u=>u.id),regularCount,
     roarCount:ordinary.filter(enemy=>raised.some(u=>roarReach(u,enemy))).length,
     injured:team.filter(u=>u.hp>0&&u.hp<u.max).length,judgmentCount:Math.min(3,judgmentCount),
@@ -94,7 +106,7 @@ export function handController(s,initial,commander,openingTick){
     for(const u of team)u.handSanctuary=t+60
    if(key==='raise'){
     for(const u of raisedTeam(team,s)){
-     u.hp=s.diceMode&&s.mode==='normal'?u.max:Math.ceil(u.max*(s.diceMode&&s.mode==='easy' ? .75 : .5))
+     u.hp=revivalHP(s,u)
      u.stun=u.retreat=u.root=0
      u.cooldown=t+1
      u.target=null
@@ -105,7 +117,7 @@ export function handController(s,initial,commander,openingTick){
       const amount=Math.ceil(u.max*.12)
       if(metrics){
        metrics.report.amount+=amount
-       metrics.layers.set(u,{before:u.shield,left:amount})
+       metrics.layers.set(u,{before:u.shield,amount})
       }
       u.shield+=amount
       emit('수호막',u,u,amount,{source:'영혼의 보호'})
@@ -114,12 +126,13 @@ export function handController(s,initial,commander,openingTick){
       if(roarReach(u,enemy))enemy.handRoar=t+60
     }
    }else if(key==='guard'){
+    if(metrics)Object.assign(metrics.report,{guardGranted:0,guardUsed:0})
     for(const u of own){
-     const value=Math.ceil(u.max*.25)
+     const value=guardAmount(u)
+     u.handWard={before:u.shield,amount:value}
+     if(metrics)metrics.report.guardGranted+=value
      u.shield+=value
      emit('수호막',u,u,value)
-     // FIFO shields. Later grants cannot extend this particular layer.
-     if(research==='burst'||research==='bond')u.handWard=u.shield
      if(research==='bond')u.handBond=t+80
      if(research==='veil'){
       const amount=Math.round((u.max-u.hp)*.12)

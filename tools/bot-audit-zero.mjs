@@ -197,7 +197,7 @@ export function chooseHand(s,c,policy){
  if(c.alive>=4&&c.hp<initialHP*.45)return 'rage'
  return c.dead?'raise':'guard'
 }
-export function run(seed,mode,policy){
+export function run(seed,mode,policy,audit){
   assert.ok(policies.includes(policy)&&['easy','normal'].includes(mode))
   let goal=[0,0,0,0,0]
   const s=Object.assign(R.fresh(seed,undefined,0,mode),{diceMode:true,mp:5,gold:5,hand:0,swaps:0})
@@ -230,11 +230,13 @@ export function run(seed,mode,policy){
     reached.push(s.r)
     let result=R.start(s,false)
     assert.ok(result)
-    if(!result.win){
-      lossBefore++
+    if(!result.win)lossBefore++
+    if(!result.win||audit?.proactive){
       if(result.crisis){
+        const originalWin=result.win
         const c=result.crisis
-        const k=chooseHand(s,c,policy)
+        const k=audit?.select?.(s,c)??chooseHand(s,c,policy)
+        audit?.compare?.(s,c,k,result)
         assert.ok(choices(c).some(([key])=>key===k))
         assert.ok(choose(s,c,k))
         handActions.push([s.r,k])
@@ -242,10 +244,11 @@ export function run(seed,mode,policy){
         else{
           result=R.resumeBattle(s,false)
           spent++
-          if(result.win){reversed++;reversals.push(s.r)}
+          if(result.win&&!originalWin){reversed++;reversals.push(s.r)}
         }
       }
     }
+    audit?.battle?.(s,result)
     if(!result.win)losses.push(s.r)
     const before=s.life
     assert.ok(R.settle(s,result))
@@ -255,7 +258,8 @@ export function run(seed,mode,policy){
   }
   assert.equal(s.nodes.length,0);assert.equal(s.pact,null)
   const win=s.r===R.limit(s)&&s.history.at(-1)?.win===true
-  assert.equal(lossBefore,losses.length+reversed)
+  if(!audit?.proactive)assert.equal(lossBefore,losses.length+reversed)
+  audit?.end?.(s)
   assert.equal(reached.length,s.r)
   return {policy,mode,seed,r:s.r,win,life:s.life,spent,reversed,fights:reached.length,lossBefore,losses,reversals,heartLosses,bought,used,swaps,holds,handActions,nodes:s.nodes,pact:s.pact,goal:policy==='expert'?goal.join(''):null,composition:Array.from({length:5},(_,o)=>count(s,o))}
 }

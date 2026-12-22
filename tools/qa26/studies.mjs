@@ -1,18 +1,11 @@
 // Re-run existing policies unchanged, instrument immediately before the real choice.
 // These alternative resolutions never feed back into the run.
-import fs from 'node:fs'
-import {pathToFileURL} from 'node:url'
 import {handStudies} from '../../king/hand-studies.mjs'
 import * as R from '../../king/run.mjs'
 import {choose,choices} from '../../king/hand.mjs'
 import assert from 'node:assert/strict'
-const folder=new URL('../',import.meta.url)
-const hook='const k=chooseHand(s,c,policy)'
-const source=fs.readFileSync(new URL('bot-audit-zero.mjs',folder),'utf8')
-assert(source.includes(hook))
-const script=source.replaceAll("from '../","from '"+new URL('../',folder).href).replace(hook,hook+';globalThis.checkStudy(s,c,k,policy)')
-const {run}=await import('data:text/javascript;base64,'+Buffer.from(script).toString('base64'))
-globalThis.checkStudy=(s,c,pick,policy)=>{
+import {run} from '../bot-audit-zero.mjs'
+function checkStudy(s,c,pick,policy){
  const row={mode:s.mode,policy,seed:s.seed,r:s.r,pick,reason:c.reason,options:{}}
  for(const [power] of choices(c)){
   if(power==='hold')continue
@@ -29,4 +22,4 @@ globalThis.checkStudy=(s,c,pick,policy)=>{
  }
  console.log(JSON.stringify(row))
 }
-for(const mode of ['easy','normal'])for(const p of ['simple','regular','expert'])for(let i=1;i<=6;i++)run(i,mode,p)
+for(const mode of ['easy','normal'])for(const p of ['simple','regular','expert'])for(let i=1;i<=6;i++)run(i,mode,p,{compare:(s,c,k)=>checkStudy(s,c,k,p)})

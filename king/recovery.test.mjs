@@ -44,3 +44,28 @@ test('read the current slot only once during recovery',()=>{
   storage.getItem=k=>{assert.equal(k,key);assert.equal(++calls,1);return valid}
   assert.equal(load(storage).s.seed,77)
 })
+
+import {backupHard,storageWarning} from './save-store.mjs'
+for(const type of ['hard-backup','unreadable'])test(type+' preserves sparse legacy slots and rotates exactly five distinct new copies',()=>{
+ const base=key+'-'+type, ring=base+'-recent-v27'
+ const store=fixture('live')
+ store.key=i=>[...store.map.keys()][i]
+ Object.defineProperty(store,'length',{get:()=>store.map.size})
+ const add=i=>type==='unreadable'?preserveUnreadable(store,String(i)):backupHard(store,i)
+ store.setItem(base+'-331','11')
+ for(let i=0;i<=11;i++){add(i);add(i)}
+ assert.deepEqual(JSON.parse(store.getItem(ring)),['6','7','8','9','10'])
+ assert.equal(store.getItem(base+'-331'),'11')
+ assert.equal(store.map.size,4)
+ const before=store.getItem(ring)
+ store.setItem=()=>{throw new Error('quota')}
+ assert.throws(()=>add(12),/quota/)
+ assert.equal(store.getItem(ring),before)
+ assert.equal(store.getItem(key),'live')
+ store.map.set(ring,'broken')
+ assert.throws(()=>add(13))
+ assert.equal(store.getItem(ring),'broken')
+ assert.equal(storageWarning(store),false)
+ store.map.set('extra','x'.repeat(2097152))
+ assert.equal(storageWarning(store),true)
+})

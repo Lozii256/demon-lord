@@ -223,6 +223,11 @@ export function mixer(ctx, destination = ctx.destination) {
       bells.forEach((hz, i) => note(hz, hz * 1.004, hit + i * 0.072, 0.6, 0.09))
       return
     }
+    if(typeof kind==='string'&&kind.startsWith('pity')){
+      const tones=kind==='pityWin'?[440,554,660]:[[0],[294],[330],[392,494],[440,660]][Number(kind.slice(-1))]
+      tones.forEach((hz,i)=>note(hz,hz*1.01,i*.066,.15,.07,'triangle'))
+      return
+    }
     if (kind === 'charge' || kind === 'charged') {
       const length = kind === 'charge' ? 0.54 : 0.78
       for (let i = 0; i < 6; i++) {

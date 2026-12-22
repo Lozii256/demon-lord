@@ -35,7 +35,7 @@ jobs:
         if: success() || failure()
         run: node build.mjs
   live-v01225:
-    if: github.ref_name == 'codex/demon-lord-v0.12.25' || github.ref_name == 'codex/demon-lord-v0.12.26'
+    if: github.ref_name == 'codex/demon-lord-v0.12.25' || github.ref_name == 'codex/demon-lord-v0.12.26' || github.ref_name == 'codex/demon-lord-v0.12.27'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

@@ -1,7 +1,7 @@
 name: Windows development QA
 on:
   push:
-    branches: ['codex/demon-lord-v0.12.25', 'codex/demon-lord-v0.12.26']
+    branches: ['codex/demon-lord-v0.12.25', 'codex/demon-lord-v0.12.26', 'codex/demon-lord-v0.12.27']
     paths: ['tools/windows/**', '.github/workflows/windows-development.yml']
   workflow_dispatch:
 permissions:

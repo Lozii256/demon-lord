@@ -7400,3 +7400,14 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 .nodeError { color: #ffdddc; background: #642836; border: 1px solid #ff9895 }
 .recap .damageTotal { flex-wrap: wrap }
 .recap .damageTotal .studyContribution { flex-basis: 100%; order: 1 }
+
+#pityMeter{display:inline-flex;align-items:center;gap:3px;color:#b9dcff;font-size:14px;white-space:nowrap}
+#pityMeter i{width:9px;height:13px;border-radius:2px;background:#454961}
+#pityMeter[data-step="2"]{color:#dfaaff}
+#pityMeter[data-step="3"]{color:#ff9d90}
+#pityMeter[data-step="4"]{color:#ffe477;font-size:13px}
+#pityMeter i.lit{background:currentColor;box-shadow:0 0 5px currentColor}
+#screen.playing #pityMeter{display:none}
+.pityFlight{position:fixed;top:0;left:0;color:#ffda74;text-shadow:1px 1px 3px black;z-index:9999;pointer-events:none}
+.onlyMob{display:block;color:#ffda92;font-size:16px}
+#settings.warnStorage:after{content:' ⚠';color:#ffae6e}

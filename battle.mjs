@@ -13,7 +13,8 @@ const countUse = (u, k, group = 'marks') => {
 import { united, compactTraining } from './king/march.mjs'
 import { applyMarks } from './king/imprint.mjs'
 import { kinship, limits, combatLevel } from './king/gate.mjs'
-import {handController,breakDamage,regularFoe} from './king/hand.mjs'
+import {spendWard} from './king/wards.mjs'
+import {handController,breakHit,regularFoe} from './king/hand.mjs'
 import { openingPlan, openingTick, pattern, sealRule, sealIds } from './king/raids.mjs'
 import { prepare, orders, frontline } from './king/tactics.mjs'
 import { technique } from './king/skills.mjs'
@@ -1049,7 +1050,7 @@ export function fight(s, record = false) {
           moves.push([a,other,Math.min(D(a,other)-a.range,a.speed/20)])
         continue
       }
-      const speed = a.speed * (a.handWarp > t ? 0.7 : a.handWard > 0 && a.handBond > t ? 1.2 : 1)
+      const speed = a.speed * (a.handWarp > t ? 0.7 : a.handWard?.amount > 0 && a.handBond > t ? 1.2 : 1)
       const foes = groups[1 - a.side],
         ranged = a.range >= 2
       const near = closest(a, foes)
@@ -1175,7 +1176,7 @@ export function fight(s, record = false) {
       if (v > 0 && b.ring?.has(a) && D(a, b) <= 2.35) continue
       const d = D(a, b) || 1
       if (Math.abs(v) > 0.001) a.moved = t
-      if(Math.abs(v)>.001 && (a.handWarp>t || (a.handWard>0 && a.handBond>t)))
+      if(Math.abs(v)>.001 && (a.handWarp>t || (a.handWard?.amount>0 && a.handBond>t)))
         tally.count=metrics.affected.add(a).size
       a.x = clip(a.x + ((b.x - a.x) * v) / d, 10)
       a.y = clip(a.y + ((b.y - a.y) * v) / d, 5)
@@ -1696,33 +1697,27 @@ export function fight(s, record = false) {
           }
         }
       }
-      if(kind==='마왕의 파멸')n=Math.ceil(b.max*(breakDamage(s)/100))
+      if(kind==='마왕의 파멸')n=breakHit(s,b)
       const handExtra=kind==='마왕의 심판'||kind==='파멸의 잔재'||kind==='폭발하는 방벽'
       if(handExtra)n=p
       const absorbed = Math.min(n, b.shield)
       if (record && absorbed && s.version === 72) emit('보호막 흡수', b, b, absorbed)
       if (record && absorbed && b.wards) {
         for (const layer of b.wards) {
-          const used = Math.min(layer.amount, Math.max(0, absorbed - layer.before))
-          layer.before = Math.max(0, layer.before - absorbed)
-          layer.amount -= used
+          const used = spendWard(layer, absorbed)
           if (used) emit('특화 방어', layer.a, b, used, { source: layer.source })
         }
         b.wards = b.wards.filter((w) => w.amount)
       }
       // FIFO as for other tracked barriers. Count only the soul shield layer.
       if(absorbed && research==='soul' && metrics?.layers.has(b)){
-        const layer=metrics.layers.get(b)
-        const used=Math.min(layer.left,Math.max(0,absorbed-layer.before))
-        layer.before=Math.max(0,layer.before-absorbed)
-        layer.left-=used
-        tally.count+=used
+        tally.count+=spendWard(metrics.layers.get(b),absorbed)
       }
       b.log.absorbed += absorbed
       b.shield -= absorbed
-      if(absorbed&&b.handWard>0){
-        b.handWard=Math.max(0,b.handWard-absorbed)
-        if(!b.handWard&&research==='burst'){
+      if(absorbed&&b.handWard?.amount>0){
+        tally.guardUsed+=spendWard(b.handWard,absorbed)
+        if(!b.handWard.amount&&research==='burst'){
           const victims=nearby(groups[1],b,2.5).filter(regularFoe)
             .sort((x,y)=>D(b,x)-D(b,y)||x.id-y.id).slice(0,3)
           for(const enemy of victims)hit(b,enemy,Math.round(b.max*.08),0,'폭발하는 방벽',true)

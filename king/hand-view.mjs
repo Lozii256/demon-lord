@@ -1,3 +1,5 @@
+import {ultimateCue} from './ultimate.mjs'
+export {showStudyUnlock} from './ultimate.mjs'
 import {choices,handChargeRules} from './hand.mjs'
 
 const eye='<svg viewBox="0 0 120 60" aria-hidden="true"><path d="M3 30 Q60 -23 117 30 Q60 83 3 30" fill="#ffbf66"/><path d="M60 5 Q40 30 60 55 Q80 30 60 5" fill="#281320"/></svg>'
@@ -13,6 +15,11 @@ style.textContent=`
 #handDialog p{margin:0 0 22px;font-size:18px}
 #handDialog .powers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 #handDialog button{font:inherit;cursor:pointer;background:#191931;border:1px solid #9b83b7;color:#eee;padding:18px 12px;border-radius:10px;line-height:1.5;white-space:normal}
+#handDialog .handEstimate{display:block;margin:8px auto 0;color:#a3e6ff;font-size:16px;font-weight:bold;font-variant-numeric:tabular-nums;word-break:keep-all}
+#handDialog .studyLimit{display:block;color:#ffc695;font-weight:bold;font-size:16px}
+#handDialog .powers button{word-break:keep-all}
+@media(max-height:660px){#handDialog[open] .eye{display:none}#handDialog .powers button{padding:8px}}
+@media(prefers-reduced-motion:reduce){#handDialog .eye,#handDialog::backdrop{animation:none}}
 #handDialog button:hover,#handDialog button:focus-visible{border-color:#ffd383;background:#3d2948}
 #handDialog strong{display:block;color:#ffd18a;font-size:24px;margin-bottom:6px}
 #handDialog [data-power=hold]{grid-column:1/-1;justify-self:center;padding:8px 18px;background:#131726}
@@ -50,6 +57,7 @@ export function gauge(s){
 function studyScope(c,study,key){
  // Only dim the research bonus. The original power is still available.
  const id=study.key
+ if(id==='burst'&&!c.regularCount)return {reason:'방벽 폭발 대상 없음'}
  if(id==='roar')return c.roarCount?{scope:'주변 일반 적 '+c.roarCount+'명'}:{reason:'귀환 지점 주변 일반 적 없음'}
  if(id==='veil')return c.injured?{scope:'부상자 '+c.injured+'명'}:{reason:'부상자 없음'}
  if(id==='sanctuary'&&key==='raise')return {scope:'귀환 포함 아군 '+(c.alive+c.raiseIds.length)+'명'}
@@ -61,15 +69,44 @@ function studyScope(c,study,key){
  }
  return {scope:'생존 아군 '+c.alive+'명'}
 }
+function estimate(c,key){
+ const p=c.preview
+ if(!p)return ''
+ const n=value=>value.toLocaleString('ko-KR')
+ switch(key){
+  case 'guard':return '예상 보호막 합계 +'+n(p.guardShield)
+  case 'raise':return '예상 부활 체력 합계 '+n(p.raiseHP)
+  case 'rage':return '가속 대상 '+p.rageAttackers+'명'
+  case 'break':return c.casting?'예상 적 체력 −'+n(p.breakHP)+(p.breakShield?' · 보호막 −'+n(p.breakShield):''):'시전 없음 · 기절과 방어 약화'
+  default:return ''
+ }
+}
+export function studyImpact(study,key,c,sound,fx=true,speed=1,skip=false){
+ if(study?.rank!==4||!study.keys.includes(key))return false
+ const {scope,reason}=studyScope(c,study,key)
+ if(reason)return false
+ const detail=study.key==='sanctuary'?'3초간 저체력 아군 피해 감소':
+  study.key==='dominate'?'일반 적 1명 · 3초간 지배':scope
+ return ultimateCue(study,detail,sound,fx,speed,skip)
+}
 export function promptHand(c,commit,restored=false,skip=false,{study,portraits}={}){
  const d=document.createElement('dialog')
  d.id='handDialog'
  d.setAttribute('aria-label','마왕의 손')
  const powers=choices(c)
  const hold=powers.find(([key])=>key==='hold')
- hold[2]=skip?'100% 유지 · 결과로 이동':'100% 유지 · 전투 계속'
+ hold[2]='이번 전투 재선택 불가 · 100% 유지 · '+(skip?'결과로 이동':'전투 계속')
  if(!c.casting)powers.unshift(powers.splice(1,1)[0])
  d.innerHTML='<div class="eye">'+eye+'</div><h2 tabindex="-1" autofocus>마왕의 손 · '+c.reason+'</h2><p>아군 생존 '+c.alive+' / '+c.total+'　·　남은 적 체력 '+Math.ceil(c.hp).toLocaleString('ko-KR')+'</p><div class="handWait">선택할 때까지 정지 · 권능 사용 시 100% 소모</div><div class="powers">'+powers.map(([key,name,detail])=>'<button data-power="'+key+'"><strong>'+name+'</strong>'+detail+'</button>').join('')+'</div>'
+ for(const button of d.querySelectorAll('[data-power]')){
+  const value=estimate(c,button.dataset.power)
+  if(value){
+   const preview=document.createElement('span')
+   preview.className='handEstimate'
+   preview.textContent=value
+   button.append(preview)
+  }
+ }
  if(portraits){
   d.querySelector('[data-power=raise]')?.insertAdjacentHTML('beforeend','<span class="revivePreview">'+portraits+'</span>')
  }
@@ -88,6 +125,12 @@ export function promptHand(c,commit,restored=false,skip=false,{study,portraits}=
    note.className='studyBonus'
    if(!reason)button.classList.add('studied')
    note.textContent=reason?reason+' · 기본 효과만':scope+' · '+study.effect
+   if(['residue','burst','judgment','warp','roar','dominate'].includes(study.key)){
+    const limit=document.createElement('span')
+    limit.className='studyLimit'
+    limit.textContent='일반 적 전용 연구 · 보스 제외'
+    note.prepend(limit)
+   }
    button.append(note)
   }
   if(!matched)caption.textContent+=c.dead?' · 전사자가 있어 수호 대신 귀환':' · 전사자가 없어 귀환 대신 수호'
