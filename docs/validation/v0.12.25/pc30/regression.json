@@ -1,0 +1,115 @@
+{
+  "commit": "063ceb183873ecec1d8513d7c65b41af1ad5a30b",
+  "build": "d6e04cab9b6ddc48214bda24084669c7d4b0b2fdca3088c5f84e78d72ee7dcee",
+  "node": "v24.24.0",
+  "chromium": "158.0.8127.0",
+  "playwright_core": "1.66.1",
+  "exit_codes": {
+    "king/v01223-playwright.mjs": "0",
+    "tools/combat-layout-playwright.mjs": "0",
+    "tools/combat-layout-eight.mjs": "0"
+  },
+  "migration": true,
+  "floats": {
+    "generated": 42,
+    "visible": 42,
+    "numberOnly": 42,
+    "invisible": []
+  },
+  "promotions_reloaded": 12,
+  "combat": [
+    {
+      "id": 3,
+      "label": "이단심문관",
+      "casts": 2,
+      "damage": 61,
+      "skills": {
+        "저주": 1,
+        "쇠약": 1
+      }
+    },
+    {
+      "id": 3,
+      "label": "처형관",
+      "casts": 2,
+      "damage": 92,
+      "skills": {
+        "심판": 1,
+        "쇠약": 1
+      }
+    },
+    {
+      "id": 3,
+      "label": "엑소시스트",
+      "casts": 1,
+      "damage": 71,
+      "skills": {
+        "역병": 1
+      }
+    }
+  ],
+  "layout": [
+    {
+      "name": "pc",
+      "viewport": [
+        1600,
+        900
+      ],
+      "field": [
+        0,
+        80,
+        1600,
+        714
+      ],
+      "within": true
+    },
+    {
+      "name": "portrait",
+      "viewport": [
+        390,
+        844
+      ],
+      "field": [
+        0,
+        100,
+        390,
+        461.828125
+      ],
+      "within": true
+    },
+    {
+      "name": "landscape",
+      "viewport": [
+        844,
+        390
+      ],
+      "field": [
+        15.25,
+        62,
+        813.5,
+        320
+      ],
+      "within": true
+    }
+  ],
+  "eight": {
+    "field": [
+      390,
+      461.828125
+    ],
+    "rail": [
+      321.640625,
+      45.140625
+    ],
+    "count": 8,
+    "within": true,
+    "errors": []
+  },
+  "errors": [],
+  "evidence_sha256": {
+    "evidence/combat-layout/layout.json": "dbc5115de37b4eda88cbecebb84a5431faa5e977a6dae2ec41b770ce86f7b96c",
+    "evidence/combat-layout/portrait-eight.json": "4571b2dac74e84716d63f5ae7cc8710c3c427bec0a40303bbeff10715e1563f3",
+    "evidence/playwright.json": "42ced9bcd4c65cb04d48ea195f72a115458597a7d9572dec46cc25c53ba026ee",
+    "evidence/promotion/promotion.json": "aedc523214ec9941335c232fd0091ec64d252c1d263b7b2ac77562ea86907769"
+  }
+}

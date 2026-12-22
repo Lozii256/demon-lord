@@ -1,0 +1,252 @@
+{
+  "baseline": "063ceb183873ecec1d8513d7c65b41af1ad5a30b",
+  "method": "PC 전직 직전 저장 사본. 각 선택 뒤 추가 행동 없이 해당 라운드 1회씩 전투 기록 및 스킵 대조. PC 실플레이와 별개.",
+  "results": [
+    {
+      "file": "evolve3.json",
+      "inputSHA256": "efa081abe424049ccf844028cebcf65653576c5d1610433219a8043c72105be8",
+      "r": 6,
+      "seed": 4178002180,
+      "mpUnused": 4,
+      "gold": 11,
+      "hand": 50,
+      "life": 3,
+      "party": 8,
+      "enemies": 5,
+      "artifacts": [],
+      "nodes": [],
+      "pact": null,
+      "before": {
+        "id": 3,
+        "title": "사제",
+        "grade": 0,
+        "level": 10,
+        "pos": 31
+      },
+      "trials": [
+        {
+          "index": 0,
+          "job": 1,
+          "title": "이단심문관",
+          "stars": 2,
+          "recordAndSkipMatch": true,
+          "win": true,
+          "seconds": 7.45,
+          "priest": {
+            "atk": 36,
+            "hp": 286,
+            "max": 286,
+            "downAt": null,
+            "damage": 189,
+            "damageBySource": {
+              "평타": 147,
+              "직격": 17,
+              "중독": 25
+            },
+            "skills": {
+              "저주": 2,
+              "쇠약": 2
+            },
+            "casts": 4,
+            "kills": 0,
+            "taken": 0,
+            "heal": 0,
+            "imprints": [
+              {
+                "id": 5,
+                "level": 1,
+                "name": "가시",
+                "procs": 0
+              }
+            ],
+            "rune": null
+          },
+          "team": {
+            "survivors": 8,
+            "damage": 1135,
+            "taken": 198,
+            "heal": 4,
+            "minAllyFrameHpPct": 85.33
+          }
+        },
+        {
+          "index": 1,
+          "job": 2,
+          "title": "클레릭",
+          "stars": 2,
+          "recordAndSkipMatch": true,
+          "win": true,
+          "seconds": 7.45,
+          "priest": {
+            "atk": 36,
+            "hp": 319,
+            "max": 319,
+            "downAt": null,
+            "damage": 176,
+            "damageBySource": {
+              "평타": 120,
+              "직격": 11,
+              "중독": 45
+            },
+            "skills": {
+              "쇠약": 2
+            },
+            "casts": 2,
+            "kills": 1,
+            "taken": 0,
+            "heal": 0,
+            "imprints": [
+              {
+                "id": 5,
+                "level": 1,
+                "name": "가시",
+                "procs": 0
+              }
+            ],
+            "rune": null
+          },
+          "team": {
+            "survivors": 8,
+            "damage": 1135,
+            "taken": 156,
+            "heal": 5,
+            "minAllyFrameHpPct": 89.02
+          }
+        }
+      ]
+    },
+    {
+      "file": "evolve3star.json",
+      "inputSHA256": "447ba2d3013d01c2704009031366e00fa6958c04dd67f53567196f2ce9916dc8",
+      "r": 16,
+      "seed": 4178002180,
+      "mpUnused": 2,
+      "gold": 25,
+      "hand": 10,
+      "life": 3,
+      "party": 8,
+      "enemies": 7,
+      "artifacts": [
+        "crest1",
+        "mercy"
+      ],
+      "nodes": [],
+      "pact": null,
+      "before": {
+        "id": 3,
+        "title": "이단심문관",
+        "grade": 0,
+        "level": 28,
+        "pos": 31
+      },
+      "trials": [
+        {
+          "index": 0,
+          "job": 3,
+          "title": "처형관",
+          "stars": 3,
+          "recordAndSkipMatch": true,
+          "win": true,
+          "seconds": 14.3,
+          "priest": {
+            "atk": 47,
+            "hp": 323,
+            "max": 381,
+            "downAt": null,
+            "damage": 602,
+            "damageBySource": {
+              "평타": 395,
+              "직격": 74,
+              "가시 반사": 12,
+              "각인": 10,
+              "중독": 111
+            },
+            "skills": {
+              "심판": 5,
+              "쇠약": 4
+            },
+            "casts": 9,
+            "kills": 0,
+            "taken": 58,
+            "heal": 0,
+            "imprints": [
+              {
+                "id": 5,
+                "level": 1,
+                "name": "가시",
+                "procs": 2
+              }
+            ],
+            "rune": {
+              "id": 2,
+              "element": "독",
+              "description": "3초간 초당 공격력 10% 중독 · 재적중 시 갱신",
+              "applied": 9,
+              "damage": 10
+            }
+          },
+          "team": {
+            "survivors": 8,
+            "damage": 4560,
+            "taken": 1037,
+            "heal": 371,
+            "minAllyFrameHpPct": 64.08
+          }
+        },
+        {
+          "index": 1,
+          "job": 4,
+          "title": "엑소시스트",
+          "stars": 3,
+          "recordAndSkipMatch": true,
+          "win": true,
+          "seconds": 12.7,
+          "priest": {
+            "atk": 47,
+            "hp": 294,
+            "max": 381,
+            "downAt": null,
+            "damage": 637,
+            "damageBySource": {
+              "평타": 358,
+              "직격": 102,
+              "가시 반사": 18,
+              "중독": 149,
+              "각인": 10
+            },
+            "skills": {
+              "역병": 4,
+              "쇠약": 4
+            },
+            "casts": 8,
+            "kills": 1,
+            "taken": 87,
+            "heal": 0,
+            "imprints": [
+              {
+                "id": 5,
+                "level": 1,
+                "name": "가시",
+                "procs": 3
+              }
+            ],
+            "rune": {
+              "id": 2,
+              "element": "독",
+              "description": "3초간 초당 공격력 10% 중독 · 재적중 시 갱신",
+              "applied": 8,
+              "damage": 10
+            }
+          },
+          "team": {
+            "survivors": 8,
+            "damage": 4522,
+            "taken": 1090,
+            "heal": 372,
+            "minAllyFrameHpPct": 64.08
+          }
+        }
+      ]
+    }
+  ]
+}

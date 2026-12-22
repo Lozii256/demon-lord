@@ -1,0 +1,1379 @@
+{
+  "baseline": "063ceb183873ecec1d8513d7c65b41af1ad5a30b",
+  "seed": 4178002180,
+  "round": 20,
+  "hashes": {
+    "prep20": "6b2275527be3564cceccf6ea0156ad60701540a475fbaec739c3d714d00527d4",
+    "result20": "88261be9ba9156b26981eee26c0dee1f5afaa75d4b794c5ed6aa28f2bc230b92"
+  },
+  "boss": {
+    "id": 120,
+    "title": "왕국의 용사 카인",
+    "range": 1.2,
+    "max": 15002
+  },
+  "used": {
+    "choice": "break",
+    "comparedTo": "result20.json",
+    "match": true,
+    "recordSkipMatch": true,
+    "window": {
+      "breakDamage": 40,
+      "easyDice": true,
+      "normalDice": false,
+      "at": 22,
+      "alive": 8,
+      "total": 8,
+      "dead": 0,
+      "hp": 14685,
+      "casting": true,
+      "reason": "보스 궁극기 직전"
+    },
+    "win": true,
+    "seconds": 28.5,
+    "remainingBossHP": 0,
+    "survivors": 6,
+    "opening": {
+      "name": "은빛 낙뢰",
+      "hint": "같은 가로줄을 비워 관통 피해 줄이기",
+      "marked": 2,
+      "hit": 0,
+      "damage": 0
+    },
+    "handDamage": 6001,
+    "nonHandDamage": 9001,
+    "fighters": [
+      {
+        "id": 1,
+        "title": "스켈레톤 파이터",
+        "pos": 23,
+        "range": 0.9,
+        "minDistance": 1.08834,
+        "withinNormal": 0,
+        "withinGrace": 0,
+        "sharedFrames": 570,
+        "targetWithNoStunOrRoot": 549,
+        "lastMoveSeconds": 0.8,
+        "finalX": 4.66,
+        "finalY": 2.5,
+        "attacks": 0,
+        "firstAttackSeconds": null,
+        "damage": 6001,
+        "handDamage": 6001,
+        "nonHandDamage": 0,
+        "skillUses": {},
+        "taken": 470,
+        "absorbed": 55,
+        "downAt": null
+      },
+      {
+        "id": 4,
+        "title": "가디언",
+        "pos": 13,
+        "range": 1,
+        "minDistance": 1.1941,
+        "withinNormal": 0,
+        "withinGrace": 0,
+        "sharedFrames": 498,
+        "targetWithNoStunOrRoot": 477,
+        "lastMoveSeconds": 1.1,
+        "finalX": 4.66,
+        "finalY": 2.17906,
+        "attacks": 0,
+        "firstAttackSeconds": null,
+        "damage": 0,
+        "handDamage": 0,
+        "nonHandDamage": 0,
+        "skillUses": {
+          "방벽": 1
+        },
+        "taken": 1433,
+        "absorbed": 239,
+        "downAt": 24.9
+      },
+      {
+        "id": 5,
+        "title": "스켈레톤 파이터",
+        "pos": 33,
+        "range": 0.9,
+        "minDistance": 1.13849,
+        "withinNormal": 0,
+        "withinGrace": 0,
+        "sharedFrames": 570,
+        "targetWithNoStunOrRoot": 544,
+        "lastMoveSeconds": 0.95,
+        "finalX": 4.66,
+        "finalY": 2.81441,
+        "attacks": 0,
+        "firstAttackSeconds": null,
+        "damage": 0,
+        "handDamage": 0,
+        "nonHandDamage": 0,
+        "skillUses": {},
+        "taken": 713,
+        "absorbed": 0,
+        "downAt": null
+      },
+      {
+        "id": 7,
+        "title": "로그",
+        "pos": 3,
+        "range": 1.4,
+        "minDistance": 1.1416,
+        "withinNormal": 546,
+        "withinGrace": 547,
+        "sharedFrames": 570,
+        "targetWithNoStunOrRoot": 537,
+        "lastMoveSeconds": 1.2,
+        "finalX": 4.63504,
+        "finalY": 2.2262,
+        "attacks": 45,
+        "firstAttackSeconds": 1.45,
+        "damage": 2055,
+        "handDamage": 0,
+        "nonHandDamage": 2055,
+        "skillUses": {
+          "송곳니": 23,
+          "출혈": 22
+        },
+        "taken": 692,
+        "absorbed": 18,
+        "downAt": null
+      }
+    ],
+    "checkpoints": [
+      {
+        "tick": 0,
+        "sec": 0,
+        "boss": {
+          "id": 120,
+          "x": 7.5,
+          "y": 2.5,
+          "hp": 15002,
+          "hits": 0
+        },
+        "melee": [
+          {
+            "id": 1,
+            "x": 3.5,
+            "y": 2.5,
+            "hp": 888,
+            "hits": 0,
+            "distance": 4
+          },
+          {
+            "id": 4,
+            "x": 3.5,
+            "y": 1.5,
+            "hp": 1140,
+            "hits": 0,
+            "distance": 4.12311
+          },
+          {
+            "id": 5,
+            "x": 3.5,
+            "y": 3.5,
+            "hp": 1086,
+            "hits": 0,
+            "distance": 4.12311
+          },
+          {
+            "id": 7,
+            "x": 3.5,
+            "y": 0.5,
+            "hp": 346,
+            "hits": 0,
+            "distance": 4.47214
+          }
+        ]
+      },
+      {
+        "tick": 22,
+        "sec": 1.1,
+        "boss": {
+          "id": 120,
+          "x": 6.01815,
+          "y": 2.47962,
+          "target": 4,
+          "hp": 14685,
+          "hits": 0
+        },
+        "melee": [
+          {
+            "id": 1,
+            "x": 4.66,
+            "y": 2.5,
+            "target": 120,
+            "hp": 888,
+            "hits": 0,
+            "distance": 1.3583
+          },
+          {
+            "id": 4,
+            "x": 4.66,
+            "y": 2.17906,
+            "target": 120,
+            "hp": 1140,
+            "hits": 0,
+            "distance": 1.39101
+          },
+          {
+            "id": 5,
+            "x": 4.66,
+            "y": 2.81441,
+            "target": 120,
+            "hp": 1086,
+            "hits": 0,
+            "distance": 1.39881
+          },
+          {
+            "id": 7,
+            "x": 4.44638,
+            "y": 2.11862,
+            "target": 120,
+            "hp": 346,
+            "hits": 0,
+            "distance": 1.6127
+          }
+        ]
+      },
+      {
+        "tick": 25,
+        "sec": 1.25,
+        "boss": {
+          "id": 120,
+          "x": 5.81565,
+          "y": 2.47962,
+          "target": 4,
+          "hp": 8684,
+          "hits": 0
+        },
+        "melee": [
+          {
+            "id": 1,
+            "x": 4.66,
+            "y": 2.5,
+            "target": 120,
+            "hp": 888,
+            "hits": 0,
+            "distance": 1.15583
+          },
+          {
+            "id": 4,
+            "x": 4.66,
+            "y": 2.17906,
+            "target": 120,
+            "hp": 1140,
+            "hits": 0,
+            "distance": 1.1941
+          },
+          {
+            "id": 5,
+            "x": 4.66,
+            "y": 2.81441,
+            "target": 120,
+            "hp": 1086,
+            "hits": 0,
+            "distance": 1.20317
+          },
+          {
+            "id": 7,
+            "x": 4.63504,
+            "y": 2.2262,
+            "target": 120,
+            "hp": 346,
+            "hits": 0,
+            "distance": 1.20751
+          }
+        ]
+      },
+      {
+        "tick": 100,
+        "sec": 5,
+        "boss": {
+          "id": 120,
+          "x": 5.81565,
+          "y": 2.47962,
+          "target": 4,
+          "hp": 7521,
+          "hits": 2
+        },
+        "melee": [
+          {
+            "id": 1,
+            "x": 4.66,
+            "y": 2.5,
+            "target": 120,
+            "hp": 783,
+            "hits": 0,
+            "distance": 1.15583
+          },
+          {
+            "id": 4,
+            "x": 4.66,
+            "y": 2.17906,
+            "target": 120,
+            "hp": 1026,
+            "hits": 0,
+            "distance": 1.1941
+          },
+          {
+            "id": 5,
+            "x": 4.66,
+            "y": 2.81441,
+            "target": 120,
+            "hp": 981,
+            "hits": 0,
+            "distance": 1.20317
+          },
+          {
+            "id": 7,
+            "x": 4.63504,
+            "y": 2.2262,
+            "target": 120,
+            "hp": 344,
+            "hits": 6,
+            "distance": 1.20751
+          }
+        ]
+      },
+      {
+        "tick": 480,
+        "sec": 24,
+        "boss": {
+          "id": 120,
+          "x": 5.81565,
+          "y": 2.47962,
+          "target": 4,
+          "hp": 1261,
+          "hits": 13
+        },
+        "melee": [
+          {
+            "id": 1,
+            "x": 4.66,
+            "y": 2.5,
+            "target": 120,
+            "hp": 523,
+            "hits": 0,
+            "distance": 1.15583
+          },
+          {
+            "id": 4,
+            "x": 4.66,
+            "y": 2.17906,
+            "target": 120,
+            "hp": 73,
+            "hits": 0,
+            "distance": 1.1941
+          },
+          {
+            "id": 5,
+            "x": 4.66,
+            "y": 2.81441,
+            "target": 120,
+            "hp": 666,
+            "hits": 0,
+            "distance": 1.20317
+          },
+          {
+            "id": 7,
+            "x": 4.63504,
+            "y": 2.2262,
+            "target": 120,
+            "hp": 252,
+            "hits": 38,
+            "distance": 1.20751
+          }
+        ]
+      },
+      {
+        "tick": 499,
+        "sec": 24.95,
+        "boss": {
+          "id": 120,
+          "x": 5.74815,
+          "y": 2.47962,
+          "target": 5,
+          "hp": 910,
+          "hits": 14
+        },
+        "melee": [
+          {
+            "id": 1,
+            "x": 4.66,
+            "y": 2.5,
+            "target": 120,
+            "hp": 523,
+            "hits": 0,
+            "distance": 1.08834
+          },
+          {
+            "id": 5,
+            "x": 4.66,
+            "y": 2.81441,
+            "target": 120,
+            "hp": 666,
+            "hits": 0,
+            "distance": 1.13849
+          },
+          {
+            "id": 7,
+            "x": 4.63504,
+            "y": 2.2262,
+            "target": 120,
+            "hp": 268,
+            "hits": 39,
+            "distance": 1.1416
+          }
+        ]
+      },
+      {
+        "tick": 569,
+        "sec": 28.45,
+        "boss": {
+          "id": 120,
+          "x": 5.74815,
+          "y": 2.47962,
+          "target": 5,
+          "hp": 33,
+          "hits": 15
+        },
+        "melee": [
+          {
+            "id": 1,
+            "x": 4.66,
+            "y": 2.5,
+            "target": 120,
+            "hp": 418,
+            "hits": 0,
+            "distance": 1.08834
+          },
+          {
+            "id": 5,
+            "x": 4.66,
+            "y": 2.81441,
+            "target": 120,
+            "hp": 467,
+            "hits": 0,
+            "distance": 1.13849
+          },
+          {
+            "id": 7,
+            "x": 4.63504,
+            "y": 2.2262,
+            "target": 120,
+            "hp": 200,
+            "hits": 45,
+            "distance": 1.1416
+          }
+        ]
+      }
+    ]
+  },
+  "held": {
+    "choice": "hold",
+    "comparedTo": "no-intervention",
+    "match": true,
+    "recordSkipMatch": true,
+    "window": {
+      "breakDamage": 40,
+      "easyDice": true,
+      "normalDice": false,
+      "at": 22,
+      "alive": 8,
+      "total": 8,
+      "dead": 0,
+      "hp": 14685,
+      "casting": true,
+      "reason": "보스 궁극기 직전"
+    },
+    "win": false,
+    "seconds": 42.95,
+    "remainingBossHP": 2570,
+    "survivors": 0,
+    "opening": {
+      "name": "은빛 낙뢰",
+      "hint": "같은 가로줄을 비워 관통 피해 줄이기",
+      "marked": 2,
+      "hit": 1,
+      "damage": 82
+    },
+    "handDamage": 0,
+    "nonHandDamage": 12432,
+    "fighters": [
+      {
+        "id": 1,
+        "title": "스켈레톤 파이터",
+        "pos": 23,
+        "range": 0.9,
+        "minDistance": 1.08834,
+        "withinNormal": 0,
+        "withinGrace": 0,
+        "sharedFrames": 796,
+        "targetWithNoStunOrRoot": 765,
+        "lastMoveSeconds": 0.8,
+        "finalX": 4.66,
+        "finalY": 2.5,
+        "attacks": 0,
+        "firstAttackSeconds": null,
+        "damage": 0,
+        "handDamage": 0,
+        "nonHandDamage": 0,
+        "skillUses": {},
+        "taken": 959,
+        "absorbed": 44,
+        "downAt": 39.8
+      },
+      {
+        "id": 4,
+        "title": "가디언",
+        "pos": 13,
+        "range": 1,
+        "minDistance": 1.1941,
+        "withinNormal": 0,
+        "withinGrace": 0,
+        "sharedFrames": 498,
+        "targetWithNoStunOrRoot": 477,
+        "lastMoveSeconds": 1.1,
+        "finalX": 4.66,
+        "finalY": 2.17906,
+        "attacks": 0,
+        "firstAttackSeconds": null,
+        "damage": 0,
+        "handDamage": 0,
+        "nonHandDamage": 0,
+        "skillUses": {
+          "방벽": 1
+        },
+        "taken": 1484,
+        "absorbed": 288,
+        "downAt": 24.9
+      },
+      {
+        "id": 5,
+        "title": "스켈레톤 파이터",
+        "pos": 33,
+        "range": 0.9,
+        "minDistance": 1.13849,
+        "withinNormal": 0,
+        "withinGrace": 0,
+        "sharedFrames": 796,
+        "targetWithNoStunOrRoot": 765,
+        "lastMoveSeconds": 0.95,
+        "finalX": 4.66,
+        "finalY": 2.81441,
+        "attacks": 0,
+        "firstAttackSeconds": null,
+        "damage": 0,
+        "handDamage": 0,
+        "nonHandDamage": 0,
+        "skillUses": {},
+        "taken": 1254,
+        "absorbed": 108,
+        "downAt": 39.8
+      },
+      {
+        "id": 7,
+        "title": "로그",
+        "pos": 3,
+        "range": 1.4,
+        "minDistance": 1.1416,
+        "withinNormal": 798,
+        "withinGrace": 799,
+        "sharedFrames": 822,
+        "targetWithNoStunOrRoot": 779,
+        "lastMoveSeconds": 1.2,
+        "finalX": 4.63504,
+        "finalY": 2.2262,
+        "attacks": 66,
+        "firstAttackSeconds": 1.45,
+        "damage": 3140,
+        "handDamage": 0,
+        "nonHandDamage": 3140,
+        "skillUses": {
+          "송곳니": 33,
+          "출혈": 33
+        },
+        "taken": 1184,
+        "absorbed": 73,
+        "downAt": 41.1
+      }
+    ],
+    "checkpoints": [
+      {
+        "tick": 0,
+        "sec": 0,
+        "boss": {
+          "id": 120,
+          "x": 7.5,
+          "y": 2.5,
+          "hp": 15002,
+          "hits": 0
+        },
+        "melee": [
+          {
+            "id": 1,
+            "x": 3.5,
+            "y": 2.5,
+            "hp": 888,
+            "hits": 0,
+            "distance": 4
+          },
+          {
+            "id": 4,
+            "x": 3.5,
+            "y": 1.5,
+            "hp": 1140,
+            "hits": 0,
+            "distance": 4.12311
+          },
+          {
+            "id": 5,
+            "x": 3.5,
+            "y": 3.5,
+            "hp": 1086,
+            "hits": 0,
+            "distance": 4.12311
+          },
+          {
+            "id": 7,
+            "x": 3.5,
+            "y": 0.5,
+            "hp": 346,
+            "hits": 0,
+            "distance": 4.47214
+          }
+        ]
+      },
+      {
+        "tick": 22,
+        "sec": 1.1,
+        "boss": {
+          "id": 120,
+          "x": 6.01815,
+          "y": 2.47962,
+          "target": 4,
+          "hp": 14685,
+          "hits": 0
+        },
+        "melee": [
+          {
+            "id": 1,
+            "x": 4.66,
+            "y": 2.5,
+            "target": 120,
+            "hp": 888,
+            "hits": 0,
+            "distance": 1.3583
+          },
+          {
+            "id": 4,
+            "x": 4.66,
+            "y": 2.17906,
+            "target": 120,
+            "hp": 1140,
+            "hits": 0,
+            "distance": 1.39101
+          },
+          {
+            "id": 5,
+            "x": 4.66,
+            "y": 2.81441,
+            "target": 120,
+            "hp": 1086,
+            "hits": 0,
+            "distance": 1.39881
+          },
+          {
+            "id": 7,
+            "x": 4.44638,
+            "y": 2.11862,
+            "target": 120,
+            "hp": 346,
+            "hits": 0,
+            "distance": 1.6127
+          }
+        ]
+      },
+      {
+        "tick": 25,
+        "sec": 1.25,
+        "boss": {
+          "id": 120,
+          "x": 5.81565,
+          "y": 2.47962,
+          "target": 4,
+          "hp": 14685,
+          "hits": 0
+        },
+        "melee": [
+          {
+            "id": 1,
+            "x": 4.66,
+            "y": 2.5,
+            "target": 120,
+            "hp": 888,
+            "hits": 0,
+            "distance": 1.15583
+          },
+          {
+            "id": 4,
+            "x": 4.66,
+            "y": 2.17906,
+            "target": 120,
+            "hp": 1140,
+            "hits": 0,
+            "distance": 1.1941
+          },
+          {
+            "id": 5,
+            "x": 4.66,
+            "y": 2.81441,
+            "target": 120,
+            "hp": 1086,
+            "hits": 0,
+            "distance": 1.20317
+          },
+          {
+            "id": 7,
+            "x": 4.63504,
+            "y": 2.2262,
+            "target": 120,
+            "hp": 346,
+            "hits": 0,
+            "distance": 1.20751
+          }
+        ]
+      },
+      {
+        "tick": 100,
+        "sec": 5,
+        "boss": {
+          "id": 120,
+          "x": 5.81565,
+          "y": 2.47962,
+          "target": 4,
+          "hp": 13522,
+          "hits": 2
+        },
+        "melee": [
+          {
+            "id": 1,
+            "x": 4.66,
+            "y": 2.5,
+            "target": 120,
+            "hp": 783,
+            "hits": 0,
+            "distance": 1.15583
+          },
+          {
+            "id": 4,
+            "x": 4.66,
+            "y": 2.17906,
+            "target": 120,
+            "hp": 929,
+            "hits": 0,
+            "distance": 1.1941
+          },
+          {
+            "id": 5,
+            "x": 4.66,
+            "y": 2.81441,
+            "target": 120,
+            "hp": 981,
+            "hits": 0,
+            "distance": 1.20317
+          },
+          {
+            "id": 7,
+            "x": 4.63504,
+            "y": 2.2262,
+            "target": 120,
+            "hp": 276,
+            "hits": 6,
+            "distance": 1.20751
+          }
+        ]
+      },
+      {
+        "tick": 480,
+        "sec": 24,
+        "boss": {
+          "id": 120,
+          "x": 5.81565,
+          "y": 2.47962,
+          "target": 4,
+          "hp": 7313,
+          "hits": 13
+        },
+        "melee": [
+          {
+            "id": 1,
+            "x": 4.66,
+            "y": 2.5,
+            "target": 120,
+            "hp": 468,
+            "hits": 0,
+            "distance": 1.15583
+          },
+          {
+            "id": 4,
+            "x": 4.66,
+            "y": 2.17906,
+            "target": 120,
+            "hp": 75,
+            "hits": 0,
+            "distance": 1.1941
+          },
+          {
+            "id": 5,
+            "x": 4.66,
+            "y": 2.81441,
+            "target": 120,
+            "hp": 666,
+            "hits": 0,
+            "distance": 1.20317
+          },
+          {
+            "id": 7,
+            "x": 4.63504,
+            "y": 2.2262,
+            "target": 120,
+            "hp": 254,
+            "hits": 38,
+            "distance": 1.20751
+          }
+        ]
+      },
+      {
+        "tick": 499,
+        "sec": 24.95,
+        "boss": {
+          "id": 120,
+          "x": 5.74815,
+          "y": 2.47962,
+          "target": 5,
+          "hp": 6979,
+          "hits": 14
+        },
+        "melee": [
+          {
+            "id": 1,
+            "x": 4.66,
+            "y": 2.5,
+            "target": 120,
+            "hp": 468,
+            "hits": 0,
+            "distance": 1.08834
+          },
+          {
+            "id": 5,
+            "x": 4.66,
+            "y": 2.81441,
+            "target": 120,
+            "hp": 666,
+            "hits": 0,
+            "distance": 1.13849
+          },
+          {
+            "id": 7,
+            "x": 4.63504,
+            "y": 2.2262,
+            "target": 120,
+            "hp": 270,
+            "hits": 39,
+            "distance": 1.1416
+          }
+        ]
+      },
+      {
+        "tick": 569,
+        "sec": 28.45,
+        "boss": {
+          "id": 120,
+          "x": 5.74815,
+          "y": 2.47962,
+          "target": 5,
+          "hp": 6119,
+          "hits": 15
+        },
+        "melee": [
+          {
+            "id": 1,
+            "x": 4.66,
+            "y": 2.5,
+            "target": 120,
+            "hp": 363,
+            "hits": 0,
+            "distance": 1.08834
+          },
+          {
+            "id": 5,
+            "x": 4.66,
+            "y": 2.81441,
+            "target": 120,
+            "hp": 467,
+            "hits": 0,
+            "distance": 1.13849
+          },
+          {
+            "id": 7,
+            "x": 4.63504,
+            "y": 2.2262,
+            "target": 120,
+            "hp": 202,
+            "hits": 45,
+            "distance": 1.1416
+          }
+        ]
+      }
+    ]
+  },
+  "permutationSummary": {
+    "formationSlots": [
+      3,
+      13,
+      23,
+      33
+    ],
+    "simulations": 24,
+    "allThreeAtZero": 18,
+    "anyAtZero": 21,
+    "wins": 24
+  },
+  "arrangements": [
+    {
+      "order": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 27.75
+    },
+    {
+      "order": [
+        1,
+        4,
+        7,
+        5
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 27.75
+    },
+    {
+      "order": [
+        1,
+        5,
+        4,
+        7
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2086
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 28.5
+    },
+    {
+      "order": [
+        1,
+        5,
+        7,
+        4
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 27.75
+    },
+    {
+      "order": [
+        1,
+        7,
+        4,
+        5
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2086
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 28.5
+    },
+    {
+      "order": [
+        1,
+        7,
+        5,
+        4
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 27.75
+    },
+    {
+      "order": [
+        4,
+        1,
+        5,
+        7
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        677,
+        317,
+        1192,
+        1540
+      ],
+      "zeroShort": 0,
+      "win": true,
+      "seconds": 21.55
+    },
+    {
+      "order": [
+        4,
+        1,
+        7,
+        5
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        407,
+        0,
+        1902
+      ],
+      "zeroShort": 2,
+      "win": true,
+      "seconds": 26.35
+    },
+    {
+      "order": [
+        4,
+        5,
+        1,
+        7
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        686,
+        317,
+        1235,
+        1540
+      ],
+      "zeroShort": 0,
+      "win": true,
+      "seconds": 21.55
+    },
+    {
+      "order": [
+        4,
+        5,
+        7,
+        1
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        704,
+        315,
+        1192,
+        1540
+      ],
+      "zeroShort": 0,
+      "win": true,
+      "seconds": 21.55
+    },
+    {
+      "order": [
+        4,
+        7,
+        1,
+        5
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        791,
+        365,
+        0,
+        1720
+      ],
+      "zeroShort": 1,
+      "win": true,
+      "seconds": 24.45
+    },
+    {
+      "order": [
+        4,
+        7,
+        5,
+        1
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        342,
+        1359,
+        1686
+      ],
+      "zeroShort": 1,
+      "win": true,
+      "seconds": 23.5
+    },
+    {
+      "order": [
+        5,
+        1,
+        4,
+        7
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2086
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 28.5
+    },
+    {
+      "order": [
+        5,
+        1,
+        7,
+        4
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 27.75
+    },
+    {
+      "order": [
+        5,
+        4,
+        1,
+        7
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 27.75
+    },
+    {
+      "order": [
+        5,
+        4,
+        7,
+        1
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 27.75
+    },
+    {
+      "order": [
+        5,
+        7,
+        1,
+        4
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2088
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 28.35
+    },
+    {
+      "order": [
+        5,
+        7,
+        4,
+        1
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2086
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 28.5
+    },
+    {
+      "order": [
+        7,
+        1,
+        4,
+        5
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 27.75
+    },
+    {
+      "order": [
+        7,
+        1,
+        5,
+        4
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 27.75
+    },
+    {
+      "order": [
+        7,
+        4,
+        1,
+        5
+      ],
+      "original": true,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2055
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 28.5
+    },
+    {
+      "order": [
+        7,
+        4,
+        5,
+        1
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        1995
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 27.85
+    },
+    {
+      "order": [
+        7,
+        5,
+        1,
+        4
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2088
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 28.35
+    },
+    {
+      "order": [
+        7,
+        5,
+        4,
+        1
+      ],
+      "original": false,
+      "nonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "zeroShort": 3,
+      "win": true,
+      "seconds": 27.75
+    }
+  ]
+}

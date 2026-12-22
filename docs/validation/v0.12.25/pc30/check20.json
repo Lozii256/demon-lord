@@ -1,0 +1,1932 @@
+{
+  "slots": [
+    3,
+    13,
+    23,
+    33
+  ],
+  "summary": {
+    "break": {
+      "original": {
+        "key": "break",
+        "order": [
+          7,
+          4,
+          1,
+          5
+        ],
+        "original": true,
+        "win": true,
+        "seconds": 28.5,
+        "alive": 6,
+        "bossHP": 0,
+        "basic": [
+          0,
+          0,
+          0
+        ]
+      },
+      "wins": 24,
+      "noBasic": 18,
+      "oneOrMoreIdle": 21
+    },
+    "guard": {
+      "original": {
+        "key": "guard",
+        "order": [
+          7,
+          4,
+          1,
+          5
+        ],
+        "original": true,
+        "win": true,
+        "seconds": 48.5,
+        "alive": 1,
+        "bossHP": 0,
+        "basic": [
+          0,
+          0,
+          0
+        ]
+      },
+      "wins": 23,
+      "noBasic": 18,
+      "oneOrMoreIdle": 21
+    },
+    "rage": {
+      "original": {
+        "key": "rage",
+        "order": [
+          7,
+          4,
+          1,
+          5
+        ],
+        "original": true,
+        "win": false,
+        "seconds": 44.7,
+        "alive": 0,
+        "bossHP": 2195,
+        "basic": [
+          0,
+          0,
+          0
+        ]
+      },
+      "wins": 6,
+      "noBasic": 18,
+      "oneOrMoreIdle": 21
+    },
+    "hold": {
+      "original": {
+        "key": "hold",
+        "order": [
+          7,
+          4,
+          1,
+          5
+        ],
+        "original": true,
+        "win": false,
+        "seconds": 42.95,
+        "alive": 0,
+        "bossHP": 2570,
+        "basic": [
+          0,
+          0,
+          0
+        ]
+      },
+      "wins": 6,
+      "noBasic": 18,
+      "oneOrMoreIdle": 21
+    }
+  },
+  "rows": [
+    {
+      "key": "break",
+      "order": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 27.75,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.25,
+      "alive": 2,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 45.75,
+      "alive": 0,
+      "bossHP": 603,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 43.45,
+      "alive": 0,
+      "bossHP": 1817,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        1,
+        4,
+        7,
+        5
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 27.75,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        1,
+        4,
+        7,
+        5
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.25,
+      "alive": 2,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        1,
+        4,
+        7,
+        5
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 45.7,
+      "alive": 0,
+      "bossHP": 603,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        1,
+        4,
+        7,
+        5
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 43.45,
+      "alive": 0,
+      "bossHP": 1817,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        1,
+        5,
+        4,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 28.5,
+      "alive": 6,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        1,
+        5,
+        4,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.5,
+      "alive": 1,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        1,
+        5,
+        4,
+        7
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 44.7,
+      "alive": 0,
+      "bossHP": 2240,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        1,
+        5,
+        4,
+        7
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 42.95,
+      "alive": 0,
+      "bossHP": 2508,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        1,
+        5,
+        7,
+        4
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 27.75,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        1,
+        5,
+        7,
+        4
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.25,
+      "alive": 2,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        1,
+        5,
+        7,
+        4
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 45.7,
+      "alive": 0,
+      "bossHP": 603,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        1,
+        5,
+        7,
+        4
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 43.45,
+      "alive": 0,
+      "bossHP": 1817,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        1,
+        7,
+        4,
+        5
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 28.5,
+      "alive": 6,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        1,
+        7,
+        4,
+        5
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.5,
+      "alive": 1,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        1,
+        7,
+        4,
+        5
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 44.7,
+      "alive": 0,
+      "bossHP": 2240,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        1,
+        7,
+        4,
+        5
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 42.95,
+      "alive": 0,
+      "bossHP": 2508,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        1,
+        7,
+        5,
+        4
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 27.75,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        1,
+        7,
+        5,
+        4
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 49.25,
+      "alive": 0,
+      "bossHP": 354,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        1,
+        7,
+        5,
+        4
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 45.7,
+      "alive": 0,
+      "bossHP": 603,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        1,
+        7,
+        5,
+        4
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 43.4,
+      "alive": 0,
+      "bossHP": 1817,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        4,
+        1,
+        5,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 21.55,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        16,
+        12,
+        16
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        4,
+        1,
+        5,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 36.35,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        27,
+        21,
+        27
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        4,
+        1,
+        5,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 33.6,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        27,
+        20,
+        27
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        4,
+        1,
+        5,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 36.45,
+      "alive": 7,
+      "bossHP": 0,
+      "basic": [
+        27,
+        21,
+        25
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        4,
+        1,
+        7,
+        5
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 26.35,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        4,
+        1,
+        7,
+        5
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 44.9,
+      "alive": 5,
+      "bossHP": 0,
+      "basic": [
+        0,
+        26,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        4,
+        1,
+        7,
+        5
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 43.35,
+      "alive": 4,
+      "bossHP": 0,
+      "basic": [
+        0,
+        24,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        4,
+        1,
+        7,
+        5
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 45.5,
+      "alive": 2,
+      "bossHP": 0,
+      "basic": [
+        0,
+        23,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        4,
+        5,
+        1,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 21.55,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        16,
+        12,
+        16
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        4,
+        5,
+        1,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 36.35,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        27,
+        21,
+        27
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        4,
+        5,
+        1,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 33.6,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        27,
+        20,
+        27
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        4,
+        5,
+        1,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 36.45,
+      "alive": 7,
+      "bossHP": 0,
+      "basic": [
+        27,
+        21,
+        25
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        4,
+        5,
+        7,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 21.55,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        16,
+        12,
+        16
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        4,
+        5,
+        7,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 36.4,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        27,
+        21,
+        27
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        4,
+        5,
+        7,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 33.8,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        27,
+        21,
+        27
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        4,
+        5,
+        7,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 36.6,
+      "alive": 7,
+      "bossHP": 0,
+      "basic": [
+        27,
+        21,
+        25
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        4,
+        7,
+        1,
+        5
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 24.45,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        18,
+        14,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        4,
+        7,
+        1,
+        5
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 41.05,
+      "alive": 6,
+      "bossHP": 0,
+      "basic": [
+        31,
+        24,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        4,
+        7,
+        1,
+        5
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 38.5,
+      "alive": 6,
+      "bossHP": 0,
+      "basic": [
+        30,
+        23,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        4,
+        7,
+        1,
+        5
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 41.25,
+      "alive": 4,
+      "bossHP": 0,
+      "basic": [
+        31,
+        23,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        4,
+        7,
+        5,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 23.5,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        0,
+        13,
+        17
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        4,
+        7,
+        5,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 39.55,
+      "alive": 6,
+      "bossHP": 0,
+      "basic": [
+        0,
+        23,
+        30
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        4,
+        7,
+        5,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 36.8,
+      "alive": 6,
+      "bossHP": 0,
+      "basic": [
+        0,
+        22,
+        29
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        4,
+        7,
+        5,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 41.25,
+      "alive": 4,
+      "bossHP": 0,
+      "basic": [
+        0,
+        23,
+        25
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        5,
+        1,
+        4,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 28.5,
+      "alive": 6,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        5,
+        1,
+        4,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.5,
+      "alive": 1,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        5,
+        1,
+        4,
+        7
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 44.7,
+      "alive": 0,
+      "bossHP": 2256,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        5,
+        1,
+        4,
+        7
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 42.95,
+      "alive": 0,
+      "bossHP": 2508,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        5,
+        1,
+        7,
+        4
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 27.75,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        5,
+        1,
+        7,
+        4
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.25,
+      "alive": 2,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        5,
+        1,
+        7,
+        4
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 45.25,
+      "alive": 0,
+      "bossHP": 999,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        5,
+        1,
+        7,
+        4
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 45.25,
+      "alive": 0,
+      "bossHP": 1703,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        5,
+        4,
+        1,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 27.75,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        5,
+        4,
+        1,
+        7
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.25,
+      "alive": 2,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        5,
+        4,
+        1,
+        7
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 45.25,
+      "alive": 0,
+      "bossHP": 999,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        5,
+        4,
+        1,
+        7
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 45.25,
+      "alive": 0,
+      "bossHP": 1703,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        5,
+        4,
+        7,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 27.75,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        5,
+        4,
+        7,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.25,
+      "alive": 2,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        5,
+        4,
+        7,
+        1
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 45.25,
+      "alive": 0,
+      "bossHP": 999,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        5,
+        4,
+        7,
+        1
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 45.25,
+      "alive": 0,
+      "bossHP": 1703,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        5,
+        7,
+        1,
+        4
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 28.35,
+      "alive": 6,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        5,
+        7,
+        1,
+        4
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.5,
+      "alive": 1,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        5,
+        7,
+        1,
+        4
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 44.7,
+      "alive": 0,
+      "bossHP": 2271,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        5,
+        7,
+        1,
+        4
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 42.95,
+      "alive": 0,
+      "bossHP": 2502,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        5,
+        7,
+        4,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 28.5,
+      "alive": 6,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        5,
+        7,
+        4,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.5,
+      "alive": 1,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        5,
+        7,
+        4,
+        1
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 44.7,
+      "alive": 0,
+      "bossHP": 2256,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        5,
+        7,
+        4,
+        1
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 42.95,
+      "alive": 0,
+      "bossHP": 2508,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        7,
+        1,
+        4,
+        5
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 27.75,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        7,
+        1,
+        4,
+        5
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.25,
+      "alive": 2,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        7,
+        1,
+        4,
+        5
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 45.25,
+      "alive": 0,
+      "bossHP": 973,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        7,
+        1,
+        4,
+        5
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 43.45,
+      "alive": 0,
+      "bossHP": 1817,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        7,
+        1,
+        5,
+        4
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 27.75,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        7,
+        1,
+        5,
+        4
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.25,
+      "alive": 2,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        7,
+        1,
+        5,
+        4
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 45.2,
+      "alive": 0,
+      "bossHP": 973,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        7,
+        1,
+        5,
+        4
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 43.4,
+      "alive": 0,
+      "bossHP": 1817,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        7,
+        4,
+        1,
+        5
+      ],
+      "original": true,
+      "win": true,
+      "seconds": 28.5,
+      "alive": 6,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        7,
+        4,
+        1,
+        5
+      ],
+      "original": true,
+      "win": true,
+      "seconds": 48.5,
+      "alive": 1,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        7,
+        4,
+        1,
+        5
+      ],
+      "original": true,
+      "win": false,
+      "seconds": 44.7,
+      "alive": 0,
+      "bossHP": 2195,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        7,
+        4,
+        1,
+        5
+      ],
+      "original": true,
+      "win": false,
+      "seconds": 42.95,
+      "alive": 0,
+      "bossHP": 2570,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        7,
+        4,
+        5,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 27.85,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        7,
+        4,
+        5,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.25,
+      "alive": 2,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        7,
+        4,
+        5,
+        1
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 46.1,
+      "alive": 0,
+      "bossHP": 423,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        7,
+        4,
+        5,
+        1
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 43.4,
+      "alive": 0,
+      "bossHP": 1867,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        7,
+        5,
+        1,
+        4
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 28.35,
+      "alive": 6,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        7,
+        5,
+        1,
+        4
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.5,
+      "alive": 1,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        7,
+        5,
+        1,
+        4
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 44.7,
+      "alive": 0,
+      "bossHP": 2229,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        7,
+        5,
+        1,
+        4
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 42.95,
+      "alive": 0,
+      "bossHP": 2502,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "break",
+      "order": [
+        7,
+        5,
+        4,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 27.75,
+      "alive": 8,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "guard",
+      "order": [
+        7,
+        5,
+        4,
+        1
+      ],
+      "original": false,
+      "win": true,
+      "seconds": 48.25,
+      "alive": 2,
+      "bossHP": 0,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rage",
+      "order": [
+        7,
+        5,
+        4,
+        1
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 45.25,
+      "alive": 0,
+      "bossHP": 973,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hold",
+      "order": [
+        7,
+        5,
+        4,
+        1
+      ],
+      "original": false,
+      "win": false,
+      "seconds": 43.45,
+      "alive": 0,
+      "bossHP": 1817,
+      "basic": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,686 @@
+{
+  "seed": 4178002180,
+  "r": 20,
+  "summary": {
+    "slots": [
+      3,
+      13,
+      23,
+      33
+    ],
+    "holdWins": 6,
+    "holdAllThreeZero": 18,
+    "holdWinsByGuardianPosition": [
+      {
+        "pos": 3,
+        "wins": 6,
+        "n": 6
+      },
+      {
+        "pos": 13,
+        "wins": 0,
+        "n": 6
+      },
+      {
+        "pos": 23,
+        "wins": 0,
+        "n": 6
+      },
+      {
+        "pos": 33,
+        "wins": 0,
+        "n": 6
+      }
+    ]
+  },
+  "rows": [
+    {
+      "order": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 43.45,
+      "holdBossHP": 1817,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3000
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        1,
+        4,
+        7,
+        5
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 43.45,
+      "holdBossHP": 1817,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3000
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        1,
+        5,
+        4,
+        7
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2086
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 42.95,
+      "holdBossHP": 2508,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3202
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        1,
+        5,
+        7,
+        4
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 43.45,
+      "holdBossHP": 1817,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3000
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        1,
+        7,
+        4,
+        5
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2086
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 42.95,
+      "holdBossHP": 2508,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3202
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        1,
+        7,
+        5,
+        4
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 43.4,
+      "holdBossHP": 1817,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3000
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        4,
+        1,
+        5,
+        7
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        677,
+        317,
+        1192,
+        1540
+      ],
+      "breakZero": 0,
+      "holdWin": true,
+      "holdSeconds": 36.45,
+      "holdBossHP": 0,
+      "holdDamageByID1457": [
+        1191,
+        561,
+        2026,
+        2688
+      ],
+      "holdZero": 0
+    },
+    {
+      "order": [
+        4,
+        1,
+        7,
+        5
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        407,
+        0,
+        1902
+      ],
+      "breakZero": 2,
+      "holdWin": true,
+      "holdSeconds": 45.5,
+      "holdBossHP": 0,
+      "holdDamageByID1457": [
+        0,
+        625,
+        0,
+        3688
+      ],
+      "holdZero": 2
+    },
+    {
+      "order": [
+        4,
+        5,
+        1,
+        7
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        686,
+        317,
+        1235,
+        1540
+      ],
+      "breakZero": 0,
+      "holdWin": true,
+      "holdSeconds": 36.45,
+      "holdBossHP": 0,
+      "holdDamageByID1457": [
+        1191,
+        561,
+        2069,
+        2697
+      ],
+      "holdZero": 0
+    },
+    {
+      "order": [
+        4,
+        5,
+        7,
+        1
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        704,
+        315,
+        1192,
+        1540
+      ],
+      "breakZero": 0,
+      "holdWin": true,
+      "holdSeconds": 36.6,
+      "holdBossHP": 0,
+      "holdDamageByID1457": [
+        1191,
+        542,
+        2026,
+        2704
+      ],
+      "holdZero": 0
+    },
+    {
+      "order": [
+        4,
+        7,
+        1,
+        5
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        791,
+        365,
+        0,
+        1720
+      ],
+      "breakZero": 1,
+      "holdWin": true,
+      "holdSeconds": 41.25,
+      "holdBossHP": 0,
+      "holdDamageByID1457": [
+        1444,
+        625,
+        0,
+        3177
+      ],
+      "holdZero": 1
+    },
+    {
+      "order": [
+        4,
+        7,
+        5,
+        1
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        342,
+        1359,
+        1686
+      ],
+      "breakZero": 1,
+      "holdWin": true,
+      "holdSeconds": 41.25,
+      "holdBossHP": 0,
+      "holdDamageByID1457": [
+        0,
+        625,
+        2026,
+        3168
+      ],
+      "holdZero": 1
+    },
+    {
+      "order": [
+        5,
+        1,
+        4,
+        7
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2086
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 42.95,
+      "holdBossHP": 2508,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3202
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        5,
+        1,
+        7,
+        4
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 45.25,
+      "holdBossHP": 1703,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3208
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        5,
+        4,
+        1,
+        7
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 45.25,
+      "holdBossHP": 1703,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3208
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        5,
+        4,
+        7,
+        1
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 45.25,
+      "holdBossHP": 1703,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3208
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        5,
+        7,
+        1,
+        4
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2088
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 42.95,
+      "holdBossHP": 2502,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3208
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        5,
+        7,
+        4,
+        1
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2086
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 42.95,
+      "holdBossHP": 2508,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3202
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        7,
+        1,
+        4,
+        5
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 43.45,
+      "holdBossHP": 1817,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3000
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        7,
+        1,
+        5,
+        4
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 43.4,
+      "holdBossHP": 1817,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3000
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        7,
+        4,
+        1,
+        5
+      ],
+      "original": true,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2055
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 42.95,
+      "holdBossHP": 2570,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3140
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        7,
+        4,
+        5,
+        1
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        1995
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 43.4,
+      "holdBossHP": 1867,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        2950
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        7,
+        5,
+        1,
+        4
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2088
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 42.95,
+      "holdBossHP": 2502,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3208
+      ],
+      "holdZero": 3
+    },
+    {
+      "order": [
+        7,
+        5,
+        4,
+        1
+      ],
+      "original": false,
+      "breakWin": true,
+      "breakNonHandByID1457": [
+        0,
+        0,
+        0,
+        2023
+      ],
+      "breakZero": 3,
+      "holdWin": false,
+      "holdSeconds": 43.45,
+      "holdBossHP": 1817,
+      "holdDamageByID1457": [
+        0,
+        0,
+        0,
+        3000
+      ],
+      "holdZero": 3
+    }
+  ]
+}
