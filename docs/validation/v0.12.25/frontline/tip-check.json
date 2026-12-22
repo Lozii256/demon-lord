@@ -1,0 +1,11 @@
+{
+  "jobVariants": 149,
+  "allRanged": 71,
+  "roundModeChecks": 720,
+  "moveSequences": 6,
+  "actualMoves": 18,
+  "testedSelections": 1008,
+  "blocked": 4,
+  "extra": 16,
+  "incomingSuppressed": true
+}

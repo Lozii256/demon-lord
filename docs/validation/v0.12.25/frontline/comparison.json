@@ -1,0 +1,167 @@
+{
+  "old": "9677f6f16e9e7e9825017c8ba20c00d16cf34df81e7910d90e3c9f5cd14ab47e",
+  "new": "5287b6bfef9f2bd4516060664fa0ef17b2c6e31d43a66fd8a35f4a74dad5a7d4",
+  "chromium": "158.0.8127.0",
+  "rows": [
+    {
+      "tag": "1280-guard",
+      "view": "preview",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "1280-guard",
+      "view": "review",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "1600-guard",
+      "view": "preview",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "1600-guard",
+      "view": "review",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "844-guard",
+      "view": "preview",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "844-guard",
+      "view": "review",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": false,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "390-guard",
+      "view": "preview",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "390-guard",
+      "view": "review",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "390-melee",
+      "view": "preview",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "390-melee",
+      "view": "review",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "1280-melee",
+      "view": "preview",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "1280-melee",
+      "view": "review",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "844-melee",
+      "view": "preview",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "844-melee",
+      "view": "review",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": false,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "1600-melee",
+      "view": "preview",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "1600-melee",
+      "view": "review",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "1280-safe",
+      "view": "preview",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "1280-safe",
+      "view": "review",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "1600-safe",
+      "view": "preview",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    },
+    {
+      "tag": "1600-safe",
+      "view": "review",
+      "unchangedAfterExcludingWarningAndRewordedHelp": true,
+      "originalButtonVisible": true,
+      "newButtonVisible": true,
+      "afterScroll": true
+    }
+  ]
+}

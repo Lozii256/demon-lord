@@ -1,6 +1,6 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신일 2026-12-22 KST · v0.12.25 P13 개발판 보통 17~19R 조합 검증. 게임 소스 c4c893b 유지. 공개판 v0.12.22 유지.
+갱신일 2026-12-22 KST · v0.12.25 P13 개발판 전열 교체 경고·배치 도움말 반영. 전투와 수치 유지. 공개판 v0.12.22 유지.
 
 | 구분 | 확인한 상태 |
 |---|---|
@@ -8,17 +8,23 @@
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
 | 현재 작업 기준 | `codex/demon-lord-v0.12.25` — 최신 v0.12.24의 10ea2e0에서 분기한 개발 후보, 공개판 아님 |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.24` / `10ea2e0d4ada509bc0928299b25fe256c48f9034` |
-| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b (REQ-116~120) |
-| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 보스전 수정 결과 SHA는 `git log -1 --format=%H -- docs/validation/v0.12.25/pc-fixes/README.md`로 확인 |
+| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 REQ-125~130 |
+| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 전열 안내 최초 반영 SHA는 `git log -1 --diff-filter=A --format=%H -- king/frontline-note.mjs`로 확인 |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,520,196 bytes, SHA256 9677f6f16e9e7e9825017c8ba20c00d16cf34df81e7910d90e3c9f5cd14ab47e) |
+| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,525,685 bytes, SHA256 5287b6bfef9f2bd4516060664fa0ef17b2c6e31d43a66fd8a35f4a74dad5a7d4) |
 | 과거 v0.12.22 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
-| 검수 상태 | 기본 199·추가 26·탐색 9·브라우저 26 통과. 400쌍 재검증. 사람 PC 난이도 평가 미완료, 출시 검사 차단 |
+| 검수 상태 | 기본 199·추가 26·탐색 9 통과. 전열 화면 20개와 실제 준비본 조작 6사례 확인. 사람 PC 난이도 평가 미완료, 출시 검사 차단 |
 
+
+## 전열 경고와 배치 도움말 · REQ-125~130 · 2026-12-22 KST
+
+- 기준 HEAD `d03b7c8c82f3ac3a703725080ea779bc6c4f0843`. [실험·화면·재현 명령](validation/v0.12.25/frontline/README.md). 교체 전 마지막 근접 또는 방어 전열 이탈을 표시한다. 전원 원거리 및 보통 17~19R 특정 뱀파이어 조합은 병사를 누르면 배치 안내를 확인할 수 있다. 교체와 이동 선택은 자유다.
+- 보통 숙련 4다크엘프·2사제·2뱀파이어가 17~19R에 두 칸 후퇴하는 정책은 20R 도달 106→166/200, 완주 6→17/200이다. 안내만 추가했고 실제 봇은 바꾸지 않았다. 4다크엘프·4사제의 개전 보호막과 속박은 18R 3→4/140승으로 미채택했다. 보통 600판 정책 편차가 커 전체 상향도 보류했다.
+- 활성 130건 중 검증 103건, 기존 미완료 27건(미착수 5, 진행 1, 구현 후 검수 대기 10, 차단 11). 공개판 v0.12.22 그대로. 원격 HEAD와 `node tools/check-handoff.mjs`를 확인하고, 다음 실험은 18R의 첫 5초 이후 연속 피격과 다음 회복·처치 타이밍, 이후 20R 이후 조합별 성장 편차를 분리한다. 사람의 Windows 연속 플레이·체감과 출시 승인은 남아 있다.
 
 ## 다크엘프 4·사제 4 검증 · REQ-121~124 · 2026-12-22 KST
 

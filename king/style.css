@@ -7162,3 +7162,36 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 /* Unit inspection is on demand, never a permanent live log column. */
 #screen.playing #field #skillGuide {position:absolute;inset:8px 8px 8px auto;width:min(400px,48%);z-index:95;display:flex;flex-direction:column;gap:10px;background:#121925f5;padding:14px;color:#e7edf7;word-break:keep-all;text-align:left;line-height:1.32;border:1px solid #566174;border-radius:8px}
 .phone #screen.playing #field #skillGuide {width:min(510px,72%)}
+
+/* Only show a warning when the swap removes the last unit in a role. */
+#tray .frontlineNote {
+  flex:none; padding:7px 11px; border-left:4px solid #ffbc62; border-radius:5px;
+  background:#392c22; color:#fff0d8; font-size:17px; line-height:1.35;
+  text-align:left; word-break:keep-all; overflow-wrap:anywhere;
+}
+#tray .frontlineNote b {display:block;color:#ffcf88;font-size:18px}
+
+/* Keep the choice and the warning together on short landscape screens. */
+@media (max-height:510px) {
+  .phone.widePhone #screen .side.sheet #tray:has(.frontlineNote, [data-act^="swapTarget:"]) {
+    gap:4px; padding-block:2px;
+  }
+  .phone.widePhone #tray:has(.frontlineNote, [data-act^="swapTarget:"]) .soldierSummary {
+    padding-block:2px; line-height:1.15;
+  }
+  .phone.widePhone #tray:has(.frontlineNote, [data-act^="swapTarget:"]) .soldierSummary > .pixel {
+    width:40px; height:40px;
+  }
+  .phone.widePhone #tray .frontlineNote,
+  .phone.widePhone #tray:has([data-act^="swapTarget:"]) .notice,
+  .phone.widePhone #tray:has(.frontlineNote) .upgradeNote {
+    padding-block:4px; line-height:1.18;
+  }
+  .phone.widePhone #tray .reviewBody:has([data-act^="swap:"]) {gap:4px}
+  .phone.widePhone #tray .reviewActions:has([data-act^="swap:"]) {margin-top:0}
+}
+#skillGuide .formationTip {
+  padding:8px 11px; background:#152f3a; border-left:4px solid #64dace;
+  border-radius:5px; color:#e0f8f5; line-height:1.4; font-size:17px;
+}
+#skillGuide .formationTip b {color:#8af1dc; margin-right:5px}

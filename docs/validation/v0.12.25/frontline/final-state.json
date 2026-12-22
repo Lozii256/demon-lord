@@ -1,0 +1,74 @@
+[
+  {
+    "id": "04400",
+    "seed": 1,
+    "swaps": 5,
+    "notices": 1,
+    "waves": 19,
+    "selections": 150,
+    "tips": 40,
+    "r": 19,
+    "win": false,
+    "hash": "a20814a1427800274d9e04cbf60dd9ee8592c9f5ee308004f32c4d47807ba5f7"
+  },
+  {
+    "id": "04400",
+    "seed": 71001,
+    "swaps": 4,
+    "notices": 1,
+    "waves": 19,
+    "selections": 150,
+    "tips": 128,
+    "r": 19,
+    "win": false,
+    "hash": "d53c1a6c6884e7730c3028176f20044ff73ffaacece8c700a5fa36cf441cfbf6"
+  },
+  {
+    "id": "04220",
+    "seed": 1,
+    "swaps": 5,
+    "notices": 1,
+    "waves": 16,
+    "selections": 126,
+    "tips": 0,
+    "r": 16,
+    "win": false,
+    "hash": "edb5f25e8f05c05637be28c3c452b87aa09dfea88db7d87860535049d85349a0"
+  },
+  {
+    "id": "04220",
+    "seed": 71001,
+    "swaps": 4,
+    "notices": 1,
+    "waves": 25,
+    "selections": 198,
+    "tips": 6,
+    "r": 25,
+    "win": false,
+    "hash": "9f214058898a4f3da8d6dba9dbcb36f243952af341f20898b9b35162b955d24b"
+  },
+  {
+    "id": "04202",
+    "seed": 1,
+    "swaps": 7,
+    "notices": 0,
+    "waves": 60,
+    "selections": 478,
+    "tips": 0,
+    "r": 60,
+    "win": true,
+    "hash": "b0f9b8be5322ff92d814ef580279582b3265d2b508025bfb2989ba690c9cc5d6"
+  },
+  {
+    "id": "04202",
+    "seed": 71001,
+    "swaps": 4,
+    "notices": 0,
+    "waves": 60,
+    "selections": 478,
+    "tips": 0,
+    "r": 60,
+    "win": true,
+    "hash": "7c81dc8933561f58d95ee474589b8fa6189827eb1430a201c7934573e95f9038"
+  }
+]

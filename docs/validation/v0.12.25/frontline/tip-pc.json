@@ -1,0 +1,61 @@
+{
+  "sha256": "5287b6bfef9f2bd4516060664fa0ef17b2c6e31d43a66fd8a35f4a74dad5a7d4",
+  "cases": [
+    {
+      "label": "back",
+      "seed": 2,
+      "r": 17,
+      "tips": true,
+      "shown": [
+        "배치 도움말 앞줄의 뱀파이어 둘을 두 칸 뒤로 옮겨 보세요. 초반에 공격이 몰리는 걸 줄일 수 있어요.",
+        "배치 도움말 앞줄에 남은 뱀파이어를 두 칸 뒤로 옮겨 보세요. 초반에 공격이 몰리는 걸 줄일 수 있어요."
+      ],
+      "positions": [
+        11,
+        31
+      ],
+      "win": true,
+      "time": 32.55,
+      "life": 3,
+      "pass": true
+    },
+    {
+      "label": "original",
+      "seed": 2,
+      "r": 17,
+      "tips": true,
+      "shown": [
+        "배치 도움말 앞줄의 뱀파이어 둘을 두 칸 뒤로 옮겨 보세요. 초반에 공격이 몰리는 걸 줄일 수 있어요."
+      ],
+      "positions": [
+        13,
+        33
+      ],
+      "hand": "raise",
+      "win": false,
+      "time": 26.85,
+      "life": 2,
+      "pass": true
+    },
+    {
+      "label": "off",
+      "seed": 2,
+      "r": 17,
+      "tips": false,
+      "shown": [],
+      "pass": true
+    },
+    {
+      "label": "ranged",
+      "seed": 1,
+      "r": 17,
+      "tips": true,
+      "shown": [
+        "배치 도움말 근접 병사가 없어 적이 후열까지 바로 접근해요. 영입할 때 방어 전열을 맡을 병사를 살펴보세요."
+      ],
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "chromium": "158.0.8127.0"
+}

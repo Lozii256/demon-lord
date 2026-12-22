@@ -1,0 +1,20 @@
+{
+  "jobs": 149,
+  "offers": 23,
+  "rolePairs": 10281,
+  "roleCounts": {
+    "safe": 8933,
+    "melee": 702,
+    "guard": 646
+  },
+  "replacements": 1788,
+  "actualCounts": {
+    "melee": 312,
+    "guard": 152,
+    "safe": 1324
+  },
+  "pending": 1000,
+  "redirected": 894,
+  "restored": 1788,
+  "edgeCases": 7
+}

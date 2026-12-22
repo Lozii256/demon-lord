@@ -1,0 +1,49 @@
+import { spawn } from '../battle.mjs'
+import { field } from '../game.mjs'
+import { frontline } from './tactics.mjs'
+
+// Match the current jobs on the field. Receiving EXP can prompt a later
+// promotion, but the player has not chosen that branch at swap time.
+export function swapRisk(s, oldId, recruit) {
+  if (!s.diceMode || !s.frontline || !recruit) return
+  const team = field(s)
+  const old = team.find(u => u.id === oldId)
+  if (!old) return
+  const actor = u => spawn(u, 0, s.r, s.nodes?.includes('ink'), s.diceMode)
+  const leaving = actor(old)
+  if (leaving.range >= 2 && !frontline(leaving)) return
+  const remaining = team.map(u => actor(u === old ? { ...recruit, pos: old.pos } : u))
+  if (leaving.range < 2 && !remaining.some(u => u.range < 2)) return 'melee'
+  if (frontline(leaving) && !remaining.some(frontline)) return 'guard'
+}
+
+export function frontlineNote(s, oldId, recruit) {
+  const risk = swapRisk(s, oldId, recruit)
+  if (!risk) return ''
+  const [role, hint] = risk === 'melee'
+    ? ['근접 병사', '적 근접 병사가 후열로 바로 접근해요.']
+    : ['방어 전열', '남은 근접 병사에게 공격이 몰릴 수 있어요.']
+  return `<div class="frontlineNote" data-risk="${risk}" role="status"><b>${role} 1명 → 0명</b><span>${hint}</span></div>`
+}
+
+// This suggestion was tested for a specific formation. Leave the board and
+// the player's combat orders untouched, including after a partial move.
+export function formationTip(s, id) {
+  if (!s.diceMode || !s.frontline || s.phase !== 'prep' || s.offer || s.dice || s.pending || s.incoming) return ''
+  const team = field(s)
+  const unit = team.find(u => u.id === id)
+  if (!unit || team.length !== 8) return ''
+  if (team.every(u => spawn(u, 0, s.r, s.nodes?.includes('ink'), true).range >= 2))
+    return '근접 병사가 없어 적이 후열까지 바로 접근해요. 영입할 때 방어 전열을 맡을 병사를 살펴보세요.'
+  if (s.mode !== 'normal' || s.r < 17 || s.r > 19 || unit.origin !== 3) return ''
+  const count = o => team.filter(u => u.origin === o).length
+  if (count(1) !== 4 || count(2) !== 2 || count(3) !== 2) return ''
+  // Each row must contain either its original vampire or the one already moved.
+  const at = pos => team.find(u => u.pos === pos)
+  const front = [13, 33]
+  if (!front.every(p => (at(p)?.origin === 3 && !at(p - 2)) || (!at(p) && at(p - 2)?.origin === 3))) return ''
+  const left = front.filter(p => at(p))
+  if (!left.includes(unit.pos)) return ''
+  return (left.length === 2 ? '앞줄의 뱀파이어 둘을' : '앞줄에 남은 뱀파이어를') +
+    ' 두 칸 뒤로 옮겨 보세요. 초반에 공격이 몰리는 걸 줄일 수 있어요.'
+}

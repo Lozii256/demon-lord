@@ -26,6 +26,7 @@ import portraits from './art/portraits.mjs'
 import { choreograph } from './choreo.mjs'
 import { sprite, animateIdle, skin, pixel } from './pixels.mjs'
 import { boardSize, lane, project, road, colors as gradeColors, map as enemyMap, report, handLine } from './field.mjs'
+import { formationTip, frontlineNote } from './frontline-note.mjs'
 import { contributions, personalFeats } from './highlights.mjs'
 import { limits, kinship } from './gate.mjs'
 import { bosses, sealRule, sealIds, sealSummary, sealAdvice, sealPower } from './raids.mjs'
@@ -961,8 +962,9 @@ function unit(id) {
     ? '<small>발동·지속 배율은 화상·출혈·연쇄 번개·잔상'+(damageFactor(v,'중독')!==damageFactor(v,'화상')
         ? '에 적용돼요. 중독은 별도 배율을 써요.' : '과 중독에 적용돼요.')+'</small>'
     : ''
+  const tip = opt.tips && !played && !sideBack ? formationTip(s, id) : ''
   panel.innerHTML=`<header>${face(u)}<div>${grade(u)} · ${element(u)}<strong>${named(u)} ${stars(u)}</strong></div>${btn('clear','×','tool')}</header>
-    <section>${u.preStudy?'<small>미리 쌓은 숙련 '+u.preStudy/100+'/14 · 지금 전투력에 반영되고 3성 때 특화에 쓰여요.</small>':''}<h3>보유 스킬</h3><ul>${skills}</ul>${nextSkill(u)}
+    <section>${tip ? '<div class="formationTip"><b>배치 도움말</b> ' + tip + '</div>' : ''}${u.preStudy?'<small>미리 쌓은 숙련 '+u.preStudy/100+'/14 · 지금 전투력에 반영되고 3성 때 특화에 쓰여요.</small>':''}<h3>보유 스킬</h3><ul>${skills}</ul>${nextSkill(u)}
     ${damageHint}<small>사용 후 표시된 횟수만큼 기본 공격하면 다시 쓸 수 있어요. 한 번에 한 기술만 발동해요.</small>
     ${mastery?'<h3>특화</h3><ul>'+mastery+'</ul>':''}
     <details><summary>각인 ${sockets(u).length}/${capacityOf(u)} · ${markNames(u)}</summary>${imprints(u)}</details></section>
@@ -1969,6 +1971,7 @@ function setReview() {
  <p class="markPlan">${changeText(a,b,oldId || review.inherit)}</p>
  ${runeLine(a,next,b)}
  ${note || warning || join ? '<small class="spendNote">' + [join, note, warning].filter(Boolean).join(' · ') + '</small>' : ''}
+ ${oldId ? frontlineNote(s, oldId, s.offer[i]) : ''}
  <div class="reviewActions">
  ${!oldId && canRepeat(b, next) ? btn('trainNext:' + a.id + ':' + b.id, '강화 후 다음 소환　' + ico('gem', 19) + ' ' + drawCost(s) + ' 행동력', 'nextDraw', false, '추가 병사 등장 시 행동력 소모 없이 멈춤 · 다음 강화는 직접 확정') : ''}
  ${row(btn('cancelSheet', '취소', 'tool'), btn(job, label, 'hot', !next))}</div>`
@@ -2022,8 +2025,9 @@ function transfer(i, id) {
     '교체 미리보기',
     `${summaryRow(card, '영입 예정')}${summaryRow(b, '경험치 전달')}
  <div class="notice">${swapCost(b, card)}<br>LV ${exactLV(card)} → ${exactLV(R.swapPreview(s, i, b.id, 0))} ${promotionText(R.swapPreview(s, i, b.id, 0))} · ${changeText(card, b)}<br>${linksAfter(card, b) || '조합 단계 유지'}</div>
- <p class="notice">마우스에 든 병사의 경험치를 받을 아군을 클릭하세요. 새로 배치한 병사도 선택할 수 있습니다.<br>우클릭 또는 Esc로 교체를 취소합니다.</p>
- ${btn('swapTarget:' + id, '새 병사에게 전달', 'hot')}`,
+ ${frontlineNote(s, b.id, card)}
+ <p class="notice">경험치를 받을 아군이나 새 병사를 선택하세요.<br>우클릭 또는 Esc로 취소할 수 있어요.</p>
+ ${row(btn('swapTarget:' + id, '새 병사에게 전달', 'hot'))}`,
     () => offers(),
   )
   const nodes = new Map()
@@ -2411,7 +2415,7 @@ function settings() {
        `<label>${name}<input type="range" min="0" max="100" step="1" value="${opt[key]}" data-channel="${key}" ${opt.sound ? '' : 'disabled'}><output>${opt[key]}%</output></label>`,
    )
    .join('')}</div>
-${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolling),btn('tips','초반 조작 안내 '+(opt.tips?'켜짐':'꺼짐'),'tool'))}
+${row(btn('automation','빠른 강화 설정','tool',!R.idle(s)||!!played||rolling),btn('tips','조작·배치 안내 '+(opt.tips?'켜짐':'꺼짐'),'tool'))}
  <details class="combatGuide"><summary>3가지 기본 조작</summary><div class="notice"><span class="pcHelp">① M · 주사위에서 소환, 빈 자리에 끌어 영입<br>② 아군 위에 놓아 강화, ◆에 놓아 새 각인 전수. 동일 각인 자동 성장<br>③ F · 전투 시작 및 다음 웨이브</span><span class="tapHelp">① 굴리기로 병사 소환 · 위치 지정으로 영입<br>② 강화 · 전수에서 대상을 선택하고 확정<br>③ 배치에서 병사와 목적지를 차례로 탭</span></div></details>
 <details class="combatGuide"><summary>소환 · 성장 · 전투 보상 안내</summary>
  <div class="notice">한 번에 행동력 1을 사용합니다. 꽝이 나오면 소환 확률이 올라갑니다. 같은 병사나 보석이 세 개 이상 모이면 병사나 유물을 얻습니다.</div></details>

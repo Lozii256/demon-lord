@@ -1,0 +1,2594 @@
+{
+  "base": "d03b7c8c82f3ac3a703725080ea779bc6c4f0843",
+  "sha256": "5287b6bfef9f2bd4516060664fa0ef17b2c6e31d43a66fd8a35f4a74dad5a7d4",
+  "baseline": false,
+  "chromium": "158.0.8127.0",
+  "test": "보통 8인 가상 편성의 교체 UI. 전투 및 사람의 플레이 제외.",
+  "opt": {
+    "fx": true,
+    "sound": false,
+    "speed": 1,
+    "auto": false
+  },
+  "errors": [],
+  "warnings": [],
+  "cases": [
+    {
+      "tag": "1280-guard",
+      "width": 1280,
+      "height": 720,
+      "kind": "guard",
+      "target": 3,
+      "before": [
+        {
+          "id": 1,
+          "title": "가디언",
+          "range": 1,
+          "line": 0
+        },
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "뱀파이어",
+          "range": 1.4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "after": [
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "뱀파이어",
+          "range": 1.4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 9,
+          "title": "나이트엘프",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "donor": {
+        "id": 1,
+        "k": 8,
+        "g": 0,
+        "pos": 23,
+        "lv": 2,
+        "gift": -1,
+        "special": false,
+        "origin": 4,
+        "el": 1,
+        "title": "가디언",
+        "abs": 8,
+        "line": 0,
+        "mark": 13,
+        "job": 2,
+        "king": true
+      },
+      "recruit": {
+        "id": -10,
+        "k": 1,
+        "g": 1,
+        "pos": -1,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 1,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true
+      },
+      "recipient": {
+        "id": 3,
+        "k": 10,
+        "g": 0,
+        "pos": 31,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 2,
+        "el": 3,
+        "title": "사제",
+        "abs": 6,
+        "line": null,
+        "mark": 29,
+        "job": 0,
+        "king": true,
+        "xp": 25
+      },
+      "steps": [
+        "offer",
+        "preview unchanged",
+        "Esc",
+        "preview back",
+        "cancel",
+        "review unchanged",
+        "confirmed",
+        "reloaded"
+      ],
+      "shots": {
+        "1280-guard-preview.png": "49c5c7bb7effc8c3b7619ba95d5b0741edb2f500d62b9a779abcedc55f9484b4",
+        "1280-guard-review.png": "5b2980f50916e450cb01942e291dee8835f796d8804022f8af900924583f2097",
+        "1280-guard-reload.png": "462f51c6ec10553231fd69d287708ba74114cb1bcb02982e5f8251058d9b3db9"
+      },
+      "views": [
+        {
+          "name": "preview",
+          "text": "교체 미리보기\n돌아가기\n나이트엘프 ★\n고급 · LV 1 / 10\n영입 예정\n가디언 ★★\n일반 · LV 8 / 26\n경험치 전달\n75% 이전 525 EXP · 손실 175 EXP\nLV 1 → 6 · 진화 후 슬롯 개방 · 기존 유지\n다크엘프 3→4명 · 냉기 2→1명\n방어 전열 1명 → 0명\n남은 근접 병사에게 공격이 몰릴 수 있어요.\n\n경험치를 받을 아군이나 새 병사를 선택하세요.\n우클릭 또는 Esc로 취소할 수 있어요.\n\n새 병사에게 전달",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "guard",
+          "note": {
+            "rect": [
+              18,
+              309,
+              330,
+              49
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              281,
+              80,
+              66,
+              31
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              18,
+              422,
+              330,
+              37
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        },
+        {
+          "name": "review",
+          "text": "교체 · 강화 확인\nLV 1 / 8　·　0 / 100 EXP\n+525 EXP\n사제 ★\n일반 · LV 1 → 6\n강화 대상\n가디언 ★★\n일반 · LV 8 · 선봉 Lv.1\n재료 · 귀환\n진화까지 2 LV\n75% 이전 525 EXP · 손실 175 EXP\n체력 215 → 241 · 공격 21 → 24\n\n각인 가득 참 · 기존 유지\n\n나이트엘프 영입 LV 1 · 거인 Lv.1 · 다크엘프 3→4명 · 냉기 2→1명\n방어 전열 1명 → 0명\n남은 근접 병사에게 공격이 몰릴 수 있어요.\n취소\n교체 확정",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "guard",
+          "note": {
+            "rect": [
+              18,
+              379,
+              330,
+              49
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              18,
+              588,
+              168,
+              31
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              192,
+              586,
+              155,
+              37
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "tag": "1600-guard",
+      "width": 1600,
+      "height": 900,
+      "kind": "guard",
+      "target": 3,
+      "before": [
+        {
+          "id": 1,
+          "title": "가디언",
+          "range": 1,
+          "line": 0
+        },
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "뱀파이어",
+          "range": 1.4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "after": [
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "뱀파이어",
+          "range": 1.4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 9,
+          "title": "나이트엘프",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "donor": {
+        "id": 1,
+        "k": 8,
+        "g": 0,
+        "pos": 23,
+        "lv": 2,
+        "gift": -1,
+        "special": false,
+        "origin": 4,
+        "el": 1,
+        "title": "가디언",
+        "abs": 8,
+        "line": 0,
+        "mark": 13,
+        "job": 2,
+        "king": true
+      },
+      "recruit": {
+        "id": -10,
+        "k": 1,
+        "g": 1,
+        "pos": -1,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 1,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true
+      },
+      "recipient": {
+        "id": 3,
+        "k": 10,
+        "g": 0,
+        "pos": 31,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 2,
+        "el": 3,
+        "title": "사제",
+        "abs": 6,
+        "line": null,
+        "mark": 29,
+        "job": 0,
+        "king": true,
+        "xp": 25
+      },
+      "steps": [
+        "offer",
+        "preview unchanged",
+        "Esc",
+        "preview back",
+        "cancel",
+        "review unchanged",
+        "confirmed",
+        "reloaded"
+      ],
+      "shots": {
+        "1600-guard-preview.png": "959fd7a15c2e09e725d0774fa4668b3ad01eea70bbf23a75f783f7a1178ccfac",
+        "1600-guard-review.png": "a641cefd97ff723b1040581654215bac9292f72bd546ba8f71d405617daa360b"
+      },
+      "views": [
+        {
+          "name": "preview",
+          "text": "교체 미리보기\n돌아가기\n나이트엘프 ★\n고급 · LV 1 / 10\n영입 예정\n가디언 ★★\n일반 · LV 8 / 26\n경험치 전달\n75% 이전 525 EXP · 손실 175 EXP\nLV 1 → 6 · 진화 후 슬롯 개방 · 기존 유지\n다크엘프 3→4명 · 냉기 2→1명\n방어 전열 1명 → 0명\n남은 근접 병사에게 공격이 몰릴 수 있어요.\n\n경험치를 받을 아군이나 새 병사를 선택하세요.\n우클릭 또는 Esc로 취소할 수 있어요.\n\n새 병사에게 전달",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "guard",
+          "note": {
+            "rect": [
+              22,
+              386,
+              412,
+              61
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              351,
+              100,
+              83,
+              39
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              22,
+              527,
+              412,
+              46
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        },
+        {
+          "name": "review",
+          "text": "교체 · 강화 확인\nLV 1 / 8　·　0 / 100 EXP\n+525 EXP\n사제 ★\n일반 · LV 1 → 6\n강화 대상\n가디언 ★★\n일반 · LV 8 · 선봉 Lv.1\n재료 · 귀환\n진화까지 2 LV\n75% 이전 525 EXP · 손실 175 EXP\n체력 215 → 241 · 공격 21 → 24\n\n각인 가득 참 · 기존 유지\n\n나이트엘프 영입 LV 1 · 거인 Lv.1 · 다크엘프 3→4명 · 냉기 2→1명\n방어 전열 1명 → 0명\n남은 근접 병사에게 공격이 몰릴 수 있어요.\n취소\n교체 확정",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "guard",
+          "note": {
+            "rect": [
+              22,
+              474,
+              412,
+              61
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              22,
+              736,
+              210,
+              39
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              240,
+              732,
+              194,
+              46
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "tag": "844-guard",
+      "width": 844,
+      "height": 390,
+      "kind": "guard",
+      "target": 3,
+      "before": [
+        {
+          "id": 1,
+          "title": "가디언",
+          "range": 1,
+          "line": 0
+        },
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "뱀파이어",
+          "range": 1.4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "after": [
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "뱀파이어",
+          "range": 1.4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 9,
+          "title": "나이트엘프",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "donor": {
+        "id": 1,
+        "k": 8,
+        "g": 0,
+        "pos": 23,
+        "lv": 2,
+        "gift": -1,
+        "special": false,
+        "origin": 4,
+        "el": 1,
+        "title": "가디언",
+        "abs": 8,
+        "line": 0,
+        "mark": 13,
+        "job": 2,
+        "king": true
+      },
+      "recruit": {
+        "id": -10,
+        "k": 1,
+        "g": 1,
+        "pos": -1,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 1,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true
+      },
+      "recipient": {
+        "id": 3,
+        "k": 10,
+        "g": 0,
+        "pos": 31,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 2,
+        "el": 3,
+        "title": "사제",
+        "abs": 6,
+        "line": null,
+        "mark": 29,
+        "job": 0,
+        "king": true,
+        "xp": 25
+      },
+      "steps": [
+        "offer",
+        "preview unchanged",
+        "Esc",
+        "preview back",
+        "cancel",
+        "review unchanged",
+        "confirmed",
+        "reloaded"
+      ],
+      "shots": {
+        "844-guard-preview.png": "caab38b47ec762d765d6a1b709c978bda25f7071b1a7a4cbea59affb77eddc89",
+        "844-guard-review.png": "fbf724c69982b11215f57afa07658ee29aa8b7566f4ebfcf17e01ebbb49eefab"
+      },
+      "views": [
+        {
+          "name": "preview",
+          "text": "교체 미리보기\n돌아가기\n나이트엘프 ★\n고급 · LV 1 / 10\n영입 예정\n가디언 ★★\n일반 · LV 8 / 26\n경험치 전달\n75% 이전 525 EXP · 손실 175 EXP\nLV 1 → 6 · 진화 후 슬롯 개방 · 기존 유지\n다크엘프 3→4명 · 냉기 2→1명\n방어 전열 1명 → 0명\n남은 근접 병사에게 공격이 몰릴 수 있어요.\n\n경험치를 받을 아군이나 새 병사를 선택하세요.\n우클릭 또는 Esc로 취소할 수 있어요.\n\n새 병사에게 전달",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "guard",
+          "note": {
+            "rect": [
+              539,
+              233,
+              290,
+              35
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              770,
+              72,
+              59,
+              39
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              539,
+              308,
+              290,
+              39
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        },
+        {
+          "name": "review",
+          "text": "교체 · 강화 확인\nLV 1 / 8　·　0 / 100 EXP\n+525 EXP\n사제 ★\n일반 · LV 1 → 6\n강화 대상\n가디언 ★★\n일반 · LV 8 · 선봉 Lv.1\n재료 · 귀환\n진화까지 2 LV\n75% 이전 525 EXP · 손실 175 EXP\n체력 215 → 241 · 공격 21 → 24\n\n각인 가득 참 · 기존 유지\n\n나이트엘프 영입 LV 1 · 거인 Lv.1 · 다크엘프 3→4명 · 냉기 2→1명\n방어 전열 1명 → 0명\n남은 근접 병사에게 공격이 몰릴 수 있어요.\n취소\n교체 확정",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "guard",
+          "note": {
+            "rect": [
+              539,
+              303,
+              290,
+              35
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              539,
+              343,
+              148,
+              39
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              692,
+              343,
+              136,
+              39
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "tag": "390-guard",
+      "width": 390,
+      "height": 844,
+      "kind": "guard",
+      "target": 0,
+      "before": [
+        {
+          "id": 1,
+          "title": "가디언",
+          "range": 1,
+          "line": 0
+        },
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "뱀파이어",
+          "range": 1.4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "after": [
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "뱀파이어",
+          "range": 1.4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 9,
+          "title": "나이트엘프",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "donor": {
+        "id": 1,
+        "k": 8,
+        "g": 0,
+        "pos": 23,
+        "lv": 2,
+        "gift": -1,
+        "special": false,
+        "origin": 4,
+        "el": 1,
+        "title": "가디언",
+        "abs": 8,
+        "line": 0,
+        "mark": 13,
+        "job": 2,
+        "king": true
+      },
+      "recruit": {
+        "id": -10,
+        "k": 1,
+        "g": 1,
+        "pos": -1,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 1,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true
+      },
+      "recipient": {
+        "id": 9,
+        "k": 1,
+        "g": 1,
+        "pos": 23,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 6,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true,
+        "xp": 25
+      },
+      "steps": [
+        "offer",
+        "preview unchanged",
+        "Esc",
+        "preview back",
+        "cancel",
+        "review unchanged",
+        "confirmed",
+        "reloaded"
+      ],
+      "shots": {
+        "390-guard-preview.png": "c1a5a753ea5cd9d3ef2cf4e75f1cdd0c98a0d9e15f5dc96e62e05c610ad2537c",
+        "390-guard-review.png": "d683eb299f41b173e9153d5f87e71bf789b4de640dd56ca2c84cfb63e631aef1"
+      },
+      "views": [
+        {
+          "name": "preview",
+          "text": "교체 미리보기\n돌아가기\n나이트엘프 ★\n고급 · LV 1 / 10\n영입 예정\n가디언 ★★\n일반 · LV 8 / 26\n경험치 전달\n75% 이전 525 EXP · 손실 175 EXP\nLV 1 → 6 · 진화 후 슬롯 개방 · 기존 유지\n다크엘프 3→4명 · 냉기 2→1명\n방어 전열 1명 → 0명\n남은 근접 병사에게 공격이 몰릴 수 있어요.\n\n경험치를 받을 아군이나 새 병사를 선택하세요.\n우클릭 또는 Esc로 취소할 수 있어요.\n\n새 병사에게 전달",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "guard",
+          "note": {
+            "rect": [
+              19,
+              319,
+              352,
+              52
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              300,
+              63,
+              71,
+              47
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              19,
+              439,
+              352,
+              47
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        },
+        {
+          "name": "review",
+          "text": "교체 · 강화 확인\nLV 1 / 10　·　0 / 100 EXP\n+525 EXP\n나이트엘프 ★\n고급 · LV 1 → 6\n신규 영입\n가디언 ★★\n일반 · LV 8 · 선봉 Lv.1\n재료 · 귀환\n진화까지 4 LV\n75% 이전 525 EXP · 손실 175 EXP\n체력 302 → 317 · 공격 32 → 34\n\n진화 후 슬롯 개방 · 기존 유지\n\n다크엘프 3→4명 · 냉기 2→1명\n방어 전열 1명 → 0명\n남은 근접 병사에게 공격이 몰릴 수 있어요.\n취소\n교체 확정",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "guard",
+          "note": {
+            "rect": [
+              19,
+              380,
+              352,
+              52
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              19,
+              596,
+              180,
+              47
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              205,
+              596,
+              166,
+              47
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "tag": "390-melee",
+      "width": 390,
+      "height": 844,
+      "kind": "melee",
+      "target": 0,
+      "before": [
+        {
+          "id": 1,
+          "title": "가디언",
+          "range": 1,
+          "line": 0
+        },
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "after": [
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 9,
+          "title": "나이트엘프",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "donor": {
+        "id": 1,
+        "k": 8,
+        "g": 0,
+        "pos": 23,
+        "lv": 2,
+        "gift": -1,
+        "special": false,
+        "origin": 4,
+        "el": 1,
+        "title": "가디언",
+        "abs": 8,
+        "line": 0,
+        "mark": 13,
+        "job": 2,
+        "king": true
+      },
+      "recruit": {
+        "id": -10,
+        "k": 1,
+        "g": 1,
+        "pos": -1,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 1,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true
+      },
+      "recipient": {
+        "id": 9,
+        "k": 1,
+        "g": 1,
+        "pos": 23,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 6,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true,
+        "xp": 25
+      },
+      "steps": [
+        "offer",
+        "preview unchanged",
+        "Esc",
+        "preview back",
+        "cancel",
+        "review unchanged",
+        "confirmed",
+        "reloaded"
+      ],
+      "shots": {
+        "390-melee-preview.png": "71c73e7b6f6b03528a8cc466eba8643c36f17706871284f78644464bd35de61c",
+        "390-melee-review.png": "57210308ca33a0d21ba63a81ae15e3f77b888516e65bb29834c4508d6c1d8e6e"
+      },
+      "views": [
+        {
+          "name": "preview",
+          "text": "교체 미리보기\n돌아가기\n나이트엘프 ★\n고급 · LV 1 / 10\n영입 예정\n가디언 ★★\n일반 · LV 8 / 26\n경험치 전달\n75% 이전 525 EXP · 손실 175 EXP\nLV 1 → 6 · 진화 후 슬롯 개방 · 기존 유지\n다크엘프 3→4명 · 냉기 2→1명\n근접 병사 1명 → 0명\n적 근접 병사가 후열로 바로 접근해요.\n\n경험치를 받을 아군이나 새 병사를 선택하세요.\n우클릭 또는 Esc로 취소할 수 있어요.\n\n새 병사에게 전달",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "melee",
+          "note": {
+            "rect": [
+              19,
+              319,
+              352,
+              52
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              300,
+              63,
+              71,
+              47
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              19,
+              439,
+              352,
+              47
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        },
+        {
+          "name": "review",
+          "text": "교체 · 강화 확인\nLV 1 / 10　·　0 / 100 EXP\n+525 EXP\n나이트엘프 ★\n고급 · LV 1 → 6\n신규 영입\n가디언 ★★\n일반 · LV 8 · 선봉 Lv.1\n재료 · 귀환\n진화까지 4 LV\n75% 이전 525 EXP · 손실 175 EXP\n체력 322 → 340 · 공격 33 → 36\n\n진화 후 슬롯 개방 · 기존 유지\n\n다크엘프 3→4명 · 냉기 2→1명\n근접 병사 1명 → 0명\n적 근접 병사가 후열로 바로 접근해요.\n취소\n교체 확정",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "melee",
+          "note": {
+            "rect": [
+              19,
+              380,
+              352,
+              52
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              19,
+              596,
+              180,
+              47
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              205,
+              596,
+              166,
+              47
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "tag": "1280-melee",
+      "width": 1280,
+      "height": 720,
+      "kind": "melee",
+      "target": 0,
+      "before": [
+        {
+          "id": 1,
+          "title": "가디언",
+          "range": 1,
+          "line": 0
+        },
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "after": [
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 9,
+          "title": "나이트엘프",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "donor": {
+        "id": 1,
+        "k": 8,
+        "g": 0,
+        "pos": 23,
+        "lv": 2,
+        "gift": -1,
+        "special": false,
+        "origin": 4,
+        "el": 1,
+        "title": "가디언",
+        "abs": 8,
+        "line": 0,
+        "mark": 13,
+        "job": 2,
+        "king": true
+      },
+      "recruit": {
+        "id": -10,
+        "k": 1,
+        "g": 1,
+        "pos": -1,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 1,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true
+      },
+      "recipient": {
+        "id": 9,
+        "k": 1,
+        "g": 1,
+        "pos": 23,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 6,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true,
+        "xp": 25
+      },
+      "steps": [
+        "offer",
+        "preview unchanged",
+        "Esc",
+        "preview back",
+        "cancel",
+        "review unchanged",
+        "confirmed",
+        "reloaded"
+      ],
+      "shots": {
+        "1280-melee-preview.png": "a8bcf59f55d182bb31277c90f2bf08736d3003c627979cdbabab6161c0072ade",
+        "1280-melee-review.png": "2901dae68da2df9b4d122174952c5a1eb2e349eea00db094c4149b077c1aa200"
+      },
+      "views": [
+        {
+          "name": "preview",
+          "text": "교체 미리보기\n돌아가기\n나이트엘프 ★\n고급 · LV 1 / 10\n영입 예정\n가디언 ★★\n일반 · LV 8 / 26\n경험치 전달\n75% 이전 525 EXP · 손실 175 EXP\nLV 1 → 6 · 진화 후 슬롯 개방 · 기존 유지\n다크엘프 3→4명 · 냉기 2→1명\n근접 병사 1명 → 0명\n적 근접 병사가 후열로 바로 접근해요.\n\n경험치를 받을 아군이나 새 병사를 선택하세요.\n우클릭 또는 Esc로 취소할 수 있어요.\n\n새 병사에게 전달",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "melee",
+          "note": {
+            "rect": [
+              18,
+              309,
+              330,
+              49
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              281,
+              80,
+              66,
+              31
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              18,
+              422,
+              330,
+              37
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        },
+        {
+          "name": "review",
+          "text": "교체 · 강화 확인\nLV 1 / 10　·　0 / 100 EXP\n+525 EXP\n나이트엘프 ★\n고급 · LV 1 → 6\n신규 영입\n가디언 ★★\n일반 · LV 8 · 선봉 Lv.1\n재료 · 귀환\n진화까지 4 LV\n75% 이전 525 EXP · 손실 175 EXP\n체력 322 → 340 · 공격 33 → 36\n\n진화 후 슬롯 개방 · 기존 유지\n\n다크엘프 3→4명 · 냉기 2→1명\n근접 병사 1명 → 0명\n적 근접 병사가 후열로 바로 접근해요.\n취소\n교체 확정",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "melee",
+          "note": {
+            "rect": [
+              18,
+              379,
+              330,
+              49
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              18,
+              588,
+              168,
+              31
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              192,
+              586,
+              155,
+              37
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "tag": "844-melee",
+      "width": 844,
+      "height": 390,
+      "kind": "melee",
+      "target": 0,
+      "before": [
+        {
+          "id": 1,
+          "title": "가디언",
+          "range": 1,
+          "line": 0
+        },
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "after": [
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 9,
+          "title": "나이트엘프",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "donor": {
+        "id": 1,
+        "k": 8,
+        "g": 0,
+        "pos": 23,
+        "lv": 2,
+        "gift": -1,
+        "special": false,
+        "origin": 4,
+        "el": 1,
+        "title": "가디언",
+        "abs": 8,
+        "line": 0,
+        "mark": 13,
+        "job": 2,
+        "king": true
+      },
+      "recruit": {
+        "id": -10,
+        "k": 1,
+        "g": 1,
+        "pos": -1,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 1,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true
+      },
+      "recipient": {
+        "id": 9,
+        "k": 1,
+        "g": 1,
+        "pos": 23,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 6,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true,
+        "xp": 25
+      },
+      "steps": [
+        "offer",
+        "preview unchanged",
+        "Esc",
+        "preview back",
+        "cancel",
+        "review unchanged",
+        "confirmed",
+        "reloaded"
+      ],
+      "shots": {
+        "844-melee-preview.png": "d2d5e30bf610fdf6b7fe0e2496261faea5b0c785011f03854513db5a1115f427",
+        "844-melee-review.png": "d8989c2f53c6fd95be708f2357bb732530ee6a72984bdb2a826fd9eda03c4496"
+      },
+      "views": [
+        {
+          "name": "preview",
+          "text": "교체 미리보기\n돌아가기\n나이트엘프 ★\n고급 · LV 1 / 10\n영입 예정\n가디언 ★★\n일반 · LV 8 / 26\n경험치 전달\n75% 이전 525 EXP · 손실 175 EXP\nLV 1 → 6 · 진화 후 슬롯 개방 · 기존 유지\n다크엘프 3→4명 · 냉기 2→1명\n근접 병사 1명 → 0명\n적 근접 병사가 후열로 바로 접근해요.\n\n경험치를 받을 아군이나 새 병사를 선택하세요.\n우클릭 또는 Esc로 취소할 수 있어요.\n\n새 병사에게 전달",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "melee",
+          "note": {
+            "rect": [
+              539,
+              233,
+              290,
+              35
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              770,
+              72,
+              59,
+              39
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              539,
+              308,
+              290,
+              39
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        },
+        {
+          "name": "review",
+          "text": "교체 · 강화 확인\nLV 1 / 10　·　0 / 100 EXP\n+525 EXP\n나이트엘프 ★\n고급 · LV 1 → 6\n신규 영입\n가디언 ★★\n일반 · LV 8 · 선봉 Lv.1\n재료 · 귀환\n진화까지 4 LV\n75% 이전 525 EXP · 손실 175 EXP\n체력 322 → 340 · 공격 33 → 36\n\n진화 후 슬롯 개방 · 기존 유지\n\n다크엘프 3→4명 · 냉기 2→1명\n근접 병사 1명 → 0명\n적 근접 병사가 후열로 바로 접근해요.\n취소\n교체 확정",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "melee",
+          "note": {
+            "rect": [
+              539,
+              303,
+              290,
+              35
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              539,
+              343,
+              148,
+              39
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              692,
+              343,
+              136,
+              39
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "tag": "1600-melee",
+      "width": 1600,
+      "height": 900,
+      "kind": "melee",
+      "target": 0,
+      "before": [
+        {
+          "id": 1,
+          "title": "가디언",
+          "range": 1,
+          "line": 0
+        },
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "after": [
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 9,
+          "title": "나이트엘프",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "donor": {
+        "id": 1,
+        "k": 8,
+        "g": 0,
+        "pos": 23,
+        "lv": 2,
+        "gift": -1,
+        "special": false,
+        "origin": 4,
+        "el": 1,
+        "title": "가디언",
+        "abs": 8,
+        "line": 0,
+        "mark": 13,
+        "job": 2,
+        "king": true
+      },
+      "recruit": {
+        "id": -10,
+        "k": 1,
+        "g": 1,
+        "pos": -1,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 1,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true
+      },
+      "recipient": {
+        "id": 9,
+        "k": 1,
+        "g": 1,
+        "pos": 23,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 6,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true,
+        "xp": 25
+      },
+      "steps": [
+        "offer",
+        "preview unchanged",
+        "Esc",
+        "preview back",
+        "cancel",
+        "review unchanged",
+        "confirmed",
+        "reloaded"
+      ],
+      "shots": {
+        "1600-melee-preview.png": "9813012eba246e6c9ac77725d6091f56c2bcba3941520e8dbd2a84157618eea0",
+        "1600-melee-review.png": "0ea0768ca34cdb4c811d78c7400851bb751f1af6e2c13b58c49a94514340a1a8"
+      },
+      "views": [
+        {
+          "name": "preview",
+          "text": "교체 미리보기\n돌아가기\n나이트엘프 ★\n고급 · LV 1 / 10\n영입 예정\n가디언 ★★\n일반 · LV 8 / 26\n경험치 전달\n75% 이전 525 EXP · 손실 175 EXP\nLV 1 → 6 · 진화 후 슬롯 개방 · 기존 유지\n다크엘프 3→4명 · 냉기 2→1명\n근접 병사 1명 → 0명\n적 근접 병사가 후열로 바로 접근해요.\n\n경험치를 받을 아군이나 새 병사를 선택하세요.\n우클릭 또는 Esc로 취소할 수 있어요.\n\n새 병사에게 전달",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "melee",
+          "note": {
+            "rect": [
+              22,
+              386,
+              412,
+              61
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              351,
+              100,
+              83,
+              39
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              22,
+              527,
+              412,
+              46
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        },
+        {
+          "name": "review",
+          "text": "교체 · 강화 확인\nLV 1 / 10　·　0 / 100 EXP\n+525 EXP\n나이트엘프 ★\n고급 · LV 1 → 6\n신규 영입\n가디언 ★★\n일반 · LV 8 · 선봉 Lv.1\n재료 · 귀환\n진화까지 4 LV\n75% 이전 525 EXP · 손실 175 EXP\n체력 322 → 340 · 공격 33 → 36\n\n진화 후 슬롯 개방 · 기존 유지\n\n다크엘프 3→4명 · 냉기 2→1명\n근접 병사 1명 → 0명\n적 근접 병사가 후열로 바로 접근해요.\n취소\n교체 확정",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": "melee",
+          "note": {
+            "rect": [
+              22,
+              474,
+              412,
+              61
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "cancel": {
+            "rect": [
+              22,
+              736,
+              210,
+              39
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              240,
+              732,
+              194,
+              46
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "tag": "1280-safe",
+      "width": 1280,
+      "height": 720,
+      "kind": "safe",
+      "target": 0,
+      "before": [
+        {
+          "id": 1,
+          "title": "가디언",
+          "range": 1,
+          "line": 0
+        },
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "스켈레톤 나이트",
+          "range": 0.9,
+          "line": 0
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "after": [
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "스켈레톤 나이트",
+          "range": 0.9,
+          "line": 0
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 9,
+          "title": "나이트엘프",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "donor": {
+        "id": 1,
+        "k": 8,
+        "g": 0,
+        "pos": 23,
+        "lv": 2,
+        "gift": -1,
+        "special": false,
+        "origin": 4,
+        "el": 1,
+        "title": "가디언",
+        "abs": 8,
+        "line": 0,
+        "mark": 13,
+        "job": 2,
+        "king": true
+      },
+      "recruit": {
+        "id": -10,
+        "k": 1,
+        "g": 1,
+        "pos": -1,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 1,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true
+      },
+      "recipient": {
+        "id": 9,
+        "k": 1,
+        "g": 1,
+        "pos": 23,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 6,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true,
+        "xp": 25
+      },
+      "steps": [
+        "offer",
+        "preview unchanged",
+        "Esc",
+        "preview back",
+        "cancel",
+        "review unchanged",
+        "confirmed",
+        "reloaded"
+      ],
+      "shots": {
+        "1280-safe-preview.png": "86540c052b2c774f1c4d04c5d042542f69672b11f7f7b1abf851e3aae5879abf",
+        "1280-safe-review.png": "66d41b36fef32d2e1cdc05294e9cefa78674b307970c53e8178e9da03bfa4043"
+      },
+      "views": [
+        {
+          "name": "preview",
+          "text": "교체 미리보기\n돌아가기\n나이트엘프 ★\n고급 · LV 1 / 10\n영입 예정\n가디언 ★★\n일반 · LV 8 / 26\n경험치 전달\n75% 이전 525 EXP · 손실 175 EXP\nLV 1 → 6 · 진화 후 슬롯 개방 · 기존 유지\n다크엘프 3→4명 · 냉기 2→1명\n\n경험치를 받을 아군이나 새 병사를 선택하세요.\n우클릭 또는 Esc로 취소할 수 있어요.\n\n새 병사에게 전달",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": null,
+          "cancel": {
+            "rect": [
+              281,
+              80,
+              66,
+              31
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              18,
+              365,
+              330,
+              37
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        },
+        {
+          "name": "review",
+          "text": "교체 · 강화 확인\nLV 1 / 10　·　0 / 100 EXP\n+525 EXP\n나이트엘프 ★\n고급 · LV 1 → 6\n신규 영입\n가디언 ★★\n일반 · LV 8 · 선봉 Lv.1\n재료 · 귀환\n진화까지 4 LV\n75% 이전 525 EXP · 손실 175 EXP\n체력 302 → 317 · 공격 32 → 34\n\n진화 후 슬롯 개방 · 기존 유지\n\n다크엘프 3→4명 · 냉기 2→1명\n취소\n교체 확정",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": null,
+          "cancel": {
+            "rect": [
+              18,
+              588,
+              168,
+              31
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              192,
+              586,
+              155,
+              37
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "tag": "1600-safe",
+      "width": 1600,
+      "height": 900,
+      "kind": "safe",
+      "target": 0,
+      "before": [
+        {
+          "id": 1,
+          "title": "가디언",
+          "range": 1,
+          "line": 0
+        },
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "스켈레톤 나이트",
+          "range": 0.9,
+          "line": 0
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "after": [
+        {
+          "id": 2,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 3,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 4,
+          "title": "스켈레톤 나이트",
+          "range": 0.9,
+          "line": 0
+        },
+        {
+          "id": 5,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 6,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 7,
+          "title": "다크엘프",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 8,
+          "title": "사제",
+          "range": 4,
+          "line": null
+        },
+        {
+          "id": 9,
+          "title": "나이트엘프",
+          "range": 4,
+          "line": null
+        }
+      ],
+      "donor": {
+        "id": 1,
+        "k": 8,
+        "g": 0,
+        "pos": 23,
+        "lv": 2,
+        "gift": -1,
+        "special": false,
+        "origin": 4,
+        "el": 1,
+        "title": "가디언",
+        "abs": 8,
+        "line": 0,
+        "mark": 13,
+        "job": 2,
+        "king": true
+      },
+      "recruit": {
+        "id": -10,
+        "k": 1,
+        "g": 1,
+        "pos": -1,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 1,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true
+      },
+      "recipient": {
+        "id": 9,
+        "k": 1,
+        "g": 1,
+        "pos": 23,
+        "lv": 1,
+        "gift": -1,
+        "special": false,
+        "origin": 1,
+        "el": 2,
+        "title": "나이트엘프",
+        "abs": 6,
+        "line": null,
+        "mark": 2,
+        "job": 0,
+        "king": true,
+        "xp": 25
+      },
+      "steps": [
+        "offer",
+        "preview unchanged",
+        "Esc",
+        "preview back",
+        "cancel",
+        "review unchanged",
+        "confirmed",
+        "reloaded"
+      ],
+      "shots": {
+        "1600-safe-preview.png": "abe4d6f6c6d1796ab049a926bfd16a96f50869fc2563124331a89ac14d25ffbc",
+        "1600-safe-review.png": "9e09a7bd6333927580f7ed6446d715c56f9b7d9ff6a149a9a9b08e8074d2ac2b"
+      },
+      "views": [
+        {
+          "name": "preview",
+          "text": "교체 미리보기\n돌아가기\n나이트엘프 ★\n고급 · LV 1 / 10\n영입 예정\n가디언 ★★\n일반 · LV 8 / 26\n경험치 전달\n75% 이전 525 EXP · 손실 175 EXP\nLV 1 → 6 · 진화 후 슬롯 개방 · 기존 유지\n다크엘프 3→4명 · 냉기 2→1명\n\n경험치를 받을 아군이나 새 병사를 선택하세요.\n우클릭 또는 Esc로 취소할 수 있어요.\n\n새 병사에게 전달",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": null,
+          "cancel": {
+            "rect": [
+              351,
+              100,
+              83,
+              39
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              22,
+              456,
+              412,
+              46
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        },
+        {
+          "name": "review",
+          "text": "교체 · 강화 확인\nLV 1 / 10　·　0 / 100 EXP\n+525 EXP\n나이트엘프 ★\n고급 · LV 1 → 6\n신규 영입\n가디언 ★★\n일반 · LV 8 · 선봉 Lv.1\n재료 · 귀환\n진화까지 4 LV\n75% 이전 525 EXP · 손실 175 EXP\n체력 302 → 317 · 공격 32 → 34\n\n진화 후 슬롯 개방 · 기존 유지\n\n다크엘프 3→4명 · 냉기 2→1명\n취소\n교체 확정",
+          "width": 428,
+          "height": 690,
+          "extraX": 0,
+          "extraY": 0,
+          "scrollTop": 0,
+          "risk": null,
+          "cancel": {
+            "rect": [
+              22,
+              736,
+              210,
+              39
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          },
+          "button": {
+            "rect": [
+              240,
+              732,
+              194,
+              46
+            ],
+            "overflow": 0,
+            "full": true,
+            "hit": true
+          }
+        }
+      ],
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "sha256": "5287b6bfef9f2bd4516060664fa0ef17b2c6e31d43a66fd8a35f4a74dad5a7d4",
+  "chromium": "158.0.8127.0",
+  "seed": 8,
+  "r": 7,
+  "old": "가디언",
+  "offer": "사제",
+  "cases": [
+    {
+      "replace": true,
+      "stages": [
+        "preview",
+        "review",
+        "replace",
+        "reload",
+        "battle",
+        "results-restored"
+      ],
+      "warning": "근접 병사 1명 → 0명\n적 근접 병사가 후열로 바로 접근해요.",
+      "win": true,
+      "time": 13.2,
+      "life": 3,
+      "allies": 8,
+      "pass": true
+    },
+    {
+      "replace": false,
+      "stages": [
+        "preview",
+        "review",
+        "cancel-and-return",
+        "reload",
+        "battle",
+        "results-restored"
+      ],
+      "warning": "근접 병사 1명 → 0명\n적 근접 병사가 후열로 바로 접근해요.",
+      "win": true,
+      "time": 14.9,
+      "life": 3,
+      "allies": 8,
+      "pass": true
+    }
+  ],
+  "errors": []
+}
