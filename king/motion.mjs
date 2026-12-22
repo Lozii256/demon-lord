@@ -2,7 +2,7 @@ import {impactCues, foeExit} from './impact.mjs'
 import { trackFeet } from './choreo.mjs'
 import {markEffects} from './mark-effects.mjs'
 import { signatures, inkLayer } from './signatures.mjs'
-import { salute, stance } from './spectacle.mjs'
+import { salute, stance, castGlyph } from './spectacle.mjs'
 import { awakeningFx, awakeningHit } from './awakening-fx.mjs'
 import { slots } from './imprint.mjs'
 import { burst, wave, impact } from './effects.mjs'
@@ -273,6 +273,14 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
     const color = support ? '#ffe985' : a.origin === 3 ? '#ff5678' : magic(a) ? tint(a)
       : ranged(a) ? '#8dffd8' : '#ffb368'
     const node = particle('castRing', 0, 0)
+    const glyph = castGlyph(party.get(a.id), action.kind)
+    if (glyph) {
+      Object.assign(node.dataset, {school:glyph.family, glyph:glyph.shape, caster:a.id, skill:action.kind, tick:action.hit})
+      node.style.cssText += ';width:62px;height:62px;pointer-events:none'
+      node.innerHTML = glyph.svg
+      charges.push({ node, id:a.id, action, glyph })
+      return
+    }
     node.style.cssText += ';width:62px;height:62px;box-sizing:border-box;border:3px double ' +
       color + ';border-radius:50%;box-shadow:inset 0 0 8px ' + color +
       ';background:repeating-conic-gradient(' + color + ' 0 5deg,transparent 6deg 45deg);' +
@@ -323,7 +331,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
   // Projectiles and cast glyphs share the battle clock, including pauses and speed changes.
   function moveFlights(n) {
     for (let i = charges.length - 1; i >= 0; i--) {
-      const { node, id, action } = charges[i]
+      const { node, id, action, glyph } = charges[i]
       const frame = Math.floor(n)
       const a = at(id, frame)
       if (!a || n >= action.release + 2 || dead.get(id) <= n) {
@@ -337,7 +345,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
       const p = Math.min(1,(n-action.start)/(action.release-action.start))
       node.style.opacity = String((.22+.62*p)*Math.min(1,(action.release+2-n)/2))
       node.style.transform = 'translate('+x+'px,'+(y-3)+'px) '+center+
-        'scaleY(.34) rotate('+(p*95)+'deg) scale('+(.5+p*.55)+')'
+        'scaleY('+(glyph ? .52 : .34)+') rotate('+(p*(glyph?.turn ?? 95))+'deg) scale('+(.5+p*.55)+')'
     }
     for (let i = flights.length - 1; i >= 0; i--) {
       const { node, x, y, tx, ty, arc, releaseAt, end, piercing } = flights[i]

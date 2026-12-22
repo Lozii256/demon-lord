@@ -67,3 +67,27 @@ function salute(field, u, id, fx, sound) {
 }
 
 export { insignia, stance, salute }
+
+// Keep the center open for the caster. Use the same palette as mastery insignia.
+const rings = {
+  guard: ['M9 12 32 4 55 12V31Q55 46 32 60Q9 46 9 31Z M15 18V31L20 40 M49 18V31L44 40',0],
+  arrow: ['M5 22 17 32 5 42 M16 22 28 32 16 42 M37 22 49 32 37 42 M48 22 60 32 48 42 M18 11H46 M18 53H46',0],
+  spell: ['M32 2 62 32 32 62 2 32Z M12 12H52V52H12Z',45],
+  blood: ['M5 12Q-1 44 25 58L16 28Z M59 12Q65 44 39 58L48 28Z M23 9Q32 4 41 9',0],
+  blade: ['M2 41Q13 10 52 5L32 14 M62 23Q51 54 12 59L32 50',95],
+  support: ['M24 5H40V21H56V37H40V55H24V37H8V21H24Z',0],
+}
+// Job progression can teach healing to spell schools and magic to archers.
+const castFamily = new Map([
+  ...['응급 치유','집중 치유','치료','치유의 물결','구원','성역','성채 기도'].map(k=>[k,'support']),
+  ...['방벽','철벽','수호 깃발','수호 결계','정화 결계','황금 방벽','군단 성벽','호위','도발'].map(k=>[k,'guard']),
+  ...['화염 폭발','연쇄 폭발','황혼 구체','마력탄','암흑 폭풍','빙하 파동','연쇄 화염','저주','쇠약','심판','역병','종말의 불꽃'].map(k=>[k,'spell']),
+])
+export function castGlyph(u,kind) {
+  if (!u || u.side || u.owner || u.champion || u.origin == null || u.job == null) return
+  const family = school(u)
+  const shape = castFamily.get(kind) ?? family
+  const [path,turn] = rings[shape]
+  const color = crest[shape][0]
+  return {family,shape,turn,svg:`<svg width="62" height="62" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="27" stroke="${color}" stroke-opacity=".48" stroke-width="2"/><path d="${path}" stroke="#182038" stroke-width="6" stroke-linejoin="round"/><path d="${path}" stroke="${color}" stroke-width="3.5" stroke-linejoin="round"/></svg>`}
+}
