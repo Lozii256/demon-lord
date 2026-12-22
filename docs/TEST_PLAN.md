@@ -1,5 +1,9 @@
 # 완료 전 검증 계획
 
+## 2026-12-22 KST · v0.12.26 · REQ-241~242 · 기준 dc4b9b3
+
+npm test 219/219, node build.mjs, python3 tools/windows/test_build.py 통과. tools/windows/offline.cjs에서 R11 → .26 동일 경로 보통 1R 저장 유지. Chromium 156 브라우저 자동 조작에서 3배속 스킵 클릭이 이미 열린 모달과 경합해 시간 초과. 1배속으로 재검증해 분노의 불꽃 장착, 5·6R 권능 선택창 복원 및 사용 후 정산, 오류 0 확인. 독립 QA는 R11 HTML과 버전 외 내용 일치, ZIP 해시와 실행기 확인. Windows 실제 실행은 원격 QA 별도. ZIP SHA256 fb6a12e5eab2b649d22cac8c9237f08b7d56eec692e40a6459bae68eb6b3560d.
+
 ## 2026-12-22 KST · v0.12.25 R11 권능 연구 · REQ-238~240
 
 npm test 219/219, 권능·성장·표현 회귀 묶음 50/50(일부 중복). Chromium 권능 조작과 PC 스킵·복원 검증. 후반 밸런스와 인간 플레이는 별도. [검증 기록](validation/v0.12.25/studies/README.md) · 기준 30fce96

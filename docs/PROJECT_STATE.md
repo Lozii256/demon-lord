@@ -1,25 +1,29 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
+## 2026-12-22 KST · v0.12.26 · REQ-241~242 · 기준 dc4b9b3
+
+현재 개발판은 codex/demon-lord-v0.12.26. 기존 63개 노드, 430마석 유지. R12 및 후속 설계 구현은 사용자 재개 지시까지 보류. 공개 배포 없음.
+
 ## 2026-12-22 KST · v0.12.25 R11 권능 연구 · REQ-238~240
 
 개발판 63개 노드. 권능 15종 구현 및 검증, 기존 충전·사용 규칙 유지. 종족·전술·유물은 설계 단계. 다음 검증은 후반 역전율과 실제 사용자 체감. 공개판 변경 없음. [검증 기록](validation/v0.12.25/studies/README.md) · 기준 30fce96
 
 
-갱신일 2026-12-22 KST · v0.12.25 P13 · PC 조작 및 전략 선택 편의성을 우선한다. 권능까지 스킵, 수동 배속·복귀 및 오입력 보호를 적용했다. 공개판 v0.12.22 유지.
+갱신일 2026-12-22 KST · v0.12.26 P13 · PC 조작 및 전략 선택 편의성을 우선한다. 권능까지 스킵, 수동 배속·복귀 및 오입력 보호를 적용했다. 공개판 v0.12.22 유지.
 
 | 구분 | 확인한 상태 |
 |---|---|
 | 소스 저장소 | Lozii256/demon-lord |
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
-| 현재 작업 기준 | `codex/demon-lord-v0.12.25` — 최신 v0.12.24의 10ea2e0에서 분기한 개발 후보, 공개판 아님 |
-| 분기 원본 HEAD | `codex/demon-lord-v0.12.24` / `10ea2e0d4ada509bc0928299b25fe256c48f9034` |
+| 현재 작업 기준 | `codex/demon-lord-v0.12.26` · R11까지 |
+| 분기 원본 HEAD | `codex/demon-lord-v0.12.25` / `dc4b9b33846fa3a62d2f85864a9551c064ed9974` |
 | 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) → 26~29R 안내 (0d27730 기준, REQ-164~170) → 31~40R 안내 (332cf00 기준, REQ-171~177) → PC 조작·성장 표시 (7d5cadc 기준, REQ-178~182) → 특화 재확인 개선 (66bc9da 기준, REQ-183~187) → 재생·권능 조작 (d2fb69a 기준, REQ-188~193) → 저장 원문 보호·교전 표시 (7e7331e 기준, REQ-209~212) |
-| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 저장 복구 수정 SHA는 `git log -1 --format=%H -- king/recovery.test.mjs`. 재생·권능 개선 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/pc-skip/verify.sh` |
+| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.26`. 저장 복구 수정 SHA는 `git log -1 --format=%H -- king/recovery.test.mjs`. 재생·권능 개선 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/pc-skip/verify.sh` |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,540,752 bytes, SHA256 9b84fe697ff140b767f063334e0fc7e3dc5a59e658767850d36813659f5daf8a) |
+| 로컬 단일 파일 | node build.mjs → dist/Demon-Lord-v0.12.26.html · 7,582,614 bytes · SHA256 7773fa0edea3bc49b91335a5eeed84626411889f78fb51c91aede4f6c5f1c2a0 |
 | 과거 v0.12.22 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
 | 검수 상태 | 기본 199·추가 26·탐색 39 통과, 권능 독립 검수 17건·PC 입력 65건 통과. 사람 PC 체감 미검증, 출시 차단 |
