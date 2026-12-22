@@ -1,0 +1,1313 @@
+{
+  "mode": "final",
+  "browser": "156.0.8078.129",
+  "build": "5f19d9b637e63e0c88c44dc8850e2065a86bfb4b6047f2ea4b9d8481c5dda92a",
+  "seed": 179,
+  "cases": [
+    {
+      "width": 1280,
+      "height": 720,
+      "checks": [
+        "no funds and unmet prerequisite, open/close preserves save",
+        "N, keyboard tab navigation, Enter, Escape",
+        "training I-IV and luck-advanced via visible controls, no repeat charge",
+        "auto-equip, switch, unequip, re-equip, unmet party, save and reopen",
+        "battle locks, auto pause/resume and manual pause retained"
+      ],
+      "focus": [
+        [
+          "nodeTab:1",
+          "nodeTab:1"
+        ],
+        [
+          "learn:0",
+          "inspectNode:0"
+        ],
+        [
+          "learn:1",
+          "inspectNode:1"
+        ],
+        [
+          "learn:2",
+          "inspectNode:2"
+        ],
+        [
+          "learn:3",
+          "inspectNode:3"
+        ],
+        [
+          "learn:4",
+          "inspectNode:4"
+        ],
+        [
+          "learn:42",
+          "inspectNode:10"
+        ],
+        [
+          "nodeTab:1",
+          "nodeTab:1"
+        ],
+        [
+          "pickPact:5",
+          "pickPact:5"
+        ],
+        [
+          "learn:10",
+          "pickPact:0"
+        ],
+        [
+          "learn:11",
+          "pickPact:0"
+        ],
+        [
+          "learn:14",
+          "pickPact:1"
+        ],
+        [
+          "equipPact:1",
+          "pickPact:1"
+        ],
+        [
+          "equipPact:1",
+          "pickPact:1"
+        ],
+        [
+          "equipPact:0",
+          "pickPact:0"
+        ]
+      ],
+      "ledger": [
+        {
+          "stage": "learn:0",
+          "nodes": [
+            "training1"
+          ],
+          "stones": 29,
+          "pact": null,
+          "rate": 5,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:1",
+          "nodes": [
+            "training1",
+            "training2"
+          ],
+          "stones": 27,
+          "pact": null,
+          "rate": 10,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:2",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3"
+          ],
+          "stones": 24,
+          "pact": null,
+          "rate": 15,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:3",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4"
+          ],
+          "stones": 19,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:4",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck"
+          ],
+          "stones": 18,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:42",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "luck2"
+          ],
+          "stones": 15,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "previews",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "luck2"
+          ],
+          "stones": 15,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "afterPactEnter",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "luck2"
+          ],
+          "stones": 15,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:10",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "luck2"
+          ],
+          "stones": 14,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:11",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "luck2"
+          ],
+          "stones": 11,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:14",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "equipPact:1",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": "elite",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "equipPact:1",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "equipPact:0",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "reload",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        }
+      ],
+      "geometry": [
+        {
+          "stage": "zero",
+          "w": 1040,
+          "h": 655,
+          "scrollX": 0,
+          "scrollY": 0,
+          "visible": true
+        },
+        {
+          "stage": "training",
+          "w": 1040,
+          "h": 659,
+          "scrollX": 0,
+          "scrollY": 0,
+          "visible": true
+        },
+        {
+          "stage": "oath",
+          "w": 1040,
+          "h": 600,
+          "scrollX": 0,
+          "scrollY": 0,
+          "visible": true
+        }
+      ],
+      "status": {
+        "total0": true,
+        "short": "군단 훈련 Ⅰ · 강화 경험치 적립 +5% · 인원 무관 훈련 적립 0 / 100 · 100마다 강화 재료 +1 LV 1개 · 1개 부족",
+        "locked": "군단 훈련 Ⅱ · 강화 경험치 적립 +5% · 인원 무관 훈련 적립 0 / 100 · 100마다 강화 재료 +1 LV 군단 훈련 Ⅰ 필요",
+        "inactive": "정예 근위대 · 5~6명 · 장착 · 조건 미충족 해제",
+        "active": "고독한 군주 · 4명 이하 · 4명 적용 중 해제",
+        "total9": true,
+        "lock": "각인 연구 · 능력치 각인의 이점 10% 강화 원정이 끝나도 유지 · 종료 후 무료 초기화 가능 1개 · 전투 후 해금",
+        "trainingLegend": "전체 노드 9 / 48 · 훈련 6 / 16 · 전투 종료 후 변경 가능"
+      },
+      "tabs": [
+        "BODY",
+        "nodeTab:0",
+        "nodeTab:1"
+      ],
+      "modified": [
+        {
+          "key": "Control+Space",
+          "after": {
+            "nodes": [],
+            "stones": 30,
+            "pact": null,
+            "rate": 0,
+            "phase": "prep",
+            "history": 0
+          }
+        },
+        {
+          "key": "Control+Enter",
+          "after": {
+            "nodes": [],
+            "stones": 30,
+            "pact": null,
+            "rate": 0,
+            "phase": "prep",
+            "history": 0
+          }
+        }
+      ],
+      "previews": [
+        {
+          "id": "lone",
+          "eligible": 4,
+          "text": "고독한 군주 · 4명 이하 · 미해금 장착",
+          "button": "고독한 군주 0 / 4 · 대상 4명"
+        },
+        {
+          "id": "elite",
+          "eligible": 0,
+          "text": "정예 근위대 · 5~6명 · 미해금 장착",
+          "button": "정예 근위대 0 / 4 · 조건 미충족"
+        },
+        {
+          "id": "legion",
+          "eligible": 0,
+          "text": "대군주의 행진 · 7~8명 · 미해금 장착",
+          "button": "대군주의 행진 0 / 4 · 조건 미충족"
+        },
+        {
+          "id": "nameless",
+          "eligible": 4,
+          "text": "무명의 반란 · 일반 병사만 · 미해금 장착",
+          "button": "무명의 반란 0 / 4 · 대상 4명"
+        },
+        {
+          "id": "kin",
+          "eligible": 0,
+          "text": "혈통의 결속 · 같은 종족 3명 이상인 병사 · 미해금 장착",
+          "button": "혈통의 결속 0 / 4 · 조건 미충족"
+        },
+        {
+          "id": "union",
+          "eligible": 0,
+          "text": "혼돈의 연합 · 다섯 종족 출전 · 미해금 장착",
+          "button": "혼돈의 연합 0 / 4 · 조건 미충족"
+        },
+        {
+          "id": "undying",
+          "eligible": 4,
+          "text": "불멸의 군단 · 모든 병사 · 미해금 장착",
+          "button": "불멸의 군단 0 / 4 · 대상 4명"
+        },
+        {
+          "id": "greed",
+          "eligible": 0,
+          "text": "탐욕의 문 · 이번 웨이브 소환 실패 시 · 미해금 장착",
+          "button": "탐욕의 문 0 / 4 · 조건 미충족"
+        }
+      ],
+      "afterPactEnter": true
+    },
+    {
+      "width": 1600,
+      "height": 900,
+      "checks": [
+        "no funds and unmet prerequisite, open/close preserves save",
+        "N, keyboard tab navigation, Enter, Escape",
+        "training I-IV and luck-advanced via visible controls, no repeat charge",
+        "auto-equip, switch, unequip, re-equip, unmet party, save and reopen",
+        "battle locks, auto pause/resume and manual pause retained"
+      ],
+      "focus": [
+        [
+          "nodeTab:1",
+          "nodeTab:1"
+        ],
+        [
+          "learn:0",
+          "inspectNode:0"
+        ],
+        [
+          "learn:1",
+          "inspectNode:1"
+        ],
+        [
+          "learn:2",
+          "inspectNode:2"
+        ],
+        [
+          "learn:3",
+          "inspectNode:3"
+        ],
+        [
+          "learn:4",
+          "inspectNode:4"
+        ],
+        [
+          "learn:42",
+          "inspectNode:10"
+        ],
+        [
+          "nodeTab:1",
+          "nodeTab:1"
+        ],
+        [
+          "pickPact:5",
+          "pickPact:5"
+        ],
+        [
+          "learn:10",
+          "pickPact:0"
+        ],
+        [
+          "learn:11",
+          "pickPact:0"
+        ],
+        [
+          "learn:14",
+          "pickPact:1"
+        ],
+        [
+          "equipPact:1",
+          "pickPact:1"
+        ],
+        [
+          "equipPact:1",
+          "pickPact:1"
+        ],
+        [
+          "equipPact:0",
+          "pickPact:0"
+        ]
+      ],
+      "ledger": [
+        {
+          "stage": "learn:0",
+          "nodes": [
+            "training1"
+          ],
+          "stones": 29,
+          "pact": null,
+          "rate": 5,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:1",
+          "nodes": [
+            "training1",
+            "training2"
+          ],
+          "stones": 27,
+          "pact": null,
+          "rate": 10,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:2",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3"
+          ],
+          "stones": 24,
+          "pact": null,
+          "rate": 15,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:3",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4"
+          ],
+          "stones": 19,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:4",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck"
+          ],
+          "stones": 18,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:42",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "luck2"
+          ],
+          "stones": 15,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "previews",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "luck2"
+          ],
+          "stones": 15,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "afterPactEnter",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "luck2"
+          ],
+          "stones": 15,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:10",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "luck2"
+          ],
+          "stones": 14,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:11",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "luck2"
+          ],
+          "stones": 11,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:14",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "equipPact:1",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": "elite",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "equipPact:1",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "equipPact:0",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "reload",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        }
+      ],
+      "geometry": [
+        {
+          "stage": "zero",
+          "w": 1040,
+          "h": 736,
+          "scrollX": 0,
+          "scrollY": 0,
+          "visible": true
+        },
+        {
+          "stage": "training",
+          "w": 1040,
+          "h": 740,
+          "scrollX": 0,
+          "scrollY": 0,
+          "visible": true
+        },
+        {
+          "stage": "oath",
+          "w": 1040,
+          "h": 600,
+          "scrollX": 0,
+          "scrollY": 0,
+          "visible": true
+        }
+      ],
+      "status": {
+        "total0": true,
+        "short": "군단 훈련 Ⅰ · 강화 경험치 적립 +5% · 인원 무관 훈련 적립 0 / 100 · 100마다 강화 재료 +1 LV 1개 · 1개 부족",
+        "locked": "군단 훈련 Ⅱ · 강화 경험치 적립 +5% · 인원 무관 훈련 적립 0 / 100 · 100마다 강화 재료 +1 LV 군단 훈련 Ⅰ 필요",
+        "inactive": "정예 근위대 · 5~6명 · 장착 · 조건 미충족 해제",
+        "active": "고독한 군주 · 4명 이하 · 4명 적용 중 해제",
+        "total9": true,
+        "lock": "각인 연구 · 능력치 각인의 이점 10% 강화 원정이 끝나도 유지 · 종료 후 무료 초기화 가능 1개 · 전투 후 해금",
+        "trainingLegend": "전체 노드 9 / 48 · 훈련 6 / 16 · 전투 종료 후 변경 가능"
+      },
+      "tabs": [
+        "BODY",
+        "nodeTab:0",
+        "nodeTab:1"
+      ],
+      "modified": [
+        {
+          "key": "Control+Space",
+          "after": {
+            "nodes": [],
+            "stones": 30,
+            "pact": null,
+            "rate": 0,
+            "phase": "prep",
+            "history": 0
+          }
+        },
+        {
+          "key": "Control+Enter",
+          "after": {
+            "nodes": [],
+            "stones": 30,
+            "pact": null,
+            "rate": 0,
+            "phase": "prep",
+            "history": 0
+          }
+        }
+      ],
+      "previews": [
+        {
+          "id": "lone",
+          "eligible": 4,
+          "text": "고독한 군주 · 4명 이하 · 미해금 장착",
+          "button": "고독한 군주 0 / 4 · 대상 4명"
+        },
+        {
+          "id": "elite",
+          "eligible": 0,
+          "text": "정예 근위대 · 5~6명 · 미해금 장착",
+          "button": "정예 근위대 0 / 4 · 조건 미충족"
+        },
+        {
+          "id": "legion",
+          "eligible": 0,
+          "text": "대군주의 행진 · 7~8명 · 미해금 장착",
+          "button": "대군주의 행진 0 / 4 · 조건 미충족"
+        },
+        {
+          "id": "nameless",
+          "eligible": 4,
+          "text": "무명의 반란 · 일반 병사만 · 미해금 장착",
+          "button": "무명의 반란 0 / 4 · 대상 4명"
+        },
+        {
+          "id": "kin",
+          "eligible": 0,
+          "text": "혈통의 결속 · 같은 종족 3명 이상인 병사 · 미해금 장착",
+          "button": "혈통의 결속 0 / 4 · 조건 미충족"
+        },
+        {
+          "id": "union",
+          "eligible": 0,
+          "text": "혼돈의 연합 · 다섯 종족 출전 · 미해금 장착",
+          "button": "혼돈의 연합 0 / 4 · 조건 미충족"
+        },
+        {
+          "id": "undying",
+          "eligible": 4,
+          "text": "불멸의 군단 · 모든 병사 · 미해금 장착",
+          "button": "불멸의 군단 0 / 4 · 대상 4명"
+        },
+        {
+          "id": "greed",
+          "eligible": 0,
+          "text": "탐욕의 문 · 이번 웨이브 소환 실패 시 · 미해금 장착",
+          "button": "탐욕의 문 0 / 4 · 조건 미충족"
+        }
+      ],
+      "afterPactEnter": true
+    },
+    {
+      "width": 1152,
+      "height": 648,
+      "checks": [
+        "no funds and unmet prerequisite, open/close preserves save",
+        "N, keyboard tab navigation, Enter, Escape",
+        "training I-IV and luck-advanced via visible controls, no repeat charge",
+        "auto-equip, switch, unequip, re-equip, unmet party, save and reopen",
+        "battle locks, auto pause/resume and manual pause retained"
+      ],
+      "focus": [
+        [
+          "nodeTab:1",
+          "nodeTab:1"
+        ],
+        [
+          "learn:0",
+          "inspectNode:0"
+        ],
+        [
+          "learn:1",
+          "inspectNode:1"
+        ],
+        [
+          "learn:2",
+          "inspectNode:2"
+        ],
+        [
+          "learn:3",
+          "inspectNode:3"
+        ],
+        [
+          "learn:4",
+          "inspectNode:4"
+        ],
+        [
+          "learn:42",
+          "inspectNode:10"
+        ],
+        [
+          "nodeTab:1",
+          "nodeTab:1"
+        ],
+        [
+          "pickPact:5",
+          "pickPact:5"
+        ],
+        [
+          "learn:10",
+          "pickPact:0"
+        ],
+        [
+          "learn:11",
+          "pickPact:0"
+        ],
+        [
+          "learn:14",
+          "pickPact:1"
+        ],
+        [
+          "equipPact:1",
+          "pickPact:1"
+        ],
+        [
+          "equipPact:1",
+          "pickPact:1"
+        ],
+        [
+          "equipPact:0",
+          "pickPact:0"
+        ]
+      ],
+      "ledger": [
+        {
+          "stage": "learn:0",
+          "nodes": [
+            "training1"
+          ],
+          "stones": 29,
+          "pact": null,
+          "rate": 5,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:1",
+          "nodes": [
+            "training1",
+            "training2"
+          ],
+          "stones": 27,
+          "pact": null,
+          "rate": 10,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:2",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3"
+          ],
+          "stones": 24,
+          "pact": null,
+          "rate": 15,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:3",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4"
+          ],
+          "stones": 19,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:4",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck"
+          ],
+          "stones": 18,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:42",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "luck2"
+          ],
+          "stones": 15,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "previews",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "luck2"
+          ],
+          "stones": 15,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "afterPactEnter",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "luck2"
+          ],
+          "stones": 15,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:10",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "luck2"
+          ],
+          "stones": 14,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:11",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "luck2"
+          ],
+          "stones": 11,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "learn:14",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "equipPact:1",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": "elite",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "equipPact:1",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": null,
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "equipPact:0",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        },
+        {
+          "stage": "reload",
+          "nodes": [
+            "training1",
+            "training2",
+            "training3",
+            "training4",
+            "luck",
+            "lone-1",
+            "lone-2",
+            "elite-1",
+            "luck2"
+          ],
+          "stones": 10,
+          "pact": "lone",
+          "rate": 20,
+          "phase": "prep",
+          "history": 0
+        }
+      ],
+      "geometry": [
+        {
+          "stage": "zero",
+          "w": 1040,
+          "h": 616,
+          "scrollX": 0,
+          "scrollY": 6,
+          "visible": true
+        },
+        {
+          "stage": "training",
+          "w": 1040,
+          "h": 616,
+          "scrollX": 0,
+          "scrollY": 11,
+          "visible": true
+        },
+        {
+          "stage": "oath",
+          "w": 1040,
+          "h": 600,
+          "scrollX": 0,
+          "scrollY": 0,
+          "visible": true
+        }
+      ],
+      "status": {
+        "total0": true,
+        "short": "군단 훈련 Ⅰ · 강화 경험치 적립 +5% · 인원 무관 훈련 적립 0 / 100 · 100마다 강화 재료 +1 LV 1개 · 1개 부족",
+        "locked": "군단 훈련 Ⅱ · 강화 경험치 적립 +5% · 인원 무관 훈련 적립 0 / 100 · 100마다 강화 재료 +1 LV 군단 훈련 Ⅰ 필요",
+        "inactive": "정예 근위대 · 5~6명 · 장착 · 조건 미충족 해제",
+        "active": "고독한 군주 · 4명 이하 · 4명 적용 중 해제",
+        "total9": true,
+        "lock": "각인 연구 · 능력치 각인의 이점 10% 강화 원정이 끝나도 유지 · 종료 후 무료 초기화 가능 1개 · 전투 후 해금",
+        "trainingLegend": "전체 노드 9 / 48 · 훈련 6 / 16 · 전투 종료 후 변경 가능"
+      },
+      "scrolled": 6,
+      "tabs": [
+        "BODY",
+        "DIALOG",
+        "nodeTab:0",
+        "nodeTab:1"
+      ],
+      "modified": [
+        {
+          "key": "Control+Space",
+          "after": {
+            "nodes": [],
+            "stones": 30,
+            "pact": null,
+            "rate": 0,
+            "phase": "prep",
+            "history": 0
+          }
+        },
+        {
+          "key": "Control+Enter",
+          "after": {
+            "nodes": [],
+            "stones": 30,
+            "pact": null,
+            "rate": 0,
+            "phase": "prep",
+            "history": 0
+          }
+        }
+      ],
+      "previews": [
+        {
+          "id": "lone",
+          "eligible": 4,
+          "text": "고독한 군주 · 4명 이하 · 미해금 장착",
+          "button": "고독한 군주 0 / 4 · 대상 4명"
+        },
+        {
+          "id": "elite",
+          "eligible": 0,
+          "text": "정예 근위대 · 5~6명 · 미해금 장착",
+          "button": "정예 근위대 0 / 4 · 조건 미충족"
+        },
+        {
+          "id": "legion",
+          "eligible": 0,
+          "text": "대군주의 행진 · 7~8명 · 미해금 장착",
+          "button": "대군주의 행진 0 / 4 · 조건 미충족"
+        },
+        {
+          "id": "nameless",
+          "eligible": 4,
+          "text": "무명의 반란 · 일반 병사만 · 미해금 장착",
+          "button": "무명의 반란 0 / 4 · 대상 4명"
+        },
+        {
+          "id": "kin",
+          "eligible": 0,
+          "text": "혈통의 결속 · 같은 종족 3명 이상인 병사 · 미해금 장착",
+          "button": "혈통의 결속 0 / 4 · 조건 미충족"
+        },
+        {
+          "id": "union",
+          "eligible": 0,
+          "text": "혼돈의 연합 · 다섯 종족 출전 · 미해금 장착",
+          "button": "혼돈의 연합 0 / 4 · 조건 미충족"
+        },
+        {
+          "id": "undying",
+          "eligible": 4,
+          "text": "불멸의 군단 · 모든 병사 · 미해금 장착",
+          "button": "불멸의 군단 0 / 4 · 대상 4명"
+        },
+        {
+          "id": "greed",
+          "eligible": 0,
+          "text": "탐욕의 문 · 이번 웨이브 소환 실패 시 · 미해금 장착",
+          "button": "탐욕의 문 0 / 4 · 조건 미충족"
+        }
+      ],
+      "afterPactEnter": true
+    }
+  ],
+  "errors": []
+}

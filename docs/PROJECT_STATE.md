@@ -1,6 +1,6 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신일 2026-12-22 KST · v0.12.25 P13 보통 31~39R 성장·권능 표시와 4·4 수동 배치 반영. 별도 1,800판에서 40R 23/67→47/70승, 60R 12→16완주. 공개판 v0.12.22 유지.
+갱신일 2026-12-22 KST · v0.12.25 P13 · PC 조작 및 전략 선택 편의성을 우선한다. 단축키 오입력 방지와 노드·서약 확인 개선. 공개판 v0.12.22 유지.
 
 | 구분 | 확인한 상태 |
 |---|---|
@@ -8,17 +8,25 @@
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
 | 현재 작업 기준 | `codex/demon-lord-v0.12.25` — 최신 v0.12.24의 10ea2e0에서 분기한 개발 후보, 공개판 아님 |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.24` / `10ea2e0d4ada509bc0928299b25fe256c48f9034` |
-| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) → 26~29R 안내 (0d27730 기준, REQ-164~170) → 31~40R 안내 (332cf00 기준, REQ-171~177) |
-| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 31~40R 반영 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/balance-search/growth40/plan.json` |
+| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) → 26~29R 안내 (0d27730 기준, REQ-164~170) → 31~40R 안내 (332cf00 기준, REQ-171~177) → PC 조작·성장 표시 (7d5cadc 기준, REQ-178~182) |
+| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. PC 조작 개선 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/pc-flow/verify.sh` |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,531,376 bytes, SHA256 ba45177fc082c7563b7bed8890015b25406af6901b9edf72848ba0785316cb93) |
+| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,534,148 bytes, SHA256 5f19d9b637e63e0c88c44dc8850e2065a86bfb4b6047f2ea4b9d8481c5dda92a) |
 | 과거 v0.12.22 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
-| 검수 상태 | 기본 199·추가 26·탐색 39 통과, PC 자동 조작 17건 통과. 사람 PC 체감 미검증, 출시 차단 |
+| 검수 상태 | 기본 199·추가 26·탐색 39 통과, PC 입력 독립 검사 65건 통과. 사람 PC 체감 미검증, 출시 차단 |
 
+
+## PC 조작과 성장 단계 점검 · REQ-178~182 · 2026-12-22 KST
+
+- 기준 7d5cadce1c5af00c9ae1f0d9f37d67e6ee42ecd6. 사용자 최신 지시로 직전 4순위인 PC 플레이 체감·전략 선택 편의성을 먼저 진행한다. [실행 근거](validation/v0.12.25/pc-flow/README.md) · [원정](validation/v0.12.25/pc-flow/play/README.md) · [독립 검수](validation/v0.12.25/pc-flow/qa/README.md).
+- 전투·소환·마석이 잘못 실행되던 키 조합과 충전 중 창 전환을 수정했다. 노드 선택 초점을 유지하고 해금 진행도, 서약 대상 수와 발동 조건을 표시한다. 게임 변경은 king/ui.mjs에 한정했다.
+- 보통 0노드 시드 1·3의 20·40R 종료까지 기준판과 수정판 각 60전이 일치했다. 시드 3에서 마석 28개를 설정한 별도 8노드 원정은 첫 3성 21→19R, 둘 다 40R 탈락이었다. 노드가 늘 때마다 도달 라운드가 늘어난다고 가정하지 않는다.
+- 다음은 보통 PC에서 특화를 미루면 13회 반복된 확인과 빠른 스킵·권능 선택 시점의 사용자 안내를 검토한다. 사람의 PC 체감과 보통 UI 60R 완주는 미검증이다. 47~49R·55R 밸런스 개입은 보류한다.
+- 활성 182건 중 VERIFIED 154건. TODO 5, IN_PROGRESS 1, IMPLEMENTED 10, BLOCKED 12. REQ-90은 진행 중이며 REQ-139는 차단을 유지한다. 아래 이전 차수의 우선순위는 이 지시로 갱신했다.
 
 ## 31~39R 성장과 40R 카인전 · REQ-171~177 · 2026-12-22 KST
 

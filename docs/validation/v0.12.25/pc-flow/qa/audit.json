@@ -1,0 +1,58 @@
+{
+  "base": "7d5cadce1c5af00c9ae1f0d9f37d67e6ee42ecd6",
+  "before": "ba45177fc082c7563b7bed8890015b25406af6901b9edf72848ba0785316cb93",
+  "after": "5f19d9b637e63e0c88c44dc8850e2065a86bfb4b6047f2ea4b9d8481c5dda92a",
+  "sameOuterHTML": true,
+  "modules": 107,
+  "changed": [
+    "dl/king/ui.mjs"
+  ],
+  "tracked": 200,
+  "sourceChanges": [
+    "king/ui.mjs"
+  ],
+  "input": {
+    "before": 13,
+    "after": 33,
+    "fixed": [
+      "Control+f",
+      "Control+m",
+      "Control+n",
+      "Control+s",
+      "Meta+b",
+      "Alt+f",
+      "Control+Space",
+      "IME composition",
+      "IME keyCode 229",
+      "hold Space / n / release",
+      "hold Space / b / release",
+      "hold Space / s / release",
+      "hold Space / Tab / release",
+      "hold Space / Escape / release",
+      "hold Space / mouse / release",
+      "hold Space / focus moves / release",
+      "Tab to button / Space",
+      "Tab to shop / Space",
+      "settings slider / N",
+      "battle / Ctrl+Space"
+    ]
+  },
+  "focusKept": [
+    "nodeTab:1",
+    "pickPact:2",
+    "pickPact:4",
+    "nodeTab:0",
+    "nodeTab:1"
+  ],
+  "focus": {
+    "before": 4,
+    "after": 8,
+    "fixed": [
+      ".gate Control+Space",
+      "#go Control+Space",
+      "#shop Control+Space",
+      "#stoneBank Control+Space"
+    ]
+  },
+  "enterChecks": 24
+}

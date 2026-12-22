@@ -37,6 +37,7 @@ import { timeline } from './motion.mjs'
 import { activeCount, type, summary } from './tactics.mjs'
 import * as R from './run.mjs'
 import * as C from '../campaign.mjs'
+import { field } from '../game.mjs'
 import { formation, spawn, damageFactor } from '../battle.mjs'
 import { ico } from './icons.mjs'
 import { branches, families, foeInfo, role, skillText, dress, myth, enemies } from './roster.mjs'
@@ -419,6 +420,7 @@ function updateBank() {
 function nodeStatus(n) {
   if (R.has(s, n.id)) return '해금 완료'
   if (n.requires && !R.has(s, n.requires)) return n.cost + '개 · 잠김'
+  if (played) return n.cost + '개 · 전투 후 해금'
   return s.stones >= n.cost ? n.cost + '개 · 해금' : n.cost + '개 · ' + (n.cost - s.stones) + '개 부족'
 }
 import {pacts,activePact,pactRank} from './pacts.mjs'
@@ -430,14 +432,23 @@ const branchesMap = [
 ]
 function pactMap(){
  const p=pacts[selectedPact],rank=pactRank(s,p.id),on=activePact(s)===p
- const count=s.army.filter(u=>p.accept(u,s.army,s)).length
- const choices=pacts.map((o,i)=>btn('pickPact:'+i,ico(o.icon,24)+o.name+'<small>'+(o===activePact(s)?'장착 · ':'')+pactRank(s,o.id)+' / 4</small>',o===activePact(s)?'equipped17':i===selectedPact?'view17':'tool')).join('')
+ // Preview the same opening lineup and conditions used for the combat bonuses.
+ const team=field(s)
+ const targets=pacts.map(o=>team.filter(u=>o.accept(u,team,s)).length)
+ const count=targets[selectedPact]
+ const state=on?(count?count+'명 적용 중':'장착 · 조건 미충족'):rank?'미장착':'미해금'
+ const choices=pacts.map((o,i)=>{
+   const equipped=o===activePact(s)
+   const scope=targets[i]?'대상 '+targets[i]+'명':'조건 미충족'
+   const detail=(equipped?'장착 · ':'')+pactRank(s,o.id)+' / '+o.effects.length+' · '+scope
+   return btn('pickPact:'+i,ico(o.icon,24)+o.name+'<small>'+detail+'</small>',equipped?'equipped17':i===selectedPact?'view17':'tool')
+ }).join('')
  const steps=p.effects.map((e,i)=>{
  const j=R.allNodes.findIndex(node=>node.id===p.id+'-'+(i+1)),n=R.allNodes[j]
  return '<div class="'+(i<rank?'owned':'')+'">'+(i+1)+' · '+e.replace(/공격 간격 −(\d+)%/,'공격 주기 $1% 단축')+btn('learn:'+j,i<rank?'✓ 보유':i>rank?'잠김':s.stones<n.cost?'마석 '+n.cost+'개 필요':n.cost+' 마석 해금','hot',!R.canLearn(s,j)||!!played)+'</div>'
  }).join('')
  return `<p class="legend17">서약은 한 계열만 장착할 수 있습니다. 마석으로 단계를 열고 편성 조건을 맞추면 효과가 적용됩니다.</p><div class="pactMap"><div class="oaths">${choices}</div>
- <div class="oathInfo"><div><strong>${p.name}</strong> · ${p.condition} · ${on?count+'명 적용 중':rank?'미장착':'미해금'} ${btn('equipPact:'+selectedPact,on?'해제':'장착',on?'tool':'hot',!rank||!!played)}</div>
+ <div class="oathInfo"><div><strong>${p.name}</strong> · ${p.condition} · ${state} ${btn('equipPact:'+selectedPact,on?'해제':'장착',on?'tool':'hot',!rank||!!played)}</div>
  ${steps}<small>${played?'전투 종료 후 변경 가능':'한 번에 한 계열만 적용 · 미장착 상태에서 해금하면 자동 장착'}</small></div></div>`
 }
 
@@ -459,7 +470,7 @@ function nodeMap() {
     buttons.push(`<button class="talent ${state}" data-act="inspectNode:${i}" style="left:${x}%;top:${y}%" aria-pressed="${i===selectedNode}" aria-label="${n.name} · ${nodeStatus(n)}">
       <span>${ico(icon,30)}<b>${owned?'✓':n.cost}</b></span>${name}</button>`)
   })
-  return `<p class="legend17">훈련 ${R.coreNodes.filter(n=>R.has(s,n.id)).length} / ${R.coreNodes.length} 해금　·　회색 미해금　·　금색 해금 가능</p><div class="realmMap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${links.join('')}</svg>
+  return `<p class="legend17">전체 노드 ${s.nodes.length} / ${R.allNodes.length}　·　훈련 ${R.coreNodes.filter(n=>R.has(s,n.id)).length} / ${R.coreNodes.length}　·　${played?'전투 종료 후 변경 가능':'회색 미해금　·　금색 해금 가능'}</p><div class="realmMap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${links.join('')}</svg>
     <div class="realmHeart">${ico('king',52)}</div>${buttons.join('')}</div>`
 }
 function nodeDetail(){
@@ -471,13 +482,11 @@ function nodeDetail(){
     <small>${selectedNode<4?'훈련 적립 '+s.trainingCredit+' / 100 · 100마다 강화 재료 +1 LV':'원정이 끝나도 유지 · 종료 후 무료 초기화 가능'}</small></div>
     ${btn('learn:'+R.allNodes.indexOf(n),status,'hot',!R.canLearn(s,R.allNodes.indexOf(n))||!!played)}</div>`
 }
-function stoneGuide() {
+function stoneGuide(focusAction = 'closeNodes') {
   if (!nodePane.open) {
     resumeAfterNodes = played && !paused
     if (resumeAfterNodes) pause()
     refreshOffer = false
-  }
-  if (!nodePane.open) {
     pactTab=false
     selectedNode=-1
     selectedPact=Math.max(0,pacts.indexOf(activePact(s)))
@@ -491,7 +500,9 @@ function stoneGuide() {
 
  ${s.phase === 'end' && s.nodes.length ? btn('refundNodes', '전체 초기화', 'tool') : ''} ${btn('closeNodes', '돌아가기', 'tool')}`
   if (!nodePane.open) nodePane.showModal()
-  nodePane.querySelector('[data-act=closeNodes]').focus({preventScroll:true})
+  // Rebuild without sending Enter to Close or to the next paid upgrade.
+  const target = nodePane.querySelector('[data-act="' + focusAction + '"]')
+  target.focus({preventScroll:true})
 }
 nodePane.onclose = () => {
   if (refreshOffer && !s.pending && !talk && !played && promptPractice()) {
@@ -1363,8 +1374,10 @@ function summonEntrance(u, duration) {
 }
 const diceView=mountDice($('#diceBoard'),()=>opt)
 let rolling = false, chargeStart=null, chargeFrame, power=0, resultTimer, finishRoll
+let spaceCharging = false
 function cancelCharge(){
  cancelAnimationFrame(chargeFrame)
+ spaceCharging=false
  chargeStart=null;diceView.charge(0)
 }
 function beginCharge(){
@@ -3426,9 +3439,9 @@ const actions = {
   },
   restart,
   stoneGuide,
-  nodeTab(i){pactTab=!!i;stoneGuide()},
-  pickPact(i){selectedPact=i;stoneGuide()},
-  equipPact(i){if(!played&&R.setPact(s,i)){save();refreshOffer=true;updateBank();stoneGuide()}},
+  nodeTab(i){pactTab=!!i;stoneGuide('nodeTab:'+i)},
+  pickPact(i){selectedPact=i;stoneGuide('pickPact:'+i)},
+  equipPact(i){if(!played&&R.setPact(s,i)){save();refreshOffer=true;updateBank();stoneGuide('pickPact:'+i)}},
   inspectNode(i) {
     selectedNode=i
     for (const node of nodePane.querySelectorAll('.talent'))
@@ -3444,6 +3457,7 @@ const actions = {
       n +
       '개를 돌려받습니다. 다음 원정은 출전 8칸으로 시작합니다.</p>' +
       row(btn('stoneGuide', '취소', 'tool'), btn('resetNodes', '초기화 확정', 'hot'))
+    nodePane.querySelector('[data-act=stoneGuide]').focus()
   },
   resetNodes() {
     if (R.resetNodes(s)) {
@@ -3471,7 +3485,7 @@ const actions = {
     sound(1)
     if (nodePane.open) {
       refreshOffer = true
-      stoneGuide()
+      stoneGuide(pactTab ? 'pickPact:' + selectedPact : 'inspectNode:' + selectedNode)
       if (s.phase === 'end') restartEnd()
     } else restartEnd()
   },
@@ -3499,29 +3513,65 @@ document.addEventListener('click', (e) => {
   actions[k](...args.map(Number))
 })
 const diceGate=$('.gate')
+function ignoreShortcut(e) {
+  return e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.isComposing ||
+    e.keyCode === 229 || e.target.isContentEditable ||
+    (e.key !== 'Escape' && e.target.matches?.('input, textarea, select'))
+}
+function canChargeWithSpace() {
+  return !played && !talk && !veil.className && !$('dialog[open]') && !$('#screen').inert &&
+    !sideBack && !drag && !carrying && s.phase === 'prep' && !s.offer && !s.pending && !s.dice
+}
+function cancelSpaceCharge() {
+  if (spaceCharging) cancelCharge()
+}
 diceGate.onpointerdown=e=>{if(e.button===0&&e.isPrimary)beginCharge()}
-diceGate.onpointerleave=diceGate.onpointercancel=cancelCharge
+diceGate.onpointerleave=diceGate.onpointercancel=()=>{if(!spaceCharging)cancelCharge()}
 window.addEventListener('blur',cancelCharge)
+window.addEventListener('focusin',cancelSpaceCharge)
 diceGate.onclick=releaseCharge
 window.addEventListener('pointerdown',e=>{
+ cancelSpaceCharge()
  if(rolling&&e.button===0){e.preventDefault();e.stopImmediatePropagation();finishRoll?finishRoll():diceView.skip()}
 },true)
 window.addEventListener('keydown',e=>{
- if(e.code!=='Space')return
- if(rolling){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)finishRoll?finishRoll():diceView.skip();return}
- if(!played&&!talk&&!veil.className&&!nodePane.open&&!$('#screen').inert&&!sideBack&&!drag&&!carrying&&s.phase==='prep'&&!s.offer&&!s.pending){
-  e.preventDefault();e.stopImmediatePropagation()
-  if(!e.repeat)beginCharge()
- }
+  const ignored = ignoreShortcut(e)
+  if (e.code !== 'Space' || ignored) {
+    cancelSpaceCharge()
+    // Browsers can still generate a native button click after a modified key.
+    if (ignored && e.target.matches?.('button') &&
+        (e.code === 'Space' || e.key === 'Enter')) e.preventDefault()
+    return
+  }
+  if ($('dialog[open]')) return
+  if (rolling) {
+    e.preventDefault()
+    e.stopImmediatePropagation()
+    if (!e.repeat) finishRoll ? finishRoll() : diceView.skip()
+    return
+  }
+  // Space activates a focused control. On the board it charges the dice.
+  if (e.target !== diceGate && e.target.matches?.('button:focus-visible, summary, a[href]')) return
+  if (!canChargeWithSpace()) return
+  e.preventDefault()
+  e.stopImmediatePropagation()
+  if (!e.repeat && chargeStart === null) {
+    beginCharge()
+    spaceCharging = chargeStart !== null
+  }
 },true)
 window.addEventListener('keyup',e=>{
- if(e.code==='Space'&&chargeStart!==null){e.preventDefault();releaseCharge()}
+  if (e.code !== 'Space' || !spaceCharging) return
+  if (ignoreShortcut(e) || !canChargeWithSpace()) return cancelCharge()
+  e.preventDefault()
+  releaseCharge()
 })
 $('#shop').onclick = () => (s.offer ? toast('먼저 소환 후보를 선택하세요') : shop())
 $('#settings').onclick = settings
 $('.library').onclick = library
 go.onclick = () => battle()
 document.addEventListener('keydown', (e) => {
+  if (ignoreShortcut(e) || $('dialog[open]')) return
   if (
     e.key === 'Escape' &&
     opt.auto &&
@@ -3533,14 +3583,13 @@ document.addEventListener('keydown', (e) => {
     toast('연속 소환 중지')
     return
   }
-  if (nodePane.open) return
   if (!e.repeat && e.code === 'KeyN' && !rolling && !$('#screen').inert && !drag && !carrying) {
     stoneGuide()
     return
   }
 
   if (talk) return
-  if (e.repeat || rolling || $('#screen').inert || e.target.tagName === 'SELECT') return
+  if (e.repeat || rolling || $('#screen').inert) return
   if (e.key === 'Escape') {
     if (carrying) cancelPick()
     else if (veil.className) back?.()
