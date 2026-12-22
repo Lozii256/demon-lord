@@ -1,0 +1,1592 @@
+{
+  "build": "7f3ccb001bd87e0ec3f069940054827e631759af6c9f59c7ffadd0d90d2b37e6",
+  "browser": "156.0.8078.129",
+  "seed": 20261222,
+  "mode": "normal",
+  "version": "final",
+  "errors": [],
+  "cases": [
+    {
+      "width": 1280,
+      "height": 720,
+      "n": 8,
+      "touch": false,
+      "door": {
+        "box": [
+          1062.7,
+          466.1,
+          197.3,
+          50.7
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "modal": {
+        "box": [
+          325.9,
+          130.1,
+          628.3,
+          459.8
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "list": {
+        "box": [
+          350.7,
+          222,
+          578.7,
+          262.4
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "count": 8,
+      "actions": {
+        "deferStudy": {
+          "box": [
+            350.7,
+            529.4,
+            133.3,
+            38.4
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "snoozeStudy": {
+          "box": [
+            491.9,
+            529,
+            214.7,
+            39.3
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "studyNow": {
+          "box": [
+            714.6,
+            529,
+            214.7,
+            39.3
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      },
+      "swipes": 0,
+      "school": {
+        "box": [
+          194.4,
+          72.8,
+          891.2,
+          574.3
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabs": 8,
+      "doorR2": {
+        "box": [
+          1062.7,
+          466.1,
+          197.3,
+          50.7
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopenedPanel": {
+        "box": [
+          194.4,
+          65,
+          891.2,
+          590
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopen": 8,
+      "reminder": {
+        "box": [
+          699,
+          147.6,
+          151.1,
+          38.4
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reactivated": 1,
+      "applied": true
+    },
+    {
+      "width": 1600,
+      "height": 900,
+      "n": 8,
+      "touch": false,
+      "door": {
+        "box": [
+          1328.3,
+          582.6,
+          246.7,
+          63.4
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "modal": {
+        "box": [
+          407.3,
+          162.6,
+          785.3,
+          574.8
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "list": {
+        "box": [
+          438.3,
+          277.5,
+          723.3,
+          328
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "count": 8,
+      "actions": {
+        "deferStudy": {
+          "box": [
+            438.3,
+            661.8,
+            166.6,
+            48
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "snoozeStudy": {
+          "box": [
+            614.9,
+            661.2,
+            268.4,
+            49.2
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "studyNow": {
+          "box": [
+            893.3,
+            661.2,
+            268.4,
+            49.2
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      },
+      "swipes": 0,
+      "school": {
+        "box": [
+          243,
+          91.1,
+          1114,
+          717.9
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabs": 8,
+      "doorR2": {
+        "box": [
+          1328.3,
+          582.6,
+          246.7,
+          63.4
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopenedPanel": {
+        "box": [
+          243,
+          81.3,
+          1114,
+          737.5
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopen": 8,
+      "reminder": {
+        "box": [
+          873.8,
+          184.5,
+          188.9,
+          48
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reactivated": 1,
+      "applied": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "n": 8,
+      "touch": true,
+      "door": {
+        "box": [
+          399.2,
+          291.7,
+          112.7,
+          29.2
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "modal": {
+        "box": [
+          29.3,
+          0,
+          785.3,
+          579.6
+        ],
+        "hit": true,
+        "inView": false,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "list": {
+        "box": [
+          60.3,
+          114.9,
+          723.3,
+          328
+        ],
+        "hit": true,
+        "inView": false,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "count": 8,
+      "actions": {
+        "deferStudy": {
+          "box": [
+            60.3,
+            498.6,
+            166.6,
+            54
+          ],
+          "hit": false,
+          "inView": false,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "snoozeStudy": {
+          "box": [
+            236.9,
+            498.6,
+            268.4,
+            54
+          ],
+          "hit": false,
+          "inView": false,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "studyNow": {
+          "box": [
+            515.3,
+            498.6,
+            268.4,
+            54
+          ],
+          "hit": false,
+          "inView": false,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      },
+      "swipes": 1,
+      "school": {
+        "box": [
+          8.3,
+          -190,
+          827.5,
+          594.9
+        ],
+        "hit": true,
+        "inView": false,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabs": 8,
+      "doorR2": {
+        "box": [
+          399.2,
+          291.7,
+          112.7,
+          29.2
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopenedPanel": {
+        "box": [
+          8.3,
+          -190,
+          827.5,
+          594.9
+        ],
+        "hit": true,
+        "inView": false,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopen": 8,
+      "reminder": {
+        "box": [
+          444.3,
+          -115.5,
+          140.8,
+          40.1
+        ],
+        "hit": false,
+        "inView": false,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reminderAfterScroll": {
+        "box": [
+          444.3,
+          74.5,
+          140.8,
+          40.1
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reactivated": 1,
+      "applied": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "n": 8,
+      "touch": true,
+      "door": {
+        "box": [
+          297.1,
+          270.7,
+          84.4,
+          22.2
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "modal": {
+        "box": [
+          0,
+          163.5,
+          390,
+          517.1
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "list": {
+        "box": [
+          22.9,
+          271.3,
+          344.1,
+          269.3
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          142
+        ]
+      },
+      "count": 8,
+      "actions": {
+        "deferStudy": {
+          "box": [
+            22.9,
+            612.3,
+            125,
+            40.4
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "snoozeStudy": {
+          "box": [
+            155.4,
+            604.5,
+            102.1,
+            56.1
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "studyNow": {
+          "box": [
+            265,
+            612.3,
+            102.1,
+            40.4
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      },
+      "lastInList": {
+        "box": [
+          197.8,
+          464.9,
+          171,
+          73.8
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "swipes": 0,
+      "school": {
+        "box": [
+          8,
+          283.3,
+          373.9,
+          277.4
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabs": 8,
+      "doorR2": {
+        "box": [
+          297.1,
+          270.7,
+          84.4,
+          22.2
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopenedPanel": {
+        "box": [
+          8,
+          283.3,
+          373.9,
+          277.4
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopen": 8,
+      "reminder": {
+        "box": [
+          205.4,
+          317.5,
+          64.7,
+          18.1
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reactivated": 1,
+      "applied": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "n": 8,
+      "touch": true,
+      "door": {
+        "box": [
+          273.6,
+          257.4,
+          78.6,
+          20.7
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "modal": {
+        "box": [
+          0,
+          131.9,
+          360,
+          476.1
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "list": {
+        "box": [
+          21.3,
+          231.3,
+          317.5,
+          247.7
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          144
+        ]
+      },
+      "count": 8,
+      "actions": {
+        "deferStudy": {
+          "box": [
+            21.3,
+            545.1,
+            115.1,
+            37.1
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "snoozeStudy": {
+          "box": [
+            143.3,
+            537.8,
+            94.3,
+            51.8
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "studyNow": {
+          "box": [
+            244.4,
+            545.1,
+            94.3,
+            37.1
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      },
+      "lastInList": {
+        "box": [
+          182.5,
+          408.6,
+          158.9,
+          67.6
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "swipes": 0,
+      "school": {
+        "box": [
+          8,
+          241.7,
+          344.1,
+          256.6
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabs": 8,
+      "doorR2": {
+        "box": [
+          273.6,
+          257.4,
+          78.6,
+          20.7
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopenedPanel": {
+        "box": [
+          8,
+          241.7,
+          344.1,
+          256.6
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopen": 8,
+      "reminder": {
+        "box": [
+          189.7,
+          273.4,
+          59.6,
+          16.7
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reactivated": 1,
+      "applied": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "n": 1,
+      "touch": false,
+      "door": {
+        "box": [
+          1062.7,
+          557.3,
+          197.3,
+          50.7
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "modal": {
+        "box": [
+          368.4,
+          230.9,
+          543.2,
+          258.2
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "list": {
+        "box": [
+          393.2,
+          322.8,
+          493.6,
+          60.8
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "count": 1,
+      "actions": {
+        "deferStudy": {
+          "box": [
+            393.2,
+            428.6,
+            133.3,
+            38.4
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "snoozeStudy": {
+          "box": [
+            534.5,
+            428.1,
+            172.2,
+            39.4
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "studyNow": {
+          "box": [
+            714.6,
+            428.1,
+            172.2,
+            39.4
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      },
+      "swipes": 0,
+      "school": {
+        "box": [
+          194.4,
+          138,
+          891.2,
+          444
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabs": 1,
+      "doorR2": {
+        "box": [
+          1062.7,
+          557.3,
+          197.3,
+          50.7
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopenedPanel": {
+        "box": [
+          194.4,
+          65,
+          891.2,
+          590
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopen": 1,
+      "reminder": {
+        "box": [
+          722.1,
+          147.6,
+          151.1,
+          38.4
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reactivated": 1,
+      "applied": true
+    },
+    {
+      "width": 1600,
+      "height": 900,
+      "n": 1,
+      "touch": false,
+      "door": {
+        "box": [
+          1328.3,
+          696.6,
+          246.7,
+          63.4
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "modal": {
+        "box": [
+          460.5,
+          288.6,
+          679,
+          322.8
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "list": {
+        "box": [
+          491.5,
+          403.5,
+          617,
+          76
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "count": 1,
+      "actions": {
+        "deferStudy": {
+          "box": [
+            491.5,
+            535.8,
+            166.6,
+            48
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "snoozeStudy": {
+          "box": [
+            668.1,
+            535.2,
+            215.2,
+            49.2
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "studyNow": {
+          "box": [
+            893.3,
+            535.2,
+            215.2,
+            49.2
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      },
+      "swipes": 0,
+      "school": {
+        "box": [
+          243,
+          172.5,
+          1114,
+          555
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabs": 1,
+      "doorR2": {
+        "box": [
+          1328.3,
+          696.6,
+          246.7,
+          63.4
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopenedPanel": {
+        "box": [
+          243,
+          81.3,
+          1114,
+          737.5
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopen": 1,
+      "reminder": {
+        "box": [
+          902.6,
+          184.5,
+          188.9,
+          48
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reactivated": 1,
+      "applied": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "n": 1,
+      "touch": true,
+      "door": {
+        "box": [
+          399.2,
+          343.9,
+          112.7,
+          29.2
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "modal": {
+        "box": [
+          82.5,
+          16.4,
+          679,
+          357.3
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "list": {
+        "box": [
+          113.5,
+          160.9,
+          617,
+          76
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "count": 1,
+      "actions": {
+        "deferStudy": {
+          "box": [
+            113.5,
+            292.6,
+            166.6,
+            54
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "snoozeStudy": {
+          "box": [
+            290.1,
+            292.6,
+            215.2,
+            54
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "studyNow": {
+          "box": [
+            515.3,
+            292.6,
+            215.2,
+            54
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      },
+      "swipes": 0,
+      "school": {
+        "box": [
+          8.3,
+          0,
+          827.5,
+          411.9
+        ],
+        "hit": true,
+        "inView": false,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabs": 1,
+      "doorR2": {
+        "box": [
+          399.2,
+          343.9,
+          112.7,
+          29.2
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopenedPanel": {
+        "box": [
+          8.3,
+          0,
+          827.5,
+          552.2
+        ],
+        "hit": true,
+        "inView": false,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopen": 1,
+      "reminder": {
+        "box": [
+          465.7,
+          74.5,
+          140.8,
+          40.1
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reactivated": 1,
+      "applied": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "n": 1,
+      "touch": true,
+      "door": {
+        "box": [
+          297.1,
+          309.6,
+          84.4,
+          22.2
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "modal": {
+        "box": [
+          0,
+          270.2,
+          390,
+          303.7
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "list": {
+        "box": [
+          22.9,
+          378,
+          344.1,
+          55.8
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "count": 1,
+      "actions": {
+        "deferStudy": {
+          "box": [
+            22.9,
+            505.6,
+            125,
+            40.4
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "snoozeStudy": {
+          "box": [
+            155.4,
+            497.8,
+            102.1,
+            56.1
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "studyNow": {
+          "box": [
+            265,
+            505.6,
+            102.1,
+            40.4
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      },
+      "swipes": 0,
+      "school": {
+        "box": [
+          8,
+          327.3,
+          373.9,
+          189.4
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabs": 1,
+      "doorR2": {
+        "box": [
+          297.1,
+          309.6,
+          84.4,
+          22.2
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopenedPanel": {
+        "box": [
+          8,
+          295.3,
+          373.9,
+          253.3
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopen": 1,
+      "reminder": {
+        "box": [
+          215.3,
+          329.6,
+          64.7,
+          18.1
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reactivated": 1,
+      "applied": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "n": 1,
+      "touch": true,
+      "door": {
+        "box": [
+          273.6,
+          293.3,
+          78.6,
+          20.7
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "modal": {
+        "box": [
+          0,
+          230,
+          360,
+          280
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "list": {
+        "box": [
+          21.3,
+          329.4,
+          317.5,
+          51.5
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "count": 1,
+      "actions": {
+        "deferStudy": {
+          "box": [
+            21.3,
+            447,
+            115.1,
+            37.1
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "snoozeStudy": {
+          "box": [
+            143.3,
+            439.7,
+            94.3,
+            51.8
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        },
+        "studyNow": {
+          "box": [
+            244.4,
+            447,
+            94.3,
+            37.1
+          ],
+          "hit": true,
+          "inView": true,
+          "overflow": [
+            0,
+            0
+          ]
+        }
+      },
+      "swipes": 0,
+      "school": {
+        "box": [
+          8,
+          282.5,
+          344.1,
+          175
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "tabs": 1,
+      "doorR2": {
+        "box": [
+          273.6,
+          293.3,
+          78.6,
+          20.7
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopenedPanel": {
+        "box": [
+          8,
+          253.1,
+          344.1,
+          233.8
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reopen": 1,
+      "reminder": {
+        "box": [
+          198.6,
+          284.8,
+          59.6,
+          16.7
+        ],
+        "hit": true,
+        "inView": true,
+        "overflow": [
+          0,
+          0
+        ]
+      },
+      "reactivated": 1,
+      "applied": true
+    }
+  ]
+}

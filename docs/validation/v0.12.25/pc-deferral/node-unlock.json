@@ -1,0 +1,88 @@
+{
+  "build": "7f3ccb001bd87e0ec3f069940054827e631759af6c9f59c7ffadd0d90d2b37e6",
+  "browser": "156.0.8078.129",
+  "seed": 20261222,
+  "tests": [
+    {
+      "mode": "normal",
+      "open": true,
+      "before": "특화 1명 확인",
+      "after": "특화 2명 확인",
+      "shown": [
+        1,
+        2
+      ],
+      "action": "snoozeStudy",
+      "deferred": [
+        1,
+        2
+      ],
+      "nodes": [
+        "manual"
+      ],
+      "stones": 0,
+      "phase": "battle"
+    },
+    {
+      "mode": "normal",
+      "open": false,
+      "before": "특화 1명 확인",
+      "after": "특화 2명 확인",
+      "shown": [
+        1,
+        2
+      ],
+      "action": "snoozeStudy",
+      "deferred": [
+        1,
+        2
+      ],
+      "nodes": [
+        "manual"
+      ],
+      "stones": 0,
+      "phase": "battle"
+    },
+    {
+      "mode": "easy",
+      "open": true,
+      "before": "특화 1명 확인",
+      "after": "특화 2명 확인",
+      "shown": [
+        1,
+        2
+      ],
+      "action": "snoozeStudy",
+      "deferred": [
+        1,
+        2
+      ],
+      "nodes": [
+        "manual"
+      ],
+      "stones": 0,
+      "phase": "battle"
+    },
+    {
+      "mode": "easy",
+      "open": false,
+      "before": "특화 1명 확인",
+      "after": "특화 2명 확인",
+      "shown": [
+        1,
+        2
+      ],
+      "action": "snoozeStudy",
+      "deferred": [
+        1,
+        2
+      ],
+      "nodes": [
+        "manual"
+      ],
+      "stones": 0,
+      "phase": "battle"
+    }
+  ],
+  "errors": []
+}

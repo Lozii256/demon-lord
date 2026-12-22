@@ -1,0 +1,1000 @@
+{
+  "seed": 20261222,
+  "baseline": "5f19d9b637e63e0c88c44dc8850e2065a86bfb4b6047f2ea4b9d8481c5dda92a",
+  "outer": "679e3df07d2c3eb77b359240a20c02461785a9b860969efb6a275108f3d75848",
+  "modules": 107,
+  "tests": [
+    {
+      "version": "base",
+      "name": "legacy & one round",
+      "width": 1280,
+      "mode": "normal",
+      "log": [
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        },
+        "!Escape",
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        },
+        "back",
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        },
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        },
+        "studyNow",
+        "!Escape",
+        "#go",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        },
+        "deferStudy",
+        {
+          "r": 1,
+          "phase": "battle",
+          "deferred": []
+        },
+        "skipBattle",
+        {
+          "r": 1,
+          "phase": "result",
+          "deferred": []
+        },
+        "!f",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": []
+        },
+        {
+          "practice": [
+            15,
+            15.715
+          ],
+          "win": true
+        },
+        "reload",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": []
+        },
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        }
+      ],
+      "afterRound": "573edc20bc6dba9601d499f1639f0ebd6efe5d2426d79ba8ee99812850d1f5d6",
+      "ok": true
+    },
+    {
+      "version": "base",
+      "name": "mandatory promotion",
+      "width": 1600,
+      "mode": "easy",
+      "log": [
+        "!Escape",
+        {
+          "r": 1,
+          "phase": "prep",
+          "deferred": []
+        },
+        "!f",
+        {
+          "r": 1,
+          "phase": "prep",
+          "deferred": []
+        },
+        "evolve:0",
+        {
+          "r": 1,
+          "phase": "prep",
+          "deferred": []
+        },
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "version": "final",
+      "name": "legacy & one round",
+      "width": 1280,
+      "mode": "normal",
+      "log": [
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        },
+        "!Escape",
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        },
+        "back",
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        },
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        },
+        "studyNow",
+        "!Escape",
+        "#go",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        },
+        "deferStudy",
+        {
+          "r": 1,
+          "phase": "battle",
+          "deferred": []
+        },
+        "skipBattle",
+        {
+          "r": 1,
+          "phase": "result",
+          "deferred": []
+        },
+        "!f",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": []
+        },
+        {
+          "practice": [
+            15,
+            15.715
+          ],
+          "win": true
+        },
+        "reload",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": []
+        },
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        }
+      ],
+      "afterRound": "573edc20bc6dba9601d499f1639f0ebd6efe5d2426d79ba8ee99812850d1f5d6",
+      "ok": true
+    },
+    {
+      "version": "final",
+      "name": "mandatory promotion",
+      "width": 1600,
+      "mode": "easy",
+      "log": [
+        "!Escape",
+        {
+          "r": 1,
+          "phase": "prep",
+          "deferred": []
+        },
+        "!f",
+        {
+          "r": 1,
+          "phase": "prep",
+          "deferred": []
+        },
+        "evolve:0",
+        {
+          "r": 1,
+          "phase": "prep",
+          "deferred": []
+        },
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "version": "final",
+      "name": "new soldier from manual while in school",
+      "width": 1280,
+      "mode": "normal",
+      "log": [
+        "#studyDoor",
+        "!n",
+        "inspectNode:9",
+        "learn:9",
+        "closeNodes",
+        "!Escape",
+        {
+          "r": 1,
+          "phase": "prep",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "!f",
+        {
+          "rows": [
+            [
+              2,
+              "1차 특화"
+            ]
+          ]
+        },
+        "reload",
+        "!f",
+        {
+          "rows": [
+            [
+              2,
+              "1차 특화"
+            ]
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "version": "final",
+      "name": "restore reminders individually",
+      "width": 1600,
+      "mode": "normal",
+      "log": [
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ],
+            [
+              2,
+              "1차 특화"
+            ]
+          ]
+        },
+        "snoozeStudy",
+        {
+          "r": 1,
+          "phase": "battle",
+          "deferred": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "skipBattle",
+        {
+          "r": 1,
+          "phase": "result",
+          "deferred": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "!f",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "practice": [
+            15,
+            15.715
+          ],
+          "win": true
+        },
+        "#studyDoor",
+        "studyMenu:2",
+        "remindStudy",
+        "!Escape",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "reload",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "!f",
+        {
+          "rows": [
+            [
+              2,
+              "1차 특화"
+            ]
+          ]
+        }
+      ],
+      "sameRunState": "ff74883025a6095156f9cd6fecd4dda92b60107b4f1821df770729c12e6bbf6e",
+      "ok": true
+    },
+    {
+      "version": "final",
+      "name": "keyboard, suppression, reload, restart",
+      "width": 1600,
+      "mode": "normal",
+      "log": [
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        },
+        "!Tab",
+        "!Tab",
+        "!Tab",
+        "!Control+Enter",
+        {
+          "r": 1,
+          "phase": "prep",
+          "deferred": []
+        },
+        "!Enter",
+        {
+          "r": 1,
+          "phase": "battle",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "skipBattle",
+        {
+          "r": 1,
+          "phase": "result",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "!f",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "practice": [
+            15,
+            15.715
+          ],
+          "win": true
+        },
+        "reload",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "#studyDoor",
+        "back",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "#go",
+        {
+          "r": 2,
+          "phase": "battle",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "reload",
+        {
+          "r": 2,
+          "phase": "result",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "!f",
+        {
+          "r": 3,
+          "phase": "prep",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "practice": [
+            15.715,
+            16.43
+          ],
+          "win": true
+        },
+        "#settings",
+        "restart",
+        "fresh:0",
+        {
+          "r": 1,
+          "phase": "prep",
+          "deferred": []
+        },
+        "reload",
+        {
+          "r": 1,
+          "phase": "prep",
+          "deferred": []
+        }
+      ],
+      "sameResultAsOnce": "573edc20bc6dba9601d499f1639f0ebd6efe5d2426d79ba8ee99812850d1f5d6",
+      "ok": true
+    },
+    {
+      "version": "final",
+      "name": "new soldier, manual tabs, both defer options",
+      "width": 1280,
+      "mode": "easy",
+      "log": [
+        "#go",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ],
+            [
+              2,
+              "1차 특화"
+            ]
+          ]
+        },
+        "snoozeStudy",
+        {
+          "r": 1,
+          "phase": "battle",
+          "deferred": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "skipBattle",
+        {
+          "r": 1,
+          "phase": "result",
+          "deferred": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "!f",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "practice": [
+            14,
+            15.25
+          ],
+          "win": true
+        },
+        "!f",
+        {
+          "rows": [
+            [
+              3,
+              "1차 특화"
+            ]
+          ]
+        },
+        "studyNow",
+        "studyMenu:1",
+        "!Escape",
+        "!f",
+        {
+          "rows": [
+            [
+              3,
+              "1차 특화"
+            ]
+          ]
+        },
+        "deferStudy",
+        {
+          "r": 2,
+          "phase": "battle",
+          "deferred": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "skipBattle",
+        {
+          "r": 2,
+          "phase": "result",
+          "deferred": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "!f",
+        {
+          "r": 3,
+          "phase": "prep",
+          "deferred": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "practice": [
+            15.25,
+            16.5
+          ],
+          "win": true
+        },
+        "reload",
+        "#go",
+        {
+          "rows": [
+            [
+              3,
+              "1차 특화"
+            ]
+          ]
+        },
+        "snoozeStudy",
+        {
+          "r": 3,
+          "phase": "battle",
+          "deferred": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "version": "final",
+      "name": "same soldier, second tier and awakening",
+      "width": 1600,
+      "mode": "easy",
+      "log": [
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        },
+        "snoozeStudy",
+        {
+          "r": 1,
+          "phase": "battle",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "skipBattle",
+        {
+          "r": 1,
+          "phase": "result",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "!f",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "practice": [
+            40,
+            40
+          ],
+          "win": true
+        },
+        "#studyDoor",
+        "evolve:1",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": []
+        },
+        "reload",
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "2차 특화"
+            ]
+          ]
+        },
+        "!Escape",
+        "#studyDoor",
+        "evolve:1",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": []
+        },
+        "reload",
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "최종 각성"
+            ]
+          ]
+        },
+        "!Escape",
+        "#studyDoor",
+        "evolve:1",
+        {
+          "r": 2,
+          "phase": "prep",
+          "deferred": []
+        },
+        "reload",
+        "!f",
+        {
+          "r": 2,
+          "phase": "battle",
+          "deferred": []
+        }
+      ],
+      "ok": true
+    },
+    {
+      "version": "final",
+      "name": "queued promotion after manual close",
+      "width": 1280,
+      "mode": "normal",
+      "log": [
+        "!Escape",
+        "!f",
+        {
+          "r": 1,
+          "phase": "prep",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "evolve:0",
+        {
+          "r": 1,
+          "phase": "prep",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "!f",
+        {
+          "r": 1,
+          "phase": "battle",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "version": "final",
+      "name": "stale rank, absent and ineligible soldiers",
+      "width": 1280,
+      "mode": "easy",
+      "log": [
+        {
+          "r": 1,
+          "phase": "prep",
+          "deferred": []
+        },
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ],
+            [
+              2,
+              "1차 특화"
+            ]
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "version": "final",
+      "name": "malformed records",
+      "width": 1280,
+      "mode": "normal",
+      "log": [
+        {
+          "r": 1,
+          "phase": "prep",
+          "deferred": []
+        },
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "version": "final",
+      "name": "gate introduction",
+      "width": 1280,
+      "mode": "normal",
+      "log": [
+        "!f",
+        {
+          "rows": [
+            [
+              1,
+              "1차 특화"
+            ]
+          ]
+        },
+        "snoozeStudy",
+        {
+          "r": 5,
+          "phase": "prep",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "skipTalk",
+        {
+          "r": 5,
+          "phase": "battle",
+          "deferred": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "final": "7f3ccb001bd87e0ec3f069940054827e631759af6c9f59c7ffadd0d90d2b37e6",
+  "changed": [
+    "dl/king/ui.mjs"
+  ],
+  "browser": "156.0.8078.129",
+  "passed": 13
+}

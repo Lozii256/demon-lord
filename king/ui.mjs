@@ -64,6 +64,9 @@ const diceRun=(...args)=>{
  return run
 }
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]
+// UI reminders are local to one expedition, independent of combat and account options.
+const deferredStudies = new Map()
+const studyDeferred = (u) => deferredStudies.get(u.id) === M.rank(u)
 let s,
   opt = { music: 62, sfx: 78, speed: 1, fx: true, auto: false, sound: true, tips: true },
   saveFail = false, migrationBlocked = false
@@ -80,6 +83,12 @@ try {
       }
     }else s = data.s
     opt = { ...opt, ...data.opt }
+    if (s === data.s && Array.isArray(data.deferredStudies)) {
+      for (const pair of data.deferredStudies) {
+        if (Array.isArray(pair) && pair.length === 2 && pair.every(Number.isInteger))
+          deferredStudies.set(pair[0], pair[1])
+      }
+    }
   }
 } catch {}
 s ??= diceRun(seed(), undefined, 0, 'easy')
@@ -97,7 +106,13 @@ if(s.artifacts.length>5){
 function save() {
   if(migrationBlocked){saveFail=true;return false}
   try {
-    localStorage.setItem(key, JSON.stringify({ s, opt }))
+    for (const [id, rank] of deferredStudies) {
+      const u = R.get(s, id)
+      if (!M.ready(s, u) || M.rank(u) !== rank) deferredStudies.delete(id)
+    }
+    const data = { s, opt }
+    if (deferredStudies.size) data.deferredStudies = [...deferredStudies]
+    localStorage.setItem(key, JSON.stringify(data))
     saveFail = false
     return true
   } catch {
@@ -729,18 +744,11 @@ function paint() {
       '</small>' +
       railProgress(u) +
       (lockLabel(u) ? '<i class="padlock" aria-label="보호 중"></i>' : '')
-    if (M.ready(s, u) && !s.offer) {
-      b.classList.add('canStudy')
-      b.setAttribute('aria-label', railLabel(u) + ' · ' + M.stepName(u) + ' 가능')
-    }
     if (s.quick === u.id) b.classList.add('quickTarget')
     rail.append(b)
     icons.set(u.id, b)
   }
   rail.hidden = !s.army.length
-  const count = studies().length
-  $('#studyDoor').hidden = !count || s.phase !== 'prep' || !!s.offer
-  $('#studyDoor').innerHTML = '✦　특화 가능　' + count + '명　›'
   $('#hint').innerText = !opt.tips ? '' : !s.army.length
     ? '← 주사위 (M) · 첫 마왕군 소환'
     : s.offer
@@ -750,8 +758,7 @@ function paint() {
         : ''
 
   go.innerHTML = '<i>' + crest('sword',68) + '</i><b>전투 시작</b>'
-  if (count && !s.offer) go.querySelector('b').textContent = '특화 ' + count + '명 확인'
-  go.setAttribute('aria-label', count ? '전투 전 특화 확인' : '전투 시작')
+  refreshStudyControls()
   go.disabled = !s.army.length || !!s.offer || s.phase !== 'prep'
   if (s.offer && !s.pending) return offers()
   resetTray()
@@ -2138,6 +2145,25 @@ function deferStudy(startBattle = false) {
 let studyId = 0,
   sampleIndex = 0
 const studies = () => sorted().filter((u) => M.ready(s, u))
+const needsStudyReminder = (u) => !studyDeferred(u)
+function refreshStudyControls() {
+  const ready = studies()
+  const count = ready.length
+  const reminders = ready.filter(needsStudyReminder).length
+  if (!s.offer) {
+    for (const u of ready) {
+      const icon = icons.get(u.id)
+      if (!icon) continue
+      icon.classList.add('canStudy')
+      icon.setAttribute('aria-label', railLabel(u) + ' · ' + M.stepName(u) + ' 가능')
+    }
+  }
+  $('#studyDoor').hidden = !count || s.phase !== 'prep' || !!s.offer
+  $('#studyDoor').innerHTML = '✦　특화 가능　' + count + '명　›'
+  const label = go.querySelector('b')
+  if (label) label.textContent = reminders && !s.offer ? '특화 ' + reminders + '명 확인' : '전투 시작'
+  go.setAttribute('aria-label', reminders && !s.offer ? '전투 전 특화 확인' : '전투 시작')
+}
 function studyMenu(id = 0) {
   if (played || talk || carrying || sideBack || review || s.offer || s.phase !== 'prep') return
   const ready = studies()
@@ -2153,7 +2179,7 @@ function studyMenu(id = 0) {
           '<span>' +
           named(u) +
           '<small>' +
-          M.stepName(u) + '</small></span>',
+          M.stepName(u) + (studyDeferred(u) ? ' · 미룸' : '') + '</small></span>',
         u === a ? 'current' : '',
       ),
     )
@@ -2185,7 +2211,8 @@ function studyMenu(id = 0) {
  <div class="schoolPanel">
  <nav>${tabs}<p>원하는 순서로 선택하세요. 미뤄도 숙련은 유지됩니다.</p></nav>
  <section>
- <div class="pathHead">${sprite(a)}<div>${named(a)}　${M.stepName(a)} <small>${known.join('　›　') || '첫 특화'}　·　숙련 ${points(a.practice)} / ${M.target(s, a)}</small></div></div>
+ <div class="pathHead">${sprite(a)}<div>${named(a)}　${M.stepName(a)} <small>${known.join('　›　') || '첫 특화'}　·　숙련 ${points(a.practice)} / ${M.target(s, a)}</small></div>
+ ${studyDeferred(a) ? btn('remindStudy', '전투 전 다시 알림', 'tool') : ''}</div>
  <div class="sparring">${tests.length ? '무료 모의전　' + controls : '다음 전투 후 모의전 가능'}</div>
  <div class="talentGrid">${options}</div>
  <div class="practiceHint">현재 편성으로 이전 상대와 비교 · 실제 전투와 결과가 달라질 수 있습니다.</div>
@@ -2458,6 +2485,7 @@ function speed() {
 }
 export function runTrial(state) {
   if (played) endBattle()
+  deferredStudies.clear()
   s = state
   opt.speed = 1
   commit()
@@ -2604,6 +2632,20 @@ function replayBattle(moment = 0) {
 
   playClip(lastFight, false, true, Math.max(0, moment - 40))
 }
+// Keep the confirmation tied to the displayed soldiers, even if N opens the node panel.
+let shownStudies = []
+function promptStudy() {
+  const ready = studies().filter(needsStudyReminder)
+  if (!ready.length) return false
+  shownStudies = ready.map(u => [u.id, M.rank(u)])
+  modal('전투 전 특화 · ' + ready.length + '명',
+    '<p>미뤄도 숙련은 유지됩니다. 준비 화면의 ‘특화 가능’에서 언제든 선택할 수 있습니다.</p>' +
+    '<div class="studyList">' + ready.map(u => summaryRow(u, M.stepName(u))).join('') + '</div>' +
+    '<p>계속 미루면 위 특화만 다시 묻지 않습니다. 새 병사와 다음 단계는 알려드립니다.</p>' +
+    row(btn('deferStudy', '이번만 미루고 전투', 'tool'), btn('snoozeStudy', '계속 미루고 전투'),
+        btn('studyNow', '특화 선택', 'hot')), () => deferStudy())
+  return true
+}
 function battle(afterIntro = false, defer = false) {
   if(s.diceMode)R.frontline(s)
   if (talk||s.dice) return
@@ -2613,13 +2655,7 @@ function battle(afterIntro = false, defer = false) {
   if (s.offer && !s.pending) return offers()
   if (!s.army.length) return toast('왼쪽 주사위에서 아군을 먼저 영입하세요.')
   if (s.pending && get(s.pending)?.lv !== 3) return evolution()
-  if (!afterIntro && !defer && studies().length) {
-    const ready = studies()
-    return modal('전투 전 특화 · ' + ready.length + '명',
-      '<p>특화를 미뤄도 숙련은 유지됩니다.</p><div class="studyList">' +
-      ready.map(u => summaryRow(u, M.stepName(u))).join('') + '</div>' +
-      row(btn('deferStudy', '특화 미루고 전투', 'tool'), btn('studyNow', '특화 선택', 'hot')), () => deferStudy())
-  }
+  if (!afterIntro && !defer && promptStudy()) return
   release()
   clearUnit()
   panel = -1
@@ -3188,10 +3224,20 @@ const actions = {
   pickFeed,
   studyNow() {
     close()
-    studyMenu()
+    studyMenu(shownStudies[0][0])
   },
   deferStudy() {
     deferStudy(true)
+  },
+  snoozeStudy() {
+    for (const [id, rank] of shownStudies) deferredStudies.set(id, rank)
+    deferStudy(true)
+  },
+  remindStudy() {
+    if (!deferredStudies.delete(studyId)) return
+    save()
+    refreshStudyControls()
+    studyMenu(studyId)
   },
   automation,
   tips(){opt.tips=!opt.tips;save();paint();settings()},
@@ -3479,6 +3525,11 @@ const actions = {
   },
   learn(i) {
     if (!R.learn(s, i)) return
+    if (R.allNodes[i].id === 'manual' && s.phase === 'prep' && !s.offer && !played) {
+      refreshStudyControls()
+      if ($('.studyList')) promptStudy()
+      else if ($('.schoolPanel')) studyMenu(studyId)
+    }
     updateBank()
     updatePopulation()
     save()
@@ -3491,6 +3542,7 @@ const actions = {
   },
   fresh(trait, i) {
     if(modeKeys[i]==='hard')return difficulty()
+    deferredStudies.clear()
     s = diceRun(seed(), s, trait, modeKeys[i])
     panel = -1
     commit()

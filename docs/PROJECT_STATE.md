@@ -1,6 +1,6 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신일 2026-12-22 KST · v0.12.25 P13 · PC 조작 및 전략 선택 편의성을 우선한다. 단축키 오입력 방지와 노드·서약 확인 개선. 공개판 v0.12.22 유지.
+갱신일 2026-12-22 KST · v0.12.25 P13 · PC 조작 및 전략 선택 편의성을 우선한다. 같은 특화의 반복 확인을 선택적으로 생략하고 새 단계는 안내한다. 공개판 v0.12.22 유지.
 
 | 구분 | 확인한 상태 |
 |---|---|
@@ -8,17 +8,24 @@
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
 | 현재 작업 기준 | `codex/demon-lord-v0.12.25` — 최신 v0.12.24의 10ea2e0에서 분기한 개발 후보, 공개판 아님 |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.24` / `10ea2e0d4ada509bc0928299b25fe256c48f9034` |
-| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) → 26~29R 안내 (0d27730 기준, REQ-164~170) → 31~40R 안내 (332cf00 기준, REQ-171~177) → PC 조작·성장 표시 (7d5cadc 기준, REQ-178~182) |
-| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. PC 조작 개선 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/pc-flow/verify.sh` |
+| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) → 26~29R 안내 (0d27730 기준, REQ-164~170) → 31~40R 안내 (332cf00 기준, REQ-171~177) → PC 조작·성장 표시 (7d5cadc 기준, REQ-178~182) → 특화 재확인 개선 (66bc9da 기준, REQ-183~187) |
+| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 특화 개선 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/pc-deferral/verify.sh` |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,534,148 bytes, SHA256 5f19d9b637e63e0c88c44dc8850e2065a86bfb4b6047f2ea4b9d8481c5dda92a) |
+| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,537,108 bytes, SHA256 7f3ccb001bd87e0ec3f069940054827e631759af6c9f59c7ffadd0d90d2b37e6) |
 | 과거 v0.12.22 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
-| 검수 상태 | 기본 199·추가 26·탐색 39 통과, PC 입력 독립 검사 65건 통과. 사람 PC 체감 미검증, 출시 차단 |
+| 검수 상태 | 기본 199·추가 26·탐색 39 통과, 전투 전 특화 독립 검수 13건·PC 입력 65건 통과. 사람 PC 체감 미검증, 출시 차단 |
 
+
+## 전투 전 특화 재확인 개선 · REQ-183~187 · 2026-12-22 KST
+
+- [기준 66bc9da](https://github.com/Lozii256/demon-lord/commit/66bc9da7139ab747fcbf790d08ae850486c981ad)에서 이어서 king/ui.mjs만 수정했다. [실행 근거](validation/v0.12.25/pc-deferral/README.md)와 관리 문서를 함께 기록했다. 검산 명령은 `bash tools/pc-deferral/verify.sh`다.
+- 원래의 한 전투 보류를 유지하고 새 선택인 ‘계속 미루고 전투’를 추가했다. 병사·단계별 알림 복구, 새 특화와 전투 교본 해금 안내, 저장 후 재접속과 새 원정 분리를 확인했다. 확인창이 보통 시드 3에서 13→1회, 쉬움 시드 3에서 9→1회로 줄었다. 보통 시드 1 포함 90전씩 원정 상태와 전투 결과가 같았다.
+- 다음 순서는 3배속 스킵과 권능 사용 시점의 안내 검토다. 47~49R·55R 수치 조정은 보류한다. 세로 터치 화면에서 알림 복구 버튼이 작아 실기 조작 확인이 필요하다. 사람의 PC 체감과 보통 60R UI 완주는 미검증이다.
+- 활성 187건 중 VERIFIED 159건. TODO 5, IN_PROGRESS 1, IMPLEMENTED 10, BLOCKED 12. REQ-90 진행 중과 REQ-139 차단을 유지한다. 이전 차수의 ‘다음’은 당시 기록이다. 공개 배포 없음.
 
 ## PC 조작과 성장 단계 점검 · REQ-178~182 · 2026-12-22 KST
 

@@ -1,0 +1,389 @@
+{
+  "build": "7f3ccb001bd87e0ec3f069940054827e631759af6c9f59c7ffadd0d90d2b37e6",
+  "browser": "156.0.8078.129",
+  "seed": 1812026,
+  "initialStones": 40,
+  "events": [
+    {
+      "width": 1280,
+      "action": "inspectNode:0",
+      "afterFourKeydowns": {
+        "nodes": [],
+        "pact": null,
+        "stones": 40,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "inspectNode:0"
+      }
+    },
+    {
+      "width": 1280,
+      "action": "learn:0",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1"
+        ],
+        "pact": null,
+        "stones": 39,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "inspectNode:0"
+      }
+    },
+    {
+      "width": 1280,
+      "action": "nodeTab:1",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1"
+        ],
+        "pact": null,
+        "stones": 39,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "nodeTab:1"
+      }
+    },
+    {
+      "width": 1280,
+      "action": "pickPact:0",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1"
+        ],
+        "pact": null,
+        "stones": 39,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:0"
+      }
+    },
+    {
+      "width": 1280,
+      "action": "learn:10",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1",
+          "lone-1"
+        ],
+        "pact": "lone",
+        "stones": 38,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:0"
+      }
+    },
+    {
+      "width": 1280,
+      "action": "pickPact:1",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1",
+          "lone-1"
+        ],
+        "pact": "lone",
+        "stones": 38,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:1"
+      }
+    },
+    {
+      "width": 1280,
+      "action": "learn:14",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1",
+          "lone-1",
+          "elite-1"
+        ],
+        "pact": "lone",
+        "stones": 37,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:1"
+      }
+    },
+    {
+      "width": 1280,
+      "action": "equipPact:1",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1",
+          "lone-1",
+          "elite-1"
+        ],
+        "pact": "elite",
+        "stones": 37,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:1"
+      }
+    },
+    {
+      "width": 1280,
+      "action": "equipPact:1",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1",
+          "lone-1",
+          "elite-1"
+        ],
+        "pact": null,
+        "stones": 37,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:1"
+      }
+    },
+    {
+      "width": 1280,
+      "action": "pickPact:0",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1",
+          "lone-1",
+          "elite-1"
+        ],
+        "pact": null,
+        "stones": 37,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:0"
+      }
+    },
+    {
+      "width": 1280,
+      "action": "equipPact:0",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1",
+          "lone-1",
+          "elite-1"
+        ],
+        "pact": "lone",
+        "stones": 37,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:0"
+      }
+    },
+    {
+      "width": 1280,
+      "reload": {
+        "nodes": [
+          "training1",
+          "lone-1",
+          "elite-1"
+        ],
+        "pact": "lone",
+        "stones": 37,
+        "mp": 5,
+        "phase": "prep",
+        "open": false
+      }
+    },
+    {
+      "width": 1600,
+      "action": "inspectNode:0",
+      "afterFourKeydowns": {
+        "nodes": [],
+        "pact": null,
+        "stones": 40,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "inspectNode:0"
+      }
+    },
+    {
+      "width": 1600,
+      "action": "learn:0",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1"
+        ],
+        "pact": null,
+        "stones": 39,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "inspectNode:0"
+      }
+    },
+    {
+      "width": 1600,
+      "action": "nodeTab:1",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1"
+        ],
+        "pact": null,
+        "stones": 39,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "nodeTab:1"
+      }
+    },
+    {
+      "width": 1600,
+      "action": "pickPact:0",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1"
+        ],
+        "pact": null,
+        "stones": 39,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:0"
+      }
+    },
+    {
+      "width": 1600,
+      "action": "learn:10",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1",
+          "lone-1"
+        ],
+        "pact": "lone",
+        "stones": 38,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:0"
+      }
+    },
+    {
+      "width": 1600,
+      "action": "pickPact:1",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1",
+          "lone-1"
+        ],
+        "pact": "lone",
+        "stones": 38,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:1"
+      }
+    },
+    {
+      "width": 1600,
+      "action": "learn:14",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1",
+          "lone-1",
+          "elite-1"
+        ],
+        "pact": "lone",
+        "stones": 37,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:1"
+      }
+    },
+    {
+      "width": 1600,
+      "action": "equipPact:1",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1",
+          "lone-1",
+          "elite-1"
+        ],
+        "pact": "elite",
+        "stones": 37,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:1"
+      }
+    },
+    {
+      "width": 1600,
+      "action": "equipPact:1",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1",
+          "lone-1",
+          "elite-1"
+        ],
+        "pact": null,
+        "stones": 37,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:1"
+      }
+    },
+    {
+      "width": 1600,
+      "action": "pickPact:0",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1",
+          "lone-1",
+          "elite-1"
+        ],
+        "pact": null,
+        "stones": 37,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:0"
+      }
+    },
+    {
+      "width": 1600,
+      "action": "equipPact:0",
+      "afterFourKeydowns": {
+        "nodes": [
+          "training1",
+          "lone-1",
+          "elite-1"
+        ],
+        "pact": "lone",
+        "stones": 37,
+        "mp": 5,
+        "phase": "prep",
+        "open": true,
+        "focus": "pickPact:0"
+      }
+    },
+    {
+      "width": 1600,
+      "reload": {
+        "nodes": [
+          "training1",
+          "lone-1",
+          "elite-1"
+        ],
+        "pact": "lone",
+        "stones": 37,
+        "mp": 5,
+        "phase": "prep",
+        "open": false
+      }
+    }
+  ],
+  "errors": []
+}

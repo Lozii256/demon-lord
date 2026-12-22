@@ -188,6 +188,11 @@
 | REQ-20261222-180 | VERIFIED | PC에서 노드 미보유와 누적 상태의 군단 성장·서약 안내, 구입·장착·복구를 대조하고 재현된 사용성 문제를 개선한다. | king/ui.mjs, GAME_DESIGN | [검증](validation/v0.12.25/pc-flow/nodes/README.md) 해금 초점 이탈 45→0회, Ctrl+Space 오구매 3→0회. 서약 8계열 대상·조건, 복구·잠금 및 기존 노드 수 정정 |
 | REQ-20261222-181 | VERIFIED | PC 단축키·마우스·창 전환과 전략 선택 시 방해 또는 오입력 문제를 찾아 기존 조작을 보존하며 개선한다. | king/ui.mjs, pc-flow/qa | [검증](validation/v0.12.25/pc-flow/qa/README.md) Ctrl+F 전투·Ctrl+M 소환·창 전환 후 행동력 오사용 방지. 독립 입력 및 버튼 조합 17/41→41/41 |
 | REQ-20261222-182 | VERIFIED | 기준판과 최종판의 실제 PC 회귀 및 독립 검수, 승인된 규칙·보스·노드·저장·공개판 불변과 남은 과제를 기록한다. | pc-flow/qa, tools/pc-flow, TEST_PLAN | [검증](validation/v0.12.25/pc-flow/README.md) 독립 65건 및 자동 264건 통과. 단일 HTML 107개 모듈 중 UI만 변경. 공개판·저장·수치 유지 |
+| REQ-20261222-183 | VERIFIED | 기존 PC 보통 원정의 28~40R 특화 반복 확인과 클릭 수, 실제 대상 변화를 재현한다. | 보통·쉬움 원정 기록 | [재현](validation/v0.12.25/pc-deferral/play/README.md) 66bc9da 보통 시드 3 28~40R 다크엘프 스나이퍼 ID 2의 1차 특화만 13회, 쉬움 22~30R 9회 |
+| REQ-20261222-184 | VERIFIED | 이번만 미루기를 보존하고 계속 미루기를 고른 같은 병사·같은 단계의 반복 확인을 없애며 새 병사·새 단계는 안내한다. | king/ui.mjs 특화 안내 | [검수](validation/v0.12.25/pc-deferral/qa/README.md) 이번만·계속 구분, 새 병사와 2차·각성 재안내, 단축키 N 전투 교본 구입 시 목록 갱신 |
+| REQ-20261222-185 | VERIFIED | 미룬 특화의 수동 선택과 숙련, 닫기·필수 진화·저장 복구·새 원정 분리를 검증한다. | king/ui.mjs 특화 메뉴·저장 | [검수](validation/v0.12.25/pc-deferral/qa/results.json) 숙련·직접 선택·개별 다시 알림, 닫기·진화·관문·이전 슬롯·새 원정과 최종판 10회 복구 확인 |
+| REQ-20261222-186 | VERIFIED | 수정 전후 PC 동일 시드에서 확인 수와 전투 결과를 대조하고 화면·입력 회귀를 점검한다. | pc-deferral/play 및 layout | [검산](validation/v0.12.25/pc-deferral/play/README.md) 보통 13→1회·쉬움 9→1회, 대조 원정 0회 유지. 전투 90쌍·복구 12쌍 일치. 화면별 각 10건 통과 |
+| REQ-20261222-187 | VERIFIED | 독립 검수와 자동 회귀를 수행하고 근거·잔여 과제를 관리 문서에 기록한다. | pc-deferral/qa, tools/pc-deferral, TEST_PLAN | [종합 검증](validation/v0.12.25/pc-deferral/README.md) 독립 13건·교본 4건·PC 입력 65건·자동 회귀 264건 통과. 107개 모듈 중 UI만 변경, 공개판 보존 |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.
