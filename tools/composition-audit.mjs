@@ -140,7 +140,7 @@ function selectReward(s,policy,goal){
   const army=s.army
   return best(result.choices,o=>o===5?0:3*(goal[o]-count(s,o))+(army.some(u=>u.origin===o&&M.canTrain(s,u))?1:0))??-1
 }
-function recruitOrTrain(s,policy,goal){
+function recruitOrTrain(s,policy,goal,focus){
   let {i,target,swap}=plan(s,'even')
   if(policy==='simple')swap=null
   if(policy==='expert'&&!R.free(s)){
@@ -159,7 +159,7 @@ function recruitOrTrain(s,policy,goal){
       target=best(options,u=>{
         const next=R.estimate(s,u.id,card.id,true),gain=R.trainingGain(s,card,u)
         const progress=u.lv===3?(next.practice||0)-(u.practice||0):(next.abs-u.abs)+(next.xp-(u.xp||0))/100+(gain.bank||0)/160
-        return progress+(R.progressReady(s,next)?8:0)+Number(gain.match)*3+Number(gain.same)*1.5+
+        return (u.id===focus?1000:0)+progress+(R.progressReady(s,next)?8:0)+Number(gain.match)*3+Number(gain.same)*1.5+
           Number(u.lv<3)*2+Number(goal[u.origin]>0)*1.5+u.g*.4
       })
     }
@@ -275,7 +275,7 @@ export function runBuild(seed,build,profile=[],observe){
      assert.ok(D.settleDice(s,selectReward(s,policy,goal)))
      finishIncoming(s,policy,goal);updateGoal()
      if(!s.offer)continue
-     swaps+=recruitOrTrain(s,policy,goal)
+     swaps+=recruitOrTrain(s,policy,goal,build.focus?.(s))
      train();updateGoal()
    }
    checkProfile()
@@ -304,6 +304,7 @@ export function runBuild(seed,build,profile=[],observe){
      }
    }
    waves.push(battleSummary(s,setup,result,before,handAction,goal,preHand))
+   build.record?.(s,setup.filter(u=>!u.side),result)
    if(arguments.length>2)waves.at(-1).jobs=s.army.map(u=>[u.origin,u.job,u.lv,u.title])
    if(!result.win)losses.push(s.r)
    const life=s.life

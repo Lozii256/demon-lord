@@ -205,6 +205,9 @@
 | REQ-20261222-197 | VERIFIED | 서약 8종 조건과 적용 범위 비교 | pact-test | [검증](validation/v0.12.25/pact-test/README.md) 서약 8종 조건 16건 대조 |
 | REQ-20261222-198 | VERIFIED | 조합별 성장·원거리 생존·완주 비교 | pact-test | [검증](validation/v0.12.25/pact-test/README.md) 보통 162판 7133전, 원거리 30R 진입 0/54 |
 | REQ-20261222-199 | VERIFIED | 독립 검수 및 개선 순위 | pact-test | [검증](validation/v0.12.25/pact-test/README.md) 기존 36쌍 일치 및 후속 개선안 기록 |
+| REQ-20261222-200 | VERIFIED | 원거리 4·4 전열 붕괴와 숙련 병목 구분 | [검증](validation/v0.12.25/range-path/README.md) | a915c61 유지 |
+| REQ-20261222-201 | VERIFIED | 기존 규칙 내 성장 경로 비교 및 개선안 | [검증](validation/v0.12.25/range-path/README.md) | 수치 유지 |
+| REQ-20261222-202 | VERIFIED | 독립 검수와 결과 기록 | [검증](validation/v0.12.25/range-path/README.md) | 공개판 유지 |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.
