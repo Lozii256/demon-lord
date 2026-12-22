@@ -1,5 +1,9 @@
 # 완료 전 검증 계획
 
+## 2026-12-22 KST · v0.12.26 PC·600판 QA · 기준 a0c02ba
+
+[실측 및 재현](validation/v0.12.26/pc600/README.md) · REQ-243~244. 무노드 각 100판 단순·일반·숙련 순 쉬움 74/100/100%, 보통 0/59/89%. PC 양 난이도 자동 완주 및 권능 372쌍 별도 비교. REQ-245~247 수정 대기. 게임 변경·배포 없음, R12 보류.
+
 ## 2026-12-22 KST · v0.12.26 · REQ-241~242 · 기준 dc4b9b3
 
 npm test 219/219, node build.mjs, python3 tools/windows/test_build.py 통과. tools/windows/offline.cjs에서 R11 → .26 동일 경로 보통 1R 저장 유지. Chromium 156 브라우저 자동 조작에서 3배속 스킵 클릭이 이미 열린 모달과 경합해 시간 초과. 1배속으로 재검증해 분노의 불꽃 장착, 5·6R 권능 선택창 복원 및 사용 후 정산, 오류 0 확인. 독립 QA는 R11 HTML과 버전 외 내용 일치, ZIP 해시와 실행기 확인. Windows 실제 실행은 원격 QA 별도. ZIP SHA256 fb6a12e5eab2b649d22cac8c9237f08b7d56eec692e40a6459bae68eb6b3560d.
