@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "node": "v24.24.0",
+  "base": "dec79e9b35f1ec37c58c2991d787b149e6cc818b",
+  "hashes": {
+    "engine.mjs": "3dc8a7d5b1fabb1ceecf17a7fca4ff5e19ba4fceace4797732902e03e4099eb5",
+    "plan.json": "e74bff0bf07196e63eef3cb86de16a7e7d408d1f029a197da2090df2fad40aff",
+    "run.mjs": "5fd3d0c69a8f8625e8909bad43efccc97c19a3a0b58ee3e14a972a24d9bacdc4"
+  },
+  "counts": {
+    "battles": 1899,
+    "mixed": 854,
+    "rangedTargetTicks": 6590170,
+    "damageEvents": 680670,
+    "settlements": 1728,
+    "pristineRoutes": 13,
+    "pristineBattles": 115,
+    "boss": 366,
+    "resumed": 52,
+    "reducedHits": 6853,
+    "outOfRange": 40876,
+    "changedTargetTicks": 103452,
+    "A": 80,
+    "Aarchive": 4,
+    "prepared18": 3,
+    "fixedReplays": 60,
+    "A-replay": 20,
+    "referenceReplays": 10,
+    "prepared21": 2,
+    "prepared23": 2,
+    "prepared26": 3,
+    "easy": 56,
+    "syntheticAim": 7
+  },
+  "sample": [
+    [
+      "04400",
+      75010
+    ],
+    [
+      "06200",
+      75039
+    ],
+    [
+      "02600",
+      76072
+    ],
+    [
+      "02600",
+      76001
+    ],
+    [
+      "04220",
+      75022
+    ],
+    [
+      "04202",
+      75017
+    ],
+    [
+      "24200",
+      75004
+    ],
+    [
+      "flex",
+      75025
+    ]
+  ]
+}

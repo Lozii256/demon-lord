@@ -1,0 +1,14 @@
+{
+ "base":"dec79e9b35f1ec37c58c2991d787b149e6cc818b",
+ "paired":[75001,75100],
+ "new":[77001,77100],
+ "mixed":[77001,77030],
+ "groups":["04400","02600","06200"],
+ "controls":["04220","04202","24200","flex"],
+ "fixedRounds":[18,21,23,26],
+ "fixedArms":["L","P","F","PF","A","AF"],
+ "campaign":["L","P","F","PF","A","A+P","A+F","A+PF","AF"],
+ "controlArms":["L","PF","A+PF","AF"],
+ "openingTicks":160, "frontReduction":0.3,
+ "primary":"Same prepared army on 18/21/23/26. Compare win flips, first death vs first kill, first 5s damage concentration, time. No tuning on new seeds. Also report 20/30/60 arrival, clear, active bosses, mixed side effects."
+}

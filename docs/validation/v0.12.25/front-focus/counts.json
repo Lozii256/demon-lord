@@ -1,0 +1,26 @@
+{
+  "paired": {
+    "starts": 400,
+    "states": 599,
+    "replayed": 3594,
+    "routeBattles": 1839
+  },
+  "new": {
+    "starts": 400,
+    "paths": 2784,
+    "battles": 12718,
+    "active": 8244,
+    "boss": 1891,
+    "bossApplied": 0,
+    "pre17": 102
+  },
+  "mixed": {
+    "starts": 120,
+    "paths": 474,
+    "battles": 16392,
+    "active": 0,
+    "boss": 3316,
+    "bossApplied": 0,
+    "pre17": 2
+  }
+}

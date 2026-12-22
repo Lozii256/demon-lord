@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "paired": {
+    "sha256": "bac3bd339c654b2879cf46dab9eeb87006f6e48d2f71a4ad32b53a7d93fdd6c1",
+    "samples": 400,
+    "paths": 400,
+    "battles": 1839,
+    "active": 725,
+    "boss": 302,
+    "bossEffects": 0,
+    "eligible": 1419,
+    "focusWaves": 0,
+    "protectedWaves": 0,
+    "replays": 3594,
+    "storyHearts": 9,
+    "samplesByRound": {
+      "18": 252,
+      "21": 150,
+      "23": 135,
+      "26": 62
+    }
+  },
+  "ref": {
+    "routes30": 300,
+    "routes18": 100,
+    "waves18": 232
+  },
+  "new": {
+    "sha256": "10597091a8d426c4a6b1e51076e02aa1f78de19ee6ac8eecd01df9cef46abd9a",
+    "samples": 400,
+    "pre17": 102,
+    "paths": 2784,
+    "battles": 12718,
+    "active": 8244,
+    "boss": 1891,
+    "bossEffects": 0,
+    "eligible": 9522,
+    "focusWaves": 4051,
+    "protectedWaves": 2817,
+    "storyHearts": 100
+  },
+  "mixed": {
+    "sha256": "c525a6de1fdf741e41c3a1deab6b873b771e8d0dc694a6eb2d4710bd448d7f11",
+    "samples": 120,
+    "pre17": 2,
+    "paths": 474,
+    "battles": 16392,
+    "active": 0,
+    "boss": 3316,
+    "bossEffects": 0,
+    "eligible": 0,
+    "focusWaves": 0,
+    "protectedWaves": 0,
+    "differences": 0,
+    "storyHearts": 44
+  },
+  "fixedRows": 228,
+  "campaignRows": 52,
+  "waveRows": 1142,
+  "auxiliary": {
+    "contactSelectedFields": 44,
+    "positionsAll": 32,
+    "minimumSelectedFields": 70,
+    "followSelectedFields": 33,
+    "contactRolesAll": 182
+  },
+  "window": {
+    "compared": 2396,
+    "csvRows": 76
+  },
+  "second": {
+    "paths": 300,
+    "eligible": 222,
+    "csvRows": 24
+  }
+}

@@ -212,3 +212,12 @@
 - 기본 199·추가 26·탐색 9·기존 원거리 3건 통과. 새 `node --test tools/balance-search/ranged3/ranged3.test.mjs` 3건 통과. 독립 QA의 84조건 처음부터 진행·복원·19R 중단 일치, 정산 3,043건, 피해 처리 1,097,934건 확인. 초기 도구 검수에서 대조군 목록을 보완하고 전체 144개 실행 목록과 합성 전투를 재검증했다.
 - `python3 -B tools/balance-search/ranged3/verify.py`와 `python3 -B docs/validation/v0.12.25/ranged3/qa/recount.py docs/validation/v0.12.25/ranged3 all`로 독립 검산한다. 탐색과 검증·혼합 14,791경로 61,919전, 추가 확인군 244경로 909전, 주 검증과 혼합의 보스전 5,636전 직접 개입 0건. 원정·라운드·시드 쌍 표는 각각 43·3,442·264행이다.
 - 기준 빌드 7,525,685바이트 SHA256 `5287b6bfef9f2bd4516060664fa0ef17b2c6e31d43a66fd8a35f4a74dad5a7d4`. 원격 CI 결과는 해당 커밋의 Development guard에서 확인한다. 사람 PC 난이도·재미와 실제 반영은 미완료다. 출시 검사는 기존 미완료 28건으로 차단된다.
+
+## 2026-12-22 KST · 원거리 전열·표적 선택 · REQ-146~150
+
+[기준 dec79e9 및 재현 절차](validation/v0.12.25/front-focus/METHOD.md) · [원본 검산](validation/v0.12.25/front-focus/qa/recount.json) · [후속 검산](validation/v0.12.25/front-focus/qa/carry-check.json)
+
+- 총괄은 전투 분기·원정·시간창·후속 조준 비교, 전열 담당은 현행 300원정 560전 계측, 밸런스 담당은 보호·치유 강도 952전과 첫 처치 후 413전을 맡았다. 독립 QA가 원본과 게임 결과를 검산했다. 동일 표본 재실행은 독립 원정 수에 더하지 않는다.
+- 기준 회귀 240건(199+26+9+3+3)과 새 검사 4건 통과. 순수 엔진 13원정 115전 정산 전후 해시, 복원 52조건, 599개 준비 상태 3,594전, 첫 5초 원본 2,396전 대조. 초기 자료 처리 시 압축 종료 전 읽기 실패는 압축 검사 후 원본 전체 재검산으로 해소했다.
+- 새 원정·혼합군 3,258경로 29,110전 중 보스 5,207전 직접 개입 없음. 후속 744경로 5,159전에서 18R 단독 실험 666전이 일치하고 보스 912전 직접 개입 없음. `node --test tools/balance-search/front-focus/front-focus.test.mjs`와 `python3 -B tools/balance-search/front-focus/verify.py`로 재확인한다.
+- 기준 빌드는 7,525,685바이트, SHA256 `5287b6bfef9f2bd4516060664fa0ef17b2c6e31d43a66fd8a35f4a74dad5a7d4`. 원격 검증은 해당 결과 커밋의 Development guard 참조. 사람의 실제 플레이 체감, 수치 채택 미완료. 출시 검사는 기존 28건으로 차단된다.

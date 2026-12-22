@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "commit": "dec79e9b35f1ec37c58c2991d787b149e6cc818b",
+  "node": "v24.24.0",
+  "tests": {
+    "npm": {
+      "tests": 199,
+      "pass": 199,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "extra": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "search": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "ranged": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "ranged3": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "build": {
+    "file": "dist/Demon-Lord-v0.12.25.html",
+    "bytes": 7525685,
+    "sha256": "5287b6bfef9f2bd4516060664fa0ef17b2c6e31d43a66fd8a35f4a74dad5a7d4"
+  },
+  "handoff": {
+    "active": 145,
+    "releaseBlocked": 28
+  },
+  "hashes": {
+    "battle.mjs": "6fb55dbac60f45634e372bc06717d80ee93dbf8c9d67c8d7d3f3a37067dcc032",
+    "king/aim.mjs": "d59bc3dca4af75f85d586077c4f562e197258cf07338bdad7f3ae0be19ee0b15",
+    "king/tactics.mjs": "58f21437531b8f8c4132b2dce8c4b7ab8b3aeb381b2c3422b8274ee1d1f63ae5",
+    "king/skills.mjs": "cf913daec62bd2e0eb2e595d53308588994cafa0ead4bb0265030331469039ea",
+    "king/run.mjs": "cc4023ede7abc8c732147dabf31425121c3676e59882ff321b16e7d75f8465e9",
+    "king/roster.mjs": "0985a3d6de3723195b664235ae488175eb3baf32a76b8b995216737e63ca6948",
+    "king/hand.mjs": "08bede6080e6151db18548ca415743e6b72ab47175485bbce56ebf3a7e5740f8",
+    "tools/composition-audit.mjs": "1992ece7ae9fa2a2e438355ed115817007658707b0321a76918212e58cf5cca4"
+  }
+}

@@ -132,3 +132,8 @@
 - 개발 브랜치 `codex/demon-lord-v0.12.25`, 기준 0dbf41e. [실험 원본과 검수](validation/v0.12.25/ranged3/README.md). 결과 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/balance-search/ranged3/engine.mjs`로 찾는다.
 - `tools/balance-search/ranged3/`에 17R부터 실제 정산을 잇는 탐색과 재검산을 추가했다. 48개 후보와 치유 전직 목표·배치·후반 영향을 비교했다. 17~19R 한정 1위의 완주는 0/300이다. 같은 보정의 후반 연장은 발동 전투 2,166/2,213승으로 과도하다.
 - 관리 문서 6종, 연구 도구와 검증 자료만 수정했다. 실제 밸런스 적용 REQ-139는 차단을 유지한다. 게임 소스·저장·아트·보스·공개 v0.12.22 변경 및 배포 없음.
+
+## 2026-12-22 KST · v0.12.25 원거리 전열·표적 선택 분석 · REQ-146~150
+
+- `codex/demon-lord-v0.12.25` 기준 dec79e9. [연구 자료](validation/v0.12.25/front-focus/README.md)와 `tools/balance-search/front-focus/`, 관리 문서 6종 갱신. 결과 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/balance-search/front-focus/engine.mjs`로 확인한다.
+- 18R 집중 피격, 첫 처치와 두 번째 처치, 보호·치유·공격 효과를 분리했다. 18R에서만 집중 대상을 두 번째 처치까지 유지해도 30R 도달 시드와 완주가 같았다. REQ-139 보류. 게임·저장·그래픽·P13·보스·공개 v0.12.22 유지. 배포 없음.

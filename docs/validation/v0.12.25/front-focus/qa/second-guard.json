@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "counts": {
+    "A": 11,
+    "AF": 11,
+    "AF2": 11,
+    "targets": 236245,
+    "beforeFirst": 34483,
+    "afterFirst": 15664,
+    "afterSecond": 2288,
+    "changes": 13453,
+    "extendedChanges": 2891
+  },
+  "outcomes": [
+    [
+      "02600.3",
+      78001,
+      true,
+      true,
+      true,
+      5.85
+    ],
+    [
+      "06200.2",
+      78001,
+      false,
+      true,
+      false,
+      4.45
+    ],
+    [
+      "04400.2",
+      78002,
+      false,
+      false,
+      false,
+      5.8
+    ],
+    [
+      "02600.3",
+      78002,
+      false,
+      false,
+      false,
+      10.2
+    ],
+    [
+      "06200.2",
+      78002,
+      false,
+      false,
+      true,
+      4.6
+    ],
+    [
+      "04400.2",
+      78004,
+      true,
+      true,
+      true,
+      3.05
+    ],
+    [
+      "02600.3",
+      78004,
+      false,
+      false,
+      true,
+      4.4
+    ],
+    [
+      "06200.2",
+      78004,
+      true,
+      true,
+      true,
+      3
+    ],
+    [
+      "04400.2",
+      78005,
+      true,
+      true,
+      false,
+      3.3
+    ],
+    [
+      "02600.3",
+      78005,
+      false,
+      false,
+      false,
+      7.25
+    ],
+    [
+      "06200.2",
+      78005,
+      true,
+      true,
+      true,
+      3.8
+    ]
+  ]
+}
