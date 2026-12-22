@@ -20,6 +20,10 @@
 | 검수 상태 | 기본 199·추가 26·탐색 39 통과, 권능 독립 검수 17건·PC 입력 65건 통과. 사람 PC 체감 미검증, 출시 차단 |
 
 
+## 2026-12-22 KST · 노드와 조합 검증 · REQ-194~196
+
+[88dcd3c 기준 실행 근거](validation/v0.12.25/node-growth/README.md). 보통 숙련 봇 6시드 × 3조합 × 4단계, 72판 3,100전. 0·2·4·8노드에서 완주 9·11·10·11판. 다크엘프4 사제4는 24판 중 3판만 3성 출전. 독립 검수 완료. 다음은 해당 조합의 서약별 생존과 특화 접근성 비교. 게임과 공개판 유지. 활성 196건 중 168건 검증, 기존 미완료 28건 유지.
+
 ## 전투 스킵·배속·마왕의 손 · REQ-188~193 · 2026-12-22 KST
 
 - [기준 d2fb69a](https://github.com/Lozii256/demon-lord/commit/d2fb69a737363ea2765aec4f853b72f7b2c488ec)에서 king/ui.mjs, king/hand-view.mjs, king/style.css를 수정했다. [실행 원본과 재현 명령](validation/v0.12.25/pc-skip/README.md)을 기록했다. 증거 대조는 `bash tools/pc-skip/verify.sh`.

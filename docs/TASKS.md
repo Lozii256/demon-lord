@@ -199,6 +199,9 @@
 | REQ-20261222-191 | VERIFIED | 권능 선택 대기 중 연타·오입력·중복 정산을 예방하고, 선택·취소 제한·재접속·리플레이를 검증한다. | king/hand-view.mjs, king/ui.mjs | [독립 검수](validation/v0.12.25/pc-skip/qa/final.json) 17건 통과. 입력 오발 방지, 대기 복원 5회, 결과 복원 15회, 다시보기 8회 및 중복 정산 방지 |
 | REQ-20261222-192 | VERIFIED | 쉬움과 보통 PC에서 실제 게임 조작으로 수정 전후의 권능·승패·전투 결과·보상을 같은 조건에서 대조한다. | pc-skip/play | [원정 검산](validation/v0.12.25/pc-skip/play/README.md) 3배속 보통·쉬움 각 빌드 90전. 100%인 28전 중 선택 10회 일치, 위기 없음 18회, 복구 12쌍 일치 |
 | REQ-20261222-193 | VERIFIED | 독립 QA, PC·터치 조작·화면과 기존 특화·입력·자동 회귀를 확인하고 미검증 항목을 기록한다. | pc-skip 및 tools/pc-skip | [종합 검증](validation/v0.12.25/pc-skip/README.md) 독립 17건·최종 화면 12건·일반 입력 65건·이전 PC 26건·자동 264건 및 특화 보류 결합 시험 통과 |
+| REQ-20261222-194 | VERIFIED | 같은 시드로 노드 누적과 성장 시점 비교 | node-growth | [검증](validation/v0.12.25/node-growth/README.md) 6시드 4단계 72판 3100전 |
+| REQ-20261222-195 | VERIFIED | 조합과 직업별 편차·선택 제약 검증 | node-growth | [검증](validation/v0.12.25/node-growth/README.md) 3조합 성장과 완주 및 기존 직업 자료 대조 |
+| REQ-20261222-196 | VERIFIED | 독립 검수와 개선 우선순위 기록 | node-growth | [검증](validation/v0.12.25/node-growth/README.md) 독립 검수 72건 정합, 수치 유지 |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.

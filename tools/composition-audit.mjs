@@ -244,10 +244,17 @@ function battleSummary(s,setup,result,before,handAction,goal,preHand){
   relics:s.artifacts.slice()
  }
 }
-export function runBuild(seed,build){
+export function runBuild(seed,build,profile=[]){
  const policy='expert',mode='normal'
  let goal
  const s=Object.assign(R.fresh(seed,undefined,0,mode),{diceMode:true,mp:5,gold:5,hand:0,swaps:0})
+ s.stones=profile.reduce((sum,id)=>sum+R.allNodes.find(n=>n.id===id).cost,0)
+ for(const id of profile)assert.ok(R.learn(s,R.allNodes.findIndex(n=>n.id===id)))
+ assert.equal(s.stones,0)
+ const checkProfile=()=>{
+   assert.deepEqual(s.nodes,profile)
+   assert.equal(s.pact,R.allNodes.find(n=>profile.includes(n.id)&&n.pact)?.pact??null)
+ }
  R.frontline(s)
  const losses=[],reversals=[],heartLosses=[],waves=[]
  let spent=0,reversed=0,lossBefore=0,bought=0,used=0,swaps=0,holds=0
@@ -259,7 +266,7 @@ export function runBuild(seed,build){
  }}
  updateGoal()
  while(s.phase==='prep'){
-   assert.equal(s.nodes.length,0);assert.equal(s.pact,null);updateGoal()
+   checkProfile();updateGoal()
    for(const u of s.army)while(R.progressReady(s,u)){s.pending=u.id;train()}
    bought+=buy(s,policy,goal);updateGoal()
    while(s.mp>0){
@@ -271,7 +278,7 @@ export function runBuild(seed,build){
      swaps+=recruitOrTrain(s,policy,goal)
      train();updateGoal()
    }
-   assert.equal(s.nodes.length,0);assert.equal(s.pact,null)
+   checkProfile()
    arrange(s,true)
    const setup=formation(s),before=s.hand
    let result=R.start(s,false)
@@ -296,6 +303,7 @@ export function runBuild(seed,build){
      }
    }
    waves.push(battleSummary(s,setup,result,before,handAction,goal,preHand))
+   if(arguments.length>2)waves.at(-1).jobs=s.army.map(u=>[u.origin,u.job,u.lv,u.title])
    if(!result.win)losses.push(s.r)
    const life=s.life
    assert.ok(R.settle(s,result))
@@ -303,7 +311,7 @@ export function runBuild(seed,build){
    reward(s,policy,goal);finishIncoming(s,policy,goal)
    if(!R.next(s)){assert.equal(s.phase,'end');break}
  }
- assert.equal(s.nodes.length,0);assert.equal(s.pact,null)
+ checkProfile()
  const win=s.r===R.limit(s)&&s.history.at(-1)?.win===true
  assert.equal(lossBefore,losses.length+reversed)
  assert.equal(waves.length,s.r)
