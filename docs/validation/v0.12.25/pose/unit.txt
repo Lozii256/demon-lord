@@ -1,0 +1,32 @@
+✔ full draw is maintained until the recorded release tick (1.349784ms)
+✔ seeking and skipping to recovery never re-nock the arrow (0.95541ms)
+✔ six caster schools have different silhouettes even without color (1.547263ms)
+✔ foes, bosses, summons and incomplete units keep their previous cue (0.227062ms)
+✔ hybrid jobs signal the skill being cast, independent of training school (0.306372ms)
+✔ all four recruitment grades of each family have native-size plates (6.208799ms)
+✔ a stationary or teleported unit does not step, a moving one does (1.071315ms)
+✔ one release clock covers wind-up, impact, recovery, pause and seeking (1.674164ms)
+✔ mobile recruitment, results and replay use the same board (0.289426ms)
+✔ no contact from attack starts, periodic damage, rescue, misses or zero values (1.222863ms)
+✔ one resolved contact per frame, including minor ranged hits and shield-only blocks (0.23903ms)
+✔ pause, seek, end padding and expired events never replay contacts (0.187894ms)
+✔ a launch does not mute contact and a critical can cut through a normal hit (3.042246ms)
+✔ do not displace isolated bars or change their coordinates (1.205647ms)
+✔ overlapping allies and enemies fit on screen even at either boundary (1.200169ms)
+✔ damage total clears both moving bars and an earlier number (0.171539ms)
+✔ shield-only contact does not signal health loss; same tick healing coexists (1.95695ms)
+✔ pause, repeated damage and disposal follow the clock (0.3781ms)
+✔ disabled effects and zero values do not flash (0.195494ms)
+✔ 3x playback keeps brief contact visible and expires after skipped frames (0.236326ms)
+✔ rescue healing, absorbed and zero damage never trigger critical damage feedback (0.673285ms)
+✔ critical accent expires independently of ordinary hits and respects FX settings (0.202456ms)
+✔ enemy defeat follows playback ticks and clears after skip or disposal (0.235725ms)
+✔ disabled feedback never produces defeat particles (0.148094ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 329.67557

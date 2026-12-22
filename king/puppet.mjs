@@ -125,13 +125,20 @@ function stroke(c,points,color,w) {
 
 // Manual bow grip, nock and limbs: draw to the cheek, snap to the brace,
 // let the bow tip settle. The flying arrow is owned by the event timeline.
+export function bowPose(s,draw) {
+  // Keep the string drawn through the last wind-up frame. The projectile
+  // leaves at elapsed = 0, not when the attack starts to gain speed.
+  const tension = s.elapsed < 0 ? clamp(s.wind+s.drive) : 0
+  const settle = s.elapsed >= 0 ? s.follow : 0
+  const hand = 5+16*draw-1.5*settle
+  return {hand,grip:hand-4-15*tension,bend:4+5*tension,
+    angle:s.aim*draw+(1-draw)*.9-.12*settle,tension}
+}
 function drawBow(c,x,s,draw) {
   c.save()
   c.translate(x,42)
-  c.rotate(s.aim*draw + (1-draw)*.9 - .12*s.drive)
-  const hand=5+16*draw
-  const grip=hand-4-15*s.wind
-  const bend=4+5*s.wind
+  const {hand,grip,bend,angle,tension}=bowPose(s,draw)
+  c.rotate(angle)
   const bow=[hand-bend-3,-21,hand-bend,-17,hand-1,-10,hand,0,hand-1,10,hand-bend,17,hand-bend-3,21]
   stroke(c,bow,'#281429',3.6)
   stroke(c,bow,s.skill?'#8dffff':'#ffca74',1.75)
@@ -142,7 +149,7 @@ function drawBow(c,x,s,draw) {
     stroke(c,[grip,0,grip+32,0],'#fff7cb',1.3)
     stroke(c,[grip+27,-2,grip+33,0,grip+27,2],'#b8fff1',1.8)
   }
-  const pull=[-5,3,-10*s.wind,2,grip,0]
+  const pull=[-5,3,-10*tension,2,grip,0]
   stroke(c,pull,'#221629',5);stroke(c,pull,'#755035',2.7)
   c.fillStyle='#ffcabb';c.fillRect(grip-1,-1,3,3)
   c.restore()
@@ -173,12 +180,14 @@ function focus(c,s,f,power) {
   c.restore()
 }
 
-function swing(c,s,f,hip) {
+function swing(c,s,f,hip,scale) {
   // The edge travels down through contact. The sweep belongs to the weapon,
   // not to the victim, so clustered targets never trigger multiple swings.
   if(!s.fx || s.elapsed < -1.2 || s.elapsed>1.8) return
   c.save()
-  c.translate(hip+3,49)
+  c.translate(hip+3,76-27/scale)
+  // Artwork is normalized independently per pose. Keep the sweep in screen units.
+  c.scale(1/scale,1/scale)
   c.rotate(s.aim)
   const end=-1.28+clamp((s.elapsed+1.15)/2.25)*2.42
   const r=(f===4 ? 41 : 37)+(s.skill?5:0)
@@ -198,7 +207,14 @@ export function makePuppet(el,img,sheet,fx) {
   const {family:f,row:r}=sheet
   const canvas=document.createElement('canvas')
   canvas.className='fighterMotion'
-  canvas.width=288;canvas.height=208
+  // Pad the weapon side of wide attack plates, keeping the feet at (144,190).
+  const extra = Math.max(0, Math.ceil(80*sheet.attackScale+34-144))
+  canvas.width=288+extra;canvas.height=208
+  if (extra) {
+    canvas.style.width=(canvas.width*.4)+'px'
+    canvas.style.left='calc(50% + '+(extra*.2)+'px)'
+    canvas.style.transformOrigin='57.6px 91.35%'
+  }
   canvas.setAttribute('aria-hidden','true')
   const c=canvas.getContext('2d')
   el.insertBefore(canvas,img.nextSibling)
@@ -213,16 +229,18 @@ export function makePuppet(el,img,sheet,fx) {
     const heavy=f===4
     const draw=clamp(wind+drive+follow*.67)
     const breath=s.frozen?0:sin(s.time*.206+s.offset)*(1-draw)*(1-walk)
-    const brace=wind+drive*.4
+    // Arms and stance settle together. Keep the foot anchor and hit tick fixed.
+    const recovery=s.frozen ? 0 : follow*(1-drive)
+    const brace=wind+drive*.4+(heavy?.45:.18)*recovery
     const rise=walk*2.6*sin(phase)**2
-    const shift=(s.ranged ? -2*wind+(cast?3:-2)*drive : -(heavy?5:4)*wind+
+    const shift=(s.ranged ? -2*wind+(cast?3:-2)*drive-(bow?2:0)*recovery : -(heavy?5:4)*wind+
       (heavy?11:14)*drive+2*follow)-hurt*(s.active?1.5:3)
     const lean=walk*s.lean*.14+(cast?-.06:-.13)*wind+(s.ranged?.035:.14)*drive-.08*hurt
-    const drop=(cast?-1.8:2.1)*wind+follow*.9-rise+breath*.65
+    const drop=(cast?-1.8:heavy?3.2:2.1)*wind+follow*.9+(heavy?1.6:0)*recovery-rise+breath*.65
     const keyPose=!bow && f!==2 && s.active && s.elapsed>=-.65 && s.elapsed<1.95 && sheet.attack.naturalWidth
     const scale=keyPose?sheet.attackScale:sheet.idleScale
     c.resetTransform()
-    c.clearRect(0,0,288,208)
+    c.clearRect(0,0,canvas.width,canvas.height)
     c.translate(144+shift*2,190)
     c.scale(2*scale,2*scale)
     c.translate(-40,-76)
@@ -243,16 +261,16 @@ export function makePuppet(el,img,sheet,fx) {
       c.drawImage(body,0,0,80,seam,0,0,80,seam)
       if (bow && draw>.08) drawBow(c,hip+3,s,draw)
       else if(arm) {
-        const angle=f===2 ? -.25*wind+.12*follow :
+        const angle=f===2 ? -.42*wind+.15*drive+.12*follow+s.aim*drive*.45 :
           -.16*walk*sin(phase)-wind*(heavy?1.46:1.05)-follow*.53
-        c.translate(heavy?wind*3:f===2?4*drive:0,f===2?-4*wind+2*follow:-wind*2)
+        c.translate(heavy?wind*3:f===2?4*drive:0,f===2?-6*wind+2*follow:-wind*2)
         pivot(c,...joint,angle)
         c.drawImage(arm,0,0)
       }
       c.restore()
     }
     if (cast) focus(c,s,f,clamp(wind+drive*.7))
-    else if (!s.ranged && s.active) swing(c,s,f,hip)
+    else if (!s.ranged && s.active) swing(c,s,f,hip,scale)
   }
   return {draw,dispose(){canvas.remove();img.style.visibility=''}}
 }

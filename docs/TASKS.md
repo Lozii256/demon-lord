@@ -241,6 +241,8 @@
 | REQ-20261222-233 | VERIFIED | 전투 연출 성능 측정 및 최적화 | 전투 재생 | 동일 시드 전후 브라우저 측정·판정 유지 · [측정](validation/v0.12.25/performance/README.md) |
 | REQ-20261222-234 | VERIFIED | 전투 연출 종합 검수 | 전투 재생 | 체력바·피격·퇴장·스킬·보스·음향 회귀 · [종합 검수](validation/v0.12.25/performance/README.md) 고부하 음향은 235 별도 |
 | REQ-20261222-235 | IN_PROGRESS | 고부하 보호막 소리 관측 누락 추적 | 전투 재생 | 11R 3배속 동시 피해 및 75ms 제한 영향 분리, 임의 증폭 금지 · [초기 기록](validation/v0.12.25/performance/README.md) |
+| REQ-20261222-236 | VERIFIED | 캐릭터 동작·실루엣 개선 | 전투 | 원본 유지, 활·시전·근접 자세 구분 · [검증 범위](validation/v0.12.25/pose/README.md) |
+| REQ-20261222-237 | VERIFIED | 동작 회귀 | 전투 | 1·3배속·모션 감소, 체력바·정산 검수 · [검증 범위](validation/v0.12.25/pose/README.md) |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.
