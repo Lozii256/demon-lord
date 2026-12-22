@@ -13,6 +13,8 @@ def build(source, output):
     game = source.read_bytes()
     if not game.lower().startswith(b'<!doctype html>') or version.encode() not in game:
         raise ValueError(f'Expected a standalone {version} game HTML')
+    if not game.rstrip().endswith(b"</html>") or b'import "dl/king/ui.mjs"' not in game:
+        raise ValueError("Incomplete game build")
     digest = hashlib.sha256(game).hexdigest()
     launcher = (HERE / 'Play.cmd').read_text('ascii').replace('__GAME_HASH__', digest)
     instructions = (HERE / 'README.txt').read_text('utf8').replace('__VERSION__', version)

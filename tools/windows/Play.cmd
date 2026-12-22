@@ -13,13 +13,19 @@ set "DL_SHA256=__GAME_HASH__"
  "$temp = Join-Path $root ($id + '.tmp');" ^
  "if ((Get-FileHash -LiteralPath $env:DL_SOURCE -Algorithm SHA256).Hash -ne $env:DL_SHA256) { throw 'Incomplete or mismatched game.html.' };" ^
  "[void][IO.Directory]::CreateDirectory($root);" ^
+ "$lock = [IO.File]::Open((Join-Path $root 'launch.lock'), 'OpenOrCreate', 'ReadWrite', 'None');" ^
+ "try {" ^
+ "$open = Get-CimInstance Win32_Process -Filter 'Name=''msedge.exe''' | Where-Object { $_.CommandLine -and $_.CommandLine.IndexOf($profile, [StringComparison]::OrdinalIgnoreCase) -ge 0 };" ^
+ "if ($open) { throw 'Close the running Demon Lord development window first.' };" ^
  "if (![IO.File]::Exists($target) -or (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne $env:DL_SHA256) {" ^
  "  [IO.File]::Copy($env:DL_SOURCE, $temp);" ^
  "  if ((Get-FileHash -LiteralPath $temp -Algorithm SHA256).Hash -ne $env:DL_SHA256) { throw 'Game copy failed verification.' };" ^
  "  if ([IO.File]::Exists($target)) { [IO.File]::Replace($temp, $target, (Join-Path $root ('previous-' + $id + '.html'))) } else { [IO.File]::Move($temp, $target) };" ^
  "};" ^
  "$url = ([uri]$target).AbsoluteUri;" ^
- "& $edge ('--user-data-dir=' + $profile) ('--app=' + $url)"
+ "$quote = [char]34; Start-Process -FilePath $edge -ArgumentList ('--user-data-dir=' + $quote + $profile + $quote + ' --app=' + $quote + $url + $quote);" ^
+ "Start-Sleep -Milliseconds 1200;" ^
+ "} finally { $lock.Dispose(); if ([IO.File]::Exists($temp)) { [IO.File]::Delete($temp) } }"
 if errorlevel 1 (
   echo Launch failed. Extract the full ZIP and check Microsoft Edge and available disk space.
   pause

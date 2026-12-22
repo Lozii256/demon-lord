@@ -1,0 +1,36 @@
+name: Windows development QA
+on:
+  push:
+    branches: ['codex/demon-lord-v0.12.25']
+    paths: ['tools/windows/**', '.github/workflows/windows-development.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node build.mjs
+      - name: Build and exercise Windows launcher
+        shell: pwsh
+        run: |
+          $game = (Get-ChildItem dist/*.html).FullName
+          python tools/windows/build.py $game Windows.zip
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./tools/windows/verify.ps1
+      - name: Offline Edge save recovery
+        if: success() || failure()
+        shell: pwsh
+        run: |
+          npm ci --ignore-scripts
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:CHROME = Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe'
+          $game = (Get-ChildItem dist/*.html).FullName
+          node tools/windows/restore.cjs $game (Join-Path $env:RUNNER_TEMP 'offline QA')
