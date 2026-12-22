@@ -267,6 +267,8 @@
 | REQ-20261222-259 | VERIFIED | P8 마석 성장 실험 | v0.12.27 | 1200판 사후 계산·어려움 상한만 [기록](validation/v0.12.27/README.md) |
 | REQ-20261222-260 | VERIFIED | P9 2000판·1000쌍·PC 회귀 | v0.12.27 | 2000판 및 1740쌍, PC 90R [기록](validation/v0.12.27/README.md) |
 | REQ-20261222-261 | VERIFIED | P10 개발판 패키징 | v0.12.27 | Windows fresh/update 성공과 ZIP 해시 대조 [기록](validation/v0.12.27/README.md) |
+| REQ-20261222-262 | VERIFIED | 장기 전체 해금 20시간 목표 재산정 | 분석 | 일반 21·83판, 570 예시 27판 [근거](validation/v0.12.27/timing/README.md) |
+| REQ-20261222-263 | VERIFIED | 우선순위 1 권능 아끼기 시점과 완주 효과 분리 검증 | 연구 | 신규 180판, 기존 포함 150쌍, 보통 별도 23→25승 [근거](validation/v0.12.27/timing/README.md) |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.
