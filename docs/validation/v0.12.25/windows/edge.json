@@ -1,0 +1,226 @@
+[
+  {
+    "job": 157470199884,
+    "lines": [
+      "INSTALL_CASE: update",
+      "v0.12.25 game.html 7ce95e4521585978ceaeed08a1f4945869f3177dd15129cd4dc529a998bf0ad8",
+      "Windows.zip 5048082 58d11d71518f009ec6cee3bdf96cfc3de329dacf0e9d9550b3d0a8ceb5ca16d3",
+      "PASS package/hash/lock/update/backup/Edge/single instance",
+      {
+        "sha256": "7ce95e4521585978ceaeed08a1f4945869f3177dd15129cd4dc529a998bf0ad8",
+        "results": [
+          {
+            "phase": "first",
+            "mode": "normal",
+            "mp": 4,
+            "r": 1,
+            "dice": [
+              2,
+              0,
+              2,
+              0,
+              1,
+              1
+            ],
+            "seed": 51776148,
+            "offline": true,
+            "browser": "159.0.4402.55"
+          },
+          {
+            "phase": "restart",
+            "mode": "normal",
+            "mp": 4,
+            "r": 1,
+            "dice": [
+              2,
+              0,
+              2,
+              0,
+              1,
+              1
+            ],
+            "seed": 51776148,
+            "offline": true,
+            "browser": "159.0.4402.55"
+          },
+          {
+            "phase": "replace",
+            "mode": "normal",
+            "mp": 4,
+            "r": 1,
+            "dice": [
+              2,
+              0,
+              2,
+              0,
+              1,
+              1
+            ],
+            "seed": 51776148,
+            "offline": true,
+            "browser": "159.0.4402.55"
+          }
+        ],
+        "errors": [],
+        "requests": [],
+        "settled": true
+      },
+      {
+        "offline": true,
+        "seed": 51776148,
+        "results": [
+          {
+            "stage": "played",
+            "html": "7ce95e4521585978ceaeed08a1f4945869f3177dd15129cd4dc529a998bf0ad8",
+            "state": "b983514054f5dab2d475e4525a662f2934b07a220cd1396c3ff827fd98c0511f",
+            "mp": 7,
+            "gold": 7,
+            "life": 3,
+            "win": true,
+            "r": 2,
+            "history": 1,
+            "browser": "159.0.4402.55"
+          },
+          {
+            "stage": "restart",
+            "html": "7ce95e4521585978ceaeed08a1f4945869f3177dd15129cd4dc529a998bf0ad8",
+            "state": "b983514054f5dab2d475e4525a662f2934b07a220cd1396c3ff827fd98c0511f",
+            "mp": 7,
+            "gold": 7,
+            "life": 3,
+            "win": true,
+            "r": 2,
+            "history": 1,
+            "browser": "159.0.4402.55"
+          },
+          {
+            "stage": "update",
+            "html": "7ce95e4521585978ceaeed08a1f4945869f3177dd15129cd4dc529a998bf0ad8",
+            "state": "b983514054f5dab2d475e4525a662f2934b07a220cd1396c3ff827fd98c0511f",
+            "mp": 7,
+            "gold": 7,
+            "life": 3,
+            "win": true,
+            "r": 2,
+            "history": 1,
+            "browser": "159.0.4402.55"
+          }
+        ],
+        "errors": [],
+        "requests": []
+      }
+    ]
+  },
+  {
+    "job": 157470200385,
+    "lines": [
+      "INSTALL_CASE: fresh",
+      "v0.12.25 game.html 7ce95e4521585978ceaeed08a1f4945869f3177dd15129cd4dc529a998bf0ad8",
+      "Windows.zip 5048082 58d11d71518f009ec6cee3bdf96cfc3de329dacf0e9d9550b3d0a8ceb5ca16d3",
+      "PASS package/hash/lock/update/backup/Edge/single instance",
+      {
+        "sha256": "7ce95e4521585978ceaeed08a1f4945869f3177dd15129cd4dc529a998bf0ad8",
+        "results": [
+          {
+            "phase": "first",
+            "mode": "normal",
+            "mp": 4,
+            "r": 1,
+            "dice": [
+              2,
+              0,
+              2,
+              0,
+              1,
+              1
+            ],
+            "seed": 51776148,
+            "offline": true,
+            "browser": "159.0.4402.55"
+          },
+          {
+            "phase": "restart",
+            "mode": "normal",
+            "mp": 4,
+            "r": 1,
+            "dice": [
+              2,
+              0,
+              2,
+              0,
+              1,
+              1
+            ],
+            "seed": 51776148,
+            "offline": true,
+            "browser": "159.0.4402.55"
+          },
+          {
+            "phase": "replace",
+            "mode": "normal",
+            "mp": 4,
+            "r": 1,
+            "dice": [
+              2,
+              0,
+              2,
+              0,
+              1,
+              1
+            ],
+            "seed": 51776148,
+            "offline": true,
+            "browser": "159.0.4402.55"
+          }
+        ],
+        "errors": [],
+        "requests": [],
+        "settled": true
+      },
+      {
+        "offline": true,
+        "seed": 51776148,
+        "results": [
+          {
+            "stage": "played",
+            "html": "7ce95e4521585978ceaeed08a1f4945869f3177dd15129cd4dc529a998bf0ad8",
+            "state": "b983514054f5dab2d475e4525a662f2934b07a220cd1396c3ff827fd98c0511f",
+            "mp": 7,
+            "gold": 7,
+            "life": 3,
+            "win": true,
+            "r": 2,
+            "history": 1,
+            "browser": "159.0.4402.55"
+          },
+          {
+            "stage": "restart",
+            "html": "7ce95e4521585978ceaeed08a1f4945869f3177dd15129cd4dc529a998bf0ad8",
+            "state": "b983514054f5dab2d475e4525a662f2934b07a220cd1396c3ff827fd98c0511f",
+            "mp": 7,
+            "gold": 7,
+            "life": 3,
+            "win": true,
+            "r": 2,
+            "history": 1,
+            "browser": "159.0.4402.55"
+          },
+          {
+            "stage": "update",
+            "html": "7ce95e4521585978ceaeed08a1f4945869f3177dd15129cd4dc529a998bf0ad8",
+            "state": "b983514054f5dab2d475e4525a662f2934b07a220cd1396c3ff827fd98c0511f",
+            "mp": 7,
+            "gold": 7,
+            "life": 3,
+            "win": true,
+            "r": 2,
+            "history": 1,
+            "browser": "159.0.4402.55"
+          }
+        ],
+        "errors": [],
+        "requests": []
+      }
+    ]
+  }
+]

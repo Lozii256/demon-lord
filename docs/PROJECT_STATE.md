@@ -291,3 +291,7 @@ bb50b72 [검사 결과와 재현 명령](validation/v0.12.25/pc-release/README.m
 ## 2026-12-22 KST · 체력바 및 Windows REQ-213~215
 
 3319728 기준 [검증](validation/v0.12.25/health/README.md). 12조건 1,913프레임에서 교차 0건. Windows ZIP 생성 및 오프라인 Chromium 저장 검사 완료. 다음은 실제 Windows에서 Play.cmd 시작·업데이트·저장 확인. 공개판 유지.
+
+## 2026-12-22 KST · Windows 실행기 REQ-215~218
+
+8a7ffa4 → 44261e9 → 3542557 → 47ed0c0. [Windows 검사](validation/v0.12.25/windows/README.md). Play.cmd 해시 명령 오류 수정, 활성 프로필과 동시 설치 보호. Windows 신규 설치·교체·Edge 저장 복구 확인. 사람 PC 체감 검증은 REQ-90 유지. 다음은 캐릭터·전투 상황 식별성과 연출 검수. 공개 배포 없음.

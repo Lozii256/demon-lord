@@ -220,7 +220,10 @@
 | REQ-20261222-212 | VERIFIED | 전투 중앙 체력바와 피해 숫자 겹침 완화 | king/style.css, king/combat-view.mjs | 색상·판정·화면 구조 유지 · [PC 검증](validation/v0.12.25/pc-route/README.md) 적·아군 바 및 숫자 간 교차 완화, 이동 중 바와 숫자 잔여 2건 |
 | REQ-20261222-213 | VERIFIED | 이동·밀집 시 체력바 간 교차와 숫자 가림 수정 | 전투 표시 | 판정·색상 유지 · [검증](validation/v0.12.25/health/README.md) |
 | REQ-20261222-214 | VERIFIED | PC 다중 해상도 및 배속 독립 회귀 | health | 실측 · [검증](validation/v0.12.25/health/README.md) |
-| REQ-20261222-215 | IMPLEMENTED | Windows 실행 패키지와 오프라인 저장 검증 | Windows | 실제 Windows 실행 미확인, 공개 배포 금지 · [검증](validation/v0.12.25/health/README.md) |
+| REQ-20261222-215 | VERIFIED | Windows 실행 패키지와 오프라인 저장 검증 | Windows | 이전 미확인 사항은 Windows 러너에서 검증, 공개 배포 금지 · [검증](validation/v0.12.25/health/README.md) · [Windows 검사](validation/v0.12.25/windows/README.md) |
+| REQ-20261222-216 | VERIFIED | Windows 환경에서 ZIP 설치·실행·손상 차단·재실행 검사 | tools/windows | 기존 저장 및 정책 유지 · [Windows 검사](validation/v0.12.25/windows/README.md) |
+| REQ-20261222-217 | VERIFIED | PC 오프라인 진행과 업데이트 저장 영속성 독립 검수 | Windows | 공개 배포 금지 · [Windows 검사](validation/v0.12.25/windows/README.md) |
+| REQ-20261222-218 | VERIFIED | Windows 동시 실행과 활성 게임 교체 방지, 실패 시 임시 사본 정리 | Play.cmd | 기존 프로필과 저장 유지 · [Windows 검사](validation/v0.12.25/windows/README.md) |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.
