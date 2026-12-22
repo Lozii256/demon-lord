@@ -1,0 +1,25 @@
+{
+  "states": 14,
+  "comparisons": 68,
+  "enabled": 35,
+  "cleanMatches": 33,
+  "recordedFights": 96,
+  "recordedCasts": 1370,
+  "handUses": 28,
+  "excluded": [
+    "04400-1/17",
+    "04400-10/19",
+    "easy/18",
+    "easy/20",
+    "normal/20",
+    "normal/40",
+    "normal/60"
+  ],
+  "observed": [
+    "d30h0k0",
+    "d0h2k0",
+    "d0h0k45",
+    "d30h2k15",
+    "d50h2k60"
+  ]
+}

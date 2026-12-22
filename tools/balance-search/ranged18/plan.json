@@ -1,0 +1,13 @@
+{
+  "version": "0.12.25",
+  "base": "fb7188d2c1bc21a6b6ec77ab39e99ad4ccecb461",
+  "training": [[1,100],[71001,71100]],
+  "holdout": [[73001,73100]],
+  "goals": ["02600","06200","04220","04202","24200","flex"],
+  "defense": [0,10,20,30,40,50],
+  "healing": [0,1,2],
+  "offense": [0,15,30,45,60],
+  "experimentalWinBand": [45,55],
+  "selection": "minimize lost wins, distance from experimental band, sum of grid steps, maximum step, distance from 50%, then id",
+  "application": "normal, 18 only, no champions. Compare all 8-unit teams against requiring every ally to be ranged."
+}

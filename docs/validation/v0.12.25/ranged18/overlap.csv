@@ -1,0 +1,5 @@
+scope,casts,full,partial,cappedZero,deadZero,requested,effective,effectivePct,cappedAmount,deadAmount,shieldIncreaseN,shieldAdded
+first,138,136,2,0,0,11177,11137,99.64,40,0,138,4472
+second,138,56,80,2,0,11594,8753,75.5,2841,0,0,0
+pair,276,192,82,2,0,22771,19890,87.35,2881,0,138,4472
+all,442,356,82,2,2,35743,32717,91.53,2881,145,294,9160

@@ -1,0 +1,406 @@
+{
+  "seed": 73075,
+  "goal": "06200",
+  "selection": "d30h2k15",
+  "prep18sha": "c8a342f9c81a873ad7e6ac1699ce8120ff2c918dd5f73f505c79188d9b2dc672",
+  "base": {
+    "18": {
+      "draw": [
+        [
+          62,
+          "사제",
+          3
+        ],
+        [
+          63,
+          "데몬",
+          5
+        ]
+      ],
+      "win": false,
+      "life": 2,
+      "mp": 1,
+      "xp": 15,
+      "gold": 0
+    },
+    "19": {
+      "draw": [
+        [
+          64,
+          null
+        ]
+      ],
+      "win": false,
+      "life": 1,
+      "mp": 1,
+      "xp": 15,
+      "gold": 0
+    },
+    "20": {
+      "draw": [
+        [
+          65,
+          null
+        ]
+      ],
+      "win": true,
+      "life": 1,
+      "mp": 3,
+      "xp": 100,
+      "gold": 5
+    },
+    "21": {
+      "draw": [
+        [
+          66,
+          "하이 프리스트",
+          3
+        ],
+        [
+          67,
+          "다크엘프",
+          5
+        ],
+        [
+          68,
+          null
+        ]
+      ],
+      "win": true,
+      "life": 1,
+      "mp": 2,
+      "xp": 30,
+      "gold": 2
+    },
+    "22": {
+      "draw": [
+        [
+          69,
+          "하이 데몬",
+          5
+        ],
+        [
+          70,
+          "본 솔저",
+          5
+        ]
+      ],
+      "win": true,
+      "life": 1,
+      "mp": 2,
+      "xp": 30,
+      "gold": 2
+    }
+  },
+  "candidate": {
+    "18": {
+      "draw": [
+        [
+          62,
+          "사제",
+          3
+        ],
+        [
+          63,
+          "데몬",
+          5
+        ]
+      ],
+      "win": true,
+      "life": 3,
+      "mp": 2,
+      "xp": 30,
+      "gold": 2
+    },
+    "19": {
+      "draw": [
+        [
+          64,
+          null
+        ],
+        [
+          65,
+          null
+        ]
+      ],
+      "win": false,
+      "life": 2,
+      "mp": 1,
+      "xp": 15,
+      "gold": 0
+    },
+    "20": {
+      "draw": [
+        [
+          66,
+          "하이 프리스트",
+          3
+        ]
+      ],
+      "win": false,
+      "life": 1,
+      "mp": 1,
+      "xp": 15,
+      "gold": 0
+    },
+    "21": {
+      "draw": [
+        [
+          67,
+          "다크엘프",
+          5
+        ]
+      ],
+      "win": true,
+      "life": 1,
+      "mp": 2,
+      "xp": 30,
+      "gold": 2
+    },
+    "22": {
+      "draw": [
+        [
+          68,
+          null
+        ],
+        [
+          69,
+          "하이 데몬",
+          5
+        ]
+      ],
+      "win": false,
+      "life": 0,
+      "mp": 1,
+      "xp": 15,
+      "gold": 0
+    }
+  },
+  "fixed": {
+    "20": {
+      "enemySha": "4b6c9c9d27c16337ee61a4f7d1256d3ec1ce69e8f6b12b80c36516f726ae10e7",
+      "hand": 35,
+      "base": {
+        "cleric": [
+          2,
+          492
+        ],
+        "archer": [
+          33,
+          526
+        ],
+        "win": true,
+        "time": 36.65,
+        "first": [
+          5,
+          14.35
+        ],
+        "opening": 164,
+        "foeHP": 0,
+        "heal": 1241
+      },
+      "baseSwap": {
+        "cleric": [
+          33,
+          492
+        ],
+        "archer": [
+          2,
+          526
+        ],
+        "win": false,
+        "time": 36.55,
+        "first": [
+          3,
+          10.45
+        ],
+        "opening": 164,
+        "foeHP": 1832,
+        "heal": 659
+      },
+      "candidate": {
+        "cleric": [
+          33,
+          534
+        ],
+        "archer": [
+          2,
+          531
+        ],
+        "win": false,
+        "time": 36.55,
+        "first": [
+          3,
+          10.45
+        ],
+        "opening": 164,
+        "foeHP": 1731,
+        "heal": 671
+      },
+      "candidateSwap": {
+        "cleric": [
+          2,
+          534
+        ],
+        "archer": [
+          33,
+          531
+        ],
+        "win": true,
+        "time": 33.7,
+        "first": [
+          5,
+          14.35
+        ],
+        "opening": 164,
+        "foeHP": 0,
+        "heal": 1225
+      }
+    },
+    "22": {
+      "enemySha": "cc3333301bc0cc91e79a5ed65248d233ffef0170cec469565cb171d99329e84f",
+      "hand": 40,
+      "base": {
+        "cleric": [
+          2,
+          587
+        ],
+        "archer": [
+          33,
+          598
+        ],
+        "win": true,
+        "time": 34.25,
+        "first": [
+          9,
+          8.4
+        ],
+        "foeHP": 0,
+        "heal": 1296
+      },
+      "baseSwap": {
+        "cleric": [
+          33,
+          587
+        ],
+        "archer": [
+          2,
+          598
+        ],
+        "win": false,
+        "time": 40.9,
+        "first": [
+          3,
+          5.85
+        ],
+        "foeHP": 1331,
+        "heal": 229
+      },
+      "candidate": {
+        "cleric": [
+          33,
+          587
+        ],
+        "archer": [
+          2,
+          585
+        ],
+        "win": false,
+        "time": 37.55,
+        "first": [
+          3,
+          5.85
+        ],
+        "foeHP": 2349,
+        "heal": 229
+      },
+      "candidateSwap": {
+        "cleric": [
+          2,
+          587
+        ],
+        "archer": [
+          33,
+          585
+        ],
+        "win": true,
+        "time": 36.5,
+        "first": [
+          9,
+          8.4
+        ],
+        "foeHP": 0,
+        "heal": 1309
+      }
+    }
+  },
+  "research": {
+    "baseExtraMP": {
+      "mp": 2,
+      "draw20": [
+        [
+          66,
+          "하이 프리스트",
+          3
+        ]
+      ],
+      "combat20": {
+        "cleric": [
+          33,
+          534
+        ],
+        "archer": [
+          2,
+          526
+        ],
+        "win": false,
+        "time": 36.55,
+        "first": [
+          3,
+          10.45
+        ],
+        "opening": 164,
+        "foeHP": 1805,
+        "heal": 671
+      }
+    },
+    "candidateLessMP": {
+      "mp": 1,
+      "draw20": [
+        [
+          65,
+          null
+        ]
+      ],
+      "combat20": {
+        "cleric": [
+          2,
+          492
+        ],
+        "archer": [
+          33,
+          531
+        ],
+        "win": true,
+        "time": 36.05,
+        "first": [
+          5,
+          14.35
+        ],
+        "opening": 164,
+        "foeHP": 0,
+        "heal": 1165
+      }
+    }
+  },
+  "onlyMove20": {
+    "end": 25,
+    "life": 0,
+    "losses": [
+      19,
+      23,
+      25
+    ],
+    "win": false
+  }
+}

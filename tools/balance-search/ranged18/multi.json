@@ -1,0 +1,6 @@
+{
+  "fit": {"04400": "training", "02600": "holdout", "06200": "holdout"},
+  "fresh": [[74001,74100]],
+  "selection": "same experimental band in each composition, minimize lost wins, max absolute gap from band, sum of gaps, total steps, maximum step, id",
+  "scope": "exact composition, use one common option, do not fit to the fresh seeds"
+}
