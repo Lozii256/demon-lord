@@ -1,0 +1,2 @@
+94723d0a5e55607e778d1d413a79402c0ac644d3e81864e2791b1a3072f84099  /mnt/data/Demon-Lord-v0.12.27.html
+97f7ceb8f5ecd6d5a5721a40069d172aeda2f14e56cfdc2ded910618308b08e0  /mnt/data/DemonLord-v0.12.27-Windows.zip

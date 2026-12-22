@@ -1,0 +1,1656 @@
+{
+  "matched": 600,
+  "groups": {
+    "after/easy/simple": {
+      "runs": 100,
+      "won": 74,
+      "fights": 3000,
+      "spent": 143,
+      "reversed": 92,
+      "stones": 1767,
+      "seconds": 43916.55,
+      "gates": {
+        "5": {
+          "reached": 100,
+          "won": 100
+        },
+        "10": {
+          "reached": 100,
+          "won": 100
+        },
+        "15": {
+          "reached": 100,
+          "won": 100
+        },
+        "20": {
+          "reached": 100,
+          "won": 75
+        },
+        "25": {
+          "reached": 100,
+          "won": 100
+        },
+        "30": {
+          "reached": 100,
+          "won": 74
+        }
+      }
+    },
+    "after/easy/regular": {
+      "runs": 100,
+      "won": 100,
+      "fights": 3000,
+      "spent": 4,
+      "reversed": 4,
+      "stones": 2100,
+      "seconds": 46385.25,
+      "gates": {
+        "5": {
+          "reached": 100,
+          "won": 100
+        },
+        "10": {
+          "reached": 100,
+          "won": 100
+        },
+        "15": {
+          "reached": 100,
+          "won": 100
+        },
+        "20": {
+          "reached": 100,
+          "won": 100
+        },
+        "25": {
+          "reached": 100,
+          "won": 100
+        },
+        "30": {
+          "reached": 100,
+          "won": 100
+        }
+      }
+    },
+    "after/easy/expert": {
+      "runs": 100,
+      "won": 100,
+      "fights": 3000,
+      "spent": 2,
+      "reversed": 2,
+      "stones": 2100,
+      "seconds": 41845.85,
+      "gates": {
+        "5": {
+          "reached": 100,
+          "won": 100
+        },
+        "10": {
+          "reached": 100,
+          "won": 100
+        },
+        "15": {
+          "reached": 100,
+          "won": 100
+        },
+        "20": {
+          "reached": 100,
+          "won": 100
+        },
+        "25": {
+          "reached": 100,
+          "won": 100
+        },
+        "30": {
+          "reached": 100,
+          "won": 100
+        }
+      }
+    },
+    "after/normal/simple": {
+      "runs": 100,
+      "won": 0,
+      "fights": 1907,
+      "spent": 92,
+      "reversed": 82,
+      "stones": 358,
+      "seconds": 45996.15,
+      "gates": {
+        "5": {
+          "reached": 100,
+          "won": 100
+        },
+        "10": {
+          "reached": 100,
+          "won": 80
+        },
+        "15": {
+          "reached": 86,
+          "won": 80
+        },
+        "20": {
+          "reached": 43,
+          "won": 3
+        },
+        "25": {
+          "reached": 11,
+          "won": 3
+        }
+      }
+    },
+    "after/normal/regular": {
+      "runs": 100,
+      "won": 59,
+      "fights": 4820,
+      "spent": 168,
+      "reversed": 127,
+      "stones": 2045,
+      "seconds": 142535.55,
+      "gates": {
+        "5": {
+          "reached": 100,
+          "won": 100
+        },
+        "10": {
+          "reached": 100,
+          "won": 84
+        },
+        "15": {
+          "reached": 94,
+          "won": 93
+        },
+        "20": {
+          "reached": 87,
+          "won": 85
+        },
+        "25": {
+          "reached": 86,
+          "won": 69
+        },
+        "30": {
+          "reached": 75,
+          "won": 75
+        },
+        "35": {
+          "reached": 75,
+          "won": 75
+        },
+        "40": {
+          "reached": 75,
+          "won": 54
+        },
+        "45": {
+          "reached": 67,
+          "won": 67
+        },
+        "50": {
+          "reached": 65,
+          "won": 65
+        },
+        "55": {
+          "reached": 65,
+          "won": 26
+        },
+        "60": {
+          "reached": 62,
+          "won": 59
+        }
+      }
+    },
+    "after/normal/expert": {
+      "runs": 100,
+      "won": 89,
+      "fights": 5668,
+      "spent": 102,
+      "reversed": 81,
+      "stones": 2732,
+      "seconds": 147595.45,
+      "gates": {
+        "5": {
+          "reached": 100,
+          "won": 100
+        },
+        "10": {
+          "reached": 100,
+          "won": 100
+        },
+        "15": {
+          "reached": 100,
+          "won": 99
+        },
+        "20": {
+          "reached": 98,
+          "won": 93
+        },
+        "25": {
+          "reached": 95,
+          "won": 85
+        },
+        "30": {
+          "reached": 92,
+          "won": 92
+        },
+        "35": {
+          "reached": 92,
+          "won": 92
+        },
+        "40": {
+          "reached": 92,
+          "won": 90
+        },
+        "45": {
+          "reached": 91,
+          "won": 91
+        },
+        "50": {
+          "reached": 91,
+          "won": 91
+        },
+        "55": {
+          "reached": 91,
+          "won": 72
+        },
+        "60": {
+          "reached": 89,
+          "won": 89
+        }
+      }
+    },
+    "holdout/easy/simple": {
+      "runs": 100,
+      "won": 79,
+      "fights": 2996,
+      "spent": 143,
+      "reversed": 92,
+      "stones": 1782,
+      "seconds": 43426.25,
+      "gates": {
+        "5": {
+          "reached": 100,
+          "won": 100
+        },
+        "10": {
+          "reached": 100,
+          "won": 100
+        },
+        "15": {
+          "reached": 100,
+          "won": 100
+        },
+        "20": {
+          "reached": 100,
+          "won": 70
+        },
+        "25": {
+          "reached": 100,
+          "won": 100
+        },
+        "30": {
+          "reached": 98,
+          "won": 79
+        }
+      }
+    },
+    "holdout/easy/regular": {
+      "runs": 100,
+      "won": 100,
+      "fights": 3000,
+      "spent": 1,
+      "reversed": 1,
+      "stones": 2100,
+      "seconds": 45080.55,
+      "gates": {
+        "5": {
+          "reached": 100,
+          "won": 100
+        },
+        "10": {
+          "reached": 100,
+          "won": 100
+        },
+        "15": {
+          "reached": 100,
+          "won": 100
+        },
+        "20": {
+          "reached": 100,
+          "won": 100
+        },
+        "25": {
+          "reached": 100,
+          "won": 100
+        },
+        "30": {
+          "reached": 100,
+          "won": 100
+        }
+      }
+    },
+    "holdout/easy/expert": {
+      "runs": 100,
+      "won": 100,
+      "fights": 3000,
+      "spent": 4,
+      "reversed": 4,
+      "stones": 2100,
+      "seconds": 40970.6,
+      "gates": {
+        "5": {
+          "reached": 100,
+          "won": 100
+        },
+        "10": {
+          "reached": 100,
+          "won": 100
+        },
+        "15": {
+          "reached": 100,
+          "won": 100
+        },
+        "20": {
+          "reached": 100,
+          "won": 100
+        },
+        "25": {
+          "reached": 100,
+          "won": 100
+        },
+        "30": {
+          "reached": 100,
+          "won": 100
+        }
+      }
+    },
+    "holdout/normal/simple": {
+      "runs": 100,
+      "won": 0,
+      "fights": 1940,
+      "spent": 94,
+      "reversed": 84,
+      "stones": 391,
+      "seconds": 45286.5,
+      "gates": {
+        "5": {
+          "reached": 100,
+          "won": 100
+        },
+        "10": {
+          "reached": 100,
+          "won": 87
+        },
+        "15": {
+          "reached": 90,
+          "won": 84
+        },
+        "20": {
+          "reached": 41,
+          "won": 5
+        },
+        "25": {
+          "reached": 8,
+          "won": 2
+        },
+        "30": {
+          "reached": 2,
+          "won": 2
+        },
+        "35": {
+          "reached": 2,
+          "won": 2
+        },
+        "40": {
+          "reached": 2,
+          "won": 0
+        }
+      }
+    },
+    "holdout/normal/regular": {
+      "runs": 100,
+      "won": 67,
+      "fights": 5188,
+      "spent": 163,
+      "reversed": 113,
+      "stones": 2227,
+      "seconds": 150159.1,
+      "gates": {
+        "5": {
+          "reached": 100,
+          "won": 100
+        },
+        "10": {
+          "reached": 100,
+          "won": 89
+        },
+        "15": {
+          "reached": 95,
+          "won": 95
+        },
+        "20": {
+          "reached": 93,
+          "won": 89
+        },
+        "25": {
+          "reached": 91,
+          "won": 77
+        },
+        "30": {
+          "reached": 85,
+          "won": 85
+        },
+        "35": {
+          "reached": 85,
+          "won": 85
+        },
+        "40": {
+          "reached": 85,
+          "won": 56
+        },
+        "45": {
+          "reached": 78,
+          "won": 78
+        },
+        "50": {
+          "reached": 75,
+          "won": 75
+        },
+        "55": {
+          "reached": 75,
+          "won": 33
+        },
+        "60": {
+          "reached": 68,
+          "won": 67
+        }
+      }
+    },
+    "holdout/normal/expert": {
+      "runs": 100,
+      "won": 92,
+      "fights": 5811,
+      "spent": 106,
+      "reversed": 86,
+      "stones": 2820,
+      "seconds": 147745,
+      "gates": {
+        "5": {
+          "reached": 100,
+          "won": 100
+        },
+        "10": {
+          "reached": 100,
+          "won": 100
+        },
+        "15": {
+          "reached": 100,
+          "won": 100
+        },
+        "20": {
+          "reached": 99,
+          "won": 96
+        },
+        "25": {
+          "reached": 98,
+          "won": 92
+        },
+        "30": {
+          "reached": 95,
+          "won": 95
+        },
+        "35": {
+          "reached": 95,
+          "won": 95
+        },
+        "40": {
+          "reached": 95,
+          "won": 93
+        },
+        "45": {
+          "reached": 95,
+          "won": 95
+        },
+        "50": {
+          "reached": 95,
+          "won": 95
+        },
+        "55": {
+          "reached": 95,
+          "won": 77
+        },
+        "60": {
+          "reached": 93,
+          "won": 92
+        }
+      }
+    },
+    "strategy/easy/expert": {
+      "runs": 100,
+      "won": 100,
+      "fights": 3000,
+      "spent": 300,
+      "reversed": 2,
+      "stones": 2100,
+      "seconds": 39995.75,
+      "gates": {
+        "5": {
+          "reached": 100,
+          "won": 100
+        },
+        "10": {
+          "reached": 100,
+          "won": 100
+        },
+        "15": {
+          "reached": 100,
+          "won": 100
+        },
+        "20": {
+          "reached": 100,
+          "won": 100
+        },
+        "25": {
+          "reached": 100,
+          "won": 100
+        },
+        "30": {
+          "reached": 100,
+          "won": 100
+        }
+      }
+    },
+    "strategy/normal/expert": {
+      "runs": 100,
+      "won": 76,
+      "fights": 5336,
+      "spent": 280,
+      "reversed": 10,
+      "stones": 2455,
+      "seconds": 135775.95,
+      "gates": {
+        "5": {
+          "reached": 100,
+          "won": 100
+        },
+        "10": {
+          "reached": 100,
+          "won": 100
+        },
+        "15": {
+          "reached": 100,
+          "won": 99
+        },
+        "20": {
+          "reached": 91,
+          "won": 89
+        },
+        "25": {
+          "reached": 90,
+          "won": 81
+        },
+        "30": {
+          "reached": 86,
+          "won": 86
+        },
+        "35": {
+          "reached": 86,
+          "won": 86
+        },
+        "40": {
+          "reached": 86,
+          "won": 74
+        },
+        "45": {
+          "reached": 81,
+          "won": 81
+        },
+        "50": {
+          "reached": 81,
+          "won": 81
+        },
+        "55": {
+          "reached": 81,
+          "won": 51
+        },
+        "60": {
+          "reached": 77,
+          "won": 76
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "easy": {
+      "n": 300,
+      "chosenWins": 300,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 298,
+      "actions": {
+        "break": {
+          "available": 300,
+          "wins": 300,
+          "uniqueWins": 0,
+          "chosen": 300,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 300,
+          "wins": 300,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 300,
+          "wins": 299,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        },
+        "hold": {
+          "available": 300,
+          "wins": 298,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 2
+        }
+      }
+    },
+    "easy/cast/alive": {
+      "n": 300,
+      "chosenWins": 300,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 298,
+      "actions": {
+        "break": {
+          "available": 300,
+          "wins": 300,
+          "uniqueWins": 0,
+          "chosen": 300,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 300,
+          "wins": 300,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 300,
+          "wins": 299,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        },
+        "hold": {
+          "available": 300,
+          "wins": 298,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 2
+        }
+      }
+    },
+    "easy/R15": {
+      "n": 48,
+      "chosenWins": 48,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 48,
+      "actions": {
+        "break": {
+          "available": 48,
+          "wins": 48,
+          "uniqueWins": 0,
+          "chosen": 48,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 48,
+          "wins": 48,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 48,
+          "wins": 48,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "hold": {
+          "available": 48,
+          "wins": 48,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        }
+      }
+    },
+    "easy/R20": {
+      "n": 100,
+      "chosenWins": 100,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 98,
+      "actions": {
+        "break": {
+          "available": 100,
+          "wins": 100,
+          "uniqueWins": 0,
+          "chosen": 100,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 100,
+          "wins": 100,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 100,
+          "wins": 99,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        },
+        "hold": {
+          "available": 100,
+          "wins": 98,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 2
+        }
+      }
+    },
+    "easy/R30": {
+      "n": 100,
+      "chosenWins": 100,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 100,
+      "actions": {
+        "break": {
+          "available": 100,
+          "wins": 100,
+          "uniqueWins": 0,
+          "chosen": 100,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 100,
+          "wins": 100,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 100,
+          "wins": 100,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "hold": {
+          "available": 100,
+          "wins": 100,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        }
+      }
+    },
+    "easy/R10": {
+      "n": 52,
+      "chosenWins": 52,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 52,
+      "actions": {
+        "break": {
+          "available": 52,
+          "wins": 52,
+          "uniqueWins": 0,
+          "chosen": 52,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 52,
+          "wins": 52,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 52,
+          "wins": 52,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "hold": {
+          "available": 52,
+          "wins": 52,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        }
+      }
+    },
+    "normal": {
+      "n": 280,
+      "chosenWins": 275,
+      "avoidable": 0,
+      "noneWin": 5,
+      "allWin": 265,
+      "actions": {
+        "break": {
+          "available": 280,
+          "wins": 272,
+          "uniqueWins": 3,
+          "chosen": 274,
+          "better": 0,
+          "worse": 3
+        },
+        "raise": {
+          "available": 6,
+          "wins": 6,
+          "uniqueWins": 3,
+          "chosen": 6,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 280,
+          "wins": 267,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 8
+        },
+        "hold": {
+          "available": 280,
+          "wins": 265,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 10
+        },
+        "guard": {
+          "available": 274,
+          "wins": 265,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 4
+        }
+      }
+    },
+    "normal/noCast/dead": {
+      "n": 6,
+      "chosenWins": 6,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 3,
+      "actions": {
+        "break": {
+          "available": 6,
+          "wins": 3,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 3
+        },
+        "raise": {
+          "available": 6,
+          "wins": 6,
+          "uniqueWins": 3,
+          "chosen": 6,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 6,
+          "wins": 3,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 3
+        },
+        "hold": {
+          "available": 6,
+          "wins": 3,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 3
+        }
+      }
+    },
+    "normal/R14": {
+      "n": 1,
+      "chosenWins": 1,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 0,
+      "actions": {
+        "break": {
+          "available": 1,
+          "wins": 0,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        },
+        "raise": {
+          "available": 1,
+          "wins": 1,
+          "uniqueWins": 1,
+          "chosen": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 1,
+          "wins": 0,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        },
+        "hold": {
+          "available": 1,
+          "wins": 0,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        }
+      }
+    },
+    "normal/cast/alive": {
+      "n": 274,
+      "chosenWins": 269,
+      "avoidable": 0,
+      "noneWin": 5,
+      "allWin": 262,
+      "actions": {
+        "break": {
+          "available": 274,
+          "wins": 269,
+          "uniqueWins": 3,
+          "chosen": 274,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 274,
+          "wins": 265,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 4
+        },
+        "rage": {
+          "available": 274,
+          "wins": 264,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 5
+        },
+        "hold": {
+          "available": 274,
+          "wins": 262,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 7
+        }
+      }
+    },
+    "normal/R15": {
+      "n": 70,
+      "chosenWins": 70,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 70,
+      "actions": {
+        "break": {
+          "available": 70,
+          "wins": 70,
+          "uniqueWins": 0,
+          "chosen": 70,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 70,
+          "wins": 70,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 70,
+          "wins": 70,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "hold": {
+          "available": 70,
+          "wins": 70,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        }
+      }
+    },
+    "normal/R10": {
+      "n": 24,
+      "chosenWins": 24,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 23,
+      "actions": {
+        "break": {
+          "available": 24,
+          "wins": 24,
+          "uniqueWins": 0,
+          "chosen": 24,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 24,
+          "wins": 24,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 24,
+          "wins": 23,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        },
+        "hold": {
+          "available": 24,
+          "wins": 23,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        }
+      }
+    },
+    "normal/R25": {
+      "n": 13,
+      "chosenWins": 12,
+      "avoidable": 0,
+      "noneWin": 1,
+      "allWin": 11,
+      "actions": {
+        "break": {
+          "available": 13,
+          "wins": 12,
+          "uniqueWins": 1,
+          "chosen": 13,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 13,
+          "wins": 11,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        },
+        "rage": {
+          "available": 13,
+          "wins": 11,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        },
+        "hold": {
+          "available": 13,
+          "wins": 11,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        }
+      }
+    },
+    "normal/R40": {
+      "n": 16,
+      "chosenWins": 16,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 13,
+      "actions": {
+        "break": {
+          "available": 16,
+          "wins": 16,
+          "uniqueWins": 1,
+          "chosen": 16,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 16,
+          "wins": 15,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        },
+        "rage": {
+          "available": 16,
+          "wins": 14,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 2
+        },
+        "hold": {
+          "available": 16,
+          "wins": 13,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 3
+        }
+      }
+    },
+    "normal/R60": {
+      "n": 29,
+      "chosenWins": 29,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 29,
+      "actions": {
+        "break": {
+          "available": 29,
+          "wins": 29,
+          "uniqueWins": 0,
+          "chosen": 29,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 29,
+          "wins": 29,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 29,
+          "wins": 29,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "hold": {
+          "available": 29,
+          "wins": 29,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        }
+      }
+    },
+    "normal/R30": {
+      "n": 39,
+      "chosenWins": 39,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 39,
+      "actions": {
+        "break": {
+          "available": 39,
+          "wins": 39,
+          "uniqueWins": 0,
+          "chosen": 39,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 39,
+          "wins": 39,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 39,
+          "wins": 39,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "hold": {
+          "available": 39,
+          "wins": 39,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        }
+      }
+    },
+    "normal/R45": {
+      "n": 21,
+      "chosenWins": 21,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 21,
+      "actions": {
+        "break": {
+          "available": 21,
+          "wins": 21,
+          "uniqueWins": 0,
+          "chosen": 21,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 21,
+          "wins": 21,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 21,
+          "wins": 21,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "hold": {
+          "available": 21,
+          "wins": 21,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        }
+      }
+    },
+    "normal/R17": {
+      "n": 1,
+      "chosenWins": 1,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 1,
+      "actions": {
+        "break": {
+          "available": 1,
+          "wins": 1,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "raise": {
+          "available": 1,
+          "wins": 1,
+          "uniqueWins": 0,
+          "chosen": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 1,
+          "wins": 1,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "hold": {
+          "available": 1,
+          "wins": 1,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        }
+      }
+    },
+    "normal/R35": {
+      "n": 22,
+      "chosenWins": 22,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 22,
+      "actions": {
+        "break": {
+          "available": 22,
+          "wins": 22,
+          "uniqueWins": 0,
+          "chosen": 22,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 22,
+          "wins": 22,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 22,
+          "wins": 22,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "hold": {
+          "available": 22,
+          "wins": 22,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        }
+      }
+    },
+    "normal/R50": {
+      "n": 25,
+      "chosenWins": 25,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 25,
+      "actions": {
+        "break": {
+          "available": 25,
+          "wins": 25,
+          "uniqueWins": 0,
+          "chosen": 25,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 25,
+          "wins": 25,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 25,
+          "wins": 25,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "hold": {
+          "available": 25,
+          "wins": 25,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        }
+      }
+    },
+    "normal/R55": {
+      "n": 12,
+      "chosenWins": 8,
+      "avoidable": 0,
+      "noneWin": 4,
+      "allWin": 6,
+      "actions": {
+        "break": {
+          "available": 12,
+          "wins": 8,
+          "uniqueWins": 1,
+          "chosen": 12,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 12,
+          "wins": 6,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 2
+        },
+        "rage": {
+          "available": 12,
+          "wins": 7,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        },
+        "hold": {
+          "available": 12,
+          "wins": 6,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 2
+        }
+      }
+    },
+    "normal/R12": {
+      "n": 1,
+      "chosenWins": 1,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 1,
+      "actions": {
+        "break": {
+          "available": 1,
+          "wins": 1,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "raise": {
+          "available": 1,
+          "wins": 1,
+          "uniqueWins": 0,
+          "chosen": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 1,
+          "wins": 1,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "hold": {
+          "available": 1,
+          "wins": 1,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        }
+      }
+    },
+    "normal/R28": {
+      "n": 2,
+      "chosenWins": 2,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 1,
+      "actions": {
+        "break": {
+          "available": 2,
+          "wins": 1,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        },
+        "raise": {
+          "available": 2,
+          "wins": 2,
+          "uniqueWins": 1,
+          "chosen": 2,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 2,
+          "wins": 1,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        },
+        "hold": {
+          "available": 2,
+          "wins": 1,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        }
+      }
+    },
+    "normal/R19": {
+      "n": 1,
+      "chosenWins": 1,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 0,
+      "actions": {
+        "break": {
+          "available": 1,
+          "wins": 0,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        },
+        "raise": {
+          "available": 1,
+          "wins": 1,
+          "uniqueWins": 1,
+          "chosen": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 1,
+          "wins": 0,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        },
+        "hold": {
+          "available": 1,
+          "wins": 0,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 1
+        }
+      }
+    },
+    "normal/R20": {
+      "n": 3,
+      "chosenWins": 3,
+      "avoidable": 0,
+      "noneWin": 0,
+      "allWin": 3,
+      "actions": {
+        "break": {
+          "available": 3,
+          "wins": 3,
+          "uniqueWins": 0,
+          "chosen": 3,
+          "better": 0,
+          "worse": 0
+        },
+        "guard": {
+          "available": 3,
+          "wins": 3,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "rage": {
+          "available": 3,
+          "wins": 3,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "hold": {
+          "available": 3,
+          "wins": 3,
+          "uniqueWins": 0,
+          "chosen": 0,
+          "better": 0,
+          "worse": 0
+        }
+      }
+    }
+  },
+  "pairs": 1740,
+  "crises": 580
+}

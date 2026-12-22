@@ -1,0 +1,13 @@
+{"sha256":"94723d0a5e55607e778d1d413a79402c0ac644d3e81864e2791b1a3072f84099","browser":"156.0.8078.129"}
+{"check":"hover","toast":"39R 승리 · +2 G · 행동력 +2","rows":[{"id":"1","area":0,"width":176.2874755859375,"tipWidth":110.4000244140625},{"id":"2","area":0,"width":176.2874755859375,"tipWidth":118.60000610351562},{"id":"3","area":0,"width":176.2874755859375,"tipWidth":110.39999389648438},{"id":"4","area":0,"width":176.2874755859375,"tipWidth":110.4000244140625},{"id":"5","area":0,"width":176.2874755859375,"tipWidth":110.4000244140625},{"id":"6","area":0,"width":176.2874755859375,"tipWidth":110.4000244140625},{"id":"7","area":0,"width":176.2874755859375,"tipWidth":110.4000244140625},{"id":"8","area":0,"width":176.2874755859375,"tipWidth":110.4000244140625}]}
+{"check":"quota","mode":"easy","bank":"연구 장착 ↑\nN\n마석 15","warning":["저장 실패 · 마석과 노드는 변경되지 않았습니다. 저장 공간과 권한을 확인한 뒤 다시 시도하세요."]}
+{"check":"retry","mode":"easy","remaining":5,"study":"fury"}
+{"check":"unlock","mode":"easy","announcement":"권능 연구 개방 · 군단 노드(N) · 다음 장착 기회 11R 준비 단계","bank":"연구 장착 ↑\nN\n마석 15"}
+{"check":"final","mode":"easy","text":"최종전 · 패배 시 남은 목숨과 관계없이 종료","width":289,"content":289,"height":45,"total":45}
+{"check":"burst","mode":"easy","label":"마왕의 손 · 수호 · 폭발하는 방벽 피해 34","contribution":"폭발하는 방벽 · 폭발 피해 34"}
+{"check":"quota","mode":"normal","bank":"연구 장착 ↑\nN\n마석 15","warning":["저장 실패 · 마석과 노드는 변경되지 않았습니다. 저장 공간과 권한을 확인한 뒤 다시 시도하세요."]}
+{"check":"retry","mode":"normal","remaining":5,"study":"fury"}
+{"check":"unlock","mode":"normal","announcement":"권능 연구 개방 · 군단 노드(N) · 다음 장착 기회 21R 준비 단계","bank":"연구 장착 ↑\nN\n마석 15"}
+{"check":"final","mode":"normal","text":"최종전 · 패배 시 남은 목숨과 관계없이 종료","width":289,"content":289,"height":45,"total":45}
+{"check":"burst","mode":"normal","label":"마왕의 손 · 수호 · 폭발하는 방벽 피해 159","contribution":"폭발하는 방벽 · 폭발 피해 159"}
+{"errors":[]}

@@ -16,6 +16,22 @@ for(const [mode,[base]] of Object.entries(caps)){
  for(let r=1;r<=limit({mode});r++)max+=stoneReward({mode,r},true)
  assert.equal(max,base)
 }
+// Proposed collection-only record. One entry per race across difficulties.
+// The snapshot is the final army, not a guarantee about earlier rounds.
+function collect(book,x){
+ const race=x.composition.findIndex(n=>n>0)
+ if(!x.win||race<0||x.composition.filter(Boolean).length!==1||book.has(race))return false
+ book.set(race,{seed:x.seed,mode:x.mode,policy:x.policy})
+ return true
+}
+const test=new Map(), sample={win:true,composition:[0,0,8,0,0]}
+assert(!collect(test,{...sample,win:false}))
+assert(!collect(test,{...sample,composition:[1,0,7,0,0]}))
+assert(collect(test,sample))
+assert(!collect(test,sample))
+assert(collect(test,{...sample,composition:[8,0,0,0,0]}))
+const book=new Map()
+for(const row of rows)collect(book,row)
 const groups={}
 const round=x=>Math.round(x*100)/100
 for(const mode of ['easy','normal'])for(const policy of ['simple','regular','expert']){
@@ -42,4 +58,4 @@ for(const mode of ['easy','normal'])for(const policy of ['simple','regular','exp
    minutesPerRunFor50_100h:[50,100].map(h=>round(60*h/runs.future[0]))}
  }
 }
-console.log(JSON.stringify({caps,costs,groups},null,2))
+console.log(JSON.stringify({caps,costs,firstRace:Object.fromEntries(book),groups},null,2))

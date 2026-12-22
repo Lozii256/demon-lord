@@ -1,0 +1,878 @@
+{
+  "caps": {
+    "easy": [
+      21,
+      21,
+      21,
+      21
+    ],
+    "normal": [
+      30,
+      36,
+      42,
+      45
+    ],
+    "hard": [
+      39,
+      54,
+      63,
+      72
+    ]
+  },
+  "costs": {
+    "first": 5,
+    "ultimate": 62,
+    "field": 85,
+    "current": 430,
+    "future": 1800
+  },
+  "firstRace": {},
+  "groups": {
+    "easy/simple": {
+      "singleRaceWins": 0,
+      "variants": {
+        "0": {
+          "mean": 17.75,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              4,
+              5
+            ],
+            "field": [
+              5,
+              6
+            ],
+            "current": [
+              25,
+              26
+            ],
+            "future": [
+              102,
+              105
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            51,
+            76.5,
+            102
+          ],
+          "minutesPerRunFor50_100h": [
+            29.41,
+            58.82
+          ]
+        },
+        "A": {
+          "mean": 17.75,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              4,
+              5
+            ],
+            "field": [
+              5,
+              6
+            ],
+            "current": [
+              25,
+              26
+            ],
+            "future": [
+              102,
+              105
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            51,
+            76.5,
+            102
+          ],
+          "minutesPerRunFor50_100h": [
+            29.41,
+            58.82
+          ]
+        },
+        "B": {
+          "mean": 17.75,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              4,
+              5
+            ],
+            "field": [
+              5,
+              6
+            ],
+            "current": [
+              25,
+              26
+            ],
+            "future": [
+              102,
+              105
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            51,
+            76.5,
+            102
+          ],
+          "minutesPerRunFor50_100h": [
+            29.41,
+            58.82
+          ]
+        },
+        "C": {
+          "mean": 17.75,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              4,
+              5
+            ],
+            "field": [
+              5,
+              6
+            ],
+            "current": [
+              25,
+              26
+            ],
+            "future": [
+              102,
+              105
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            51,
+            76.5,
+            102
+          ],
+          "minutesPerRunFor50_100h": [
+            29.41,
+            58.82
+          ]
+        }
+      }
+    },
+    "easy/regular": {
+      "singleRaceWins": 0,
+      "variants": {
+        "0": {
+          "mean": 21,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              3,
+              3
+            ],
+            "field": [
+              5,
+              5
+            ],
+            "current": [
+              21,
+              21
+            ],
+            "future": [
+              86,
+              86
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            43,
+            64.5,
+            86
+          ],
+          "minutesPerRunFor50_100h": [
+            34.88,
+            69.77
+          ]
+        },
+        "A": {
+          "mean": 21,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              3,
+              3
+            ],
+            "field": [
+              5,
+              5
+            ],
+            "current": [
+              21,
+              21
+            ],
+            "future": [
+              86,
+              86
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            43,
+            64.5,
+            86
+          ],
+          "minutesPerRunFor50_100h": [
+            34.88,
+            69.77
+          ]
+        },
+        "B": {
+          "mean": 21,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              3,
+              3
+            ],
+            "field": [
+              5,
+              5
+            ],
+            "current": [
+              21,
+              21
+            ],
+            "future": [
+              86,
+              86
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            43,
+            64.5,
+            86
+          ],
+          "minutesPerRunFor50_100h": [
+            34.88,
+            69.77
+          ]
+        },
+        "C": {
+          "mean": 21,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              3,
+              3
+            ],
+            "field": [
+              5,
+              5
+            ],
+            "current": [
+              21,
+              21
+            ],
+            "future": [
+              86,
+              86
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            43,
+            64.5,
+            86
+          ],
+          "minutesPerRunFor50_100h": [
+            34.88,
+            69.77
+          ]
+        }
+      }
+    },
+    "easy/expert": {
+      "singleRaceWins": 0,
+      "variants": {
+        "0": {
+          "mean": 21,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              3,
+              3
+            ],
+            "field": [
+              5,
+              5
+            ],
+            "current": [
+              21,
+              21
+            ],
+            "future": [
+              86,
+              86
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            43,
+            64.5,
+            86
+          ],
+          "minutesPerRunFor50_100h": [
+            34.88,
+            69.77
+          ]
+        },
+        "A": {
+          "mean": 21,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              3,
+              3
+            ],
+            "field": [
+              5,
+              5
+            ],
+            "current": [
+              21,
+              21
+            ],
+            "future": [
+              86,
+              86
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            43,
+            64.5,
+            86
+          ],
+          "minutesPerRunFor50_100h": [
+            34.88,
+            69.77
+          ]
+        },
+        "B": {
+          "mean": 21,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              3,
+              3
+            ],
+            "field": [
+              5,
+              5
+            ],
+            "current": [
+              21,
+              21
+            ],
+            "future": [
+              86,
+              86
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            43,
+            64.5,
+            86
+          ],
+          "minutesPerRunFor50_100h": [
+            34.88,
+            69.77
+          ]
+        },
+        "C": {
+          "mean": 21,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              3,
+              3
+            ],
+            "field": [
+              5,
+              5
+            ],
+            "current": [
+              21,
+              21
+            ],
+            "future": [
+              86,
+              86
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            43,
+            64.5,
+            86
+          ],
+          "minutesPerRunFor50_100h": [
+            34.88,
+            69.77
+          ]
+        }
+      }
+    },
+    "normal/simple": {
+      "singleRaceWins": 0,
+      "variants": {
+        "0": {
+          "mean": 3.75,
+          "runs": {
+            "first": [
+              2,
+              2
+            ],
+            "ultimate": [
+              17,
+              19
+            ],
+            "field": [
+              23,
+              26
+            ],
+            "current": [
+              115,
+              119
+            ],
+            "future": [
+              481,
+              484
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            240.5,
+            360.75,
+            481
+          ],
+          "minutesPerRunFor50_100h": [
+            6.24,
+            12.47
+          ]
+        },
+        "A": {
+          "mean": 3.82,
+          "runs": {
+            "first": [
+              2,
+              2
+            ],
+            "ultimate": [
+              17,
+              19
+            ],
+            "field": [
+              23,
+              26
+            ],
+            "current": [
+              113,
+              117
+            ],
+            "future": [
+              471,
+              476
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            235.5,
+            353.25,
+            471
+          ],
+          "minutesPerRunFor50_100h": [
+            6.37,
+            12.74
+          ]
+        },
+        "B": {
+          "mean": 4.7,
+          "runs": {
+            "first": [
+              1,
+              2
+            ],
+            "ultimate": [
+              14,
+              16
+            ],
+            "field": [
+              19,
+              21
+            ],
+            "current": [
+              92,
+              96
+            ],
+            "future": [
+              383,
+              386
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            191.5,
+            287.25,
+            383
+          ],
+          "minutesPerRunFor50_100h": [
+            7.83,
+            15.67
+          ]
+        },
+        "C": {
+          "mean": 5.52,
+          "runs": {
+            "first": [
+              1,
+              2
+            ],
+            "ultimate": [
+              12,
+              14
+            ],
+            "field": [
+              16,
+              18
+            ],
+            "current": [
+              78,
+              82
+            ],
+            "future": [
+              327,
+              331
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            163.5,
+            245.25,
+            327
+          ],
+          "minutesPerRunFor50_100h": [
+            9.17,
+            18.35
+          ]
+        }
+      }
+    },
+    "normal/regular": {
+      "singleRaceWins": 0,
+      "variants": {
+        "0": {
+          "mean": 21.36,
+          "runs": {
+            "first": [
+              1,
+              2
+            ],
+            "ultimate": [
+              3,
+              5
+            ],
+            "field": [
+              4,
+              6
+            ],
+            "current": [
+              21,
+              23
+            ],
+            "future": [
+              83,
+              90
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            41.5,
+            62.25,
+            83
+          ],
+          "minutesPerRunFor50_100h": [
+            36.14,
+            72.29
+          ]
+        },
+        "A": {
+          "mean": 25.22,
+          "runs": {
+            "first": [
+              1,
+              2
+            ],
+            "ultimate": [
+              3,
+              4
+            ],
+            "field": [
+              4,
+              5
+            ],
+            "current": [
+              18,
+              20
+            ],
+            "future": [
+              71,
+              77
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            35.5,
+            53.25,
+            71
+          ],
+          "minutesPerRunFor50_100h": [
+            42.25,
+            84.51
+          ]
+        },
+        "B": {
+          "mean": 29.53,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              3,
+              4
+            ],
+            "field": [
+              3,
+              5
+            ],
+            "current": [
+              15,
+              18
+            ],
+            "future": [
+              61,
+              67
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            30.5,
+            45.75,
+            61
+          ],
+          "minutesPerRunFor50_100h": [
+            49.18,
+            98.36
+          ]
+        },
+        "C": {
+          "mean": 31.82,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              2,
+              4
+            ],
+            "field": [
+              3,
+              4
+            ],
+            "current": [
+              14,
+              17
+            ],
+            "future": [
+              56,
+              62
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            28,
+            42,
+            56
+          ],
+          "minutesPerRunFor50_100h": [
+            53.57,
+            107.14
+          ]
+        }
+      }
+    },
+    "normal/expert": {
+      "singleRaceWins": 0,
+      "variants": {
+        "0": {
+          "mean": 27.76,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              3,
+              3
+            ],
+            "field": [
+              3,
+              4
+            ],
+            "current": [
+              16,
+              17
+            ],
+            "future": [
+              65,
+              68
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            32.5,
+            48.75,
+            65
+          ],
+          "minutesPerRunFor50_100h": [
+            46.15,
+            92.31
+          ]
+        },
+        "A": {
+          "mean": 33.12,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              2,
+              3
+            ],
+            "field": [
+              3,
+              4
+            ],
+            "current": [
+              13,
+              15
+            ],
+            "future": [
+              55,
+              57
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            27.5,
+            41.25,
+            55
+          ],
+          "minutesPerRunFor50_100h": [
+            54.55,
+            109.09
+          ]
+        },
+        "B": {
+          "mean": 38.72,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              2,
+              3
+            ],
+            "field": [
+              3,
+              3
+            ],
+            "current": [
+              12,
+              13
+            ],
+            "future": [
+              47,
+              49
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            23.5,
+            35.25,
+            47
+          ],
+          "minutesPerRunFor50_100h": [
+            63.83,
+            127.66
+          ]
+        },
+        "C": {
+          "mean": 41.52,
+          "runs": {
+            "first": [
+              1,
+              1
+            ],
+            "ultimate": [
+              2,
+              3
+            ],
+            "field": [
+              2,
+              3
+            ],
+            "current": [
+              11,
+              12
+            ],
+            "future": [
+              44,
+              46
+            ]
+          },
+          "futureHoursFor30_45_60min": [
+            22,
+            33,
+            44
+          ],
+          "minutesPerRunFor50_100h": [
+            68.18,
+            136.36
+          ]
+        }
+      }
+    }
+  }
+}

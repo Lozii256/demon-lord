@@ -1,0 +1,4 @@
+{"sha256":"94723d0a5e55607e778d1d413a79402c0ac644d3e81864e2791b1a3072f84099","browser":"156.0.8078.129"}
+{"dedup":true,"count":4}
+{"warn":"저장 공간 확인 · 설정에서 백업","earlyWarning":true}
+{"result":{"hard":[16,17,18,19,100],"unreadable":["bad16","bad17","bad18","bad19","bad20"],"old":["old","old2"]},"errors":[]}
