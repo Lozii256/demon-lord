@@ -1,0 +1,5 @@
+group,n,r21,withChange,boss,eligible,changedWaves,shots,valid,changed,myth,taunt,range,protectedChanges,outside,line4,line5,line6,line8,changedOrigin0,changedOrigin1,changedOrigin2,changedOrigin3,changedOrigin4,firstN,firstS,firstGain,firstLost,firstHandDiff,bothKill,newKill,lostKill,faster,slower,deltaKillSec
+04400.2,100,54,53,128,563,553,21339,4894,3573,4,0,379,0,0,8492,186,2435,4949,0,47,3526,0,0,53,53,0,0,0,53,0,0,27,8,-0.21981
+02600.3,100,28,27,57,243,240,9697,3188,2263,0,0,388,0,0,2627,0,0,3494,0,12,2251,0,0,27,27,0,0,0,27,0,0,14,11,-0.76852
+06200.2,100,67,65,162,710,671,26040,5340,3632,0,0,854,0,0,13641,399,5787,19,0,66,3566,0,0,65,65,0,0,0,65,0,0,28,9,-0.11846
+all,300,149,145,347,1516,1464,57076,13422,9468,4,0,1621,0,0,24760,585,8222,8462,0,125,9343,0,0,145,145,0,0,0,145,0,0,69,28,-0.27655

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "sha256": {
+    "new.jsonl.xz": "10597091a8d426c4a6b1e51076e02aa1f78de19ee6ac8eecd01df9cef46abd9a",
+    "mixed.jsonl.xz": "c525a6de1fdf741e41c3a1deab6b873b771e8d0dc694a6eb2d4710bd448d7f11",
+    "ledger.jsonl.xz": "b50b1756356200b60144be72bb30d253b38c39744b29f9480c559fd7c5a7baa3",
+    "gap.jsonl.xz": "69ef466340e52e6bfee5d8c2ae9e64aa1c0c31f0f66c13d3fbd1f54b4f8d9248"
+  },
+  "tables": {
+    "ledger-first": 9,
+    "ledger-rounds": 72,
+    "ledger-pairs": 72,
+    "gap": 32,
+    "gap-window": 183
+  },
+  "ledger": {
+    "starts": 420,
+    "waves": 1648,
+    "allies": 13184
+  },
+  "gap": {
+    "replays": 606,
+    "defenders": 1164,
+    "hpEvents": 7793
+  }
+}

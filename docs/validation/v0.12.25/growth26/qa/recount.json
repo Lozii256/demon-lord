@@ -1,0 +1,243 @@
+{
+  "status": "PASS",
+  "base": "be8ac990dc9feb7d3e0d8486f88c5d272efe1ecf",
+  "sha256": {
+    "train.jsonl.xz": "bbad782f413ef4d6f0bd50d8fad7625ba3ee88f44878b394fd7a8d65c1ecaa56",
+    "selection.json": "4e209a8dded9a10fa8c174c6634882321ca526e54d321e738e2403359cb25ab0",
+    "rank.csv": "dbfaebd9964783fa23dc63d2f6e23fc069459c98b81a8f616d95db680ecb578f",
+    "factorial.csv": "196607e9c4681c509ec46733d74c521369c6787f8f9b60216f08b453341dd308",
+    "test.jsonl.xz": "d4136eb9fa42cb4fb8efee32fe348946aedea09a711ebe286a8cebe2ba40b557",
+    "mixed.jsonl.xz": "ca4e42a9b664900c87b1fc42bc3207db3cfed18bf87a4b85b890fdfa255688aa",
+    "campaign.csv": "f57b9cfad38f8c824df25dc3506eafa3de4edd7083fc9d78c9bbf99fa6ddea22",
+    "waves.csv": "b5f842300c94346cf7929b819c110786835afc955b15c4ef30edcbdfb3002eec",
+    "pairs.csv": "1bafd7fb6991475c9f790639695783606757a6a7e56361f719ac0e8734ce3d22",
+    "counts.json": "3c6f6f9593c9b574887b6bde9a7ea38e6d590dd6e270b39298863a50e40be256"
+  },
+  "tables": {
+    "rank": {
+      "rows": 24,
+      "values": 1056
+    },
+    "factorial": {
+      "rows": 24,
+      "values": 1008
+    },
+    "campaign": {
+      "rows": 36,
+      "values": 2268
+    },
+    "waves": {
+      "rows": 1145,
+      "values": 42365
+    },
+    "pairs": {
+      "rows": 96,
+      "values": 6528
+    }
+  },
+  "archives": {
+    "train": {
+      "rows": 96,
+      "starts": 96,
+      "paths": 1062,
+      "inputMiss": 54,
+      "bossChanges": 0,
+      "settled": 8644,
+      "battles": 8348,
+      "eligible": 6707,
+      "boss": 1281,
+      "recoveries": 157
+    },
+    "test": {
+      "rows": 400,
+      "starts": 800,
+      "paths": 1472,
+      "inputMiss": 602,
+      "bossChanges": 0,
+      "settled": 11823,
+      "battles": 10045,
+      "eligible": 7822,
+      "boss": 1796,
+      "recoveries": 209
+    },
+    "mixed": {
+      "rows": 120,
+      "starts": 120,
+      "paths": 221,
+      "inputMiss": 19,
+      "bossChanges": 0,
+      "battles": 6958,
+      "eligible": 0,
+      "boss": 1378,
+      "recoveries": 36,
+      "settled": 7407
+    }
+  },
+  "selection": {
+    "base": "be8ac990dc9feb7d3e0d8486f88c5d272efe1ecf",
+    "train": [
+      79001,
+      79032
+    ],
+    "pick": "g1d30h2B",
+    "arms": 24,
+    "eligible": 23,
+    "inBand": 0,
+    "leaders": {
+      "g1d30h2B": [
+        0,
+        21,
+        21,
+        34
+      ],
+      "g0d30h2R": [
+        0,
+        16,
+        16,
+        34
+      ],
+      "g0d30h2N": [
+        0,
+        16,
+        16,
+        33
+      ]
+    },
+    "zeroClear": 24
+  },
+  "deltas": {
+    "L/02600.2": {
+      "changed": 5,
+      "gain30": 0,
+      "drop30": 0,
+      "gain40": 0,
+      "drop40": 0,
+      "gain60": 0,
+      "drop60": 0,
+      "clearGain": 0,
+      "clearDrop": 0
+    },
+    "A/02600.2": {
+      "changed": 8,
+      "gain30": 0,
+      "drop30": 0,
+      "gain40": 0,
+      "drop40": 0,
+      "gain60": 0,
+      "drop60": 0,
+      "clearGain": 0,
+      "clearDrop": 0
+    },
+    "L/02600.3": {
+      "changed": 6,
+      "gain30": 2,
+      "drop30": 0,
+      "gain40": 1,
+      "drop40": 0,
+      "gain60": 0,
+      "drop60": 0,
+      "clearGain": 0,
+      "clearDrop": 0
+    },
+    "A/02600.3": {
+      "changed": 28,
+      "gain30": 10,
+      "drop30": 0,
+      "gain40": 9,
+      "drop40": 0,
+      "gain60": 1,
+      "drop60": 0,
+      "clearGain": 0,
+      "clearDrop": 0
+    },
+    "L/04400.2": {
+      "changed": 5,
+      "gain30": 1,
+      "drop30": 0,
+      "gain40": 1,
+      "drop40": 0,
+      "gain60": 0,
+      "drop60": 0,
+      "clearGain": 0,
+      "clearDrop": 0
+    },
+    "A/04400.2": {
+      "changed": 53,
+      "gain30": 20,
+      "drop30": 0,
+      "gain40": 20,
+      "drop40": 0,
+      "gain60": 6,
+      "drop60": 0,
+      "clearGain": 3,
+      "clearDrop": 0
+    },
+    "L/06200.2": {
+      "changed": 20,
+      "gain30": 7,
+      "drop30": 0,
+      "gain40": 7,
+      "drop40": 0,
+      "gain60": 0,
+      "drop60": 0,
+      "clearGain": 0,
+      "clearDrop": 0
+    },
+    "A/06200.2": {
+      "changed": 65,
+      "gain30": 28,
+      "drop30": 0,
+      "gain40": 28,
+      "drop40": 0,
+      "gain60": 3,
+      "drop60": 0,
+      "clearGain": 1,
+      "clearDrop": 0
+    },
+    "L/04202.2": {
+      "changed": 0,
+      "gain30": 0,
+      "drop30": 0,
+      "gain40": 0,
+      "drop40": 0,
+      "gain60": 0,
+      "drop60": 0,
+      "clearGain": 0,
+      "clearDrop": 0
+    },
+    "L/04220.2": {
+      "changed": 0,
+      "gain30": 0,
+      "drop30": 0,
+      "gain40": 0,
+      "drop40": 0,
+      "gain60": 0,
+      "drop60": 0,
+      "clearGain": 0,
+      "clearDrop": 0
+    },
+    "L/24200.2": {
+      "changed": 0,
+      "gain30": 0,
+      "drop30": 0,
+      "gain40": 0,
+      "drop40": 0,
+      "gain60": 0,
+      "drop60": 0,
+      "clearGain": 0,
+      "clearDrop": 0
+    },
+    "L/flex.2": {
+      "changed": 0,
+      "gain30": 0,
+      "drop30": 0,
+      "gain40": 0,
+      "drop40": 0,
+      "gain60": 0,
+      "drop60": 0,
+      "clearGain": 0,
+      "clearDrop": 0
+    }
+  },
+  "matchedSamples": 11
+}

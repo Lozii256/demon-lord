@@ -1,0 +1,155 @@
+{
+  "status": "PASS",
+  "node": "v24.24.0",
+  "base": "be8ac990dc9feb7d3e0d8486f88c5d272efe1ecf",
+  "hashes": {
+    "engine.mjs": "b9cb1d0d264514b15c66eb63cb23c63e1138a947dbf1dc85398aa523057d0b3c",
+    "plan.json": "d709437dfffd7d88374899aec9f2694f525c7746659c966fd43d6525667b00ec",
+    "run.mjs": "112efb8b342a8b2d8edf4b70d12481fd762c8de418a31788cb70424547895d54"
+  },
+  "counts": {
+    "skillChecks": 194322,
+    "trainingChoices": 2394,
+    "acceptedFeed": 2394,
+    "battlePasses": 1404,
+    "mixed": 575,
+    "rangedTargetTicks": 5050789,
+    "damageEvents": 514686,
+    "settlements": 1337,
+    "boss": 305,
+    "pristineRoutes": 12,
+    "pristineBattles": 136,
+    "A": 25,
+    "earlyHealA": 726,
+    "archiveRows": 25,
+    "growthConsidered": 516,
+    "changedTrainingTarget": 202,
+    "protectedRoleTicks": 104362,
+    "outOfRange": 55764,
+    "changedTargetR": 9446,
+    "changedRLine8": 6104,
+    "reducedHits": 36036,
+    "secondTarget": 66736,
+    "afterFirstKill": 26154,
+    "earlyHealH": 7110,
+    "resumeMatches": 14,
+    "changedTargetB": 147974,
+    "changedBLine4": 63222,
+    "changedBLine8": 25368,
+    "changedBLine6": 12436,
+    "easy": 32,
+    "roleTests": 280
+  },
+  "sample": {
+    "train": [
+      [
+        "04400.2",
+        79021,
+        "A",
+        [
+          "g1d30h2R",
+          "g1d30h2B",
+          "g1d30h2N",
+          "g0d30h2B"
+        ]
+      ],
+      [
+        "06200.2",
+        79011,
+        "A",
+        [
+          "g1d30h2R"
+        ]
+      ],
+      [
+        "02600.3",
+        79016,
+        "A",
+        [
+          "g1d30h2B"
+        ]
+      ]
+    ],
+    "test": [
+      [
+        "04400.2",
+        80016,
+        "L",
+        [
+          "g1d30h2B"
+        ]
+      ],
+      [
+        "02600.3",
+        80009,
+        "A",
+        [
+          "g1d30h2B"
+        ]
+      ],
+      [
+        "02600.2",
+        80009,
+        "A",
+        [
+          "g1d30h2B"
+        ]
+      ],
+      [
+        "06200.2",
+        80034,
+        "A",
+        [
+          "g1d30h2B"
+        ]
+      ]
+    ],
+    "mixed": [
+      [
+        "04202.2",
+        80006,
+        "L",
+        [
+          "g1d30h2B"
+        ]
+      ],
+      [
+        "04220.2",
+        80005,
+        "L",
+        [
+          "g1d30h2B"
+        ]
+      ],
+      [
+        "24200.2",
+        80006,
+        "L",
+        [
+          "g1d30h2B"
+        ]
+      ],
+      [
+        "flex.2",
+        80005,
+        "L",
+        [
+          "g1d30h2B"
+        ]
+      ]
+    ]
+  },
+  "samples": {
+    "train/04400.2/79021/A": "fb6311ad2cceb0f4e2ba563fdf557550d343b88b029bfa250e906a12730ac391",
+    "train/06200.2/79011/A": "bfe85dc8422ac1c9b9b9e13581596abd8b760b99f0d7c21e80634a6ccedaaf64",
+    "train/02600.3/79016/A": "774e2eb3ff7b3edf003011a14de85ee69e9de93e93d51ef46f0779ce287a3750",
+    "test/04400.2/80016/L": "b05d33c8fba377bec6a2cc9d2f056507a6ccd777dd190eacfb9833234b374dad",
+    "test/02600.3/80009/A": "c60e8a7bad69345d4e63970870f17c97464864b51ff36e80ef46495f2fe0314c",
+    "test/02600.2/80009/A": "05502f8d55bcd7e9f1efb61e99f675ffab0abbc0917cad0db96211d10ab21a7b",
+    "test/06200.2/80034/A": "218e2ab39e7d391e048712b5b62a102f45a6fa44e65135a3660c31b1374f85ed",
+    "mixed/04202.2/80006/L": "1cfb815afab9c0c41b7bd3e2da25c0526cb11b638ebede693297d3aa90254873",
+    "mixed/04220.2/80005/L": "654b255d354c9e7a55b5bcace472d4b04242f90769ee3f8dd14da7bed60cf7b7",
+    "mixed/24200.2/80006/L": "cebce8936cc95ad3688bb3310a941639f624d7ca59bb385432ff4c1364d8dd9f",
+    "mixed/flex.2/80005/L": "95ec01e92a368cb4437e3d43b10fde49459031feae02fe54d734323d5a2b107d"
+  }
+}

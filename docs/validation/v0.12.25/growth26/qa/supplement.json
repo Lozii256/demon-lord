@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "sha256": {
+    "test.jsonl.xz": "d4136eb9fa42cb4fb8efee32fe348946aedea09a711ebe286a8cebe2ba40b557",
+    "precise.jsonl.xz": "0099c23432a157e437cdbb222ec30f413426c3d4da2bae84ffc8e4ab744d3985",
+    "lives.csv": "977bedfcdff4a6640757370f11872b7f7c4b4465d4ab3790bb264bd2b28f04b7",
+    "precise.csv": "86ea39f62cb0cbfbc0919eb3339e95de97ecaffbcbe4c55f8d99707e48d1ecae",
+    "precise.pairs.csv": "2f6e93a71f0b8aafc485a6905311dd25256b90504e987fea53a377d21ad06c02"
+  },
+  "tables": {
+    "lives": {
+      "rows": 535,
+      "values": 29425
+    },
+    "precise": {
+      "rows": 4,
+      "values": 140
+    },
+    "precise.pairs": {
+      "rows": 12,
+      "values": 552
+    }
+  },
+  "finalDefeatsWithLives": [
+    [
+      "A",
+      "g0d30h2B",
+      "04400.2",
+      80015,
+      2,
+      1
+    ],
+    [
+      "A",
+      "g0d30h2B",
+      "04400.2",
+      80032,
+      2,
+      1
+    ],
+    [
+      "A",
+      "g1d30h2B",
+      "04400.2",
+      80032,
+      2,
+      1
+    ]
+  ],
+  "S": {
+    "group": "all",
+    "n": 300,
+    "r21": 149,
+    "withChange": 145,
+    "boss": 347,
+    "eligible": 1516,
+    "changedWaves": 1464,
+    "shots": 57076,
+    "valid": 13422,
+    "changed": 9468,
+    "myth": 4,
+    "taunt": 0,
+    "range": 1621,
+    "protectedChanges": 0,
+    "outside": 0,
+    "line4": 24760,
+    "line5": 585,
+    "line6": 8222,
+    "line8": 8462,
+    "changedOrigin0": 0,
+    "changedOrigin1": 125,
+    "changedOrigin2": 9343,
+    "changedOrigin3": 0,
+    "changedOrigin4": 0,
+    "firstN": 145,
+    "firstS": 145,
+    "firstGain": 0,
+    "firstLost": 0,
+    "firstHandDiff": 0,
+    "bothKill": 145,
+    "newKill": 0,
+    "lostKill": 0,
+    "faster": 69,
+    "slower": 28,
+    "deltaKillSec": -0.27655172413793105
+  }
+}

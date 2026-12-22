@@ -1,0 +1,11 @@
+{
+  "base": "be8ac990dc9feb7d3e0d8486f88c5d272efe1ecf",
+  "train": [
+    79001,
+    79032
+  ],
+  "pick": "g1d30h2B",
+  "arms": 24,
+  "eligible": 23,
+  "inBand": 0
+}

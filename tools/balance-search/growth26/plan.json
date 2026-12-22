@@ -1,0 +1,10 @@
+{
+ "base":"be8ac990dc9feb7d3e0d8486f88c5d272efe1ecf",
+ "train":[79001,79032], "test":[80001,80100], "mixed":[80001,80030],
+ "groups":["04400.2","02600.3","06200.2"],
+ "extra":"02600.2", "controls":["04220.2","04202.2","24200.2","flex.2"],
+ "growth":[0,1],"front":[0,30],"heal":[0,2],"focus":["N","R","B"],
+ "anchor":"g0d0h0N", "bias":6, "seconds":8, "kills":2,
+ "reference":[35,50],
+ "rank":"Exclude a drop of more than 2 arrivals at 30 vs A in any group, any group clear above 50%, or above 95% pooled ordinary eligible win after 20. Rank eligible first, then sum absolute distances to reference band on per-group clears, then higher arrivals at 40, 30, 27, then fewer changes, shorter eligible mean and id. This is an experimental comparison, not an approved per-composition target."
+}

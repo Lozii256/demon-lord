@@ -1,0 +1,29 @@
+{
+  "train": {
+    "starts": 96,
+    "paths": 1062,
+    "inputMiss": 54,
+    "battles": 8348,
+    "eligible": 6707,
+    "boss": 1281,
+    "bossChanges": 0
+  },
+  "test": {
+    "starts": 800,
+    "paths": 1472,
+    "inputMiss": 602,
+    "battles": 10045,
+    "eligible": 7822,
+    "boss": 1796,
+    "bossChanges": 0
+  },
+  "mixed": {
+    "starts": 120,
+    "paths": 221,
+    "inputMiss": 19,
+    "battles": 6958,
+    "eligible": 0,
+    "boss": 1378,
+    "bossChanges": 0
+  }
+}

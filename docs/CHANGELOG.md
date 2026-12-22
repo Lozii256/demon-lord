@@ -137,3 +137,8 @@
 
 - `codex/demon-lord-v0.12.25` 기준 dec79e9. [연구 자료](validation/v0.12.25/front-focus/README.md)와 `tools/balance-search/front-focus/`, 관리 문서 6종 갱신. 결과 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/balance-search/front-focus/engine.mjs`로 확인한다.
 - 18R 집중 피격, 첫 처치와 두 번째 처치, 보호·치유·공격 효과를 분리했다. 18R에서만 집중 대상을 두 번째 처치까지 유지해도 30R 도달 시드와 완주가 같았다. REQ-139 보류. 게임·저장·그래픽·P13·보스·공개 v0.12.22 유지. 배포 없음.
+
+## 2026-12-22 KST · v0.12.25 · 보통 60R 연구 · REQ-151~156
+
+- be8ac99 위에 `tools/balance-search/growth26/`과 [검증 자료](validation/v0.12.25/growth26/README.md)를 추가하고 관리 문서 6개를 갱신했다. 성장·전열 피격과 회복·직업별 표적·목숨 경로를 분리했다.
+- 탐색 24개 안과 별도 시드 원정을 검증했다. 선정안은 초반 현행에서 완주가 늘지 않아 미채택. 보스·P13·게임 소스·저장·공개판 유지. 개발 버전 변경 및 배포 없음.

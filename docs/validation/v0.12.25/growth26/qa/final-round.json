@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "id": "04400.2",
+  "lead": "A",
+  "key": "g1d30h2B",
+  "settled": [
+    {
+      "seed": 80032,
+      "before": 2,
+      "after": 1,
+      "win": false,
+      "phase": "end"
+    },
+    {
+      "seed": 80093,
+      "before": 2,
+      "after": 2,
+      "win": true,
+      "phase": "end"
+    }
+  ],
+  "synthetic": [
+    {
+      "seed": 80032,
+      "before": 3,
+      "after": 2,
+      "win": false,
+      "phase": "end"
+    }
+  ]
+}
