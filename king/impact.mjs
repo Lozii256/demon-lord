@@ -30,3 +30,14 @@ export function impactCues(enabled) {
   }
   return {record,paint}
 }
+
+// Use the existing eight-tick exit window, including the last frame after victory.
+export function foeExit(el, age, enabled) {
+  if (enabled && age >= 0 && age < 8) {
+    el.classList.add('foeFall')
+    el.style.setProperty('--fall', String(age / 8))
+  } else if (el.classList.contains('foeFall')) {
+    el.classList.remove('foeFall')
+    el.style.removeProperty('--fall')
+  }
+}

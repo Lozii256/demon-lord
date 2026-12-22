@@ -1,4 +1,4 @@
-import {impactCues} from './impact.mjs'
+import {impactCues, foeExit} from './impact.mjs'
 import { trackFeet } from './choreo.mjs'
 import {markEffects} from './mark-effects.mjs'
 import { signatures, inkLayer } from './signatures.mjs'
@@ -143,7 +143,15 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
   const board = clip.board = boardSize(field)
   const seenBonds=new Set()
   const cues = impactCues(showSkills)
-  clip.clearImpacts = () => { for (const [id, el] of actors) cues.paint(id, el, 0, false) }
+  const traces = new Set()
+  clip.clearImpacts = () => {
+    for (const node of traces) node.remove()
+    traces.clear()
+    for (const [id, el] of actors) {
+      cues.paint(id, el, 0, false)
+      foeExit(el, 0, false)
+    }
+  }
   const markFx=showSkills ? markEffects() : null
   const byTick = (clip.log = Array.from(clip.frames, () => []))
   stageBattle(clip, board, column)
@@ -827,6 +835,26 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
       cues.paint(id, el, n, !!u && !(death <= n))
       if (death <= n) {
         const t = n - death
+        const enemyFx = showSkills && units.get(id)?.side
+        if (t < 8 || el.classList.contains('foeFall')) foeExit(el, t, enemyFx)
+        // A slow 3x frame can cross the entire fade. Never resurrect the sprite.
+        if (enemyFx && prev < death && t >= 8) {
+          const victim = at(id, death)
+          if (victim) {
+            const [x,y] = coords(victim)
+            const trace = particle('fallTrace', x, y - 24)
+            trace.dataset.victim = id
+            traces.add(trace)
+            const anim = trace.animate([
+              {opacity:1,transform:'scale(.8)'},
+              {opacity:0,transform:'translateY(-18px) rotate(30deg) scale(1.4)'},
+            ], {duration:240,fill:'both'})
+            anim.onfinish = anim.oncancel = () => {
+              trace.remove()
+              traces.delete(trace)
+            }
+          }
+        }
         el.hidden = t > 7
         el.style.setProperty('--hp', '0%')
         el.style.setProperty('--shield', '0%')

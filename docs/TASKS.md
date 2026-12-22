@@ -228,6 +228,9 @@
 | REQ-20261222-220 | VERIFIED | 배속·이펙트 설정·화면 겹침과 정산 회귀 | impact | 독립 검수 · [연출 검증](validation/v0.12.25/impact/README.md) |
 | REQ-20261222-221 | VERIFIED | 공격 타격감 강화 | 전투 재생 | 실피해 시 짧은 반동, 판정 유지 · [검증](validation/v0.12.25/critical/README.md) |
 | REQ-20261222-222 | VERIFIED | 치명타 식별 강화 | 전투 재생 | 회복 구분, 배속 및 효과 제한 검수 · [검증](validation/v0.12.25/critical/README.md) |
+| REQ-20261222-223 | VERIFIED | 적 처치·사망 연출 | 전투 재생 | 실제 적 사망에만 짧은 퇴장 효과, 아군과 판정 유지 · [검증 범위](validation/v0.12.25/fall/README.md) |
+| REQ-20261222-224 | VERIFIED | 퇴장 연출 검수 | 전투 재생 | 배속·효과 제한·정산 검증 · [검증 범위](validation/v0.12.25/fall/README.md) |
+| REQ-20261222-225 | VERIFIED | 고부하 3배속 퇴장 누락 원인 분리 | 전투 재생 | 14R 180ms 지연 6→8건, 시간 보존 · [검증](validation/v0.12.25/fall/README.md) |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.

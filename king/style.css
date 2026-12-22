@@ -7287,3 +7287,37 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #screen.playing #field .actor.criticalImpact .health {
   box-shadow:0 0 0 1px rgb(255 198 65 / var(--criticalImpact)),0 0 5px rgb(255 174 32 / var(--criticalImpact));
 }
+
+/* Collapse into a few local embers. The existing actor fade controls their lifetime. */
+#screen.playing #field .actor.foeFall > :is(.health,small,.unitStars),
+#screen.playing #field .actor.foeFall:after {visibility:hidden}
+#screen.playing #field .actor.foeFall > img {
+  transform-origin:50% 90%;
+  rotate:calc(7deg + 28deg * var(--fall));
+  translate:calc(3px + 5px * var(--fall)) calc(9px * var(--fall));
+  filter:saturate(calc(1 - var(--fall))) brightness(calc(1.25 - .85 * var(--fall)));
+}
+#screen.playing #field .actor.foeFall:before {
+  content:'';
+  position:absolute;
+  pointer-events:none;
+  z-index:2;
+  width:3px;
+  height:3px;
+  bottom:24px;
+  left:50%;
+  border-radius:0;
+  background:#ffe9ab;
+  box-shadow:-12px -6px #ff9b53, 10px -11px #ffe9ab, 15px 3px #ff7953, -7px 7px #ffd080;
+  translate:0 calc(-19px * var(--fall));
+  scale:calc(.65 + .9 * var(--fall));
+  rotate:calc(32deg * var(--fall));
+}
+#screen.playing #field .vfx.fallTrace {
+  position:absolute;
+  pointer-events:none;
+  width:3px;
+  height:3px;
+  background:#ffe9ab;
+  box-shadow:-12px -6px #ff9b53, 10px -11px #ffe9ab, 15px 3px #ff7953, -7px 7px #ffd080;
+}

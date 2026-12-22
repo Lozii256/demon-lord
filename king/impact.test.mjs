@@ -1,10 +1,10 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {impactCues} from './impact.mjs'
+import {impactCues, foeExit} from './impact.mjs'
 
 function target(){
   const classes=new Set(),props=new Map()
-  return {classes,props,classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)},
+  return {classes,props,classList:{contains:k=>classes.has(k),add:k=>classes.add(k),remove:k=>classes.delete(k)},
     style:{setProperty:(k,v)=>props.set(k,v),removeProperty:k=>props.delete(k)}}
 }
 function event(kind,t=8,value=5){return {kind,t,value,b:7}}
@@ -72,4 +72,20 @@ test('critical accent expires independently of ordinary hits and respects FX set
     view.paint(7,el,end,false)
     assert.equal(el.classes.size+el.props.size,0)
   }
+})
+test('enemy defeat follows playback ticks and clears after skip or disposal',()=>{
+  const el=target()
+  for(const age of [-1,0,3,3,7,8,0,14]){
+    foeExit(el,age,true)
+    assert.equal(el.classes.has('foeFall'),age>=0 && age<8)
+    assert.equal(el.props.get('--fall'),age>=0 && age<8 ? String(age/8) : undefined)
+  }
+  foeExit(el,1,true)
+  foeExit(el,2,false)
+  assert.equal(el.classes.size+el.props.size,0)
+})
+test('disabled feedback never produces defeat particles',()=>{
+  const el=target()
+  for(let age=0;age<9;age++)foeExit(el,age,false)
+  assert.equal(el.classes.size+el.props.size,0)
 })
