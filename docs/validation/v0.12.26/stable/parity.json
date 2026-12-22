@@ -1,0 +1,23 @@
+{
+  "baseline": {
+    "battle.mjs": "6cc6fa2f6dc921cbf656f280f513ac23ad0da78daf09ea1c8af40a5eceaf1aad",
+    "king/hand.mjs": "475852030da73750b18248c0bb19fe049ffaae011eefec1b9fd1176ad2739ff4",
+    "king/run.mjs": "cc4023ede7abc8c732147dabf31425121c3676e59882ff321b16e7d75f8465e9"
+  },
+  "candidate": {
+    "battle.mjs": "5d322de1a7a0d9ea9a4288b14233d30b4beb498bf74389ce912c82b6d4caaa88",
+    "king/hand.mjs": "8b735ce16424c8c7fe57663ea4bc13c06ba76cde9bd0a9c2417528cc23ec582b",
+    "king/run.mjs": "b3d81f5b2a22772358bb45cb10f82cca2456103ee615721629c1d1699d3dda86"
+  },
+  "totals": {
+    "cases": 57,
+    "zeroNode": 10,
+    "holds": 4,
+    "studyReports": 53,
+    "frames": 33050,
+    "events": 23089,
+    "recordedAndSkippedPairs": 114
+  },
+  "studies": 15,
+  "matchedDigest": "575c60419ebc7f6a4fb0f3875b21d4197fb1af450ae0b16d997bde852c4286bb"
+}

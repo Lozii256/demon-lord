@@ -1,5 +1,9 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
+## 2026-12-22 KST · v0.12.26 안정화 · 기준 cf85c4f
+
+버그 3건 수정 및 연구 장착·결과 안내 반영. R12는 사용자 재개 지시까지 보류. 개발판만 반영. [REQ-245~250 근거](validation/v0.12.26/stable/README.md)
+
 ## 2026-12-22 KST · v0.12.26 PC·600판 QA · 기준 a0c02ba
 
 [실측 및 재현](validation/v0.12.26/pc600/README.md) · REQ-243~244. 무노드 각 100판 단순·일반·숙련 순 쉬움 74/100/100%, 보통 0/59/89%. PC 양 난이도 자동 완주 및 권능 372쌍 별도 비교. REQ-245~247 수정 대기. 게임 변경·배포 없음, R12 보류.
@@ -19,7 +23,7 @@
 |---|---|
 | 소스 저장소 | Lozii256/demon-lord |
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
-| 현재 작업 기준 | `codex/demon-lord-v0.12.26` · R11까지 |
+| 현재 작업 기준 | `codex/demon-lord-v0.12.26` · R11 안정화 |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.25` / `dc4b9b33846fa3a62d2f85864a9551c064ed9974` |
 | 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) → 26~29R 안내 (0d27730 기준, REQ-164~170) → 31~40R 안내 (332cf00 기준, REQ-171~177) → PC 조작·성장 표시 (7d5cadc 기준, REQ-178~182) → 특화 재확인 개선 (66bc9da 기준, REQ-183~187) → 재생·권능 조작 (d2fb69a 기준, REQ-188~193) → 저장 원문 보호·교전 표시 (7e7331e 기준, REQ-209~212) |
 | 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.26`. 저장 복구 수정 SHA는 `git log -1 --format=%H -- king/recovery.test.mjs`. 재생·권능 개선 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/pc-skip/verify.sh` |
@@ -27,7 +31,7 @@
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | node build.mjs → dist/Demon-Lord-v0.12.26.html · 7,582,614 bytes · SHA256 7773fa0edea3bc49b91335a5eeed84626411889f78fb51c91aede4f6c5f1c2a0 |
+| 로컬 단일 파일 | node build.mjs → dist/Demon-Lord-v0.12.26.html · 7,590,782 bytes · SHA256 ae559079798eb2e6478dac1ca1f63dbd42e0754760b1937fcb90272160d7f60f |
 | 과거 v0.12.22 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
 | 검수 상태 | 기본 199·추가 26·탐색 39 통과, 권능 독립 검수 17건·PC 입력 65건 통과. 사람 PC 체감 미검증, 출시 차단 |

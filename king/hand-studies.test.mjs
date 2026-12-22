@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import * as R from './run.mjs'
 import {handStudies} from './hand-studies.mjs'
 import {choose} from './hand.mjs'
+import {studyText} from './study-metrics.mjs'
+import {handLine} from './field.mjs'
 
 // Real seeded battles, isolated at the round under test. These are not completion runs.
 function fixture(round,seed=1){
@@ -34,7 +36,19 @@ function compare(id,key,round=5,seed=1){
   assert.deepEqual(now.frames.slice(0,t),old.frames.slice(0,t))
   assert.deepEqual(now.events.filter(e=>e.t<t),before.events.filter(e=>e.t<t))
   assert.equal(now.crisis,undefined)
-  assert.deepEqual(R.resumeBattle(JSON.parse(JSON.stringify(studied)),false).stats,now.stats)
+  const skipped=R.resumeBattle(JSON.parse(JSON.stringify(studied)),false)
+  assert.deepEqual(skipped.stats,now.stats)
+  assert.deepEqual(skipped.studyReport,now.studyReport)
+  const info=now.studyReport
+  assert.equal(info.key,id)
+  assert.equal(info.power,key)
+  assert(studyText(info).includes(study.name))
+  assert.doesNotMatch(studyText(info),/undefined|NaN/)
+  assert.equal(info.baseDamage+info.studyDamage,now.stats.reduce((n,x)=>n+(x.handDamage??0),0))
+  if(id==='burst'){
+    assert.equal(info.baseDamage,0)
+    assert.doesNotMatch(handLine(info.studyDamage,false,{hand:key,studyReport:info}),/파멸/)
+  }
   if(key==='raise'){
     const raised=now.events.filter(e=>e.kind==='귀환')
     assert.deepEqual(raised.map(e=>e.a),crisis.raiseIds)
@@ -167,4 +181,20 @@ test('hold preserves all 100 charge and never triggers the equipped effect',()=>
   assert.equal(s.hand,100)
   assert.equal(choose(s,b.crisis,'break'),false)
   assert.deepEqual(R.resumeBattle(s).events,b.events)
+})
+
+test('first use survives settlement, mismatches and old logs stay honest',()=>{
+  const s=fixture(5)
+  s.handUnlocked=false
+  const c=R.start(s).crisis
+  assert(choose(s,c,'guard'))
+  const b=R.resumeBattle(s)
+  assert(R.settle(s,b))
+  const h=JSON.parse(JSON.stringify(s.history.at(-1)))
+  assert.equal(h.handOpened,true)
+  assert.equal(studyText(h.studyReport),'')
+  assert.match(studyText({...h.studyReport,key:'fury'}),/적용되지 않음/)
+  assert.doesNotMatch(handLine(159,false,{hand:'guard'}),/파멸/)
+  assert.match(handLine(159,false,{hand:'guard'}),/폭발하는 방벽/)
+  assert.match(handLine(0,true,{hand:'break'}),/기록 없음/)
 })

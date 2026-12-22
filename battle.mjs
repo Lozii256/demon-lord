@@ -298,6 +298,12 @@ export function fight(s, record = false) {
   const commander = bossPlan && initial.find(u=>u.side && u.champion)
   const hand=(s.hand===100||s.handDecision)?handController(s,initial,commander,openingTick):null
   const research=s.diceMode&&s.handDecision?s.handResearch:null
+  // Isolate counters from fighter logs, event playback and combat decisions.
+  const metrics=s.handDecision && s.handDecision.key!=='hold' ? {
+    report:{key:research??null,power:s.handDecision.key,baseDamage:0,studyDamage:0,hits:0,amount:0,count:0},
+    layers:new Map(),affected:new Set()
+  } : null
+  const tally=metrics?.report
   const targets = commander ? bossPlan.ids.map(id=>initial.find(u=>u.id===id)) : []
   // Let the opening impact read clearly before the recurring skills begin.
   if(commander) commander.skill=Math.max(commander.skill,40)
@@ -473,7 +479,7 @@ export function fight(s, record = false) {
   snapshot()
   for (t = 1; t <= 1200; t++) {
     hand?.check(t,live,targets,pending)
-    hand?.apply(t,live,pending,emit)
+    hand?.apply(t,live,pending,emit,metrics)
     for (const u of live) if (u.vanish === t) u.hp = 0
     // Both sides break stalemates after 35 seconds, independent of playback speed.
     const pressure = s.portal ? Math.max(0, (t-700)/500) : 0
@@ -713,6 +719,7 @@ export function fight(s, record = false) {
         })
         if (index==null || (queue.length===start && pending.length===delayed)) return
         if(a.handRevenge){
+          tally.count++
           a.handRevenge=false
           scale*=1.3
           emit('복수의 귀환',a,a)
@@ -1168,6 +1175,8 @@ export function fight(s, record = false) {
       if (v > 0 && b.ring?.has(a) && D(a, b) <= 2.35) continue
       const d = D(a, b) || 1
       if (Math.abs(v) > 0.001) a.moved = t
+      if(Math.abs(v)>.001 && (a.handWarp>t || (a.handWard>0 && a.handBond>t)))
+        tally.count=metrics.affected.add(a).size
       a.x = clip(a.x + ((b.x - a.x) * v) / d, 10)
       a.y = clip(a.y + ((b.y - a.y) * v) / d, 5)
     }
@@ -1208,7 +1217,10 @@ export function fight(s, record = false) {
       }
     for (const a of groups[0].concat(groups[1])) {
       // Discard one tick of cooldown progress in five for exactly 3s.
-      if(a.handRoar>t && (a.handRoar-t)%5===0 && a.cooldown>t)a.cooldown++
+      if(a.handRoar>t && (a.handRoar-t)%5===0 && a.cooldown>t){
+        a.cooldown++
+        tally.count=metrics.affected.add(a).size
+      }
       if (a.stun > t || a.retreat > t || !a.atk) continue
       if(a.handDominate>t){
         const other=a.target
@@ -1221,8 +1233,10 @@ export function fight(s, record = false) {
         }
         continue
       }
+      let prioritized=false
       if(research==='hunt' && a.handHaste>t){
         const reach=lines&&a.range>=2?groups[1]:nearby(groups[1],a,a.range)
+        prioritized=reach.length>0
         if(reach.length)a.target=reach.reduce((x,y)=>x.hp*y.max<=y.hp*x.max?x:y)
       }
       const foes = groups[1 - a.side],
@@ -1404,6 +1418,7 @@ export function fight(s, record = false) {
       if (rage && !a.raging) emit('광전사', a, a)
       a.raging = rage
       a.cooldown = t + Math.round((a.interval * 20 * (a.frostTempo>t?1.08:1)) / a.boost / (1 + rage * 0.24 + (a.hp<=a.max/2 ? (a.traits?.['피의 광란']||0)*0.1 : 0)))
+      if(prioritized)tally.count++
       const h = ++a.hits
       const sniper = a.line === 4
       hit(
@@ -1654,6 +1669,7 @@ export function fight(s, record = false) {
         n *= 0.8
         if (!passive) hit(b, a, 0.35, 0, '반사', true)
       }
+      if(b.hp>0 && n>0 && (b.handRest>t || (b.handSanctuary>t&&b.hp<=b.max*.30)))tally.count++
       if(b.handRest>t)n*=.88
       if(b.handSanctuary>t&&b.hp<=b.max*.30)n*=.75
       if (b.king && !passive && b.hp > 0)
@@ -1693,6 +1709,14 @@ export function fight(s, record = false) {
           if (used) emit('특화 방어', layer.a, b, used, { source: layer.source })
         }
         b.wards = b.wards.filter((w) => w.amount)
+      }
+      // FIFO as for other tracked barriers. Count only the soul shield layer.
+      if(absorbed && research==='soul' && metrics?.layers.has(b)){
+        const layer=metrics.layers.get(b)
+        const used=Math.min(layer.left,Math.max(0,absorbed-layer.before))
+        layer.before=Math.max(0,layer.before-absorbed)
+        layer.left-=used
+        tally.count+=used
       }
       b.log.absorbed += absorbed
       b.shield -= absorbed
@@ -1830,6 +1854,18 @@ export function fight(s, record = false) {
       // Hand hits borrow an ally for attribution. Retain the existing score
       // and separately identify its share for role audits.
       if(handExtra||kind==='마왕의 파멸')a.log.handDamage=(a.log.handDamage??0)+actual
+      if(tally && actual>0){
+        if(kind==='마왕의 파멸')tally.baseDamage+=actual
+        if(handExtra){
+          tally.studyDamage+=actual
+          tally.hits++
+        }
+        if(research==='fury' && a.handHaste>t && (kind==='평타'||kind==='저격')){
+          tally.hits++
+          tally.amount+=actual
+        }
+        if(a.handDominate>t && kind==='평타' && b.side)tally.amount+=actual
+      }
       a.log.damage += actual
       b.log.taken += actual
       // Direct HP damage only. Exclude shields, overkill and separately shared hits.
@@ -1890,6 +1926,7 @@ export function fight(s, record = false) {
       for (const [a, n, drain, mark, source, trained] of u.heals || []) {
         if (s.portal && u.hp <= 0) continue
         const value = Math.min(n, u.max - u.hp)
+        if(source==='생명의 격노' && value>0)tally.amount+=value
         a.log.heal += value
         if (record && s.version === 72 && value > 0)
           emit(drain ? '흡수' : '회복', a, u, value, {
@@ -2125,6 +2162,7 @@ export function fight(s, record = false) {
   return {
     r: s.r,
     ...(hand?.crisis?{crisis:hand.crisis}:{}),
+    ...(tally?{studyReport:tally}:{}),
     time: Math.min(t, 1200) / 20,
     win,
     first,

@@ -7391,3 +7391,12 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
  #nodePane .studyRows button {font-size:13px}
  #handDialog .revivePreview img {width:28px;height:28px}
 }
+
+.studyContribution, .studyOpen, .nodeError {
+  padding: 5px 10px; font-size: 16px; line-height: 1.35; font-weight: 700;
+  color: #9ff2df; background: #132f39; border-radius: 6px; text-align: center;
+}
+.studyOpen { color: #ffdb93; background: #352a21 }
+.nodeError { color: #ffdddc; background: #642836; border: 1px solid #ff9895 }
+.recap .damageTotal { flex-wrap: wrap }
+.recap .damageTotal .studyContribution { flex-basis: 100%; order: 1 }

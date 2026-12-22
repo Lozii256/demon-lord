@@ -479,6 +479,8 @@ export function settle(s, b) {
   if(s.diceMode)s.gold+=gold
   C.settleRound(s, b, () => s.diceMode?{mp,stones,gold}:{mp,stones}, limit(s))
   if(s.handDecision)s.history.at(-1).hand=s.handDecision.key
+  if(s.handDecision?.handOpened)s.history.at(-1).handOpened=true
+  if(b.studyReport)s.history.at(-1).studyReport={...b.studyReport}
   delete s.handDecision
   delete s.handWindow
   if (s.phase === 'end') delete s.held

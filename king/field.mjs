@@ -177,9 +177,15 @@ export function map(enemy) {
     '</div>'
   )
 }
-export function handLine(amount, unsplit) {
+import {studyText} from './study-metrics.mjs'
+export function handLine(amount, unsplit, battle) {
   if (unsplit) return '<div class="handUnsplit">파멸 피해 별도 기록 없음 · 원본 피해 표시</div>'
-  return amount ? `<div class="handDamage">마왕의 손 · 파멸 피해 ${amount.toLocaleString('ko-KR')}</div>` : ''
+  const info=battle?.studyReport
+  const text=studyText(info)
+  const source=battle?.hand==='guard'?'수호 · 폭발하는 방벽':info?.studyDamage?'파멸·연구 합계':info?'파멸':'권능'
+  const total=amount?`<div class="handDamage">마왕의 손 · ${source} 피해 ${amount.toLocaleString('ko-KR')}</div>`:''
+  const base=info?.studyDamage&&info.baseDamage?'파멸 '+info.baseDamage.toLocaleString('ko-KR')+' · ':''
+  return total+(text?`<div class="studyContribution">${base}${text}</div>`:'')
 }
 export function report(b) {
   if (!b) return '<p>첫 전투가 끝나면 기록됩니다.</p>'
@@ -190,7 +196,7 @@ export function report(b) {
     b.r +
     'R · ' +
     (b.win ? '승리' : '패배') +
-    '</p>' + handLine(handDamage, unsplit) +
+    '</p>' + handLine(handDamage, unsplit, b) +
     list
       .map(
         (x) =>

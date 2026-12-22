@@ -33,6 +33,7 @@ export function choices(c){
 export function choose(s,c,key){
  if(!c||s.phase!=='battle'||s.hand!==100||s.handDecision||!choices(c).some(([k])=>k===key))return false
  s.handDecision={key,at:c.at,casting:c.casting}
+ if(key!=='hold'&&!s.handUnlocked)s.handDecision.handOpened=true
  if(key!=='hold'){s.hand=0;s.handUnlocked=true}
  delete s.handWindow
  return true
@@ -83,7 +84,7 @@ export function handController(s,initial,commander,openingTick){
    // A simultaneous wipe has no surviving target. Stop one frame earlier.
    if(!crisis&&previous)crisis={...previous,reason:'전열 붕괴 직전'}
   },
-  apply(t,live,pending,emit){
+  apply(t,live,pending,emit,metrics){
    if(!decision||decision.at+1!==t||decision.key==='hold')return
    const own=team.filter(u=>u.hp>0),foes=live.filter(u=>u.side)
    const key=decision.key
@@ -102,6 +103,10 @@ export function handController(s,initial,commander,openingTick){
      if(research==='revenge')u.handRevenge=true
      if(research==='soul'){
       const amount=Math.ceil(u.max*.12)
+      if(metrics){
+       metrics.report.amount+=amount
+       metrics.layers.set(u,{before:u.shield,left:amount})
+      }
       u.shield+=amount
       emit('수호막',u,u,amount,{source:'영혼의 보호'})
      }
@@ -120,6 +125,7 @@ export function handController(s,initial,commander,openingTick){
       const amount=Math.round((u.max-u.hp)*.12)
       u.hp+=amount
       u.log.heal+=amount
+      if(metrics)metrics.report.amount+=amount
       if(amount)emit('회복',u,u,amount,{source:'치유의 장막'})
      }
     }

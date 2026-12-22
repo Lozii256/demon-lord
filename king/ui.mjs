@@ -106,14 +106,14 @@ if(s.artifacts.length>5){
  for(const id of extra)s.gold+=D.value(id)
  s.legacySale=extra.length
 }
-function save() {
+function save(candidate = s) {
   if(migrationBlocked){saveFail=true;return false}
   try {
     for (const [id, rank] of deferredStudies) {
       const u = R.get(s, id)
       if (!M.ready(s, u) || M.rank(u) !== rank) deferredStudies.delete(id)
     }
-    const data = { s, opt }
+    const data = { s:candidate, opt }
     if (deferredStudies.size) data.deferredStudies = [...deferredStudies]
     localStorage.setItem(key, JSON.stringify(data))
     saveFail = false
@@ -214,6 +214,9 @@ let back,
 function toast(text) {
   clearTimeout(toastTimer)
   $('#toast').innerText = text
+  const tip=$('#hoverStats')
+  const actor=tip && actors.get(Number(tip.dataset.unit))
+  if(actor)locate(tip,actor)
   toastTimer = setTimeout(() => ($('#toast').innerText = ''), 2100)
 }
 function close() {
@@ -420,14 +423,35 @@ function addActor(u) {
   if (!u.side) bindDrag(a, u)
   return a
 }
+// Stage only fields changed by node operations. Publish after storage succeeds.
+function nodeChange(apply){
+ const candidate={...s,nodes:s.nodes.slice()}
+ if(!apply(candidate))return false
+ if(!save(candidate)){
+   nodePane.querySelector('.nodeError')?.remove()
+   const notice=document.createElement('div')
+   notice.className='nodeError'
+   notice.setAttribute('role','alert')
+   notice.textContent='저장 실패 · 마석과 노드는 변경되지 않았습니다. 저장 공간과 권한을 확인한 뒤 다시 시도하세요.'
+   nodePane.querySelector('h2').after(notice)
+   notice.scrollIntoView({block:'nearest'})
+   return false
+ }
+ Object.assign(s,candidate)
+ return true
+}
 const nodePane = $('#nodePane')
 let selectedNode = 0
 let resumeAfterNodes = false,
   refreshOffer = false
 function updateBank() {
   const ready = R.allNodes.some((n, i) => R.canLearn(s, i))
-  $('#stoneBank').innerHTML =
-    '<strong>군단 노드 ' +
+  const bank=$('#stoneBank')
+  const prompt=s.handUnlocked && canEquipStudy(s) && !played
+  const label=prompt?(s.handResearch?'연구 변경':'연구 장착'):'군단 노드'
+  bank.title=prompt?'이번 준비 단계에서 권능 연구 1개를 무료로 장착하거나 변경할 수 있습니다.':'마석과 노드 보기'
+  bank.innerHTML =
+    '<strong>'+label+' ' +
     (ready ? '↑' : '') +
     '</strong><kbd>N</kbd>' +
     crest('stone',24) +
@@ -447,10 +471,14 @@ let realmTab=0,selectedPact=0,studyGroup=0
 const studyGroups=[...new Set(handStudies.map(n=>n.group))]
 const selectedStudy=()=>handStudies.find(n=>n.key===s.handResearch&&R.has(s,n.id))
 const handLabels={break:'파멸',raise:'귀환',guard:'수호',rage:'광폭'}
+function studyWindow(){
+ const next=R.stageNo(s)*R.modeOf(s).size+1
+ return next<=R.limit(s)?'다음 장착 기회 '+next+'R 준비 단계':'다음 원정 1R에서 장착 가능'
+}
 function studyMap(){
  const unlocked=s.handUnlocked,change=!played&&canEquipStudy(s)
  const hint=!unlocked?'마왕의 손을 처음 사용하면 열립니다. 아끼기는 제외됩니다.':
-  '연구 1개 장착 · '+(change?'지금 무료로 변경 가능':'원정 시작 및 각 지역 첫 라운드 준비 중에만 변경 가능')
+  '권능 연구 1개 · '+(change?'지금 무료 장착·변경 가능':studyWindow())
  const tabs=studyGroups.map((name,i)=>{
    const nodes=handStudies.filter(n=>n.group===name)
    return btn('studyGroup:'+i,name+' · '+nodes.filter(n=>R.has(s,n.id)).length+'/'+nodes.length,i===studyGroup?'hot':'tool')
@@ -528,7 +556,7 @@ function stoneGuide(focusAction = 'closeNodes') {
     resumeAfterNodes = played && !paused
     if (resumeAfterNodes) pause()
     refreshOffer = false
-    realmTab=0
+    realmTab=s.handUnlocked && canEquipStudy(s) && !played ? 2 : 0
     studyGroup=Math.max(0,studyGroups.indexOf(selectedStudy()?.group))
     selectedNode=-1
     selectedPact=Math.max(0,pacts.indexOf(activePact(s)))
@@ -670,7 +698,7 @@ function resources() {
     ? (s.r % 10 ? '호위대 · ' : '영웅 · ') + boss.title
     : ['', '마계 국경', '왕국 성채', '왕실 수도'][region]
   $('.round>div').innerHTML =
-    `<b>${R.stageNo(s)}지역　WAVE ${R.waveNo(s)}<span> / ${R.modeOf(s).size}</span></b><small>${note}</small>`
+    `<b>${R.stageNo(s)}지역　WAVE ${R.waveNo(s)}<span> / ${R.modeOf(s).size}</span></b><small>${s.r===R.limit(s)&&s.phase==='prep'?'최종전 · 패배 시 남은 목숨과 관계없이 종료':note}</small>`
   updatePopulation()
   const buffs = C.counts(s)
     .map((n, i) =>
@@ -1031,9 +1059,11 @@ function locate(box, a) {
   ]
   const f = arena.getBoundingClientRect(),
     z = f.width / arena.offsetWidth
+  const toastBox=$('#toast')
+  if(toastBox.textContent)avoid.push(toastBox)
   const rects = avoid.map((node) => {
     const r = node.getBoundingClientRect()
-    return { x: (r.x - f.x) / z, y: (r.y - f.y) / z, w: r.width / z, h: r.height / z }
+    return { toast:node===toastBox, x: (r.x - f.x) / z, y: (r.y - f.y) / z, w: r.width / z, h: r.height / z }
   })
   const u = rects[0]
   let best
@@ -1043,7 +1073,7 @@ function locate(box, a) {
       for (const [i, r] of rects.entries()) {
         const dx = Math.min(r.x + r.w + 4, x + w) - Math.max(x, r.x - 4),
           dy = Math.min(r.y + r.h + 4, y + h) - Math.max(y, r.y - 4)
-        if (dx > 0 && dy > 0) score += dx * dy * (i < 3 ? 1000 : 1)
+        if (dx > 0 && dy > 0) score += r.toast ? 1e10 : dx * dy * (i < 3 ? 1000 : 1)
       }
       if (!best || score < best.score) best = { x, y, score }
     }
@@ -3099,7 +3129,7 @@ function recap() {
   modal(
     '전투 상세　·　' + b.r + ' 웨이브',
     `<div class="recap"><div class="honors">${honors}</div><p>${first ? '첫 전사　' + named(get(first.id)) + ' · ' + first.down + '초' : '전사자 없음'}　 |　 유물　${tally(b.relics, artifacts)}</p>
- ${handDamage ? `<div class="damageTotal">병사 피해 ${dealt.toLocaleString('ko-KR')}${handLine(handDamage)}<b>총 피해 ${(dealt + handDamage).toLocaleString('ko-KR')}</b></div>` : handLine(0, unsplit)}
+ ${handDamage ? `<div class="damageTotal">병사 피해 ${dealt.toLocaleString('ko-KR')}${handLine(handDamage, false, b)}<b>총 피해 ${(dealt + handDamage).toLocaleString('ko-KR')}</b></div>` : handLine(0, unsplit, b)}
  <table><thead><tr><th>병사</th><th>피해</th><th>받음</th><th>경감</th><th>보호막</th><th>대신 받음</th><th>회복</th></tr></thead><tbody>${rows}</tbody></table>
  <small>경감은 방어와 무효화로 막은 추정량입니다. 보호막은 흡수량, 회복은 실제 회복량입니다. 각인은 조건부 발동만 집계합니다.</small></div>`,
   )
@@ -3150,13 +3180,15 @@ function results(tab) {
  <div class="resultHeading"><h2>${b.win ? (R.stageEnd(s) ? R.stageNo(s) + '지역 돌파' : '승리') : '패배'}</h2>${lastFight?.stats === b.stats ? btn('replayBattle', '↻ 다시보기', 'tool') : ''}<strong>${wave}</strong></div>
  ${leveled.length ? `<div class="levelGains" aria-label="전투 레벨 상승">LV ↑ ${leveled.map((u) => `<span title="${unitLabel(u)}">${face(u)}${u.abs}${R.ready(u) ? ' 진화' : ''}</span>`).join('')}</div>` : ''}
  <div class="rewardStrip">${rewards}</div>
+ ${b.handOpened?'<div class="studyOpen">권능 연구 개방 · 군단 노드(N) · '+studyWindow()+'</div>':''}
+ ${!b.win&&s.r===R.limit(s)?'<div class="studyOpen">최종전 패배로 원정이 종료됩니다.</div>':''}
  ${b.artifact && !s.artifacts.includes(b.artifact) && !s.incoming ? '<p class="lootNote">'+D.relics[b.artifact][0]+' 판매 +'+D.value(b.artifact)+' G</p>' : b.artifact ? prize(b.artifact) : b.loot === 'complete' ? '<p class="lootNote">모든 유물 수집 완료</p>' : ''}
  ${remaining && !b.win ? `<p class="remaining">${remaining.title} 잔여 체력 ${remaining.hp} / ${remaining.max}</p>` : ''}
  ${!b.win && b.openingReport?.damage ? '<div class="openingSummary" role="status">첫 기술 '+b.openingReport.name+' · '+b.openingReport.hit+'명 체력 피해 '+b.openingReport.damage+'</div>' : ''}
  ${!b.win && b.raidReport ? '<div class="sealSummary" role="status">'+raidSummary(b.raidReport)+'</div>':''}
  ${!b.win && b.sealReport ? '<div class="sealSummary" role="status">' + ('낙인 '+b.sealReport.targets+'명 · 피해 '+b.sealReport.damage) + '</div>' : ''}
  ${!detail ? note : ''}
- ${handLine(handDamage, unsplit)}
+ ${handLine(handDamage, unsplit, b)}
  ${row(...['가한 피해', '받은 피해', '회복량', ...(h ? ['활약상'] : [])].map((x, i) => btn('results:' + i, x, i === tab ? 'hot' : '')), btn('recap', '전투 상세', 'tool'))}
  ${detail ? '<div class="breakdown">' + breakdown + '</div>' : winners.map((x, i) => '<div class="unit">' + (i + 1) + face(get(x.id)) + resultName(get(x.id)) + '<b>' + x[key].toLocaleString() + '</b></div>').join('')}
  ${btn('next', b.draft ? '유물 선택　›' : b.story ? '마계 소식　›' : s.phase === 'end' ? '원정 결과' : R.stageEnd(s) ? '다음 지역으로　›' : '다음 라운드　›', 'action go')}</div>${detail?criticalEvents(b):''}`
@@ -3568,14 +3600,14 @@ const actions = {
   studyGroup(i){studyGroup=i;stoneGuide('studyGroup:'+i)},
   equipStudy(i){
     const n=handStudies[i],prior=s.handResearch
-    if(!played&&n&&equipStudy(s,prior===n.key?null:n.key)){
-      if(!save())s.handResearch=prior
+    if(!played&&n&&nodeChange(x=>equipStudy(x,prior===n.key?null:n.key))){
+      updateBank()
       stoneGuide('equipStudy:'+i)
     }
   },
   nodeTab(i){realmTab=i;stoneGuide('nodeTab:'+i)},
   pickPact(i){selectedPact=i;stoneGuide('pickPact:'+i)},
-  equipPact(i){if(!played&&R.setPact(s,i)){save();refreshOffer=true;updateBank();stoneGuide('pickPact:'+i)}},
+  equipPact(i){if(!played&&nodeChange(x=>R.setPact(x,i))){refreshOffer=true;updateBank();stoneGuide('pickPact:'+i)}},
   inspectNode(i) {
     selectedNode=i
     for (const node of nodePane.querySelectorAll('.talent'))
@@ -3594,8 +3626,7 @@ const actions = {
     nodePane.querySelector('[data-act=stoneGuide]').focus()
   },
   resetNodes() {
-    if (R.resetNodes(s)) {
-      save()
+    if (nodeChange(R.resetNodes)) {
       updateBank()
       restartEnd()
       stoneGuide()
@@ -3612,7 +3643,7 @@ const actions = {
     nodePane.close()
   },
   learn(i) {
-    if (!R.learn(s, i)) return
+    if (!nodeChange(x=>R.learn(x,i))) return
     if (R.allNodes[i].id === 'manual' && s.phase === 'prep' && !s.offer && !played) {
       refreshStudyControls()
       if ($('.studyList')) promptStudy()
@@ -3620,7 +3651,6 @@ const actions = {
     }
     updateBank()
     updatePopulation()
-    save()
     sound(1)
     if (nodePane.open) {
       refreshOffer = true
