@@ -69,12 +69,15 @@ function expertPath(s,u,goal){
   if(u.job===1)return +([n(3)>=1,n(3)>=2,n(3)>=1,n(3)>=1,n(3)>=2][u.origin])
   return +([n(5)>=2,n(6)<1,n(6)<1,n(5)>=2,n(5)>=1][u.origin])
 }
-function arrange(s,expert){
+export function orderedTeam(s){
   const a=formation(s).filter(u=>!u.side)
   const melee=u=>u.range<2
   const score=u=>100000*Number(melee(u))+10000*Number(u.line===0)+u.max*(1+u.def/100)
   a.sort((u,v)=>score(v)-score(u)||u.id-v.id)
-  const n=a.filter(melee).length
+  return a
+}
+function arrange(s,expert){
+  const a=orderedTeam(s), n=a.filter(u=>u.range<2).length
   const layout=expert?(s.r===60?[23,3,43,21,1,41,20,40]:s.r===40?[23,3,43,12,32,0,40,20]:
     n<=2?[13,33,2,42,21,0,40,10]:n>=5?[23,3,43,12,32,21,1,41]:[23,3,43,12,32,0,40,20]):
     [23,3,43,12,32,0,40,20]
@@ -159,7 +162,7 @@ function recruitOrTrain(s,policy,goal,focus){
       target=best(options,u=>{
         const next=R.estimate(s,u.id,card.id,true),gain=R.trainingGain(s,card,u)
         const progress=u.lv===3?(next.practice||0)-(u.practice||0):(next.abs-u.abs)+(next.xp-(u.xp||0))/100+(gain.bank||0)/160
-        return (u.id===focus?1000:0)+progress+(R.progressReady(s,next)?8:0)+Number(gain.match)*3+Number(gain.same)*1.5+
+        return (typeof focus==="function"?focus(u):u.id===focus?1000:0)+progress+(R.progressReady(s,next)?8:0)+Number(gain.match)*3+Number(gain.same)*1.5+
           Number(u.lv<3)*2+Number(goal[u.origin]>0)*1.5+u.g*.4
       })
     }

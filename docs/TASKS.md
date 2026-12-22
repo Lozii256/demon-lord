@@ -208,6 +208,8 @@
 | REQ-20261222-200 | VERIFIED | 원거리 4·4 전열 붕괴와 숙련 병목 구분 | [검증](validation/v0.12.25/range-path/README.md) | a915c61 유지 |
 | REQ-20261222-201 | VERIFIED | 기존 규칙 내 성장 경로 비교 및 개선안 | [검증](validation/v0.12.25/range-path/README.md) | 수치 유지 |
 | REQ-20261222-202 | VERIFIED | 독립 검수와 결과 기록 | [검증](validation/v0.12.25/range-path/README.md) | 공개판 유지 |
+| REQ-20261222-203 | VERIFIED | 전열 우선과 잔여 집중 비교 | [검증](validation/v0.12.25/front-path/README.md) | 게임 유지 |
+| REQ-20261222-204 | VERIFIED | 새 시드 구간별 진입 및 특화 검산 | [검증](validation/v0.12.25/front-path/README.md) | 독립 검수 |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.
