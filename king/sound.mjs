@@ -44,6 +44,7 @@ export function mixer(ctx, destination = ctx.destination) {
   let next = 0,
     nextSpell = 0
   let nextVolley=0
+  let nextContact=0, nextCritical=0
   return function sound(kind) {
     if (ctx.state === 'suspended') ctx.resume()
     if(kind==='handShatter'||kind==='handStrike'){
@@ -95,6 +96,27 @@ export function mixer(ctx, destination = ctx.destination) {
         note(138, 42, 0, 0.4, 0.22)
       }
       dust(kind === 'ice' ? 5400 : 1450, 0, 0.32, 0.15)
+      return
+    }
+    // A projectile launch must not consume the impact slot. Never queue late hits.
+    if (typeof kind === 'string' && kind.startsWith('contact')) {
+      const critical = kind === 'contactCrit'
+      const now = ctx.currentTime
+      if (now < (critical ? nextCritical : nextContact)) return
+      nextContact = now + .075
+      if (critical) nextCritical = now + .075
+      if (kind === 'contactBlock') {
+        dust(2050, 0, .055, .075)
+        note(925, 731, 0, .12, .085, 'triangle')
+      } else if (critical) {
+        dust(3100, 0, .088, .14)
+        note(465, 78, 0, .145, .16, 'triangle')
+        note(1395, 930, 0, .085, .05)
+      } else {
+        const heavy = kind === 'contactHeavy'
+        dust(heavy ? 840 : 2400, 0, .09, .12)
+        note(heavy ? 183 : 290, 57, 0, .12, .115, 'triangle')
+      }
       return
     }
     if (['bow', 'hit', 'cast', 'heavy'].includes(kind)) {

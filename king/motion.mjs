@@ -1,3 +1,4 @@
+import { contactSound } from './contact-sound.mjs'
 import {impactCues, foeExit} from './impact.mjs'
 import { trackFeet } from './choreo.mjs'
 import {markEffects} from './mark-effects.mjs'
@@ -542,7 +543,6 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           const dir = tx===x ? (a.side?-1:1) : Math.sign(tx-x),
             img = source.querySelector('img')
           if (!clip.rigged) stance(party.get(e.a) || a, img, dir, duration(330))
-          if (!ranged(a)) sound(a.k === 8 ? 'heavy' : 'hit')
           // A surviving backliner stays at its post. Bridge a distant strike
           // with a tapered slash on the impact tick, without moving either unit.
           const length = Math.hypot(tx-x,ty-y)
@@ -833,6 +833,8 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
         }
       }
     }
+    const contact = contactSound(byTick, units, prev, n, speed)
+    if (contact) sound(contact)
     moveFlights(n)
     for (const [id, el] of actors) {
       const u = at(id, n),

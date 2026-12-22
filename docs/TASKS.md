@@ -236,6 +236,8 @@
 | REQ-20261222-228 | VERIFIED | 보스 등장 연출 | 전투 도입 | 보스 대화만 강조, 스킵·조작 유지 · [검증](validation/v0.12.25/crown/README.md) |
 | REQ-20261222-229 | VERIFIED | 보스전 승리 연출 | 정산 | 실제 보스전 승리에서만 1회, 패배·일반전 제외 · [검증](validation/v0.12.25/crown/README.md) |
 | REQ-20261222-230 | VERIFIED | 보스 연출 회귀 검수 | 전투·정산 | 배속·스킵·효과 제한 및 정산 검증 · [검증](validation/v0.12.25/crown/README.md) |
+| REQ-20261222-231 | VERIFIED | 타격음·화면 동기화 | 전투 재생 | 실제 피해·치명·보호막 구분, 발사음 간섭 해소 · [검증 범위](validation/v0.12.25/contact/README.md) |
+| REQ-20261222-232 | VERIFIED | 음향 회귀 검수 | 전투 재생 | 1·3배속, 정지·스킵·음소거·정산 · [검증 범위](validation/v0.12.25/contact/README.md) |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.

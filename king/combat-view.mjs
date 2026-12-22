@@ -1,5 +1,5 @@
 // Process only events already reached by the playback clock. Never read final stats.
-export function combatView(clip, arena, sound) {
+export function combatView(clip, arena) {
   // No live contribution ledger. The result screen still reads engine stats.
   const team = new Set(clip.initial.filter(u=>!u.side).map(u=>u.id))
   const cards = new Map()
@@ -66,7 +66,6 @@ export function combatView(clip, arena, sound) {
     if (e.critical && !card.critical) {
       card.critical = true
       card.el.classList.add('strongHit')
-      if (damage) sound('hit')
     }
     card.el.textContent = (damage ? '−' : '+') + card.sum
   }

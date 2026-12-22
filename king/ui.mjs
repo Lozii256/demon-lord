@@ -2765,7 +2765,7 @@ function playClip(record, afterIntro, replay, seek = 0, manualPace = false) {
       '</div>',
   )
   $('#shop').hidden = true
-  clip.readout = combatView(clip, arena, sound)
+  clip.readout = combatView(clip, arena)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   clip.rigged = true
   clip.visual = timeline(clip, arena, actors, column, sound, seek, opt.fx && !reduced)
