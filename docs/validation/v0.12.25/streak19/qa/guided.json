@@ -1,0 +1,57 @@
+{
+  "base": "4bbe959e71a6d7e48f8acfbebc44ef89f0e6fd9e",
+  "engine": "efd85214ec8f6a51bbb27da5974c80a682a0381d108eb0e9fdc5377acaeec892",
+  "rows": [
+    {
+      "seed": 83028,
+      "id": "04400.2",
+      "h": "2n",
+      "layout": null,
+      "hand": "keep",
+      "end": [
+        60,
+        3,
+        true
+      ],
+      "sha256": "3dfe17262404a5255d6454e0c22d365ea7942875efd30ff9ec1185ffe9b32262"
+    },
+    {
+      "seed": 83004,
+      "id": "02600.3",
+      "h": "3n",
+      "layout": null,
+      "hand": "keep",
+      "end": [
+        40,
+        0,
+        false
+      ],
+      "sha256": "ccb7c2475553bd1f204cad8ea29cf08d9a61c292797549365572fb2acb357bba"
+    },
+    {
+      "seed": 83053,
+      "id": "06200.2",
+      "h": "2n",
+      "layout": null,
+      "hand": "keep",
+      "end": [
+        28,
+        0,
+        false
+      ],
+      "sha256": "0c665980756b3b910538fb5327c144bd41624ff5b7791c2d95f2c9b0ac68a8a0"
+    }
+  ],
+  "resume": 3,
+  "replay": {
+    "runs": 3,
+    "rounds": 128,
+    "boss": 25,
+    "evolves": 59,
+    "moveCalls": 63,
+    "choices": 4,
+    "changedPromotion": 6,
+    "changedLayout": 9,
+    "changedHand": 0
+  }
+}

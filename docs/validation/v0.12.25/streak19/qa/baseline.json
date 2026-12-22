@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "base": "4bbe959e71a6d7e48f8acfbebc44ef89f0e6fd9e",
+  "tests": {
+    "npm": {
+      "tests": 199,
+      "pass": 199,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "extra": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "search": {
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "total": 248,
+  "tasks": 156,
+  "blocked": 28,
+  "previousTables": 16,
+  "build": {
+    "bytes": 7525685,
+    "sha256": "5287b6bfef9f2bd4516060664fa0ef17b2c6e31d43a66fd8a35f4a74dad5a7d4"
+  },
+  "protected": {
+    "battle.mjs": "6fb55dbac60f45634e372bc06717d80ee93dbf8c9d67c8d7d3f3a37067dcc032",
+    "campaign.mjs": "955b996960bca4232b30efce2c4caba1dd584ebba68e098da8c24c4d3da91dd5",
+    "game.mjs": "e9db8b0ab3aa5e4ae5c03bf57f9fc28fdd7980bcc7b413b7ffbc5c2ab0507265",
+    "king/run.mjs": "cc4023ede7abc8c732147dabf31425121c3676e59882ff321b16e7d75f8465e9",
+    "king/hand.mjs": "08bede6080e6151db18548ca415743e6b72ab47175485bbce56ebf3a7e5740f8",
+    "king/raids.mjs": "c6e8e129c6b87b71317e4a7536f2f8598424028e3e8d85b65e23e7adebd33c3f",
+    "king/march.mjs": "6a3373aff908108e80a6dd0f29c660e542479e64082d0ef1ddb93c0e9a8e1797",
+    "king/skills.mjs": "cf913daec62bd2e0eb2e595d53308588994cafa0ead4bb0265030331469039ea",
+    "king/tactics.mjs": "58f21437531b8f8c4132b2dce8c4b7ab8b3aeb381b2c3422b8274ee1d1f63ae5",
+    "king/balance-v01224.mjs": "d26ebf0c316365c21f06ad32f44964ce468dffd5716bf753b288827665f37394",
+    "tools/composition-audit.mjs": "1992ece7ae9fa2a2e438355ed115817007658707b0321a76918212e58cf5cca4"
+  }
+}

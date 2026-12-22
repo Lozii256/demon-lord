@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "tipUnits": 816,
+  "oldMatches": 1693,
+  "healers": 32,
+  "excluded": 1653,
+  "manualMoves": 90,
+  "revive": 408,
+  "maps": 102,
+  "sha256": {
+    "ranged-advice": "e9a10c48201cf59bf4ee5bbb1e45ee7cbe916e35e1989531562aad4e2699b3bf",
+    "frontline-note": "13a59b4e36cc6653d5e8e9b2751deb918aabf926c0f6e7433f0267d227a47c51",
+    "ui": "3addf38fc94863f6c5c18b4a786f6fcd6b9dc4d5dbdd34403418f5d7e1a3feb0"
+  }
+}

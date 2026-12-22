@@ -142,3 +142,9 @@
 
 - be8ac99 위에 `tools/balance-search/growth26/`과 [검증 자료](validation/v0.12.25/growth26/README.md)를 추가하고 관리 문서 6개를 갱신했다. 성장·전열 피격과 회복·직업별 표적·목숨 경로를 분리했다.
 - 탐색 24개 안과 별도 시드 원정을 검증했다. 선정안은 초반 현행에서 완주가 늘지 않아 미채택. 보스·P13·게임 소스·저장·공개판 유지. 개발 버전 변경 및 배포 없음.
+
+## 2026-12-22 KST · v0.12.25 · 17~19R 연패와 선택형 안내 · REQ-157~163
+
+- 4bbe959 기준. `king/ranged-advice.mjs`에서 실제 편성·병사 기준으로 추천을 계산하고 `king/frontline-note.mjs`와 `king/ui.mjs`의 기존 도움말에 배치·귀환·치유 추천을 표시한다. 전투 수치, 보스, P13, 저장과 공개판은 유지했다.
+- [탐색 도구](../tools/balance-search/streak19)와 [실행 증거](validation/v0.12.25/streak19/README.md), 관리 문서 6개를 갱신했다. 동일 시드 300쌍에서 3연패 79→60, 20R 57→88, 25R 20→39. 60R 완주 양쪽 0. 기존 REQ-139 차단 유지.
+- 반영 커밋은 `git log -1 --diff-filter=A --format=%H -- king/ranged-advice.mjs`로 확인한다. 공개 배포 없음.

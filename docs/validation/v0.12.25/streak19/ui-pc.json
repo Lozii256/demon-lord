@@ -1,0 +1,171 @@
+{
+  "sha256": "cf2b9b4a581cf29317a87ed056ccdc982ff880e6439c1307fdf7e3811aafa225",
+  "width": 1600,
+  "height": 900,
+  "speed": 3,
+  "errors": [],
+  "cases": [
+    {
+      "label": "full",
+      "seed": 4,
+      "r": 17,
+      "hand": 100,
+      "tips": [
+        "배치 도움말 근접 병사가 없어요. 왼쪽에서 2열, 위에서 2번째 칸을 추천해요. 위기 때 귀환으로 최대 3명을 살릴 수 있어요.",
+        "배치 도움말 근접 병사가 없어요. 왼쪽에서 2열, 위에서 4번째 칸을 추천해요. 위기 때 귀환으로 최대 3명을 살릴 수 있어요.",
+        "배치 도움말 근접 병사가 없어요. 왼쪽에서 2열, 위에서 1번째 칸을 추천해요. 위기 때 귀환으로 최대 3명을 살릴 수 있어요.",
+        "배치 도움말 근접 병사가 없어요. 왼쪽에서 2열, 위에서 5번째 칸을 추천해요. 위기 때 귀환으로 최대 3명을 살릴 수 있어요.",
+        "배치 도움말 근접 병사가 없어요. 지금 칸이 추천 위치예요. 위기 때 귀환으로 최대 3명을 살릴 수 있어요.",
+        "배치 도움말 근접 병사가 없어요. 지금 칸이 추천 위치예요. 위기 때 귀환으로 최대 3명을 살릴 수 있어요.",
+        "배치 도움말 근접 병사가 없어요. 지금 칸이 추천 위치예요. 위기 때 귀환으로 최대 3명을 살릴 수 있어요.",
+        "배치 도움말 근접 병사가 없어요. 왼쪽에서 1열, 위에서 3번째 칸을 추천해요. 위기 때 귀환으로 최대 3명을 살릴 수 있어요."
+      ],
+      "composition": "04400",
+      "checks": [
+        "initial save",
+        "eight tips without changes",
+        "move 13→11",
+        "move 33→31",
+        "move 2→1",
+        "move 42→41",
+        "move 10→20",
+        "layout reload",
+        "tip after drag",
+        "combat and settlement",
+        "result reload"
+      ],
+      "shot": {
+        "name": "ui-guide.png",
+        "sha256": "5465afc66a747cf7a5c07b0dcfdfb9bbdfbc57708af64cc5a1a5fdac70fb89b4"
+      },
+      "positioned": "배치 도움말 근접 병사가 없어요. 지금 칸이 추천 위치예요. 위기 때 귀환으로 최대 3명을 살릴 수 있어요.",
+      "action": "raise",
+      "win": false,
+      "time": 27.7,
+      "life": 2,
+      "actors": 17,
+      "pass": true
+    },
+    {
+      "label": "off",
+      "seed": 1,
+      "r": 17,
+      "hand": 5,
+      "tips": false,
+      "composition": "04400",
+      "checks": [
+        "initial save",
+        "unchanged"
+      ],
+      "shown": "",
+      "pass": true
+    },
+    {
+      "label": "healer",
+      "seed": 6,
+      "r": 17,
+      "hand": 5,
+      "tips": true,
+      "composition": "04400",
+      "checks": [
+        "initial save",
+        "promotion 1",
+        "promotion reload"
+      ],
+      "labels": [
+        "공격 · 약화",
+        "치유 · 보호 · 생존 추천"
+      ],
+      "shot": {
+        "name": "ui-heal.png",
+        "sha256": "95e4c6c7e4067fa49a0e7a83c870b138ff3da8d85cbb0adf40b24093e88452c7"
+      },
+      "newJob": 2,
+      "pass": true
+    },
+    {
+      "label": "boss",
+      "seed": 10,
+      "r": 20,
+      "hand": 30,
+      "tips": true,
+      "composition": "04400",
+      "checks": [
+        "initial save",
+        "unchanged"
+      ],
+      "shown": "배치 도움말 근접 병사가 없어 적이 후열까지 바로 접근해요. 영입할 때 방어 전열을 맡을 병사를 살펴보세요.",
+      "pass": true
+    },
+    {
+      "label": "excluded",
+      "seed": 1,
+      "r": 17,
+      "hand": 5,
+      "tips": true,
+      "composition": "02600",
+      "checks": [
+        "initial save",
+        "unchanged"
+      ],
+      "shown": "배치 도움말 근접 병사가 없어 적이 후열까지 바로 접근해요. 영입할 때 방어 전열을 맡을 병사를 살펴보세요.",
+      "pass": true
+    },
+    {
+      "label": "archers",
+      "seed": 1,
+      "r": 17,
+      "hand": 30,
+      "tips": [
+        "배치 도움말 근접 병사가 없어요. 왼쪽에서 2열, 위에서 3번째 칸을 추천해요.",
+        "배치 도움말 근접 병사가 없어요. 왼쪽에서 2열, 위에서 2번째 칸을 추천해요.",
+        "배치 도움말 근접 병사가 없어요. 왼쪽에서 2열, 위에서 4번째 칸을 추천해요.",
+        "배치 도움말 근접 병사가 없어요. 왼쪽에서 2열, 위에서 1번째 칸을 추천해요.",
+        "배치 도움말 근접 병사가 없어요. 왼쪽에서 2열, 위에서 5번째 칸을 추천해요.",
+        "배치 도움말 근접 병사가 없어요. 왼쪽에서 1열, 위에서 3번째 칸을 추천해요.",
+        "배치 도움말 근접 병사가 없어요. 왼쪽에서 1열, 위에서 1번째 칸을 추천해요.",
+        "배치 도움말 근접 병사가 없어요. 왼쪽에서 1열, 위에서 5번째 칸을 추천해요."
+      ],
+      "composition": "06200",
+      "checks": [
+        "initial save",
+        "eight tips without changes"
+      ],
+      "pass": true
+    },
+    {
+      "label": "mixed",
+      "seed": 2,
+      "r": 17,
+      "hand": 100,
+      "tips": true,
+      "composition": "04220",
+      "checks": [
+        "initial save",
+        "unchanged"
+      ],
+      "shown": "배치 도움말 앞줄의 뱀파이어 둘을 두 칸 뒤로 옮겨 보세요. 초반에 공격이 몰리는 걸 줄일 수 있어요.",
+      "pass": true
+    },
+    {
+      "label": "healer-off",
+      "seed": 6,
+      "r": 17,
+      "hand": 5,
+      "tips": false,
+      "composition": "04400",
+      "checks": [
+        "initial save",
+        "promotion 0",
+        "promotion reload"
+      ],
+      "labels": [
+        "공격 · 약화",
+        "치유 · 보호"
+      ],
+      "newJob": 1,
+      "pass": true
+    }
+  ],
+  "chromium": "158.0.8127.0"
+}

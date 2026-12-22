@@ -1,0 +1,9 @@
+{
+  "base": "4bbe959e71a6d7e48f8acfbebc44ef89f0e6fd9e",
+  "train": [81001,81024], "holdout": [82001,82100], "mixed": [82001,82030],
+  "groups": ["04400.2","02600.3","06200.2"],
+  "controls": ["04220.2","04202.2","24200.2","flex.2"],
+  "quotas": {"04400.2":[1,2,3,4],"02600.3":[2,3,4,5,6],"06200.2":[1,2]},
+  "standard": [13,33,2,42,21,0,40,10],
+  "objective": "Within each group, keep 17R and 20R entries at least at baseline, do not lose 25R entries or clears. Maximize total hearts at 20R (absent = 0), then 20R entries, 25R hearts, 25R entries, clears, fewer adjacent losses, fewer changes, then baseline and id. Freeze before validation. No use of seed or replay outcome by a policy."
+}

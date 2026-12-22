@@ -26,6 +26,7 @@ import portraits from './art/portraits.mjs'
 import { choreograph } from './choreo.mjs'
 import { sprite, animateIdle, skin, pixel } from './pixels.mjs'
 import { boardSize, lane, project, road, colors as gradeColors, map as enemyMap, report, handLine } from './field.mjs'
+import { healingOption } from './ranged-advice.mjs'
 import { formationTip, frontlineNote } from './frontline-note.mjs'
 import { contributions, personalFeats } from './highlights.mjs'
 import { limits, kinship } from './gate.mjs'
@@ -2232,7 +2233,7 @@ function priestPath(a, u) {
   const [primary, secondary] = guide(u)
   const healing = u.job === 2
   return `<p class="priestPath">
-    <b class="priestRole ${healing ? 'heal' : 'curse'}">${healing ? '치유 · 보호' : '공격 · 약화'}</b>
+    <b class="priestRole ${healing ? 'heal' : 'curse'}">${healing ? '치유 · 보호' : '공격 · 약화'}${healing && opt.tips && healingOption(s, a) ? ' · 생존 추천' : ''}</b>
     <b>${skillText(a)[0]} → ${primary.name}</b>
     <span>${primary.effect}</span>
     <span>해금 · ${secondary.name}</span>

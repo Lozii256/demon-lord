@@ -1,6 +1,6 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신일 2026-12-22 KST · v0.12.25 P13 보통 원거리 성장·회복·조준과 60R 검증. 24개 후보 채택 보류. 게임 소스 fb7188d, 공개판 v0.12.22 유지.
+갱신일 2026-12-22 KST · v0.12.25 P13 보통 원거리의 17~19R 배치·치유·귀환 안내 반영. 연패 감소, 60R 완주 개선 미확인. 공개판 v0.12.22 유지.
 
 | 구분 | 확인한 상태 |
 |---|---|
@@ -8,17 +8,24 @@
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
 | 현재 작업 기준 | `codex/demon-lord-v0.12.25` — 최신 v0.12.24의 10ea2e0에서 분기한 개발 후보, 공개판 아님 |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.24` / `10ea2e0d4ada509bc0928299b25fe256c48f9034` |
-| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) |
-| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 전열 안내 최초 반영 SHA는 `git log -1 --diff-filter=A --format=%H -- king/frontline-note.mjs`로 확인 |
+| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) |
+| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 안내 반영 SHA는 `git log -1 --diff-filter=A --format=%H -- king/ranged-advice.mjs` |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,525,685 bytes, SHA256 5287b6bfef9f2bd4516060664fa0ef17b2c6e31d43a66fd8a35f4a74dad5a7d4) |
+| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,528,448 bytes, SHA256 cf2b9b4a581cf29317a87ed056ccdc982ff880e6439c1307fdf7e3811aafa225) |
 | 과거 v0.12.22 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
-| 검수 상태 | 기본 199·추가 26·탐색 9 통과. 전열 화면 20개와 실제 준비본 조작 6사례 확인. 사람 PC 난이도 평가 미완료, 출시 검사 차단 |
+| 검수 상태 | 기본 199·추가 26·탐색 28 통과, PC 자동 조작 8건 통과. 사람 PC 난이도 평가 미완료, 출시 검사 차단 |
 
+
+## 보통 원거리 17~19R 연패 · REQ-157~163 · 2026-12-22 KST
+
+- 기준 4bbe959e71a6d7e48f8acfbebc44ef89f0e6fd9e. [최종 300쌍](validation/v0.12.25/streak19/README.md)에서 3연패 79→60, 20R 진입 57→88, 25R 20→39. 60R 진입 각 1, 완주 각 0. 2·6은 선행 연패 악화로 제외. REQ-139 차단 유지.
+- 보통 4·4와 6·2는 기존 도움말에 추천 칸·권능 100% 귀환 문구, 4·4만 19R까지 사제 첫 전직 치유 추천. 강제 조작과 전투·보스·P13·보상·저장 변경 없음. [PC 자동 조작](validation/v0.12.25/streak19/ui-pc.md)과 [독립 QA](validation/v0.12.25/streak19/qa/README.md) 참조.
+- 활성 163건 중 135건 VERIFIED. 나머지 28건은 TODO 5, IN_PROGRESS 1, IMPLEMENTED 10, BLOCKED 12. 재검산은 `python3 -B tools/balance-search/streak19/verify.py`로 실행한다.
+- 다음은 보스 고정, 25R 진입 시 목숨별로 26~28R 일반전의 처치 속도·전사·권능을 비교한다. 26R 진입 27판 중 23판이 28R까지 탈락했다. 18~19R과 2·6도 계속 추적한다.
 
 ## 원거리 21~26R 성장과 60R 검증 · REQ-151~156 · 2026-12-22 KST
 

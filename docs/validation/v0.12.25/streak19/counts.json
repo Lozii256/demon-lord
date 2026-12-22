@@ -1,0 +1,104 @@
+{
+  "heals": {
+    "starts": 72,
+    "executed": 223,
+    "reused": 185,
+    "waves": 584,
+    "boss": 42,
+    "bossActions": 0
+  },
+  "train": {
+    "starts": 72,
+    "executed": 2164,
+    "reused": 8924,
+    "waves": 7300,
+    "boss": 646,
+    "bossActions": 0
+  },
+  "holdout": {
+    "starts": 300,
+    "executed": 1829,
+    "reused": 2271,
+    "waves": 6720,
+    "boss": 810,
+    "bossActions": 0
+  },
+  "mixed": {
+    "starts": 120,
+    "executed": 240,
+    "reused": 0,
+    "waves": 7624,
+    "boss": 1534,
+    "bossActions": 0
+  },
+  "confirm": {
+    "starts": 300,
+    "executed": 967,
+    "reused": 133,
+    "waves": 3794,
+    "boss": 497,
+    "bossActions": 0,
+    "advice": {
+      "04400.2": {
+        "moves": 238,
+        "promotions": 324,
+        "changed": 172
+      },
+      "02600.3": {
+        "moves": 164,
+        "promotions": 336,
+        "changed": 177
+      },
+      "06200.2": {
+        "moves": 218,
+        "promotions": 0,
+        "changed": 0
+      }
+    }
+  },
+  "applied": {
+    "starts": 420,
+    "executed": 840,
+    "reused": 0,
+    "waves": 10194,
+    "boss": 1906,
+    "bossActions": 0,
+    "advice": {
+      "04400.2": {
+        "moves": 215,
+        "promotions": 261,
+        "changed": 137
+      },
+      "02600.3": {
+        "moves": 0,
+        "promotions": 0,
+        "changed": 0
+      },
+      "06200.2": {
+        "moves": 184,
+        "promotions": 0,
+        "changed": 0
+      },
+      "04220.2": {
+        "moves": 0,
+        "promotions": 0,
+        "changed": 0
+      },
+      "04202.2": {
+        "moves": 0,
+        "promotions": 0,
+        "changed": 0
+      },
+      "24200.2": {
+        "moves": 0,
+        "promotions": 0,
+        "changed": 0
+      },
+      "flex.2": {
+        "moves": 0,
+        "promotions": 0,
+        "changed": 0
+      }
+    }
+  }
+}

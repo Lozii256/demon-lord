@@ -1,0 +1,201 @@
+{
+  "base": "4bbe959e71a6d7e48f8acfbebc44ef89f0e6fd9e",
+  "engine": "efd85214ec8f6a51bbb27da5974c80a682a0381d108eb0e9fdc5377acaeec892",
+  "rows": [
+    {
+      "seed": 81001,
+      "id": "04400.2",
+      "h": "2n",
+      "layout": null,
+      "hand": "keep",
+      "end": [
+        19,
+        0,
+        false
+      ],
+      "sha256": "75f413fa0684e593ed41bf5c286a5dae1746fabdd693046aba3b68697c4e004e"
+    },
+    {
+      "seed": 81001,
+      "id": "04400.2",
+      "h": "1n",
+      "layout": null,
+      "hand": "keep",
+      "end": [
+        19,
+        0,
+        false
+      ],
+      "sha256": "97dca9976bbae1b6727fb312fcd83e2cacb89e03c59a665861675c8e3e33b01a"
+    },
+    {
+      "seed": 81001,
+      "id": "02600.3",
+      "h": "3n",
+      "layout": null,
+      "hand": "keep",
+      "end": [
+        19,
+        0,
+        false
+      ],
+      "sha256": "0b21e1cdab8b9dbfc27a45364106aeeeb0f77c9a83e0edc255479d9727051021"
+    },
+    {
+      "seed": 81001,
+      "id": "02600.3",
+      "h": "4n",
+      "layout": null,
+      "hand": "keep",
+      "end": [
+        19,
+        0,
+        false
+      ],
+      "sha256": "96b18aec04ee46a21855711f9aab375b6c3629fef3ae5a25a308fa559d44aff3"
+    },
+    {
+      "seed": 81001,
+      "id": "06200.2",
+      "h": "2n",
+      "layout": null,
+      "hand": "keep",
+      "end": [
+        20,
+        0,
+        false
+      ],
+      "sha256": "a2e23aa8b0e0cf08b7ff1b3effde9dc17ce9ea5ee78fbafe9c1930e430994499"
+    },
+    {
+      "seed": 81001,
+      "id": "06200.2",
+      "h": "1n",
+      "layout": null,
+      "hand": "keep",
+      "end": [
+        19,
+        0,
+        false
+      ],
+      "sha256": "440142bc117d967ac952c9a423aba7760fe3d064204e9697d30558b33f6e828a"
+    },
+    {
+      "seed": 81001,
+      "id": "04400.2",
+      "h": "4n",
+      "layout": [
+        11,
+        31,
+        1,
+        41,
+        21,
+        0,
+        40,
+        20
+      ],
+      "hand": "save17",
+      "end": [
+        23,
+        0,
+        false
+      ],
+      "sha256": "fcab16edd6d6026abe3412a80577b8ad444dbea40fd725f229196a16890712b8"
+    },
+    {
+      "seed": 81001,
+      "id": "04400.2",
+      "h": "2n",
+      "layout": null,
+      "hand": "reserve",
+      "end": [
+        19,
+        0,
+        false
+      ],
+      "sha256": "08466bf5e41cb4d3035add550fd43496ea70bb02f6fc29cb7f65bdad68ca9b8a"
+    },
+    {
+      "seed": 81003,
+      "id": "02600.3",
+      "h": "6n",
+      "layout": [
+        21,
+        11,
+        31,
+        1,
+        41,
+        20,
+        0,
+        40
+      ],
+      "hand": "keep",
+      "end": [
+        23,
+        0,
+        false
+      ],
+      "sha256": "178bdb7ce278dfbc51d99a784c4e5570cd3dbfb4c35dc0512cd0443194570455"
+    },
+    {
+      "seed": 81003,
+      "id": "02600.3",
+      "h": "3n",
+      "layout": null,
+      "hand": "reserve",
+      "end": [
+        19,
+        0,
+        false
+      ],
+      "sha256": "5ff235faf3fb96a9f26a22a8eecfc13fc21bbe4d33a588427d01f59cd11bab72"
+    },
+    {
+      "seed": 81010,
+      "id": "06200.2",
+      "h": "2n",
+      "layout": [
+        21,
+        11,
+        31,
+        0,
+        40,
+        10,
+        30,
+        20
+      ],
+      "hand": "keep",
+      "end": [
+        27,
+        0,
+        false
+      ],
+      "sha256": "6297d19b4f63c8763e3811c76368272c633407db587db09e6f579d6771d01a9c"
+    },
+    {
+      "seed": 81001,
+      "id": "06200.2",
+      "h": "2n",
+      "layout": null,
+      "hand": "reserve",
+      "end": [
+        20,
+        0,
+        false
+      ],
+      "sha256": "a2e23aa8b0e0cf08b7ff1b3effde9dc17ce9ea5ee78fbafe9c1930e430994499"
+    }
+  ],
+  "resume": 12,
+  "replay": {
+    "runs": 12,
+    "rounds": 246,
+    "boss": 42,
+    "evolves": 128,
+    "moveCalls": 39,
+    "choices": 15,
+    "changedPromotion": 14,
+    "changedLayout": 6,
+    "changedHand": 3
+  }
+}

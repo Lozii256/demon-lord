@@ -1,0 +1,9 @@
+phase,group,label,seed
+holdout,04400.2,pick,82099
+holdout,04400.2,updated,82099
+holdout,02600.3,pick,82099
+holdout,02600.3,updated,82099
+holdout,06200.2,updated,82099
+confirm,04400.2,pick,83028
+confirm,04400.2,updated,83028
+confirm,04400.2,guided,83028

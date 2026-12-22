@@ -236,3 +236,27 @@
 - 총괄 재실행에서 기본 199·추가 26·탐색 9·기존 원거리 10·신규 4개, 총 248건 통과. `python3 -B tools/balance-search/growth26/verify.py`로 16개 표·JSON을 재생성하고 독립 검산과 60R 종료를 재확인했다. 기준 및 연구 도구 포함 빌드 7,525,685바이트, SHA-256 `5287b6bfef9f2bd4516060664fa0ef17b2c6e31d43a66fd8a35f4a74dad5a7d4`.
 - 검증 중 60R에 목숨 2로 들어가 패배한 경로를 발견해 마지막 라운드는 남은 목숨과 무관하게 종료하도록 집계 검사를 바로잡았다. 시드 80032에서 2→1 종료, 80093에서 승리 2→2 종료를 확인했다. 게임 규칙은 바꾸지 않았다.
 - 초기 테스트의 모듈 선로딩 때문에 연구 주입 검사가 실패했다. 초기화 뒤 표적 모듈을 읽도록 검사 코드만 수정 후 재실행했다. R의 고유 조준 간섭은 S로 추가 검증했다. S 표적과 표시 불일치 위험이 있으며 실험 UI 및 사람 난이도는 미검증. 적용·출시 보류.
+
+## 2026-12-22 KST · v0.12.25 · 17~19R 연패 · REQ-157~163
+
+기준 `codex/demon-lord-v0.12.25` / `4bbe959e71a6d7e48f8acfbebc44ef89f0e6fd9e`. 결과 커밋은 `git log -1 --diff-filter=A --format=%H -- king/ranged-advice.mjs`로 확인한다.
+
+| 담당 | 범위와 독점 작업 경로 | 실행 결과 |
+|---|---|---|
+| 총괄·개발 | king의 추천 모듈과 기존 문구 2곳, tools/balance-search/streak19, 본 실험·통합·관리 문서 | [탐색과 재검산](validation/v0.12.25/streak19/METHOD.md). 최종 목표 300쌍과 대조 120쌍. 검증용 원본에서 표 10개 재생성 |
+| 배치·PC 시험 | 별도 사본의 position*, ui-* | [3,072전](validation/v0.12.25/streak19/position.md) 후 개발 빌드 [Chromium 8건](validation/v0.12.25/streak19/ui-pc.md) 통과. 추천 칸, 실제 드래그, 공격·치유, 귀환, 저장·새로고침 및 보스 안내 대조. 콘솔·페이지 오류 0건 |
+| 위기 분석 | 별도 사본의 hand* | [위기 20회](validation/v0.12.25/streak19/hand.md), [추가 300쌍](validation/v0.12.25/streak19/hand80.md)을 기존 정책과 대조 |
+| 독립 QA | 격리된 기준 코드, qa/ 검증 파일만 담당 | [검수 기록](validation/v0.12.25/streak19/qa/README.md). 586전 재현, 11개 파일 해시와 63,663개 셀 검산, 이전 400경로의 1,006전 대조 |
+
+기본 199, 추가 26, 탐색 28건 통과. 신규 5건은 탐색 28건에 포함된다. 기존 전열 회귀는 1,008개 선택과 6개 이동 시퀀스를 확인했다. 빌드는 7,528,448바이트, SHA-256 `cf2b9b4a581cf29317a87ed056ccdc982ff880e6439c1307fdf7e3811aafa225`. 출시 검사는 기존 미완료 28건으로 차단된다. 사람 플레이, 모바일, 완주율 개선은 검증 완료로 처리하지 않는다.
+
+```bash
+npm test
+node --test king/presentation.test.mjs king/choreo.test.mjs king/roster-art.test.mjs king/v01223.test.mjs tools/bot-audit-zero.test.mjs king/v01224.test.mjs king/v01225.test.mjs
+node --test tools/balance-search/*.test.mjs tools/balance-search/{split,ranged18,ranged3,front-focus,growth26,streak19}/*.test.mjs
+node docs/validation/v0.12.25/frontline/tip-check.mjs
+python3 -B tools/balance-search/streak19/verify.py
+node build.mjs
+node tools/check-handoff.mjs
+node tools/check-handoff.mjs --release
+```

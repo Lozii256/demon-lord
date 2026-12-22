@@ -1,0 +1,5 @@
+{
+ "seeds":[83001,83100],
+ "strategy":{"04400.2":"4n/back5edge/keep","02600.3":"6n/back5/keep","06200.2":"2n/back5/keep"},
+ "note":"After the first holdout, remove the 17R reserve and test a five-person second column. Compare original, first pick, revised target strategy and following advice only on exact, visible parties. No setting selected from these seeds."
+}

@@ -1,0 +1,106 @@
+{
+  "04400.2": {
+    "base": "2n/old/keep",
+    "pick": "4n/back5edge/save17",
+    "single": {
+      "H": "4n/old/keep",
+      "P": "2n/back3/keep",
+      "C": "2n/old/raise"
+    },
+    "grid": [
+      "2n/old/keep",
+      "2n/old/save17",
+      "2n/back5edge/keep",
+      "2n/back5edge/save17",
+      "4n/old/keep",
+      "4n/old/save17",
+      "4n/back5edge/keep",
+      "4n/back5edge/save17"
+    ],
+    "test": [
+      "2n/old/keep",
+      "2n/old/save17",
+      "2n/back5edge/keep",
+      "2n/back5edge/save17",
+      "4n/old/keep",
+      "4n/old/save17",
+      "4n/back5edge/keep",
+      "4n/back5edge/save17",
+      "2n/back3/keep",
+      "2n/old/raise",
+      "2n/old/reserve",
+      "2n/old/bank",
+      "4n/back3/keep",
+      "2n/back5/keep"
+    ]
+  },
+  "02600.3": {
+    "base": "3n/old/keep",
+    "pick": "6n/back5/keep",
+    "single": {
+      "H": "5n/old/keep",
+      "P": "3n/back3/keep",
+      "C": "3n/old/bank"
+    },
+    "grid": [
+      "3n/old/keep",
+      "3n/old/bank",
+      "3n/back5/keep",
+      "3n/back5/bank",
+      "6n/old/keep",
+      "6n/old/bank",
+      "6n/back5/keep",
+      "6n/back5/bank"
+    ],
+    "test": [
+      "3n/old/keep",
+      "3n/old/bank",
+      "3n/back5/keep",
+      "3n/back5/bank",
+      "6n/old/keep",
+      "6n/old/bank",
+      "6n/back5/keep",
+      "6n/back5/bank",
+      "5n/old/keep",
+      "3n/back3/keep",
+      "2n/old/keep",
+      "3n/old/reserve",
+      "3n/old/save17",
+      "6n/back3/keep"
+    ]
+  },
+  "06200.2": {
+    "base": "2n/old/keep",
+    "pick": "2n/back3in/keep",
+    "single": {
+      "H": "1n/old/keep",
+      "P": "2n/back3in/keep",
+      "C": "2n/old/raise"
+    },
+    "grid": [
+      "2n/old/keep",
+      "2n/old/raise",
+      "2n/back3in/keep",
+      "2n/back3in/raise",
+      "1n/old/keep",
+      "1n/old/raise",
+      "1n/back3in/keep",
+      "1n/back3in/raise"
+    ],
+    "test": [
+      "2n/old/keep",
+      "2n/old/raise",
+      "2n/back3in/keep",
+      "2n/back3in/raise",
+      "1n/old/keep",
+      "1n/old/raise",
+      "1n/back3in/keep",
+      "1n/back3in/raise",
+      "2n/old/reserve",
+      "2n/back3/keep",
+      "2n/old/save17",
+      "2n/old/bank",
+      "2n/back5/keep"
+    ]
+  }
+}

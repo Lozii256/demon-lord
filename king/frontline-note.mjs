@@ -1,4 +1,5 @@
-import { spawn } from '../battle.mjs'
+import { suggestedCells } from './ranged-advice.mjs'
+import { formation, spawn } from '../battle.mjs'
 import { field } from '../game.mjs'
 import { frontline } from './tactics.mjs'
 
@@ -33,6 +34,16 @@ export function formationTip(s, id) {
   const team = field(s)
   const unit = team.find(u => u.id === id)
   if (!unit || team.length !== 8) return ''
+  if (s.mode === 'normal' && s.r >= 17 && s.r <= 19) {
+    const cell = suggestedCells(s, formation(s))?.get(id)
+    if (cell != null) {
+      const where = unit.pos === cell
+        ? '지금 칸이 추천 위치예요.'
+        : '왼쪽에서 ' + (cell % 10 + 1) + '열, 위에서 ' + (Math.floor(cell / 10) + 1) + '번째 칸을 추천해요.'
+      const hand = s.hand === 100 ? ' 위기 때 귀환으로 최대 3명을 살릴 수 있어요.' : ''
+      return '근접 병사가 없어요. ' + where + hand
+    }
+  }
   if (team.every(u => spawn(u, 0, s.r, s.nodes?.includes('ink'), true).range >= 2))
     return '근접 병사가 없어 적이 후열까지 바로 접근해요. 영입할 때 방어 전열을 맡을 병사를 살펴보세요.'
   if (s.mode !== 'normal' || s.r < 17 || s.r > 19 || unit.origin !== 3) return ''
