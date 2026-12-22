@@ -1,0 +1,29 @@
+// Use the playback clock. Pausing freezes the cues, and a new clip starts clean.
+export function impactCues(enabled) {
+  const cues = new Map()
+  const types = new Map([['보호막 흡수','shieldImpact'],['회복','mendImpact'],['흡수','mendImpact'],['피해','damageImpact']])
+  function record(e, speed) {
+    const type = types.get(e.kind)
+    if (!enabled || !type || !(e.value > 0)) return
+    if (!cues.has(e.b)) cues.set(e.b, new Map())
+    const duration = Math.ceil((type === 'damageImpact' ? 4 : 6)*Math.sqrt(speed))
+    cues.get(e.b).set(type, {start:e.t,duration})
+  }
+  function paint(id, el, tick, alive) {
+    const active = cues.get(id)
+    if (!active) return
+    for (const [type,{start,duration}] of active) {
+      const age = tick-start
+      if (!alive || age >= duration || age < 0) {
+        el.classList.remove(type)
+        el.style.removeProperty('--'+type)
+        active.delete(type)
+      } else {
+        el.classList.add(type)
+        el.style.setProperty('--'+type,String(1-age/duration))
+      }
+    }
+    if (!active.size) cues.delete(id)
+  }
+  return {record,paint}
+}

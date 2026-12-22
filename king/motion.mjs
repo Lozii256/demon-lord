@@ -1,3 +1,4 @@
+import {impactCues} from './impact.mjs'
 import { trackFeet } from './choreo.mjs'
 import {markEffects} from './mark-effects.mjs'
 import { signatures, inkLayer } from './signatures.mjs'
@@ -141,6 +142,8 @@ export function stageBattle(clip, board, column) {
 export function timeline(clip, field, actors, column, sound, start = 0, showSkills = true) {
   const board = clip.board = boardSize(field)
   const seenBonds=new Set()
+  const cues = impactCues(showSkills)
+  clip.clearImpacts = () => { for (const [id, el] of actors) cues.paint(id, el, 0, false) }
   const markFx=showSkills ? markEffects() : null
   const byTick = (clip.log = Array.from(clip.frames, () => []))
   stageBattle(clip, board, column)
@@ -389,6 +392,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
           source = actors.get(e.a),
           dest = actors.get(e.b)
         if (!source || !a) continue
+        if (dest) cues.record(e, speed)
         if (e.kind === '보호막 흡수') continue
         const [ax, ay] = coords(at(e.a, t) || a),
           [tx, by] = b ? coords(at(e.b, t) || b) : [ax, ay]
@@ -820,6 +824,7 @@ export function timeline(clip, field, actors, column, sound, start = 0, showSkil
         death = dead.get(id),
         diff = n - strike.get(id),
         img = el.querySelector('img')
+      cues.paint(id, el, n, !!u && !(death <= n))
       if (death <= n) {
         const t = n - death
         el.hidden = t > 7

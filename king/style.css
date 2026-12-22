@@ -7234,3 +7234,36 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 #screen.playing #field .actor.foe:not(.boss,.giant) .health {translate:8px 0}
 #screen.playing #field .actor .health {top:var(--avoid-y,0px)}
 #screen.playing #field .runningNumber {translate:0 var(--avoid-y,0px)}
+
+/* A shield can absorb the whole hit and vanish on the very same tick. */
+#screen.playing #field .actor.shieldImpact:not(.royalCharge):after {
+  content:"";
+  position:absolute;
+  inset:3px;
+  pointer-events:none;
+  border-radius:45%;
+  border:2px solid #adfaff;
+  background:linear-gradient(110deg,transparent 24%,#cdffff55 46%,transparent 62%);
+  box-shadow:inset 0 0 10px #56e3ff,0 0 5px #8cfaff;
+  opacity:var(--shieldImpact);
+  scale:calc(1.06 - .12 * var(--shieldImpact));
+}
+#screen.playing #field .actor.warded.shieldImpact:not(.royalCharge):after {
+  opacity:calc(.6 + .4 * var(--shieldImpact));
+}
+#screen.playing #field .actor.mendImpact .health:after {
+  box-shadow:inset 0 0 4px #effff6,0 0 6px #8bffd4;
+  filter:brightness(calc(1 + .7 * var(--mendImpact)));
+}
+#screen.playing #field .actor.damageImpact .health:before {
+  content:"";
+  position:absolute;
+  left:clamp(2px, var(--hp), calc(100% - 4px));
+  top:2px;
+  width:2px;
+  height:5px;
+  background:#ffeacc;
+  box-shadow:0 0 3px #ff9785;
+  opacity:var(--damageImpact);
+  pointer-events:none;
+}

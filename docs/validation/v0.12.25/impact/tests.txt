@@ -1,0 +1,35 @@
+✔ all four recruitment grades of each family have native-size plates (7.823894ms)
+✔ a stationary or teleported unit does not step, a moving one does (0.932817ms)
+✔ one release clock covers wind-up, impact, recovery, pause and seeking (0.953177ms)
+✔ mobile recruitment, results and replay use the same board (0.29536ms)
+✔ do not displace isolated bars or change their coordinates (1.354995ms)
+✔ overlapping allies and enemies fit on screen even at either boundary (1.151061ms)
+✔ damage total clears both moving bars and an earlier number (0.301849ms)
+✔ shield-only contact does not signal health loss; same tick healing coexists (2.161325ms)
+✔ pause, repeated damage and disposal follow the clock (0.31293ms)
+✔ disabled effects and zero values do not flash (0.269244ms)
+✔ 3x playback keeps brief contact visible and expires after skipped frames (0.208193ms)
+✔ 32 stable IDs and descriptions at all ranks (5.099192ms)
+✔ Recorded and skipped mark reactions agree: 맹독, 전염 (47.372583ms)
+✔ Recorded and skipped mark reactions agree: 맹독, 연쇄 (250.847968ms)
+✔ Recorded and skipped mark reactions agree: 정밀, 약점 포착, 잔상 (114.033465ms)
+✔ Recorded and skipped mark reactions agree: 과충전, 불안정한 마력, 피의 광란 (85.024045ms)
+✔ Recorded and skipped mark reactions agree: 자폭, 희생, 최후의 발악 (115.509868ms)
+✔ Recorded and skipped mark reactions agree: 상흔, 잔상 (121.150987ms)
+✔ bonus display is independent of the actual roll threshold (1.49301ms)
+✔ each relic has a distinct SVG (20.335619ms)
+✔ both melee lines overlap at center while archers hold at 920 (30.399775ms)
+✔ both melee lines overlap at center while archers hold at 1144 (4.748261ms)
+✔ all five families have four distinct grades and seven reachable jobs per grade (10.818306ms)
+✔ restore names on old saves without resetting combat or pending rolls (6.507788ms)
+✔ attack modifiers are limited to player dice units and keep native healing intact (10.7528ms)
+✔ attacking priest scales real direct and poison hits once, with identical recorded and skipped damage (152.246912ms)
+✔ P13 맹독 각인 중독은 2·3성 공통 0.48, 역병 전직자에게 귀속된 중독은 0.34를 한 번 적용한다 (398.028367ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2201.636938

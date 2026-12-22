@@ -106,6 +106,7 @@ export function choreograph(clip, actors, fx, reduced=false) {
     }
   }
   clip.dispose = () => {
+    clip.clearImpacts?.()
     for(const rig of rigs.values()) clear(rig)
     rigs.clear()
     sheets.clear()

@@ -212,3 +212,7 @@ bb50b72 [검사 결과와 재현 명령](validation/v0.12.25/pc-release/README.m
 ## 2026-12-22 KST · Windows 실행기 REQ-215~218
 
 8a7ffa4 → 44261e9 → 3542557 → 47ed0c0. [Windows 검사](validation/v0.12.25/windows/README.md). Play.cmd 해시 명령 오류 수정, 활성 프로필과 동시 설치 보호. Windows 신규 설치·교체·Edge 저장 복구 확인. 사람 PC 체감 검증은 REQ-90 유지. 다음은 캐릭터·전투 상황 식별성과 연출 검수. 공개 배포 없음.
+
+## 2026-12-22 KST · REQ-219~220 전투 연출
+
+2f23be7 기준 v0.12.25 개발판. 보호막 흡수·실피해·회복 표시 분리 및 보스 예고 우선 유지. [자동 검증 기록](validation/v0.12.25/impact/README.md) 304건 일치. 다음은 18R 고배속 선택창 조작과 전투 식별성 체감 확인. 공개판 및 전투 수치 유지.
