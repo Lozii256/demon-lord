@@ -202,6 +202,9 @@
 | REQ-20261222-194 | VERIFIED | 같은 시드로 노드 누적과 성장 시점 비교 | node-growth | [검증](validation/v0.12.25/node-growth/README.md) 6시드 4단계 72판 3100전 |
 | REQ-20261222-195 | VERIFIED | 조합과 직업별 편차·선택 제약 검증 | node-growth | [검증](validation/v0.12.25/node-growth/README.md) 3조합 성장과 완주 및 기존 직업 자료 대조 |
 | REQ-20261222-196 | VERIFIED | 독립 검수와 개선 우선순위 기록 | node-growth | [검증](validation/v0.12.25/node-growth/README.md) 독립 검수 72건 정합, 수치 유지 |
+| REQ-20261222-197 | VERIFIED | 서약 8종 조건과 적용 범위 비교 | pact-test | [검증](validation/v0.12.25/pact-test/README.md) 서약 8종 조건 16건 대조 |
+| REQ-20261222-198 | VERIFIED | 조합별 성장·원거리 생존·완주 비교 | pact-test | [검증](validation/v0.12.25/pact-test/README.md) 보통 162판 7133전, 원거리 30R 진입 0/54 |
+| REQ-20261222-199 | VERIFIED | 독립 검수 및 개선 순위 | pact-test | [검증](validation/v0.12.25/pact-test/README.md) 기존 36쌍 일치 및 후속 개선안 기록 |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.

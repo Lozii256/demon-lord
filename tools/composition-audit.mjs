@@ -244,7 +244,7 @@ function battleSummary(s,setup,result,before,handAction,goal,preHand){
   relics:s.artifacts.slice()
  }
 }
-export function runBuild(seed,build,profile=[]){
+export function runBuild(seed,build,profile=[],observe){
  const policy='expert',mode='normal'
  let goal
  const s=Object.assign(R.fresh(seed,undefined,0,mode),{diceMode:true,mp:5,gold:5,hand:0,swaps:0})
@@ -281,6 +281,7 @@ export function runBuild(seed,build,profile=[]){
    checkProfile()
    arrange(s,true)
    const setup=formation(s),before=s.hand
+   observe?.(s,setup.filter(u=>!u.side))
    let result=R.start(s,false)
    assert.ok(result)
    const preHand=result
