@@ -1,0 +1,20 @@
+{
+  "phase": "holdout",
+  "played": [
+    {
+      "seed": 85051,
+      "id": "04400.2",
+      "key": "wings/archer/bank",
+      "end": 60,
+      "clear": 1
+    }
+  ],
+  "battles": 60,
+  "gates": 9,
+  "windows": 2,
+  "telemetry": 3,
+  "firstKills": 3,
+  "missDecisions": 4,
+  "accepted": 4,
+  "changes": 26
+}

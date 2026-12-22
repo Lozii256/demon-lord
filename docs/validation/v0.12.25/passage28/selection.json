@@ -1,0 +1,23 @@
+{
+  "best": "wings/archer/bank",
+  "pick": "wings/archer/bank",
+  "singles": {
+    "layout": "wall/tank/keep",
+    "archer": "wings/archer/keep",
+    "cover": "wall/cover/keep",
+    "power": "old/tank/bank"
+  },
+  "test": [
+    "base",
+    "wall/tank/keep",
+    "wings/archer/keep",
+    "wall/cover/keep",
+    "wings/tank/keep",
+    "wings/archer/bank",
+    "old/tank/bank",
+    "old/tank/near",
+    "wings/tank/near",
+    "wings/tank/bank",
+    "wings/archer/near"
+  ]
+}

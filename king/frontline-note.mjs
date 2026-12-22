@@ -34,13 +34,13 @@ export function formationTip(s, id) {
   const team = field(s)
   const unit = team.find(u => u.id === id)
   if (!unit || team.length !== 8) return ''
-  if (s.mode === 'normal' && s.r >= 17 && s.r <= 19) {
+  if (s.mode === 'normal' && ((s.r >= 17 && s.r <= 19) || (s.r >= 26 && s.r <= 29))) {
     const cell = suggestedCells(s, formation(s))?.get(id)
     if (cell != null) {
       const where = unit.pos === cell
         ? '지금 칸이 추천 위치예요.'
         : '왼쪽에서 ' + (cell % 10 + 1) + '열, 위에서 ' + (Math.floor(cell / 10) + 1) + '번째 칸을 추천해요.'
-      const hand = s.hand === 100 ? ' 위기 때 귀환으로 최대 3명을 살릴 수 있어요.' : ''
+      const hand = s.r <= 19 && s.hand === 100 ? ' 위기 때 귀환으로 최대 3명을 살릴 수 있어요.' : ''
       return '근접 병사가 없어요. ' + where + hand
     }
   }

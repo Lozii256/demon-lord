@@ -1,0 +1,27 @@
+{
+  "phase": "confirm",
+  "played": [
+    {
+      "seed": 86016,
+      "id": "04400.2",
+      "key": "played",
+      "end": 60,
+      "clear": 1
+    },
+    {
+      "seed": 86048,
+      "id": "06200.2",
+      "key": "played",
+      "end": 58,
+      "clear": 0
+    }
+  ],
+  "battles": 118,
+  "gates": 17,
+  "windows": 4,
+  "telemetry": 6,
+  "firstKills": 6,
+  "missDecisions": 8,
+  "accepted": 0,
+  "changes": 56
+}

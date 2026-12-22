@@ -1,0 +1,57 @@
+{
+  "early": {
+    "summaryRows": 11,
+    "pairedBattles": 306,
+    "---": {
+      "n": 60,
+      "wins": 0,
+      "early": 44,
+      "kills": 20
+    },
+    "--P": {
+      "n": 60,
+      "wins": 0,
+      "early": 10,
+      "kills": 46
+    }
+  },
+  "growth": {
+    "summaryRows": 29,
+    "entrants30": 8,
+    "original-current": [
+      3,
+      1,
+      0
+    ],
+    "original-focus": [
+      3,
+      1,
+      0
+    ],
+    "original-keep": [
+      4,
+      3,
+      0
+    ],
+    "fresh-current": [
+      3,
+      1,
+      0
+    ],
+    "fresh-focus": [
+      2,
+      1,
+      0
+    ],
+    "fresh-keep": [
+      3,
+      2,
+      0
+    ],
+    "control-current": [
+      89,
+      88,
+      89
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "phase": "train",
+  "played": [
+    {
+      "seed": 84085,
+      "id": "04400.2",
+      "key": "played",
+      "end": 49,
+      "clear": 0
+    },
+    {
+      "seed": 84082,
+      "id": "06200.2",
+      "key": "played",
+      "end": 40,
+      "clear": 0
+    }
+  ],
+  "battles": 89,
+  "gates": 11,
+  "windows": 4,
+  "telemetry": 6,
+  "firstKills": 6,
+  "missDecisions": 2,
+  "accepted": 0,
+  "changes": 39
+}

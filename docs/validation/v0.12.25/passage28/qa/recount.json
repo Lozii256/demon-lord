@@ -1,0 +1,1283 @@
+{
+  "base": "0d27730fdb2bd6cf757191907967627927b29344",
+  "sha256": {
+    "base-train.jsonl.xz": "52e13f7f77249d11b51cc5486a7e00dc9db5a0cc3e87ef2fd6dc0b731eeb9634",
+    "train.jsonl.xz": "807ed989439b33285b1ce9a448ab4e42f090851c442a5cc5303bf558ba53e725",
+    "ranking.csv": "6f8f3b3436a38bb3f288876bf538c44691afdd547ab11568ff95053381e163de",
+    "selection.json": "35c2a91c30be8f2a02f4a83d3a67881e5887e0b4740268aef2f49d5518960901",
+    "follow.json": "c66dc2cbdfefb44027c1872f0eecac18af40d408bfb8266a0fff27393650ccba",
+    "extra-train.jsonl.xz": "5547a37011f3cbc45e8e30395a28c826e5ea1eda16124a51f73d9f7a30b22d89",
+    "place-train.jsonl.xz": "3dceddbe902d6588eea107e1a1cc8793dd334cde0f39770fc1a5a55d9ae23576",
+    "played-train.jsonl.xz": "f7ca4026a859be509f1ad1c5589d706858919b9c34e8e10e7756afb2dbeb66fb",
+    "base-holdout.jsonl.xz": "aa7a7e7cd3206ad5f1c30d74b797ca5a69fd19f430a5360e110a13993528fabe",
+    "holdout.jsonl.xz": "fbffbc4cc639c52c5e5452163d0b19569756e4b3de8a5d5d8bc7ee54497bb1b4",
+    "extra-holdout.jsonl.xz": "ce614a1410187d76736d875a2fd6ce32c89857b41dc443d849a1d7aa9b7e260f",
+    "place-holdout.jsonl.xz": "c9b2f2973b88425c7eaf0ed10944fa04aa6bb100eb7613fc2aac86ebf4de5985",
+    "played-holdout.jsonl.xz": "9ff89130cfe64aadd87d2eaacc38b9095be3a608a81d8429ed23146bf26bdc27",
+    "base-confirm.jsonl.xz": "80e4d038e86dd1beba8483ad98c0339b264d63bacfb74b80d93408516707b5e0",
+    "confirm.jsonl.xz": "c13067ba2a63d876c274fc095ed55808b0e303fa6af540836ed3159a965b0d5c",
+    "extra-confirm.jsonl.xz": "4a79ecdc66527dab85766810854ba2ffb7efd2abd58f2ca16db46c1ba8999ce9",
+    "place-confirm.jsonl.xz": "3143b08b85a24be22aeb316cfac90b48231ed2d64f3c8071fd3a4e1ab49c758a",
+    "played-confirm.jsonl.xz": "97d2acccc56f6604424a1ecc62a394230f43bef30c81152fc628db07a413752f",
+    "base-control.jsonl.xz": "01437537f1f16938722fc7748560a2251c9248655906efa957e5b09dafa1353e",
+    "control.jsonl.xz": "4d9e14bfa5019d5e874e49ccd575b540860defae9b220c9a8f2a99d67ab8f6da",
+    "extra-control.jsonl.xz": "0040f94d11d0039505328a90b2ff48968db873e9e7967307631bf40ef5679275",
+    "place-control.jsonl.xz": "0040f94d11d0039505328a90b2ff48968db873e9e7967307631bf40ef5679275",
+    "played-control.jsonl.xz": "fb0062d61952621f1b9f3d03a42d8d2291f3904ae423916b13349ef8818bb6ed",
+    "campaign.csv": "2ee231bb609f61e4430025fa62eb77cac0f9308f6e1b67c258faa0b7776c4631",
+    "stages.csv": "a71120ffa23848f17cd4627abafaa2e6c19bb5e84d978bd3ff74e7f3cb6fe739",
+    "lives.csv": "e306efc07b05d4d7093b0cdd6edb4511b23e1382b51b80ffe0cc0cf587550c2b",
+    "pairs.csv": "a60fa3d1eaadda282a9d11efdc52f55cedd6bcbddd1ece0d17bcdc7aa7af7c0f",
+    "paths.csv": "542fa6217227af314497de9f3c662a5d2551fdb023a78f533e514812ae4407a2",
+    "counts.json": "a81552829b0dada906b591be0525cfdb8ae159f23f3a356b6b3181a8d84aeee9"
+  },
+  "scenarios": {
+    "base-train": {
+      "paths": 300,
+      "battles": 1080,
+      "hands": 97,
+      "boss": 142,
+      "recoveries": 8
+    },
+    "train": {
+      "paths": 1376,
+      "battles": 5285,
+      "recorded": 3158,
+      "boss": 465,
+      "hands": 157,
+      "reused": 1135,
+      "checkpoints": 27
+    },
+    "extra-train": {
+      "paths": 6,
+      "battles": 103,
+      "recorded": 18,
+      "boss": 19,
+      "hands": 5
+    },
+    "place-train": {
+      "paths": 6,
+      "battles": 88,
+      "recorded": 18,
+      "boss": 16,
+      "hands": 5
+    },
+    "played-train": {
+      "paths": 27,
+      "battles": 187,
+      "recorded": 64,
+      "boss": 28,
+      "hands": 8,
+      "movedBattles": 54,
+      "affected": 22,
+      "moves": 424
+    },
+    "base-holdout": {
+      "paths": 300,
+      "battles": 1182,
+      "hands": 99,
+      "boss": 155,
+      "recoveries": 5
+    },
+    "holdout": {
+      "paths": 198,
+      "battles": 1376,
+      "recorded": 522,
+      "boss": 184,
+      "reused": 99,
+      "hands": 48,
+      "checkpoints": 27
+    },
+    "extra-holdout": {
+      "paths": 10,
+      "battles": 214,
+      "recorded": 30,
+      "boss": 41,
+      "hands": 10
+    },
+    "place-holdout": {
+      "paths": 10,
+      "battles": 199,
+      "recorded": 30,
+      "boss": 38,
+      "hands": 10
+    },
+    "played-holdout": {
+      "paths": 27,
+      "battles": 263,
+      "recorded": 73,
+      "boss": 42,
+      "movedBattles": 70,
+      "affected": 22,
+      "moves": 534,
+      "hands": 12
+    },
+    "base-confirm": {
+      "paths": 300,
+      "battles": 1203,
+      "hands": 112,
+      "boss": 171,
+      "recoveries": 8
+    },
+    "confirm": {
+      "paths": 204,
+      "battles": 2530,
+      "recorded": 546,
+      "hands": 89,
+      "boss": 436,
+      "reused": 104,
+      "recoveries": 15,
+      "checkpoints": 28
+    },
+    "extra-confirm": {
+      "paths": 16,
+      "battles": 395,
+      "recorded": 48,
+      "hands": 16,
+      "boss": 77,
+      "recoveries": 2
+    },
+    "place-confirm": {
+      "paths": 17,
+      "battles": 403,
+      "recorded": 51,
+      "hands": 16,
+      "boss": 78,
+      "recoveries": 2
+    },
+    "played-confirm": {
+      "paths": 28,
+      "battles": 425,
+      "recorded": 73,
+      "hands": 16,
+      "boss": 78,
+      "movedBattles": 83,
+      "affected": 27,
+      "moves": 639,
+      "recoveries": 2
+    },
+    "base-control": {
+      "paths": 120,
+      "battles": 4146,
+      "boss": 836,
+      "hands": 104,
+      "recoveries": 21
+    },
+    "control": {
+      "paths": 99,
+      "battles": 3166,
+      "recorded": 286,
+      "boss": 630,
+      "reused": 990,
+      "hands": 40,
+      "recoveries": 11,
+      "checkpoints": 99
+    },
+    "extra-control": {},
+    "place-control": {},
+    "played-control": {
+      "paths": 99,
+      "battles": 3166,
+      "recorded": 286,
+      "boss": 630,
+      "movedBattles": 0,
+      "affected": 0,
+      "moves": 0,
+      "hands": 40,
+      "recoveries": 11
+    }
+  },
+  "tables": {
+    "ranking": {
+      "rows": 93,
+      "cells": 3441
+    },
+    "campaign": {
+      "rows": 121,
+      "cells": 4598
+    },
+    "stages": {
+      "rows": 639,
+      "cells": 17892
+    },
+    "lives": {
+      "rows": 60,
+      "cells": 2280
+    },
+    "pairs": {
+      "rows": 280,
+      "cells": 2240
+    },
+    "paths": {
+      "rows": 181,
+      "cells": 2534
+    }
+  },
+  "previous": {
+    "campaigns": 300,
+    "rounds": 1080,
+    "fields": 24840
+  },
+  "selection": {
+    "best": "wings/archer/bank",
+    "pick": "wings/archer/bank",
+    "singles": {
+      "layout": "wall/tank/keep",
+      "archer": "wings/archer/keep",
+      "cover": "wall/cover/keep",
+      "power": "old/tank/bank"
+    },
+    "test": [
+      "base",
+      "wall/tank/keep",
+      "wings/archer/keep",
+      "wall/cover/keep",
+      "wings/tank/keep",
+      "wings/archer/bank",
+      "old/tank/bank",
+      "old/tank/near",
+      "wings/tank/near",
+      "wings/tank/bank",
+      "wings/archer/near"
+    ]
+  },
+  "paired": {
+    "train": {
+      "wings/archer/bank": {
+        "29": {
+          "previous": 4,
+          "proposed": 9,
+          "gained": 5,
+          "lost": 0,
+          "uniqueSeeds": 8,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 4,
+            "06200.2": 1
+          }
+        },
+        "30": {
+          "previous": 4,
+          "proposed": 4,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 3,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 0
+          }
+        },
+        "40": {
+          "previous": 3,
+          "proposed": 3,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 3,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 0
+          }
+        },
+        "60": {
+          "previous": 1,
+          "proposed": 1,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 1,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 0
+          }
+        },
+        "clear": {
+          "previous": 0,
+          "proposed": 0,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 0,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 0
+          }
+        }
+      },
+      "extra": {
+        "29": {
+          "previous": 4,
+          "proposed": 9,
+          "gained": 5,
+          "lost": 0,
+          "uniqueSeeds": 8,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 4,
+            "06200.2": 1
+          }
+        },
+        "30": {
+          "previous": 4,
+          "proposed": 8,
+          "gained": 4,
+          "lost": 0,
+          "uniqueSeeds": 7,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 4,
+            "06200.2": 0
+          }
+        },
+        "40": {
+          "previous": 3,
+          "proposed": 7,
+          "gained": 4,
+          "lost": 0,
+          "uniqueSeeds": 7,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 4,
+            "06200.2": 0
+          }
+        },
+        "60": {
+          "previous": 1,
+          "proposed": 1,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 1,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 0
+          }
+        },
+        "clear": {
+          "previous": 0,
+          "proposed": 0,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 0,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 0
+          }
+        }
+      },
+      "place": {
+        "29": {
+          "previous": 4,
+          "proposed": 9,
+          "gained": 5,
+          "lost": 0,
+          "uniqueSeeds": 8,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 4,
+            "06200.2": 1
+          }
+        },
+        "30": {
+          "previous": 4,
+          "proposed": 8,
+          "gained": 4,
+          "lost": 0,
+          "uniqueSeeds": 7,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 4,
+            "06200.2": 0
+          }
+        },
+        "40": {
+          "previous": 3,
+          "proposed": 7,
+          "gained": 4,
+          "lost": 0,
+          "uniqueSeeds": 7,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 4,
+            "06200.2": 0
+          }
+        },
+        "60": {
+          "previous": 1,
+          "proposed": 1,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 1,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 0
+          }
+        },
+        "clear": {
+          "previous": 0,
+          "proposed": 0,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 0,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 0
+          }
+        }
+      },
+      "played": {
+        "29": {
+          "previous": 4,
+          "proposed": 9,
+          "gained": 5,
+          "lost": 0,
+          "uniqueSeeds": 8,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 4,
+            "06200.2": 1
+          }
+        },
+        "30": {
+          "previous": 4,
+          "proposed": 8,
+          "gained": 4,
+          "lost": 0,
+          "uniqueSeeds": 7,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 4,
+            "06200.2": 0
+          }
+        },
+        "40": {
+          "previous": 3,
+          "proposed": 7,
+          "gained": 4,
+          "lost": 0,
+          "uniqueSeeds": 7,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 4,
+            "06200.2": 0
+          }
+        },
+        "60": {
+          "previous": 1,
+          "proposed": 1,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 1,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 0
+          }
+        },
+        "clear": {
+          "previous": 0,
+          "proposed": 0,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 0,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 0
+          }
+        }
+      }
+    },
+    "holdout": {
+      "wings/archer/bank": {
+        "29": {
+          "previous": 5,
+          "proposed": 11,
+          "gained": 6,
+          "lost": 0,
+          "uniqueSeeds": 11,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 5,
+            "06200.2": 1
+          }
+        },
+        "30": {
+          "previous": 4,
+          "proposed": 8,
+          "gained": 4,
+          "lost": 0,
+          "uniqueSeeds": 8,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 3,
+            "06200.2": 1
+          }
+        },
+        "40": {
+          "previous": 3,
+          "proposed": 7,
+          "gained": 4,
+          "lost": 0,
+          "uniqueSeeds": 7,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 3,
+            "06200.2": 1
+          }
+        },
+        "60": {
+          "previous": 1,
+          "proposed": 2,
+          "gained": 1,
+          "lost": 0,
+          "uniqueSeeds": 2,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 1
+          }
+        },
+        "clear": {
+          "previous": 1,
+          "proposed": 2,
+          "gained": 1,
+          "lost": 0,
+          "uniqueSeeds": 2,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 1
+          }
+        }
+      },
+      "extra": {
+        "29": {
+          "previous": 5,
+          "proposed": 11,
+          "gained": 6,
+          "lost": 0,
+          "uniqueSeeds": 11,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 5,
+            "06200.2": 1
+          }
+        },
+        "30": {
+          "previous": 4,
+          "proposed": 11,
+          "gained": 7,
+          "lost": 0,
+          "uniqueSeeds": 11,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 6,
+            "06200.2": 1
+          }
+        },
+        "40": {
+          "previous": 3,
+          "proposed": 10,
+          "gained": 7,
+          "lost": 0,
+          "uniqueSeeds": 10,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 6,
+            "06200.2": 1
+          }
+        },
+        "60": {
+          "previous": 1,
+          "proposed": 2,
+          "gained": 1,
+          "lost": 0,
+          "uniqueSeeds": 2,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 1
+          }
+        },
+        "clear": {
+          "previous": 1,
+          "proposed": 2,
+          "gained": 1,
+          "lost": 0,
+          "uniqueSeeds": 2,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 1
+          }
+        }
+      },
+      "place": {
+        "29": {
+          "previous": 5,
+          "proposed": 11,
+          "gained": 6,
+          "lost": 0,
+          "uniqueSeeds": 11,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 5,
+            "06200.2": 1
+          }
+        },
+        "30": {
+          "previous": 4,
+          "proposed": 11,
+          "gained": 7,
+          "lost": 0,
+          "uniqueSeeds": 11,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 6,
+            "06200.2": 1
+          }
+        },
+        "40": {
+          "previous": 3,
+          "proposed": 10,
+          "gained": 7,
+          "lost": 0,
+          "uniqueSeeds": 10,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 6,
+            "06200.2": 1
+          }
+        },
+        "60": {
+          "previous": 1,
+          "proposed": 2,
+          "gained": 1,
+          "lost": 0,
+          "uniqueSeeds": 2,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 1
+          }
+        },
+        "clear": {
+          "previous": 1,
+          "proposed": 2,
+          "gained": 1,
+          "lost": 0,
+          "uniqueSeeds": 2,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 1
+          }
+        }
+      },
+      "played": {
+        "29": {
+          "previous": 5,
+          "proposed": 11,
+          "gained": 6,
+          "lost": 0,
+          "uniqueSeeds": 11,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 5,
+            "06200.2": 1
+          }
+        },
+        "30": {
+          "previous": 4,
+          "proposed": 11,
+          "gained": 7,
+          "lost": 0,
+          "uniqueSeeds": 11,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 6,
+            "06200.2": 1
+          }
+        },
+        "40": {
+          "previous": 3,
+          "proposed": 10,
+          "gained": 7,
+          "lost": 0,
+          "uniqueSeeds": 10,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 6,
+            "06200.2": 1
+          }
+        },
+        "60": {
+          "previous": 1,
+          "proposed": 2,
+          "gained": 1,
+          "lost": 0,
+          "uniqueSeeds": 2,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 1
+          }
+        },
+        "clear": {
+          "previous": 1,
+          "proposed": 2,
+          "gained": 1,
+          "lost": 0,
+          "uniqueSeeds": 2,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 0,
+            "06200.2": 1
+          }
+        }
+      }
+    },
+    "confirm": {
+      "wings/archer/bank": {
+        "29": {
+          "previous": 12,
+          "proposed": 16,
+          "gained": 4,
+          "lost": 0,
+          "uniqueSeeds": 12,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 2,
+            "06200.2": 2
+          }
+        },
+        "30": {
+          "previous": 9,
+          "proposed": 14,
+          "gained": 5,
+          "lost": 0,
+          "uniqueSeeds": 10,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 2,
+            "06200.2": 3
+          }
+        },
+        "40": {
+          "previous": 8,
+          "proposed": 13,
+          "gained": 5,
+          "lost": 0,
+          "uniqueSeeds": 9,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 2,
+            "06200.2": 3
+          }
+        },
+        "60": {
+          "previous": 2,
+          "proposed": 4,
+          "gained": 2,
+          "lost": 0,
+          "uniqueSeeds": 4,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 2,
+            "06200.2": 0
+          }
+        },
+        "clear": {
+          "previous": 2,
+          "proposed": 4,
+          "gained": 2,
+          "lost": 0,
+          "uniqueSeeds": 4,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 2,
+            "06200.2": 0
+          }
+        }
+      },
+      "extra": {
+        "29": {
+          "previous": 12,
+          "proposed": 16,
+          "gained": 4,
+          "lost": 0,
+          "uniqueSeeds": 12,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 2,
+            "06200.2": 2
+          }
+        },
+        "30": {
+          "previous": 9,
+          "proposed": 16,
+          "gained": 7,
+          "lost": 0,
+          "uniqueSeeds": 12,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 3,
+            "06200.2": 4
+          }
+        },
+        "40": {
+          "previous": 8,
+          "proposed": 15,
+          "gained": 7,
+          "lost": 0,
+          "uniqueSeeds": 11,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 3,
+            "06200.2": 4
+          }
+        },
+        "60": {
+          "previous": 2,
+          "proposed": 4,
+          "gained": 2,
+          "lost": 0,
+          "uniqueSeeds": 4,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 2,
+            "06200.2": 0
+          }
+        },
+        "clear": {
+          "previous": 2,
+          "proposed": 4,
+          "gained": 2,
+          "lost": 0,
+          "uniqueSeeds": 4,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 2,
+            "06200.2": 0
+          }
+        }
+      },
+      "place": {
+        "29": {
+          "previous": 12,
+          "proposed": 17,
+          "gained": 5,
+          "lost": 0,
+          "uniqueSeeds": 12,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 2,
+            "06200.2": 3
+          }
+        },
+        "30": {
+          "previous": 9,
+          "proposed": 17,
+          "gained": 8,
+          "lost": 0,
+          "uniqueSeeds": 12,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 3,
+            "06200.2": 5
+          }
+        },
+        "40": {
+          "previous": 8,
+          "proposed": 16,
+          "gained": 8,
+          "lost": 0,
+          "uniqueSeeds": 11,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 3,
+            "06200.2": 5
+          }
+        },
+        "60": {
+          "previous": 2,
+          "proposed": 4,
+          "gained": 2,
+          "lost": 0,
+          "uniqueSeeds": 4,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 2,
+            "06200.2": 0
+          }
+        },
+        "clear": {
+          "previous": 2,
+          "proposed": 4,
+          "gained": 2,
+          "lost": 0,
+          "uniqueSeeds": 4,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 2,
+            "06200.2": 0
+          }
+        }
+      },
+      "played": {
+        "29": {
+          "previous": 12,
+          "proposed": 17,
+          "gained": 5,
+          "lost": 0,
+          "uniqueSeeds": 12,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 2,
+            "06200.2": 3
+          }
+        },
+        "30": {
+          "previous": 9,
+          "proposed": 17,
+          "gained": 8,
+          "lost": 0,
+          "uniqueSeeds": 12,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 3,
+            "06200.2": 5
+          }
+        },
+        "40": {
+          "previous": 8,
+          "proposed": 16,
+          "gained": 8,
+          "lost": 0,
+          "uniqueSeeds": 11,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 3,
+            "06200.2": 5
+          }
+        },
+        "60": {
+          "previous": 2,
+          "proposed": 4,
+          "gained": 2,
+          "lost": 0,
+          "uniqueSeeds": 4,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 2,
+            "06200.2": 0
+          }
+        },
+        "clear": {
+          "previous": 2,
+          "proposed": 4,
+          "gained": 2,
+          "lost": 0,
+          "uniqueSeeds": 4,
+          "deltaByGoal": {
+            "02600.3": 0,
+            "04400.2": 2,
+            "06200.2": 0
+          }
+        }
+      }
+    },
+    "control": {
+      "wings/archer/bank": {
+        "29": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "30": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "40": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "60": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "clear": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        }
+      },
+      "extra": {
+        "29": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "30": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "40": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "60": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "clear": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        }
+      },
+      "place": {
+        "29": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "30": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "40": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "60": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "clear": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        }
+      },
+      "played": {
+        "29": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "30": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "40": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "60": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        },
+        "clear": {
+          "previous": 90,
+          "proposed": 90,
+          "gained": 0,
+          "lost": 0,
+          "uniqueSeeds": 30,
+          "deltaByGoal": {
+            "04202.2": 0,
+            "04220.2": 0,
+            "24200.2": 0,
+            "flex.2": 0
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "holdout": {
+      "more30": true,
+      "noClearLoss": true,
+      "noGoalLoss": true
+    },
+    "confirm": {
+      "more30": true,
+      "noClearLoss": true,
+      "noGoalLoss": true
+    },
+    "control": {
+      "unchanged": true
+    },
+    "eligible": true
+  },
+  "uniqueBossStarts": 632
+}

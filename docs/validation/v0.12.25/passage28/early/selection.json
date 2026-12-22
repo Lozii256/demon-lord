@@ -1,0 +1,14 @@
+{
+  "candidate": "--P",
+  "gateMiss": "",
+  "screenOrder": [
+    "---",
+    "--P",
+    "M--",
+    "M-P",
+    "-T-",
+    "-TP",
+    "MT-",
+    "MTP"
+  ]
+}

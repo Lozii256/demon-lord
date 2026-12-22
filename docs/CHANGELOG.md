@@ -148,3 +148,9 @@
 - 4bbe959 기준. `king/ranged-advice.mjs`에서 실제 편성·병사 기준으로 추천을 계산하고 `king/frontline-note.mjs`와 `king/ui.mjs`의 기존 도움말에 배치·귀환·치유 추천을 표시한다. 전투 수치, 보스, P13, 저장과 공개판은 유지했다.
 - [탐색 도구](../tools/balance-search/streak19)와 [실행 증거](validation/v0.12.25/streak19/README.md), 관리 문서 6개를 갱신했다. 동일 시드 300쌍에서 3연패 79→60, 20R 57→88, 25R 20→39. 60R 완주 양쪽 0. 기존 REQ-139 차단 유지.
 - 반영 커밋은 `git log -1 --diff-filter=A --format=%H -- king/ranged-advice.mjs`로 확인한다. 공개 배포 없음.
+
+## 2026-12-22 KST · v0.12.25 · 보통 원거리 중반 배치 · REQ-164~170
+
+- 0d27730 기준으로 king/ranged-advice.mjs, king/frontline-note.mjs 두 곳에 실제 4·4 및 6·2의 26~29R 수동 배치 추천을 추가했다. 17~19R 추천·전직·권능·전투·저장·보스·공개판은 유지했다.
+- [탐색과 재현](../tools/balance-search/passage28) 및 [검증 자료](validation/v0.12.25/passage28/README.md), 관리 문서 6개 갱신. 별도 600쌍에서 30R 13→28판, 60R 완주 3→6판. 전체 밸런스 해결과 사람 플레이 검증 보류.
+- 반영 SHA 조회는 `git log -1 --diff-filter=A --format=%H -- tools/balance-search/passage28/plan.json`. 배포 없음.

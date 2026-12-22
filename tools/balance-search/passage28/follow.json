@@ -1,0 +1,6 @@
+{
+ "basis":"84001-84100 training: improved 29R entries but returning to old layout lost the marginal entrants. Extend the selected formation to 29R and isolate the same extension without any change to dice handling.",
+ "extend":"wings/archer/bank",
+ "place":"wings/archer/keep",
+ "advice":"Only consider place (manual arrangement) if both fresh groups gain 30R entries with no loss per goal or total clears, controls match and UI QA passes. No change to dice, combat, bosses, promotion, auto-placement or numeric balance."
+}

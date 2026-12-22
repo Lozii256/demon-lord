@@ -1,6 +1,6 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신일 2026-12-22 KST · v0.12.25 P13 보통 원거리의 17~19R 배치·치유·귀환 안내 반영. 연패 감소, 60R 완주 개선 미확인. 공개판 v0.12.22 유지.
+갱신일 2026-12-22 KST · v0.12.25 P13 보통 원거리 26~29R 선택형 배치 안내 반영. 60R 완주 3→6/600, 표본 추가 필요. 공개판 v0.12.22 유지.
 
 | 구분 | 확인한 상태 |
 |---|---|
@@ -8,17 +8,23 @@
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
 | 현재 작업 기준 | `codex/demon-lord-v0.12.25` — 최신 v0.12.24의 10ea2e0에서 분기한 개발 후보, 공개판 아님 |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.24` / `10ea2e0d4ada509bc0928299b25fe256c48f9034` |
-| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) |
-| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 안내 반영 SHA는 `git log -1 --diff-filter=A --format=%H -- king/ranged-advice.mjs` |
+| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) → 26~29R 안내 (0d27730 기준, REQ-164~170) |
+| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 26~29R 반영 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/balance-search/passage28/plan.json` |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,528,448 bytes, SHA256 cf2b9b4a581cf29317a87ed056ccdc982ff880e6439c1307fdf7e3811aafa225) |
+| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,528,944 bytes, SHA256 23f136eca5d5b86f3b2f6c2c92bb431b9a61e5ef8aa2654d65ca5f3614d84a57) |
 | 과거 v0.12.22 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
-| 검수 상태 | 기본 199·추가 26·탐색 28 통과, PC 자동 조작 8건 통과. 사람 PC 난이도 평가 미완료, 출시 검사 차단 |
+| 검수 상태 | 기본 199·추가 26·탐색 32 통과, PC 자동 조작 11건 통과. 사람 PC 체감 미검증, 출시 차단 |
 
+
+## 26~29R 배치와 60R 검증 · REQ-164~170 · 2026-12-22 KST
+
+- 기준 0d27730fdb2bd6cf757191907967627927b29344. 실제 원거리 다크엘프·사제 4·4와 6·2에만 추천 칸 표시. 보스·권능·기존 17~19R 안내·P13·저장·공개판 불변.
+- [별도 600쌍](validation/v0.12.25/passage28/README.md)에서 30R 진입 13→28, 40R 11→26, 60R 완주 3→6. 2·6 및 18~19R은 기존 유지. [독립 QA](validation/v0.12.25/passage28/qa/README.md)와 [PC 자동 조작](validation/v0.12.25/passage28/pc/README.md) 참조. 재검산은 `python3 -B tools/balance-search/passage28/verify.py`.
+- 활성 170개 중 VERIFIED 142개. 기존 TODO 5, IN_PROGRESS 1, IMPLEMENTED 10, BLOCKED 12. REQ-139 차단 유지. 다음에는 40R 26전 중 16패의 원인을 같은 상태에서 분리한다. 보스 고정, 31~39R 임시 전열 유지와 공격수 성장의 실제 선택만 단독·조합 비교하고 완주 재검증. 2·6 별도 추적.
 
 ## 보통 원거리 17~19R 연패 · REQ-157~163 · 2026-12-22 KST
 

@@ -1,0 +1,34 @@
+{
+  "phase": "holdout",
+  "played": [
+    {
+      "seed": 85052,
+      "id": "02600.3",
+      "key": "wings/archer/bank",
+      "end": 33,
+      "clear": 0
+    },
+    {
+      "seed": 85025,
+      "id": "04400.2",
+      "key": "wings/archer/bank",
+      "end": 55,
+      "clear": 0
+    },
+    {
+      "seed": 85066,
+      "id": "06200.2",
+      "key": "wings/archer/bank",
+      "end": 60,
+      "clear": 1
+    }
+  ],
+  "battles": 148,
+  "gates": 20,
+  "windows": 6,
+  "telemetry": 9,
+  "firstKills": 9,
+  "missDecisions": 7,
+  "accepted": 7,
+  "changes": 50
+}

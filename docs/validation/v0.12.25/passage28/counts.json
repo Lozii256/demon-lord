@@ -1,0 +1,149 @@
+{
+  "phases": {
+    "train": {
+      "base-train": {
+        "executed": 300,
+        "reuse": 0,
+        "recorded": 1080,
+        "boss": 142
+      },
+      "train": {
+        "executed": 1376,
+        "reuse": 1135,
+        "recorded": 5285,
+        "boss": 465
+      },
+      "extra-train": {
+        "executed": 6,
+        "reuse": 0,
+        "recorded": 103,
+        "boss": 19
+      },
+      "place-train": {
+        "executed": 6,
+        "reuse": 0,
+        "recorded": 88,
+        "boss": 16
+      },
+      "played-train": {
+        "executed": 27,
+        "reuse": 0,
+        "recorded": 187,
+        "boss": 28
+      }
+    },
+    "holdout": {
+      "base-holdout": {
+        "executed": 300,
+        "reuse": 0,
+        "recorded": 1182,
+        "boss": 155
+      },
+      "holdout": {
+        "executed": 198,
+        "reuse": 99,
+        "recorded": 1376,
+        "boss": 184
+      },
+      "extra-holdout": {
+        "executed": 10,
+        "reuse": 0,
+        "recorded": 214,
+        "boss": 41
+      },
+      "place-holdout": {
+        "executed": 10,
+        "reuse": 0,
+        "recorded": 199,
+        "boss": 38
+      },
+      "played-holdout": {
+        "executed": 27,
+        "reuse": 0,
+        "recorded": 263,
+        "boss": 42
+      }
+    },
+    "confirm": {
+      "base-confirm": {
+        "executed": 300,
+        "reuse": 0,
+        "recorded": 1203,
+        "boss": 171
+      },
+      "confirm": {
+        "executed": 204,
+        "reuse": 104,
+        "recorded": 2530,
+        "boss": 436
+      },
+      "extra-confirm": {
+        "executed": 16,
+        "reuse": 0,
+        "recorded": 395,
+        "boss": 77
+      },
+      "place-confirm": {
+        "executed": 17,
+        "reuse": 0,
+        "recorded": 403,
+        "boss": 78
+      },
+      "played-confirm": {
+        "executed": 28,
+        "reuse": 0,
+        "recorded": 425,
+        "boss": 78
+      }
+    },
+    "control": {
+      "base-control": {
+        "executed": 120,
+        "reuse": 0,
+        "recorded": 4146,
+        "boss": 836
+      },
+      "control": {
+        "executed": 99,
+        "reuse": 990,
+        "recorded": 3166,
+        "boss": 630
+      },
+      "extra-control": {
+        "executed": 0,
+        "reuse": 0,
+        "recorded": 0,
+        "boss": 0
+      },
+      "place-control": {
+        "executed": 0,
+        "reuse": 0,
+        "recorded": 0,
+        "boss": 0
+      },
+      "played-control": {
+        "executed": 99,
+        "reuse": 0,
+        "recorded": 3166,
+        "boss": 630
+      }
+    }
+  },
+  "bossGroups": 632,
+  "checks": {
+    "holdout": {
+      "more30": true,
+      "noClearLoss": true,
+      "noGoalLoss": true
+    },
+    "confirm": {
+      "more30": true,
+      "noClearLoss": true,
+      "noGoalLoss": true
+    },
+    "control": {
+      "unchanged": true
+    },
+    "eligible": true
+  }
+}

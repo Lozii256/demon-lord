@@ -1,0 +1,20 @@
+{
+  "phase": "train",
+  "played": [
+    {
+      "seed": 84085,
+      "id": "04400.2",
+      "key": "wings/archer/keep",
+      "end": 49,
+      "clear": 0
+    }
+  ],
+  "battles": 49,
+  "gates": 6,
+  "windows": 2,
+  "telemetry": 3,
+  "firstKills": 3,
+  "missDecisions": 2,
+  "accepted": 0,
+  "changes": 31
+}

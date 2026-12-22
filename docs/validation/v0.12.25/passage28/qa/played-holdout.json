@@ -1,0 +1,27 @@
+{
+  "phase": "holdout",
+  "played": [
+    {
+      "seed": 85051,
+      "id": "04400.2",
+      "key": "played",
+      "end": 60,
+      "clear": 1
+    },
+    {
+      "seed": 85066,
+      "id": "06200.2",
+      "key": "played",
+      "end": 60,
+      "clear": 1
+    }
+  ],
+  "battles": 120,
+  "gates": 18,
+  "windows": 5,
+  "telemetry": 6,
+  "firstKills": 6,
+  "missDecisions": 7,
+  "accepted": 0,
+  "changes": 55
+}

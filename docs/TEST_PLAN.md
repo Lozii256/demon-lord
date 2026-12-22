@@ -260,3 +260,27 @@ node build.mjs
 node tools/check-handoff.mjs
 node tools/check-handoff.mjs --release
 ```
+
+## 2026-12-22 KST · v0.12.25 · REQ-164~170
+
+기준 `codex/demon-lord-v0.12.25` / `0d27730fdb2bd6cf757191907967627927b29344`. 결과 SHA 조회는 `git log -1 --diff-filter=A --format=%H -- tools/balance-search/passage28/plan.json`.
+
+| 담당 | 작업 범위와 증거 |
+|---|---|
+| 총괄 개발·통합 | king의 ranged-advice와 frontline-note, tools/balance-search/passage28, 본 실험·관리 문서. [93조건과 별도 600쌍](validation/v0.12.25/passage28/METHOD.md), 혼합·유동 120쌍 |
+| 초기 구간 연구 | [early](validation/v0.12.25/passage28/early/README.md)만 작성. 912경로와 동일 상태 1,530전. 2·6 및 4·4 변경 보류 |
+| 성장·PC 검증 | [growth](validation/v0.12.25/passage28/growth/README.md), [pc](validation/v0.12.25/passage28/pc/README.md)만 작성. 기존 조건 성장 단독 비교 후 신규 개발 빌드 1600×900 Chromium 자동 조작 11건 통과. 좌표 40건, 이동 16회, 저장·복구·29R 승리와 30R 진입. 오류·경고 0건 |
+| 독립 QA | 격리한 기준 코드와 [qa](validation/v0.12.25/passage28/qa/README.md)만 담당. 기준 300판 재현, 27표본 1,298전 확인, 6표 32,985셀과 보스 4,066전·632묶음 검산. 실제 게임 코드 변경은 총괄 2개 모듈만 확인 |
+
+회귀 기본 199, 추가 26, 탐색 32(신규 4 포함) 통과. 기존 전열 선택 1,008건 및 이동 시퀀스 6개 통과. 단일 HTML 7,528,944바이트 SHA-256 `23f136eca5d5b86f3b2f6c2c92bb431b9a61e5ef8aa2654d65ca5f3614d84a57`. 활성 170건, 기존 미완료 28건으로 출시 검사 차단. 실제 사람의 체감과 60R 완주율의 안정적 개선은 미확정이다.
+
+```bash
+npm test
+node --test king/presentation.test.mjs king/choreo.test.mjs king/roster-art.test.mjs king/v01223.test.mjs tools/bot-audit-zero.test.mjs king/v01224.test.mjs king/v01225.test.mjs
+node --test tools/balance-search/*.test.mjs tools/balance-search/{split,ranged18,ranged3,front-focus,growth26,streak19,passage28}/*.test.mjs
+node docs/validation/v0.12.25/frontline/tip-check.mjs
+python3 -B tools/balance-search/passage28/verify.py
+node build.mjs
+node tools/check-handoff.mjs
+node tools/check-handoff.mjs --release
+```

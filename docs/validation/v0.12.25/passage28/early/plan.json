@@ -1,0 +1,11 @@
+{
+  "base": "0d27730fdb2bd6cf757191907967627927b29344",
+  "goal": "02600.3",
+  "screen": [84001,84064],
+  "holdout": [88001,88100],
+  "order": ["---","M--","-T-","--P","MT-","M-P","-TP","MTP"],
+  "training": 4,
+  "elf": [10,30],
+  "priest": [21,11,31,1,41,20],
+  "rank": "Screen only. First prefer rows matching or exceeding 17R, 18R, 20R, 25R entries and clears, with no more triple losses. Then most combined wins at 18R and 19R, most 20R entries, most hearts at 20R, most 25R entries, fewest runs with a streak, fewest axes, original order. Select the best non-default candidate even if it misses a gate. Report gates separately. No tuning from holdout."
+}

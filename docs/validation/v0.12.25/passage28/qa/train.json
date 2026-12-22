@@ -1,0 +1,69 @@
+{
+  "phase": "train",
+  "played": [
+    {
+      "seed": 84004,
+      "id": "04400.2",
+      "key": "base",
+      "end": 26,
+      "clear": 0
+    },
+    {
+      "seed": 84004,
+      "id": "04400.2",
+      "key": "low/archer/bank",
+      "end": 26,
+      "clear": 0
+    },
+    {
+      "seed": 84045,
+      "id": "04400.2",
+      "key": "cross/cover/near",
+      "end": 28,
+      "clear": 0
+    },
+    {
+      "seed": 84059,
+      "id": "04400.2",
+      "key": "rear/tank/bank",
+      "end": 27,
+      "clear": 0
+    },
+    {
+      "seed": 84017,
+      "id": "06200.2",
+      "key": "wings/tank/keep",
+      "end": 28,
+      "clear": 0
+    },
+    {
+      "seed": 84066,
+      "id": "06200.2",
+      "key": "base",
+      "end": 60,
+      "clear": 0
+    },
+    {
+      "seed": 84078,
+      "id": "02600.3",
+      "key": "base",
+      "end": 37,
+      "clear": 0
+    },
+    {
+      "seed": 84082,
+      "id": "06200.2",
+      "key": "wall/cover/keep",
+      "end": 40,
+      "clear": 0
+    }
+  ],
+  "battles": 272,
+  "gates": 28,
+  "windows": 11,
+  "telemetry": 19,
+  "firstKills": 16,
+  "missDecisions": 9,
+  "accepted": 5,
+  "changes": 41
+}

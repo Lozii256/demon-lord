@@ -1,0 +1,20 @@
+{
+  "phase": "control",
+  "played": [
+    {
+      "seed": 86001,
+      "id": "flex.2",
+      "key": "played",
+      "end": 60,
+      "clear": 1
+    }
+  ],
+  "battles": 60,
+  "gates": 9,
+  "windows": 1,
+  "telemetry": 3,
+  "firstKills": 3,
+  "missDecisions": 0,
+  "accepted": 0,
+  "changes": 0
+}
