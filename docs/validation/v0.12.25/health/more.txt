@@ -1,0 +1,35 @@
+✔ all four recruitment grades of each family have native-size plates (18.243858ms)
+✔ a stationary or teleported unit does not step, a moving one does (14.868764ms)
+✔ one release clock covers wind-up, impact, recovery, pause and seeking (1.062681ms)
+✔ mobile recruitment, results and replay use the same board (0.548722ms)
+✔ bonus display is independent of the actual roll threshold (0.925612ms)
+✔ each relic has a distinct SVG (24.39486ms)
+✔ both melee lines overlap at center while archers hold at 920 (28.89885ms)
+✔ both melee lines overlap at center while archers hold at 1144 (28.627867ms)
+✔ empty installation and valid current saves need no backup (10.473977ms)
+✔ keep raw unreadable values exactly once without replacing other backups (0.610351ms)
+✔ propagate denied storage access so startup can inhibit writes (0.582579ms)
+✔ read the current slot only once during recovery (4.530771ms)
+✔ all five families have four distinct grades and seven reachable jobs per grade (8.02509ms)
+✔ restore names on old saves without resetting combat or pending rolls (11.560263ms)
+✔ frontline pursuit mirrors actual movement: 0 (9.572802ms)
+✔ frontline pursuit mirrors actual movement: 1 (4.58928ms)
+✔ save priority, fallback, no legacy deletion, hard collision preserves both (0.586996ms)
+✔ exclusive charge rules and displayed bonus (2.957811ms)
+✔ real recorded melee reaches surviving ranged in engine and replay 0 (29.203515ms)
+✔ real recorded melee reaches surviving ranged in engine and replay 1 (31.420035ms)
+✔ only 20 approved tank forms gain HP, 31 priest and 12 offensive demon forms lose attack; others unchanged (76.199099ms)
+✔ normal boss modifications apply only to champion in 20/40 of dice campaign (3.643988ms)
+✔ actual native priest technique and specialization heal inputs are scaled, non-priest unchanged (9.243455ms)
+✔ lineage and mastery numeric descriptions follow native priest recovery (0.641879ms)
+✔ attack modifiers are limited to player dice units and keep native healing intact (14.1477ms)
+✔ attacking priest scales real direct and poison hits once, with identical recorded and skipped damage (113.237559ms)
+✔ P13 맹독 각인 중독은 2·3성 공통 0.48, 역병 전직자에게 귀속된 중독은 0.34를 한 번 적용한다 (207.873465ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 912.711581

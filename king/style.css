@@ -7232,3 +7232,5 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
 /* Keep the existing bars on opposite sides of the melee contact point. */
 #screen.playing #field .actor:not(.boss,.giant) .health {translate:-8px 0}
 #screen.playing #field .actor.foe:not(.boss,.giant) .health {translate:8px 0}
+#screen.playing #field .actor .health {top:var(--avoid-y,0px)}
+#screen.playing #field .runningNumber {translate:0 var(--avoid-y,0px)}

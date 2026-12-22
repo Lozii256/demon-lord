@@ -1,0 +1,2 @@
+{"sha":"7ce95e4521585978ceaeed08a1f4945869f3177dd15129cd4dc529a998bf0ad8","width":1280,"speed":3,"r":18,"err":[],"count":{"frames":83,"bars":1288,"nums":378,"barBar":0,"barOpposed":0,"numBar":0,"numNum":0,"buttons":120,"blocked":0,"modal":212},"worst":{},"medianMs":33.3,"p95Ms":166.7}
+{"sha":"7ce95e4521585978ceaeed08a1f4945869f3177dd15129cd4dc529a998bf0ad8","width":1600,"speed":3,"r":18,"err":[],"count":{"frames":73,"bars":1130,"nums":310,"barBar":0,"barOpposed":0,"numBar":0,"numNum":0,"buttons":96,"blocked":0,"modal":196},"worst":{},"medianMs":16.7,"p95Ms":166.7}

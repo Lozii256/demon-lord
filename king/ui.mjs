@@ -1,3 +1,4 @@
+import {healthLayout} from './health-layout.mjs'
 import {SAVE_KEY as key,readSave,backupHard,preserveUnreadable} from './save-store.mjs'
 import { relicIcon } from './relic-art.mjs'
 import {bonds,skillTier,bodyBonus} from './lineage.mjs'
@@ -2760,6 +2761,7 @@ function playClip(record, afterIntro, replay, seek = 0, manualPace = false) {
   tick = seek
   drawFrame(seek)
   clip.perform(seek)
+  healthLayout(arena, actors)
   if (seek) {
     clip.readout(0, seek, pace(), new Map())
     clip.slow = 480
@@ -2887,6 +2889,7 @@ function intervene(skip,restored=false){
  tick=c.at
  if(frame!==clip.frames[tick])drawFrame(tick)
   clip.perform(tick)
+  healthLayout(arena, actors)
  s.handWindow={skip,at:c.at}
  if(clip.manualPace && fastMarch() && opt.speed===1 && s.r%5!==0) s.handWindow.manualPace=true
  save()
@@ -2926,10 +2929,12 @@ function loop(now) {
   if (entry > 0) {
     entry -= dt
     clip.perform(0,0,Math.max(0,entry))
+    healthLayout(arena, actors)
     anim = requestAnimationFrame(loop)
     return
   }
   if (clip.stop > 0) {
+    healthLayout(arena, actors)
     clip.stop -= dt
     anim = requestAnimationFrame(loop)
     return
@@ -2944,6 +2949,7 @@ function loop(now) {
   const fraction=clip.stop>0 || n===clip.frames.length-1 ? 0 : tick-n
   if (n < clip.frames.length - 1) clip.glide(fraction)
   clip.perform(n,fraction)
+  healthLayout(arena, actors)
   if (n === clip.frames.length - 1 && clip.stop <= 0) {
     if (tick - n > 8) return endBattle()
     clip.visual(n, Math.floor(tick), pace())

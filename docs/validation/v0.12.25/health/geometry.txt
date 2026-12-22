@@ -1,0 +1,11 @@
+✔ do not displace isolated bars or change their coordinates (0.889707ms)
+✔ overlapping allies and enemies fit on screen even at either boundary (0.678182ms)
+✔ damage total clears both moving bars and an earlier number (0.14687ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132.461958
