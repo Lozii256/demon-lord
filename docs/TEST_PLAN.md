@@ -175,3 +175,9 @@
 - Node 24.24.0 기본 199/199, 추가 26/26, 자동 탐색 9/9. 종전 44021 등이 실제 결과와 달라져 원래 시드를 유지하고 52001 역전, 52098 미도달을 추가 대조했다. 일반전 부작용이 있던 중간안은 제외했다.
 - Chromium 158 독립 UI 26/26, 별도 권능 UI 회귀 통과. 1280·1600·390·844 너비, 전직·복귀 13건, 구 저장·무피해 손 등 포함. 단독 파일 열기·30R 준비본 재생·결과 재접속 확인. 구 전투에서 별도 파멸 근거가 없으면 MVP를 표시하지 않는다.
 - 800원정 및 양쪽 각 전직 1,280전·고정 94편성. 목표 초과 정책은 BALANCE 참조. 전체 활성 120건 중 미완료 27건으로 출시 차단. 실제 사람 평가와 출시 완료는 별도다.
+
+### c4c893b 원격 재검증 · REQ-120
+
+- [개발 검사](https://github.com/Lozii256/demon-lord/actions/runs/50944266070) 두 작업 성공. 기본 199건, 추가 26건, 실패·건너뜀 0건. 브라우저 실행 증거 업로드 확인.
+- [c13fc62 원본](https://github.com/Lozii256/demon-lord/actions/runs/50902590032/artifacts/17482382891)과 [c4c893b 원본](https://github.com/Lozii256/demon-lord/actions/runs/50944266072/artifacts/17500225492)의 balance-v01225-complete ZIP SHA256은 각각 `f759e23a521e4e6240f3963e6a6d9b6b1243e11793660780a86d51785f0d23ab`, `d897877bd3d699e0c3ed2f59da2bd5e9e012f2f636443f5fd1334860b827ffef`. 두 실행의 봇·조합 도구와 집계·계획·워크플로 동일.
+- 압축을 푼 각 폴더에서 `python3 tools/aggregate-balance-v01224.py`에 all-raw 및 새 결과 폴더 경로를 넘겨 재집계했다. 두 CSV씩 원격 report와 바이트 일치. JSONL에서 build 또는 mode-policy와 seed를 묶어 26개 조건, 각 시드 1~100 누락·중복 없음을 확인하고 win을 대조했다. [조건별 대조](validation/v0.12.25/pc-fixes/paired-1-100.csv)에서 승→패 0쌍, 패→승 572쌍. 사람 플레이 평가는 여전히 미완료다.
