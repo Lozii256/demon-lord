@@ -1,3 +1,4 @@
+import {handStudies,studyProgress,studyReady} from './hand-studies.mjs'
 import {pactNodes, activePact, pacts, pactRank} from './pacts.mjs'
 export const trainingNodes = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ'].map((rank, i) => ({
   id: 'training' + (i + 1),
@@ -23,7 +24,7 @@ const advanced = [
  ['manual2','정예 교본','manual','고급 이상 병사 소환 시 10% 확률로 재료 레벨 +1'],
 ].map(([id,name,requires,effect])=>({id,name,requires,effect,cost:3}))
 export const coreNodes = [...trainingNodes, ...utilityNodes,...advanced]
-export const allNodes = [...trainingNodes,...utilityNodes,...pactNodes,...advanced]
+export const allNodes = [...trainingNodes,...utilityNodes,...pactNodes,...advanced,...handStudies]
 const retiredCost = 25
 export const has = (s, id) => s?.nodes?.includes(id) ?? false
 function rank(s, track) {
@@ -43,7 +44,7 @@ export function progression(s) {
   const nodes=[]
   for(const n of allNodes) if(owned.includes(n.id)&&(!n.requires||nodes.includes(n.requires)))nodes.push(n.id)
   const pact=activePact({nodes,pact:s?.pact})?.id ?? null
-  return {stoneScale:2,stones:(legacy?Math.ceil(balance/5):balance)+refund,nodes,pact}
+  return {...studyProgress(s,nodes),stoneScale:2,stones:(legacy?Math.ceil(balance/5):balance)+refund,nodes,pact}
 }
 export function setPact(s,i){
   const pact=pacts[i]
@@ -53,7 +54,7 @@ export function setPact(s,i){
 }
 export function canLearn(s, i) {
   const n = allNodes[i]
-  return !!(s.phase!=='battle'&&Number.isInteger(i)&&n&&!has(s,n.id)&&s.stones>=n.cost&&(!n.requires||has(s,n.requires)))
+  return !!(s.phase!=='battle'&&Number.isInteger(i)&&n&&(!n.study||studyReady(s,n))&&!has(s,n.id)&&s.stones>=n.cost&&(!n.requires||has(s,n.requires)))
 }
 export function learn(s, i) {
   if (!canLearn(s, i)) return false
@@ -69,6 +70,7 @@ export function resetNodes(s) {
   s.stones += allNodes.filter((n) => has(s, n.id)).reduce((sum, n) => sum + n.cost, 0)
   s.nodes = []
   s.pact = null
+  s.handResearch = null
   s.level = capacity(s)
   return true
 }

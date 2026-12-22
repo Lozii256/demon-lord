@@ -1,5 +1,10 @@
 # Demon Lord · v0.12.18 기획서
 
+## 2026-12-22 KST · v0.12.25 R11 권능 연구 · REQ-238~240
+
+첫 권능 실사용 후 파괴·수호·지배 각 5종. 원정 및 지역 첫 준비 단계에서 1개 무료 장착. 계열별 기초 2종, 기초 하나로 전문 2종 개방, 3개 보유 시 궁극 가능. 효과별 수치는 king/hand-studies.mjs 기준. [검증 기록](validation/v0.12.25/studies/README.md) · 기준 30fce96
+
+
 > 현재 개발은 [PROJECT_STATE.md](PROJECT_STATE.md) 및 [BALANCE.md](BALANCE.md)를 먼저 확인한다. 이 문서는 여러 버전의 누적 기획으로, 과거 수치/화면/실험 기록을 현재 규칙으로 되돌리지 않는다. v0.12.19 이름·외형은 [ROSTER_01219.md](ROSTER_01219.md), 이후 변경은 [CHANGELOG.md](CHANGELOG.md), 실제 수치는 최신 실행 코드에 근거한다. 사용자 확정 기획과 코드의 차이는 TASKS.md에 기록하고 임의 수정하지 않는다.
 
 ## 해골 종족 확정안 · 2026-12-21

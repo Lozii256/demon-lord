@@ -33,10 +33,18 @@ export function choices(c){
 export function choose(s,c,key){
  if(!c||s.phase!=='battle'||s.hand!==100||s.handDecision||!choices(c).some(([k])=>k===key))return false
  s.handDecision={key,at:c.at,casting:c.casting}
- if(key!=='hold')s.hand=0
+ if(key!=='hold'){s.hand=0;s.handUnlocked=true}
  delete s.handWindow
  return true
 }
+
+// Keep research effects off bosses and special commanders, including summoned
+// bosses that may have no champion metadata.
+export const regularFoe=u=>u.side&&u.hp>0&&!u.champion&&!u.command&&!u.lord&&u.k<12
+const afterBreak=(s,u,interrupt)=>u.hp-(interrupt?Math.max(0,Math.ceil(u.max*(breakDamage(s)/100))-u.shield):0)
+const roarReach=(u,enemy)=>Math.hypot(u.x-enemy.x,u.y-enemy.y)<=2.501
+const raisedTeam=(team,s)=>team.filter(u=>u.hp<=0)
+ .sort((a,b)=>b.max-a.max||a.id-b.id).slice(0,s.diceMode&&s.mode==='normal'?3:2)
 
 // The same seeded simulation reconstructs the prefix on reload. Input takes
 // effect only at the tick AFTER the last frame shown in the choice dialog.
@@ -54,8 +62,21 @@ export function handController(s,initial,commander,openingTick){
    const casting=!!(commander?.hp>0&&t<=openingTick&&targets.some(x=>x.hp>0))
    const reason=casting&&t===openingTick?'보스 궁극기 직전':
     front.every(u=>u.hp<=0)?'전열 붕괴':alive*2<=team.length?'아군 절반 이상 전사':null
+   const raised=alive<team.length?raisedTeam(team,s):[]
+   const ordinary=live.filter(regularFoe)
+   const interrupt=casting||pending.some(e=>e.a.side&&e.a.hp>0)
+   let regularCount=0,judgmentCount=0
+   for(const u of ordinary){
+    const hp=afterBreak(s,u,interrupt)
+    if(hp<=0)continue
+    regularCount++
+    if(hp<=u.max*.12)judgmentCount++
+   }
    previous={breakDamage:breakDamage(s),easyDice:s.diceMode&&s.mode==='easy',normalDice:s.diceMode&&s.mode==='normal',at:t-1,alive,total:team.length,dead:team.length-alive,
-    hp:live.reduce((n,u)=>n+(u.side?u.hp:0),0),casting:casting||pending.some(e=>e.a.side&&e.a.hp>0),reason}
+    raiseIds:raised.map(u=>u.id),regularCount,
+    roarCount:ordinary.filter(enemy=>raised.some(u=>roarReach(u,enemy))).length,
+    injured:team.filter(u=>u.hp>0&&u.hp<u.max).length,judgmentCount:Math.min(3,judgmentCount),
+    hp:live.reduce((n,u)=>n+(u.side?u.hp:0),0),casting:interrupt,reason}
    if(reason)crisis=previous
   },
   wipe(){
@@ -66,20 +87,41 @@ export function handController(s,initial,commander,openingTick){
    if(!decision||decision.at+1!==t||decision.key==='hold')return
    const own=team.filter(u=>u.hp>0),foes=live.filter(u=>u.side)
    const key=decision.key
+   const research=s.diceMode?s.handResearch:null
+   const ordinary=foes.filter(regularFoe)
+   if(research==='sanctuary'&&(key==='guard'||key==='raise'))
+    for(const u of team)u.handSanctuary=t+60
    if(key==='raise'){
-    for(const u of team.filter(u=>u.hp<=0).sort((a,b)=>b.max-a.max||a.id-b.id).slice(0,s.diceMode&&s.mode==='normal'?3:2)){
+    for(const u of raisedTeam(team,s)){
      u.hp=s.diceMode&&s.mode==='normal'?u.max:Math.ceil(u.max*(s.diceMode&&s.mode==='easy' ? .75 : .5))
      u.stun=u.retreat=u.root=0
      u.cooldown=t+1
      u.target=null
      live.push(u)
      emit('귀환',u,u,u.hp)
+     if(research==='revenge')u.handRevenge=true
+     if(research==='soul'){
+      const amount=Math.ceil(u.max*.12)
+      u.shield+=amount
+      emit('수호막',u,u,amount,{source:'영혼의 보호'})
+     }
+     if(research==='roar')for(const enemy of ordinary)
+      if(roarReach(u,enemy))enemy.handRoar=t+60
     }
    }else if(key==='guard'){
     for(const u of own){
      const value=Math.ceil(u.max*.25)
      u.shield+=value
      emit('수호막',u,u,value)
+     // FIFO shields. Later grants cannot extend this particular layer.
+     if(research==='burst'||research==='bond')u.handWard=u.shield
+     if(research==='bond')u.handBond=t+80
+     if(research==='veil'){
+      const amount=Math.round((u.max-u.hp)*.12)
+      u.hp+=amount
+      u.log.heal+=amount
+      if(amount)emit('회복',u,u,amount,{source:'치유의 장막'})
+     }
     }
    }else if(key==='rage'){
     for(const u of own){u.handHaste=t+60;emit('마왕의 광폭',u,u)}
@@ -94,6 +136,20 @@ export function handController(s,initial,commander,openingTick){
      u.stun=Math.max(u.stun||0,t+24)
      u.handBreak=t+60
      emit('방어 붕괴',u,u)
+    }
+   }
+   if(key==='break'){
+    if(research==='rest')for(const u of own)u.handRest=t+60
+    if(research==='warp')for(const u of ordinary)u.handWarp=t+80
+    if(research==='residue')for(const u of ordinary)u.handResidue=t
+    if(research==='dominate'){
+     const target=ordinary.filter(u=>afterBreak(s,u,decision.casting)>0)
+      .sort((a,b)=>b.atk-a.atk||a.id-b.id)[0]
+     if(target){
+      target.handDominate=t+60
+      target.lock=target.target=null
+      emit('마왕의 지배',target,target)
+     }
     }
    }
   }

@@ -13,7 +13,7 @@ const countUse = (u, k, group = 'marks') => {
 import { united, compactTraining } from './king/march.mjs'
 import { applyMarks } from './king/imprint.mjs'
 import { kinship, limits, combatLevel } from './king/gate.mjs'
-import {handController,breakDamage} from './king/hand.mjs'
+import {handController,breakDamage,regularFoe} from './king/hand.mjs'
 import { openingPlan, openingTick, pattern, sealRule, sealIds } from './king/raids.mjs'
 import { prepare, orders, frontline } from './king/tactics.mjs'
 import { technique } from './king/skills.mjs'
@@ -297,6 +297,7 @@ export function fight(s, record = false) {
   const bossPlan = s.portal && openingPlan(s.enemy,initial.filter(u=>!u.side))
   const commander = bossPlan && initial.find(u=>u.side && u.champion)
   const hand=(s.hand===100||s.handDecision)?handController(s,initial,commander,openingTick):null
+  const research=s.diceMode&&s.handDecision?s.handResearch:null
   const targets = commander ? bossPlan.ids.map(id=>initial.find(u=>u.id===id)) : []
   // Let the opening impact read clearly before the recurring skills begin.
   if(commander) commander.skill=Math.max(commander.skill,40)
@@ -513,6 +514,20 @@ export function fight(s, record = false) {
       hit(groups[0][0],foe,1,0,'마왕의 파멸',true)
       delete foe.handHit
     }
+    // Queue research damage alongside ordinary hits so shield, death, kill
+    // credit and replay processing all follow the same path.
+    if (research==='judgment' && s.handDecision.key==='break' && s.handDecision.at+1===t) {
+      // Judge after the interrupt damage is resolved, before unrelated attacks.
+      queue.push({judgment:true})
+    }
+    if(research==='residue')for(const foe of groups[1]){
+      const elapsed=t-foe.handResidue
+      if(elapsed===20||elapsed===40||elapsed===60){
+        const total=Math.round(foe.max*.06)
+        const damage=Math.round(total*elapsed/60)-Math.round(total*(elapsed-20)/60)
+        if(damage)hit(groups[0][0],foe,damage,0,'파멸의 잔재',true)
+      }
+    }
     if (commander && (t===1 || t===openingTick)) {
       const victims=targets.filter(u=>u.hp>0)
       const impact=t===openingTick
@@ -697,6 +712,11 @@ export function fight(s, record = false) {
           pending,
         })
         if (index==null || (queue.length===start && pending.length===delayed)) return
+        if(a.handRevenge){
+          a.handRevenge=false
+          scale*=1.3
+          emit('복수의 귀환',a,a)
+        }
         // One roll per attack skill, shared by its projectiles. Echoes never charge themselves.
         if (!repeat) {
           a.lastAttack=index
@@ -943,6 +963,7 @@ export function fight(s, record = false) {
         u.poison = 0
         u.tick = null
       }
+      if (u.handDominate>t) continue
       if (t % 20 === 0) {
         if (u.king && u.origin === 2 && u.job === 6 && u.g === 3)
           for (const x of groups[0]) heal(u, x, priestRecovery(u,u.atk * 0.35))
@@ -1004,14 +1025,24 @@ export function fight(s, record = false) {
     const lines=s.frontline?groups.map(team=>team.filter(u=>u.range<2)):null
     // Allocate existing contacts before new ones. A guard can intercept a leap.
     for (const a of live)
-      if (a.range < 2) {
+      if (a.range < 2 && !(a.handDominate>t)) {
         const can = (b) => b.block > (locks.get(b) || 0) && D(a, b) <= (b.guard && t <= 100 ? 2.5 : 1.1)
         const b = a.lock?.hp > 0 && can(a.lock) ? a.lock : closest(a, groups[1 - a.side].filter(can))
         a.lock = b
         if (b) locks.set(b, (locks.get(b) || 0) + 1)
       }
     for (const a of live) {
+      if(a.handDominate===t)a.target=a.lock=null
       if (a.stun > t) continue
+      if(a.handDominate>t){
+        // Do not switch sides. Other enemies remain valid targets for our army.
+        const other=closest(a,groups[1].filter(u=>u!==a))
+        a.target=other
+        if(other&&a.root<=t&&a.range<2&&D(a,other)>a.range)
+          moves.push([a,other,Math.min(D(a,other)-a.range,a.speed/20)])
+        continue
+      }
+      const speed = a.speed * (a.handWarp > t ? 0.7 : a.handWard > 0 && a.handBond > t ? 1.2 : 1)
       const foes = groups[1 - a.side],
         ranged = a.range >= 2
       const near = closest(a, foes)
@@ -1031,7 +1062,7 @@ export function fight(s, record = false) {
         a.target = b
         const dist = D(a,b)
         if (a.root <= t && dist > a.range + .001)
-          moves.push([a,b,Math.min(dist-a.range,a.speed*(a.slow>t?.9:1)/20)])
+          moves.push([a,b,Math.min(dist-a.range,speed*(a.slow>t?.9:1)/20)])
         a.stuck = 0
         a.lastDist = dist
         continue
@@ -1068,7 +1099,7 @@ export function fight(s, record = false) {
           } else if (D(a, guard) > 1.6 || a.hold) {
             a.waited = (a.waited || 0) + 1
             if (a.root <= t && D(a, guard) > 0.72 && (!s.portal || guard.x>a.x))
-              moves.push([a, guard, Math.min(D(a, guard) - 0.72, a.speed / 20)])
+              moves.push([a, guard, Math.min(D(a, guard) - 0.72, speed / 20)])
             a.target = null
             continue
           }
@@ -1089,7 +1120,7 @@ export function fight(s, record = false) {
         if(ranged)continue
         if(front.length && b.range<2 && (a.side?b.x<5.1:b.x>4.9)){
           const tx=a.side?5.34:4.66
-          const step=a.speed*(a.slow>t ? .9 : 1)/20
+          const step=speed*(a.slow>t ? .9 : 1)/20
           const dist=D(a,b)
           if(a.root<=t && dist>a.range+.001){
             // A long-reach boss can stop outside both normal and crowded
@@ -1120,14 +1151,14 @@ export function fight(s, record = false) {
           moves.push([
             a,
             b,
-            Math.min(dist - a.range, (a.speed * (a.pursuing ? 2 : 1) * (a.slow > t ? 0.9 : 1)) / 20),
+            Math.min(dist - a.range, (speed * (a.pursuing ? 2 : 1) * (a.slow > t ? 0.9 : 1)) / 20),
           ])
         a.stuck = a.lastDist <= dist + 0.00001 ? (a.stuck || 0) + 1 : 0
       } else {
         a.stuck = 0
         if (s.portal && ranged && a.root <= t && !a.champion && !a.owner) {
           const aim = supportAdvance(a, groups[a.side], foes)
-          if (aim) moves.push([a,aim,Math.min(D(a,aim),a.speed*.8/20)])
+          if (aim) moves.push([a,aim,Math.min(D(a,aim),speed*.8/20)])
         }
       }
       a.lastDist = dist
@@ -1176,7 +1207,24 @@ export function fight(s, record = false) {
         b.y = clip(b.y - dy * (1-share), 5)
       }
     for (const a of groups[0].concat(groups[1])) {
+      // Discard one tick of cooldown progress in five for exactly 3s.
+      if(a.handRoar>t && (a.handRoar-t)%5===0 && a.cooldown>t)a.cooldown++
       if (a.stun > t || a.retreat > t || !a.atk) continue
+      if(a.handDominate>t){
+        const other=a.target
+        if(!other||other===a||!other.side||other.hp<=0||(!(lines&&a.range>=2)&&D(a,other)>a.range+.001))continue
+        a.cooldown??=t+(a.wind??Math.round(a.interval*10))
+        if(t>=a.cooldown){
+          a.cooldown=t+Math.round(a.interval*20/a.boost)
+          hit(a,other,1,0,'평타')
+          emit('공격',a,other)
+        }
+        continue
+      }
+      if(research==='hunt' && a.handHaste>t){
+        const reach=lines&&a.range>=2?groups[1]:nearby(groups[1],a,a.range)
+        if(reach.length)a.target=reach.reduce((x,y)=>x.hp*y.max<=y.hp*x.max?x:y)
+      }
       const foes = groups[1 - a.side],
         b = a.target,
         k = a.owner ? -1 : a.k
@@ -1362,6 +1410,7 @@ export function fight(s, record = false) {
         a,
         b,
         (sniper ? (a.lv === 3 ? (a.king ? 1.95 : 2.35) : 1.45) : 1) *
+          (research==='fury'&&a.handHaste>t?1.15:1) *
           (a.harvest ? 1.8 : 1) *
           (a.reap ? 1 + 0.65 * a.reap : 1) * (1+(a.painStrike||0)),
         0,
@@ -1455,7 +1504,16 @@ export function fight(s, record = false) {
       }
     }
     // Resolve all attacks on the same tick before applying deaths.
-    for (const blow of queue) {
+    for (let index=0;index<queue.length;index++) {
+      const blow=queue[index]
+      if(blow.judgment){
+        const doomed=groups[1].filter(u=>regularFoe(u)&&u.hp<=u.max*.12)
+          .sort((x,y)=>x.hp/x.max-y.hp/y.max||x.id-y.id).slice(0,3)
+        queue.splice(index+1,0,...doomed.map(b=>({
+          a:groups[0][0],b,p:b.hp+b.shield,kind:'마왕의 심판',passive:true
+        })))
+        continue
+      }
       const { a, stun, kind, passive, leech } = blow
       let { b, p } = blow
       if (a.king && !a.side && b.side && !passive && singles.has(kind)) {
@@ -1596,6 +1654,8 @@ export function fight(s, record = false) {
         n *= 0.8
         if (!passive) hit(b, a, 0.35, 0, '반사', true)
       }
+      if(b.handRest>t)n*=.88
+      if(b.handSanctuary>t&&b.hp<=b.max*.30)n*=.75
       if (b.king && !passive && b.hp > 0)
         b.log.stopped += Math.max(0, Math.round(raw * (1 + defense / 100)) - Math.round(n))
       n = Math.max(1, Math.round(n))
@@ -1621,6 +1681,8 @@ export function fight(s, record = false) {
         }
       }
       if(kind==='마왕의 파멸')n=Math.ceil(b.max*(breakDamage(s)/100))
+      const handExtra=kind==='마왕의 심판'||kind==='파멸의 잔재'||kind==='폭발하는 방벽'
+      if(handExtra)n=p
       const absorbed = Math.min(n, b.shield)
       if (record && absorbed && s.version === 72) emit('보호막 흡수', b, b, absorbed)
       if (record && absorbed && b.wards) {
@@ -1634,6 +1696,14 @@ export function fight(s, record = false) {
       }
       b.log.absorbed += absorbed
       b.shield -= absorbed
+      if(absorbed&&b.handWard>0){
+        b.handWard=Math.max(0,b.handWard-absorbed)
+        if(!b.handWard&&research==='burst'){
+          const victims=nearby(groups[1],b,2.5).filter(regularFoe)
+            .sort((x,y)=>D(b,x)-D(b,y)||x.id-y.id).slice(0,3)
+          for(const enemy of victims)hit(b,enemy,Math.round(b.max*.08),0,'폭발하는 방벽',true)
+        }
+      }
       if (absorbed && b.hp > 0 && !b.shield && b.traits?.['마력 역류'] && !(b.reverse > t)) {
         b.reverse = t + 40
         react(b,b,'마력 역류')
@@ -1757,9 +1827,9 @@ export function fight(s, record = false) {
             }
         }
       }
-      // The hand uses the first ally as its source. Retain the existing score
+      // Hand hits borrow an ally for attribution. Retain the existing score
       // and separately identify its share for role audits.
-      if(kind==='마왕의 파멸')a.log.handDamage=(a.log.handDamage??0)+actual
+      if(handExtra||kind==='마왕의 파멸')a.log.handDamage=(a.log.handDamage??0)+actual
       a.log.damage += actual
       b.log.taken += actual
       // Direct HP damage only. Exclude shields, overkill and separately shared hits.
@@ -1789,6 +1859,8 @@ export function fight(s, record = false) {
         b.killer = a
         b.cause = kind
       }
+      if(research==='drain'&&a.handHaste>t&&actual&&(kind==='평타'||kind==='저격'))
+        heal(a,a,actual*.08,true,false,'생명의 격노')
       if(a.king && a.origin===3 && kind==='진홍 혈폭' && actual>0)heal(a,a,actual*0.30,true,false,kind)
       if (!passive) {
         if (a.king && actual) {
@@ -1886,7 +1958,7 @@ export function fight(s, record = false) {
           u.shield = Math.max(u.shield, Math.min(Math.floor(u.max * 0.2), u.shield + n - value))
       }
       u.heals = null
-      if (u.k === 6 && u.boost === 1 && u.hp < u.max * 0.5) {
+      if (!(u.handDominate>t) && u.k === 6 && u.boost === 1 && u.hp < u.max * 0.5) {
         u.boost = 1.5
         proc(u, u, '광폭')
       }

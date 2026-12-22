@@ -7368,3 +7368,26 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
   32% {transform:translateY(-2px) scale(1.12);opacity:1}
   55%,100% {transform:translateY(0) scale(1);opacity:1}
 }
+
+/* One hand study can be equipped independently of the army oath. */
+#nodePane .realmHead {flex-wrap:wrap}
+#nodePane .studyTabs {display:flex;justify-content:center;margin:8px 0}
+#nodePane .studyRows {padding:4px 12px;text-align:left;word-break:keep-all}
+#nodePane .studyRows>div {display:grid;grid-template-columns:200px 1fr 135px;gap:12px;padding:5px 8px}
+#nodePane .studyRows small {margin:3px 0 0;font-size:14px}
+#nodePane .studyRows .activeStudy {background:#12413f;color:#adffdf}
+#nodePane .studyRows button {white-space:normal;min-width:0;height:auto}
+#handDialog .handStudy {color:#ffda98;margin:-3px 0 12px;font-weight:bold}
+#handDialog .powers button.studied {border-color:#ffcd67;box-shadow:inset 0 0 0 1px #ffcd67;background:#322334}
+#handDialog .powers button.studied:focus-visible {outline:3px solid #baf3ff;outline-offset:2px}
+#handDialog .studyBonus {display:block;margin-top:8px;padding-top:7px;border-top:1px solid #817192;color:#c7c6d9;font-size:15px;word-break:keep-all}
+#handDialog .studied .studyBonus {color:#87f4dc}
+#handDialog .revivePreview {display:flex;justify-content:center;gap:6px;margin-top:6px}
+#handDialog .revivePreview img {width:36px;height:36px;object-fit:contain;image-rendering:pixelated}
+#handDialog .revivePreview>span>span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:780px){
+ #nodePane .studyRows>div {grid-template-columns:1fr auto;gap:6px;padding:7px 0}
+ #nodePane .studyRows>div>span:nth-child(2) {grid-row:2;grid-column:1/-1}
+ #nodePane .studyRows button {font-size:13px}
+ #handDialog .revivePreview img {width:28px;height:28px}
+}

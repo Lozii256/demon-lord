@@ -1296,6 +1296,7 @@ test('A duplicate offer waits through mastery and costs nothing a second time', 
 test('Utility nodes preserve odds totals and first offers, refund once after the run', () => {
   const s = R.fresh(99)
   const shop = s.shop.slice()
+  s.handUnlocked = true // Include the gated studies in the full refund check.
   s.stones = 500
   for (let i = 4; i < R.allNodes.length; i++) {
     assert(R.learn(s, i))

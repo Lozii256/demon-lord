@@ -243,6 +243,9 @@
 | REQ-20261222-235 | IN_PROGRESS | 고부하 보호막 소리 관측 누락 추적 | 전투 재생 | 11R 3배속 동시 피해 및 75ms 제한 영향 분리, 임의 증폭 금지 · [초기 기록](validation/v0.12.25/performance/README.md) |
 | REQ-20261222-236 | VERIFIED | 캐릭터 동작·실루엣 개선 | 전투 | 원본 유지, 활·시전·근접 자세 구분 · [검증 범위](validation/v0.12.25/pose/README.md) |
 | REQ-20261222-237 | VERIFIED | 동작 회귀 | 전투 | 1·3배속·모션 감소, 체력바·정산 검수 · [검증 범위](validation/v0.12.25/pose/README.md) |
+| REQ-20261222-238 | VERIFIED | 권능 연구 15개 | 성장·저장 | 첫 사용 개방, 255마석, 지역 시작 1개 장착 및 환급 · [첫 사용·비용·저장·환급 자동 검증](validation/v0.12.25/studies/README.md) |
+| REQ-20261222-239 | VERIFIED | 권능 전투 효과 | 전투 | 15종 판정, 기존 충전·사용·보스 유지 · [15종 실제 판정 및 192쌍 비교](validation/v0.12.25/studies/README.md) |
+| REQ-20261222-240 | VERIFIED | 선택지 검수 | PC | 적용 대상·효과 표시, 스킵·재접속 검증 · [PC 5·6R 권능 선택 및 복원](validation/v0.12.25/studies/README.md) |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.

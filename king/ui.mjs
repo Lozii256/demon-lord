@@ -442,7 +442,30 @@ function nodeStatus(n) {
   return s.stones >= n.cost ? n.cost + '개 · 해금' : n.cost + '개 · ' + (n.cost - s.stones) + '개 부족'
 }
 import {pacts,activePact,pactRank} from './pacts.mjs'
-let pactTab=false,selectedPact=0
+import {handStudies,canEquipStudy,equipStudy,studyReady} from './hand-studies.mjs'
+let realmTab=0,selectedPact=0,studyGroup=0
+const studyGroups=[...new Set(handStudies.map(n=>n.group))]
+const selectedStudy=()=>handStudies.find(n=>n.key===s.handResearch&&R.has(s,n.id))
+const handLabels={break:'파멸',raise:'귀환',guard:'수호',rage:'광폭'}
+function studyMap(){
+ const unlocked=s.handUnlocked,change=!played&&canEquipStudy(s)
+ const hint=!unlocked?'마왕의 손을 처음 사용하면 열립니다. 아끼기는 제외됩니다.':
+  '연구 1개 장착 · '+(change?'지금 무료로 변경 가능':'원정 시작 및 각 지역 첫 라운드 준비 중에만 변경 가능')
+ const tabs=studyGroups.map((name,i)=>{
+   const nodes=handStudies.filter(n=>n.group===name)
+   return btn('studyGroup:'+i,name+' · '+nodes.filter(n=>R.has(s,n.id)).length+'/'+nodes.length,i===studyGroup?'hot':'tool')
+ }).join('')
+ const rows=handStudies.map((n,i)=>{
+  if(n.group!==studyGroups[studyGroup])return ''
+  const owned=R.has(s,n.id),on=selectedStudy()===n,j=R.allNodes.findIndex(x=>x.id===n.id)
+  const status=!unlocked?'권능 사용 필요':!studyReady(s,n)?n.rank===4?'분야 3개 필요':'기초 1개 필요':nodeStatus(n)
+  const action=owned?btn('equipStudy:'+i,on?'장착 중 · 해제':'장착',on?'tool':'hot',!change):
+    btn('learn:'+j,status,'hot',!!played||!R.canLearn(s,j))
+  return `<div class="${on?'activeStudy':''}"><span><b>${n.name}</b> · ${n.keys.map(k=>handLabels[k]).join(' / ')}
+    <small>${['기초','기초','전문','전문','궁극'][n.rank]} · ${n.cost}마석 ${owned?'· 보유':''}</small></span><span>${n.effect}</span>${action}</div>`
+ }).join('')
+ return `<p class="legend17">${hint}</p><div class="realmHead studyTabs">${tabs}</div><div class="oathInfo studyRows">${rows}</div>`
+}
 const branchesMap = [
  [33,50,'sword'],[51,50,'sword'],[69,50,'sword'],[87,50,'sword'],
  [9,17,'dark'],[42,17,'scroll'],[75,17,'map'],[9,83,'gem'],[42,83,'bag'],[75,83,'book'],
@@ -505,14 +528,15 @@ function stoneGuide(focusAction = 'closeNodes') {
     resumeAfterNodes = played && !paused
     if (resumeAfterNodes) pause()
     refreshOffer = false
-    pactTab=false
+    realmTab=0
+    studyGroup=Math.max(0,studyGroups.indexOf(selectedStudy()?.group))
     selectedNode=-1
     selectedPact=Math.max(0,pacts.indexOf(activePact(s)))
   }
   nodePane.innerHTML = `<h2>${ico('stone',32)} 군단의 별자리 <b>마석 ${s.stones}개</b></h2>
   <div class="realmHead"><span>출전 ${s.army.length} / 8명 · 승리 훈련 +${R.drillBonus(s)}%</span>
- ${btn('nodeTab:0','군단 훈련',pactTab?'tool':'hot')}${btn('nodeTab:1','군단의 서약 · '+(activePact(s)?.name||'미장착'),pactTab?'hot':'tool')}<span>강화 적립 +${R.trainingRate(s)}%</span></div>
- ${pactTab?pactMap():nodeMap()+nodeDetail()}
+ ${btn('nodeTab:0','군단 훈련',realmTab===0?'hot':'tool')}${btn('nodeTab:1','군단의 서약 · '+(activePact(s)?.name||'미장착'),realmTab===1?'hot':'tool')}${btn('nodeTab:2','권능 연구 · '+(selectedStudy()?.name||'미장착'),realmTab===2?'hot':'tool')}<span>강화 적립 +${R.trainingRate(s)}%</span></div>
+ ${realmTab===2?studyMap():realmTab===1?pactMap():nodeMap()+nodeDetail()}
  <div class="stoneRewards"><span>5R 보스 <b>+1</b></span><span>10R 보스 <b>+2</b></span><span>지역 보스 <b>+5</b></span><span>최종 보스 <b>+8</b></span></div>
 
 
@@ -2921,10 +2945,10 @@ function intervene(skip,restored=false){
  save()
  sound('bossWindup')
  promptHand(c,key=>{
-  const windowState=s.handWindow
+  const windowState=s.handWindow,unlocked=s.handUnlocked
   if(!choose(s,c,key))return
   if(!save()){
-   s.hand=100;delete s.handDecision;s.handWindow=windowState
+   s.hand=100;delete s.handDecision;s.handWindow=windowState;s.handUnlocked=unlocked
    return
   }
   return ()=>{
@@ -2946,7 +2970,10 @@ function intervene(skip,restored=false){
    }
    else sound('bossImpact-quake')
   }
- },restored,skip)
+ },restored,skip,{
+   study:selectedStudy(),
+   portraits:(c.raiseIds||[]).map(get).filter(Boolean).map(u=>'<span title="'+unitLabel(u)+'">'+face(u)+'<span>'+u.title+'</span></span>').join('')
+ })
 }
 function loop(now) {
   if (!played || paused) return
@@ -3179,7 +3206,7 @@ function restartEnd() {
     `<p>${clear ? '인간 왕국의 대장군을 물리치고 마계를 지켰습니다.' : s.r + '라운드 · ' + (s.r % 5 === 0 ? '생존 관문에서 패배했습니다.' : '남은 생명이 없습니다.')}</p>
  <h3 class="stoneGain">${ico('stone', 26)} 마석 ${s.stones}개 · 이번 원정 +${s.history.reduce((n, h) => n + (h.stones || 0), 0)}</h3>
  <p>출전 한도 ${s.level}명 · 군단 훈련 ${R.trainingRank(s)}단계</p>
- ${btn('stoneGuide', '군단 훈련 · 서약 노드 열기', 'tool')}
+ ${btn('stoneGuide', '군단 훈련 · 서약 · 권능 연구 열기', 'tool')}
  ${row(btn('fresh:0', '다시 시작', 'hot'), btn('difficulty', '난이도 선택'))}`,
     null,
   )
@@ -3538,7 +3565,15 @@ const actions = {
   },
   restart,
   stoneGuide,
-  nodeTab(i){pactTab=!!i;stoneGuide('nodeTab:'+i)},
+  studyGroup(i){studyGroup=i;stoneGuide('studyGroup:'+i)},
+  equipStudy(i){
+    const n=handStudies[i],prior=s.handResearch
+    if(!played&&n&&equipStudy(s,prior===n.key?null:n.key)){
+      if(!save())s.handResearch=prior
+      stoneGuide('equipStudy:'+i)
+    }
+  },
+  nodeTab(i){realmTab=i;stoneGuide('nodeTab:'+i)},
   pickPact(i){selectedPact=i;stoneGuide('pickPact:'+i)},
   equipPact(i){if(!played&&R.setPact(s,i)){save();refreshOffer=true;updateBank();stoneGuide('pickPact:'+i)}},
   inspectNode(i) {
@@ -3589,7 +3624,7 @@ const actions = {
     sound(1)
     if (nodePane.open) {
       refreshOffer = true
-      stoneGuide(pactTab ? 'pickPact:' + selectedPact : 'inspectNode:' + selectedNode)
+      stoneGuide(realmTab===2?'studyGroup:'+studyGroup:realmTab===1 ? 'pickPact:' + selectedPact : 'inspectNode:' + selectedNode)
       if (s.phase === 'end') restartEnd()
     } else restartEnd()
   },

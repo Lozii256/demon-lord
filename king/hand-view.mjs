@@ -47,7 +47,21 @@ export function gauge(s){
  meter.classList.toggle('full',amount===100)
  meter.innerHTML=eye+'<span class="powerTrack"><i><b>'+amount+'%</b></i></span>'
 }
-export function promptHand(c,commit,restored=false,skip=false){
+function studyScope(c,study,key){
+ // Only dim the research bonus. The original power is still available.
+ const id=study.key
+ if(id==='roar')return c.roarCount?{scope:'주변 일반 적 '+c.roarCount+'명'}:{reason:'귀환 지점 주변 일반 적 없음'}
+ if(id==='veil')return c.injured?{scope:'부상자 '+c.injured+'명'}:{reason:'부상자 없음'}
+ if(id==='sanctuary'&&key==='raise')return {scope:'귀환 포함 아군 '+(c.alive+c.raiseIds.length)+'명'}
+ if(id==='judgment')return c.judgmentCount?{scope:'예상 처형 '+c.judgmentCount+'명'}:{reason:'예상 처형 대상 없음'}
+ if(key==='raise')return {scope:'귀환 '+c.raiseIds.length+'명'}
+ if(key==='break'&&id!=='rest'){
+   if(!c.regularCount)return {reason:'일반 적 없음'}
+   return {scope:id==='dominate'?'일반 적 1명':'일반 적 '+c.regularCount+'명 생존'}
+ }
+ return {scope:'생존 아군 '+c.alive+'명'}
+}
+export function promptHand(c,commit,restored=false,skip=false,{study,portraits}={}){
  const d=document.createElement('dialog')
  d.id='handDialog'
  d.setAttribute('aria-label','마왕의 손')
@@ -56,6 +70,28 @@ export function promptHand(c,commit,restored=false,skip=false){
  hold[2]=skip?'100% 유지 · 결과로 이동':'100% 유지 · 전투 계속'
  if(!c.casting)powers.unshift(powers.splice(1,1)[0])
  d.innerHTML='<div class="eye">'+eye+'</div><h2 tabindex="-1" autofocus>마왕의 손 · '+c.reason+'</h2><p>아군 생존 '+c.alive+' / '+c.total+'　·　남은 적 체력 '+Math.ceil(c.hp).toLocaleString('ko-KR')+'</p><div class="handWait">선택할 때까지 정지 · 권능 사용 시 100% 소모</div><div class="powers">'+powers.map(([key,name,detail])=>'<button data-power="'+key+'"><strong>'+name+'</strong>'+detail+'</button>').join('')+'</div>'
+ if(portraits){
+  d.querySelector('[data-power=raise]')?.insertAdjacentHTML('beforeend','<span class="revivePreview">'+portraits+'</span>')
+ }
+ if(study){
+  const caption=document.createElement('div')
+  caption.className='handStudy'
+  caption.textContent='장착 연구 · '+study.name
+  d.querySelector('.handWait').after(caption)
+  let matched=false
+  for(const button of d.querySelectorAll('[data-power]')){
+   const key=button.dataset.power
+   if(!study.keys.includes(key))continue
+   const {scope,reason}=studyScope(c,study,key)
+   matched=true
+   const note=document.createElement('span')
+   note.className='studyBonus'
+   if(!reason)button.classList.add('studied')
+   note.textContent=reason?reason+' · 기본 효과만':scope+' · '+study.effect
+   button.append(note)
+  }
+  if(!matched)caption.textContent+=c.dead?' · 전사자가 있어 수호 대신 귀환':' · 전사자가 없어 귀환 대신 수호'
+ }
  if(restored){
   const notice=document.createElement('div')
   notice.className='handResume'
