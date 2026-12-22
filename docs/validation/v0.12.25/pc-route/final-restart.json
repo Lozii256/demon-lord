@@ -1,0 +1,93 @@
+{
+  "sha": "9bd44be524445233f6f81fc047dfccdc55729a8890ef829d809ab74be7bed22e",
+  "browser": "156.0.8078.129",
+  "errors": [],
+  "results": [
+    {
+      "phase": "end",
+      "r": 60,
+      "history": 60,
+      "stones": 29,
+      "text": "승\n0%\n유물 5/5　\n전체 보기 ›\n3지역　WAVE 20 / 20\n영웅 · 타락한 대용사 레온\n3지역 돌파\n↻ 다시보기\n보통　3지역 20 / 20 웨이브\n+0 행동력 · +5 G\n마석 +8\n3성 숙련 +0.55\n공격 MVP　다크엘프 레인저\n가한 피해\n받은 피해\n회복량\n활약상\n전투 상세\n1\n다크엘프 레인저\n5,494\n2\n프로스트 위치\n4,176\n3\n팬텀 스나이퍼\n3,402\n원정 결과\n85%\n★★★\n★★★\n★★★\n★★★\n★★★\n★★★\n★★★\n★★★\n군단 인원\n8 / 8\n조합\n냉기 Ⅰ\n독 Ⅱ\n다크엘프 4 ⚑\n사제 4\n전장 버프 0\n상점"
+    },
+    {
+      "phase": "end",
+      "r": 60,
+      "history": 60,
+      "stones": 29,
+      "text": "소환 확률 상승\n0%\n유물 5/5　\n전체 보기 ›\n3지역　WAVE 20 / 20\n영웅 · 타락한 대용사 레온\n3지역 돌파\n보통　3지역 20 / 20 웨이브\n+0 행동력 · +5 G\n마석 +8\n3성 숙련 +0.55\n공격 MVP　다크엘프 레인저\n가한 피해\n받은 피해\n회복량\n활약상\n전투 상세\n1\n다크엘프 레인저\n5,494\n2\n프로스트 위치\n4,176\n3\n팬텀 스나이퍼\n3,402\n원정 결과\n85%\n★★★\n★★★\n★★★\n★★★\n★★★\n★★★\n★★★\n★★★\n군단 인원\n8 / 8\n조합\n냉기 Ⅰ\n독 Ⅱ\n다크엘프 4 ⚑\n사제 4\n전장 버프 0\n상점"
+    },
+    {
+      "clear": true,
+      "stones": 29
+    },
+    {
+      "summary": " 마석 29개 · 이번 원정 +29",
+      "startStones": 21,
+      "earned": 8
+    },
+    {
+      "reload": 0,
+      "ui": "전투 시작",
+      "phase": "prep",
+      "r": 1,
+      "mode": "normal",
+      "history": 0,
+      "stones": 29,
+      "nodes": [
+        "training1",
+        "training2",
+        "training3",
+        "training4",
+        "kin-1",
+        "kin-2",
+        "kin-3",
+        "kin-4"
+      ],
+      "pact": "kin",
+      "life": 3
+    },
+    {
+      "reload": 1,
+      "ui": "전투 시작",
+      "phase": "prep",
+      "r": 1,
+      "mode": "normal",
+      "history": 0,
+      "stones": 29,
+      "nodes": [
+        "training1",
+        "training2",
+        "training3",
+        "training4",
+        "kin-1",
+        "kin-2",
+        "kin-3",
+        "kin-4"
+      ],
+      "pact": "kin",
+      "life": 3
+    },
+    {
+      "reload": 2,
+      "ui": "전투 시작",
+      "phase": "prep",
+      "r": 1,
+      "mode": "normal",
+      "history": 0,
+      "stones": 29,
+      "nodes": [
+        "training1",
+        "training2",
+        "training3",
+        "training4",
+        "kin-1",
+        "kin-2",
+        "kin-3",
+        "kin-4"
+      ],
+      "pact": "kin",
+      "life": 3
+    }
+  ]
+}

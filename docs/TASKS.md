@@ -95,7 +95,7 @@
 | REQ-20261222-87 | VERIFIED | 1순위 사제 전직 분석. 1~3성 공격 및 치유 역할을 동일 조건에서 측정하고 피해 역전과 해석 한계를 제시 | 전직 전후 단일 표적 비교 | [현행 440건](validation/v0.12.25/priority-1/priest/duels.csv) 44쌍 모두 첫 공격·누적 감소. 무피격 단일 표적 한계 기록 |
 | REQ-20261222-88 | VERIFIED | 1순위 쉬움 난이도 분석. 동일 시드로 사제와 데몬의 영향 및 탈락 구간을 분리하고 비교 | 쉬움 0노드 11조건 × 120시드 | [동일 시드 원정](validation/v0.12.25/priority-1/README.md) 현행 19/100, 2성 조정만 해제 45/100, 치유 부재 시 확보 74/100. 실제 사람 검증 대기 |
 | REQ-20261222-89 | VERIFIED | 1순위 결과 취합과 개선 후보·부작용 및 검증 순서 제시. 재조정은 승인 대기 | 분석 결과 및 우선순위 정리 | [개선 순서와 다음 검증](validation/v0.12.25/priority-1/README.md) 전직 안내·피해 분리·20R 만회 수단 검토. 적용 승인 없음 |
-| REQ-20261222-90 | IN_PROGRESS | 2순위 PC 실제 플레이 및 기능 안정성 확인 | TEST_PLAN C, REQ-23 및 74 연계 | [쉬움 PC UI 30R](validation/v0.12.25/pc30/README.md) 1회 완주 및 기능 검증. REQ-116~119 수정 검증. [보통 시드 1·3](validation/v0.12.25/pc-flow/play/README.md) 20·40R 탈락까지 검증. 사람 PC 평가와 보통 UI 60R 완주 미검증 [bb50b72 검수](validation/v0.12.25/pc-release/README.md) 60R 단독 성공, 사람 연속 플레이 미확인 |
+| REQ-20261222-90 | IN_PROGRESS | 2순위 PC 실제 플레이 및 기능 안정성 확인 | TEST_PLAN C, REQ-23 및 74 연계 | [쉬움 PC UI 30R](validation/v0.12.25/pc30/README.md) 1회 완주 및 기능 검증. REQ-116~119 수정 검증. [보통 시드 1·3](validation/v0.12.25/pc-flow/play/README.md) 20·40R 탈락까지 검증. 당시 사람 PC 평가와 보통 UI 60R 완주 미검증 [bb50b72 검수](validation/v0.12.25/pc-release/README.md) 60R 단독 성공, 사람 연속 플레이 미확인 · [PC 검증](validation/v0.12.25/pc-route/README.md) 보통 1~60R UI 자동 완주 확인. Windows 사람 평가 유지 |
 | REQ-20261222-91 | VERIFIED | 3순위 캐릭터·UI·전투 연출 완성도 개선 준비 | 아트·UI, REQ-57 연계 |  [bb50b72 검수](validation/v0.12.25/pc-release/README.md) 기존 진영 구분과 체력바 대비 검토안 작성 |
 | REQ-20261222-92 | IN_PROGRESS | 4순위 성장 콘텐츠와 조합 다양성 검증 | REQ-16, 20, 43 연계 |  [bb50b72 검수](validation/v0.12.25/pc-release/README.md) 기존 2,000판 재집계, 성장 조건 간 동일 시드 비교 필요 |
 | REQ-20261222-93 | IN_PROGRESS | 5순위 Steam PC 정식 출시 준비 | 출시 계획 및 점검 |  [bb50b72 검수](validation/v0.12.25/pc-release/README.md) Windows 패키징 및 권리 증빙 미확인 |
@@ -214,6 +214,10 @@
 | REQ-20261222-206 | VERIFIED | 출시 전 회귀 검사 및 차단 사유 분류 | [검증](validation/v0.12.25/release-check/README.md) | 공개판 유지 |
 | REQ-20261222-207 | VERIFIED | 구현 8건 독립 재검수 및 결함 대응 | pc-release | 기존 기획 유지 [bb50b72 검수](validation/v0.12.25/pc-release/README.md) 7건 검증, 16 보류 |
 | REQ-20261222-208 | VERIFIED | PC 보통 60R 전투·결과·재접속 안정성 | pc-release | 격리 저장 [bb50b72 검수](validation/v0.12.25/pc-release/README.md) 브라우저 재접속·결과·재실행 일치 |
+| REQ-20261222-209 | VERIFIED | 보통 PC 1R부터 연속 조작과 저장 복구 | pc-route | 신규 저장과 성장 저장 구분 · [PC 검증](validation/v0.12.25/pc-route/README.md) 보통 신규 시드 110 1~60R 완주, 저장 복구 7회 일치 |
+| REQ-20261222-210 | VERIFIED | 진행 차단 재현과 회귀 검수 | pc-route | 기획·공개판 유지 · [PC 검증](validation/v0.12.25/pc-route/README.md) 연속 진행 및 종료·재시작 검증. 사람 평가 90 별도 |
+| REQ-20261222-211 | VERIFIED | 자동 저장 시 읽지 못한 현재 슬롯 원문 보존 및 백업 실패 시 덮어쓰기 방지 | king/save-store.mjs, king/ui.mjs | 기존 저장키 유지 · [PC 검증](validation/v0.12.25/pc-route/README.md) 손상 원문 보존, 읽기 및 백업 실패 시 현재 저장 보호 |
+| REQ-20261222-212 | VERIFIED | 전투 중앙 체력바와 피해 숫자 겹침 완화 | king/style.css, king/combat-view.mjs | 색상·판정·화면 구조 유지 · [PC 검증](validation/v0.12.25/pc-route/README.md) 적·아군 바 및 숫자 간 교차 완화, 이동 중 바와 숫자 잔여 2건 |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.

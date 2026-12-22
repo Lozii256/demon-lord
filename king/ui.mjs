@@ -1,4 +1,4 @@
-import {SAVE_KEY as key,readSave,backupHard} from './save-store.mjs'
+import {SAVE_KEY as key,readSave,backupHard,preserveUnreadable} from './save-store.mjs'
 import { relicIcon } from './relic-art.mjs'
 import {bonds,skillTier,bodyBonus} from './lineage.mjs'
 import {mountHover} from './hover.mjs'
@@ -71,7 +71,9 @@ let s,
   opt = { music: 62, sfx: 78, speed: 1, fx: true, auto: false, sound: true, tips: true },
   saveFail = false, migrationBlocked = false
 try {
-  const data = readSave(localStorage)
+  const data = readSave(localStorage, raw => {
+    try { preserveUnreadable(localStorage, raw) } catch { migrationBlocked = saveFail = true }
+  })
   if (data?.s?.portal) {
     if(data.s.mode==='hard'){
       try {
@@ -90,7 +92,7 @@ try {
       }
     }
   }
-} catch {}
+} catch { migrationBlocked = saveFail = true }
 s ??= diceRun(seed(), undefined, 0, 'easy')
 if (![1,2,3].includes(opt.speed)) opt.speed=1
 R.upgrade(s)

@@ -8,8 +8,8 @@
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
 | 현재 작업 기준 | `codex/demon-lord-v0.12.25` — 최신 v0.12.24의 10ea2e0에서 분기한 개발 후보, 공개판 아님 |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.24` / `10ea2e0d4ada509bc0928299b25fe256c48f9034` |
-| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) → 26~29R 안내 (0d27730 기준, REQ-164~170) → 31~40R 안내 (332cf00 기준, REQ-171~177) → PC 조작·성장 표시 (7d5cadc 기준, REQ-178~182) → 특화 재확인 개선 (66bc9da 기준, REQ-183~187) → 재생·권능 조작 (d2fb69a 기준, REQ-188~193) |
-| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 재생·권능 개선 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/pc-skip/verify.sh` |
+| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 c4c893b → 조합 분석 d03b7c8 → 전열 안내 fb7188d (REQ-125~130) → 원거리 안내 (4bbe959 기준, REQ-157~163) → 26~29R 안내 (0d27730 기준, REQ-164~170) → 31~40R 안내 (332cf00 기준, REQ-171~177) → PC 조작·성장 표시 (7d5cadc 기준, REQ-178~182) → 특화 재확인 개선 (66bc9da 기준, REQ-183~187) → 재생·권능 조작 (d2fb69a 기준, REQ-188~193) → 저장 원문 보호·교전 표시 (7e7331e 기준, REQ-209~212) |
+| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 저장 복구 수정 SHA는 `git log -1 --format=%H -- king/recovery.test.mjs`. 재생·권능 개선 SHA는 `git log -1 --diff-filter=A --format=%H -- tools/pc-skip/verify.sh` |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
@@ -283,3 +283,7 @@ a915c61 기준 [봇 162판 검증](validation/v0.12.25/range-path/README.md). �
 ## 2026-12-22 KST · 구현 재검수와 PC 최종 전투 REQ-207·208
 
 bb50b72 [검사 결과와 재현 명령](validation/v0.12.25/pc-release/README.md). 구현 대기 8건 중 7건 검증, 16 조합 편차 보류. 60R 재접속과 결과 확인. 다음은 PC 연속 조작 및 Windows 패키지 준비. 공개판 유지.
+
+## 2026-12-22 KST · PC 연속 진행 및 저장 보호 REQ-209~212
+
+개발판 7e7331e 기준 [PC 검증](validation/v0.12.25/pc-route/README.md). 시드 110 신규 보통 1~60R UI 완주, 재접속 7회 일치. 손상 데이터 원문 보관과 저장 실패 보호, 중앙 체력바·피해 수치 간격 보완. 최종판 SHA256 0a0e48fde5a12f8e2592d99604b2d1231afd37721e255e6696b721421ce81f20. npm test 199건, 저장 관련 별도 10건 통과. 연속 원정은 수정 전 빌드, 수정 후 저장·클리어·재시작·화면 표본은 별도 검사. 1배속 이동 중 숫자와 바 교차 2건 남음. 다음은 Windows PC 패키지 실행 및 저장 경로 검증과 사람 평가다. 공개판 유지.

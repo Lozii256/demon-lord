@@ -1,0 +1,2 @@
+recovery { preserved: true, original: false, prior: true, fallback: true }
+backup denied: original protected, warning displayed

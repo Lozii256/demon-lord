@@ -7228,3 +7228,7 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
   border-radius:5px; color:#e0f8f5; line-height:1.4; font-size:17px;
 }
 #skillGuide .formationTip b {color:#8af1dc; margin-right:5px}
+
+/* Keep the existing bars on opposite sides of the melee contact point. */
+#screen.playing #field .actor:not(.boss,.giant) .health {translate:-8px 0}
+#screen.playing #field .actor.foe:not(.boss,.giant) .health {translate:8px 0}

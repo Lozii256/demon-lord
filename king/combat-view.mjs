@@ -34,24 +34,30 @@ export function combatView(clip, arena, sound) {
       }
       // Keep opposing numbers on the outside of the shared melee front.
       const side = target.classList.contains('foe') ? 1 : -1
-      const x = Math.max(76, Math.min(arena.clientWidth-76,
-        parseFloat(target.style.left)*arena.clientWidth/100 + side*(damage?22:54)))
-      // A lethal blow may arrive after the victim has been hidden for this frame.
-      let y = (layout.get(target)?.y ?? (parseFloat(target.style.top)*arena.clientHeight/100-122)) - 20
-      const plates = [...layout].filter(([u])=>u!==target).map(([,r])=>r)
-      // Move above a nearby nameplate rather than through it, including overlapping rows.
-      for(let pass=0;pass<plates.length;pass++){
-        const hit = plates.find(r=>x+55>r.x && x-55<r.right && y+12>r.y && y-42<r.bottom)
-        if(!hit)break
-        y=hit.y-20
+      const width = arena.clientWidth, height = arena.clientHeight
+      const anchor = parseFloat(target.style.left)*width/100 + side*(damage?22:54)
+      const top = layout.get(target)?.y ?? (parseFloat(target.style.top)*height/100-122)
+      // Reserve space for the upward animation and for totals that grow in place.
+      // Test every candidate after clamping, including against earlier labels.
+      const active = [...cards.values()].filter(c=>c!==card && c.el.isConnected)
+      // Leave room for health bars moving across the label during its brief rise.
+      const moving = new Set(clip.steps?.map(step=>step.el))
+      const plates = [...layout].map(([actor,r])=>({ ...r, margin:moving.has(actor)?130:55 }))
+      let best = Infinity
+      for (const dx of [0, 76, -76, 152, -152]) {
+        const x = Math.max(76,Math.min(width-76,anchor+side*dx))
+        for (let row=0; row<5; row++) {
+          const y = Math.max(78,Math.min(height-12,top-20-row*54))
+          const bars = plates.filter(r=>x+r.margin>r.x && x-r.margin<r.right && y+18>r.y && y-68<r.bottom)
+          const labels = active.filter(c=>Math.abs(c.x-x)<80 && Math.abs(c.y-y)<54)
+          const cost = bars.length*1000 + labels.length*500 + Math.abs(x-anchor) + row*54
+          if (cost<best) {best=cost;card.x=x;card.y=y}
+          if (y===78 || (!bars.length && !labels.length)) break
+        }
+        if (best<76) break
       }
-      for(const other of cards.values()){
-        if(other===card || !other.el.isConnected)continue
-        if(Math.abs(parseFloat(other.el.style.left)-x)<56 && Math.abs(parseFloat(other.el.style.top)-y)<26)
-          y-=28
-      }
-      node.style.left = x + 'px'
-      node.style.top = Math.max(78, Math.min(arena.clientHeight-12,y)) + 'px'
+      node.style.left = card.x + 'px'
+      node.style.top = card.y + 'px'
       node.dataset.target = e.b
       node.onanimationend = () => node.remove()
       arena.append(node)

@@ -1,0 +1,18 @@
+✔ empty installation and valid current saves need no backup (2.182498ms)
+✔ keep raw unreadable values exactly once without replacing other backups (0.749843ms)
+✔ propagate denied storage access so startup can inhibit writes (0.655933ms)
+✔ read the current slot only once during recovery (0.295128ms)
+✔ frontline pursuit mirrors actual movement: 0 (4.578033ms)
+✔ frontline pursuit mirrors actual movement: 1 (13.912556ms)
+✔ save priority, fallback, no legacy deletion, hard collision preserves both (2.357399ms)
+✔ exclusive charge rules and displayed bonus (2.93166ms)
+✔ real recorded melee reaches surviving ranged in engine and replay 0 (39.802914ms)
+✔ real recorded melee reaches surviving ranged in engine and replay 1 (18.277492ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 302.861532
