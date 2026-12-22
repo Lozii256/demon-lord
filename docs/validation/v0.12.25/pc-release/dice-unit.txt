@@ -1,0 +1,45 @@
+✔ only confirmed misses raise the next summon chance, through reload and wave change (9.341884ms)
+✔ weighted initial rolls keep relic and gold shares and trade misses for unit choices (786.412816ms)
+✔ wild cannot spoil a guaranteed reward and a manual reroll still settles its actual faces (33.940589ms)
+✔ all dice patterns resolve (149.623599ms)
+✔ one gem in two pairs pays only one gold, even with contract or miss relics (0.761083ms)
+✔ one reroll, reload and recruit (1.469588ms)
+✔ shop pays gold once (0.73258ms)
+✔ 31 relics, channel probabilities and five equipped (1.45149ms)
+✔ intermediate regions only and no second claim (1.367095ms)
+✔ fate cannot stack with rerolls and paired relic faces require the contract (0.60458ms)
+✔ pin + palm + wild: locked face survives, charge once, no extra actions after restore (0.711269ms)
+0 4 18.95 [ '백골 귀환' ]
+0 6 28.5 [ '백골 귀환' ]
+1 4 5.7 [ '달빛 화살' ]
+1 6 7.8 [ '관통 화살' ]
+2 4 18.7 [ '심판의 낙인' ]
+2 6 23.9 [ '심판의 낙인' ]
+3 4 16.6 [ '진홍 혈폭' ]
+3 6 9.4 [ '진홍 혈폭' ]
+4 4 37.05 [ '분노 폭발' ]
+4 6 19.45 [ '분노 폭발' ]
+✔ natural misses, pair rescue and first failed charge (215.761754ms)
+✔ pin to finger to wild, no extra action or change to locked face (0.993669ms)
+✔ triple and split refund only first 222 per wave (0.360837ms)
+✔ dice echo does not trigger legacy death shields (114.015161ms)
+✔ lineage 0 x4 (96.824778ms)
+✔ lineage 0 x6 (246.89423ms)
+✔ lineage 1 x4 (31.102731ms)
+✔ lineage 1 x6 (57.77672ms)
+✔ lineage 2 x4 (26.135619ms)
+✔ lineage 2 x6 (32.372742ms)
+✔ lineage 3 x4 (35.430131ms)
+✔ lineage 3 x6 (21.923629ms)
+✔ lineage 4 x4 (50.982898ms)
+✔ lineage 4 x6 (42.8397ms)
+✔ different source catalogs, dice echo still adds a level (0.843726ms)
+✔ only actual mark reactions carry combination labels (28.161724ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1259.826304

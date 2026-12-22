@@ -1,0 +1,27 @@
+✔ easy first wave meets in the middle with stationary shooters (32.338507ms)
+✔ normal first wave meets in the middle with stationary shooters (38.388771ms)
+✔ easy 20R: a short weapon closes the gap to an engaged boss without extra reach (14.063474ms)
+✔ easy 30R: a short weapon closes the gap to an engaged boss without extra reach (9.44383ms)
+✔ normal 20R: a short weapon closes the gap to an engaged boss without extra reach (15.425315ms)
+✔ normal 40R: a short weapon closes the gap to an engaged boss without extra reach (7.18294ms)
+✔ normal 60R: a short weapon closes the gap to an engaged boss without extra reach (8.142948ms)
+✔ a normal crowded approach keeps its original wait and central position (19.654943ms)
+✔ 32 stable IDs and descriptions at all ranks (5.160098ms)
+✔ Recorded and skipped mark reactions agree: 맹독, 전염 (59.417083ms)
+✔ Recorded and skipped mark reactions agree: 맹독, 연쇄 (67.449736ms)
+✔ Recorded and skipped mark reactions agree: 정밀, 약점 포착, 잔상 (55.78458ms)
+✔ Recorded and skipped mark reactions agree: 과충전, 불안정한 마력, 피의 광란 (48.30347ms)
+✔ Recorded and skipped mark reactions agree: 자폭, 희생, 최후의 발악 (18.169268ms)
+✔ Recorded and skipped mark reactions agree: 상흔, 잔상 (22.346038ms)
+✔ bonus display is independent of the actual roll threshold (0.896183ms)
+✔ each relic has a distinct SVG (13.636431ms)
+✔ both melee lines overlap at center while archers hold at 920 (9.014811ms)
+✔ both melee lines overlap at center while archers hold at 1144 (8.333069ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 492.226222

@@ -1,0 +1,38 @@
+0 4 18.95 [ '백골 귀환' ]
+0 6 28.5 [ '백골 귀환' ]
+1 4 5.7 [ '달빛 화살' ]
+1 6 7.8 [ '관통 화살' ]
+2 4 18.7 [ '심판의 낙인' ]
+2 6 23.9 [ '심판의 낙인' ]
+3 4 16.6 [ '진홍 혈폭' ]
+3 6 9.4 [ '진홍 혈폭' ]
+4 4 37.05 [ '분노 폭발' ]
+4 6 19.45 [ '분노 폭발' ]
+✔ natural misses, pair rescue and first failed charge (154.313457ms)
+✔ pin to finger to wild, no extra action or change to locked face (0.924839ms)
+✔ triple and split refund only first 222 per wave (0.470412ms)
+✔ dice echo does not trigger legacy death shields (73.043413ms)
+✔ lineage 0 x4 (69.004089ms)
+✔ lineage 0 x6 (142.710641ms)
+✔ lineage 1 x4 (26.251724ms)
+✔ lineage 1 x6 (31.604964ms)
+✔ lineage 2 x4 (15.64938ms)
+✔ lineage 2 x6 (32.639722ms)
+✔ lineage 3 x4 (37.379171ms)
+✔ lineage 3 x6 (23.655111ms)
+✔ lineage 4 x4 (34.097987ms)
+✔ lineage 4 x6 (28.206509ms)
+✔ different source catalogs, dice echo still adds a level (0.774355ms)
+✔ only actual mark reactions carry combination labels (20.222562ms)
+✔ bonus display is independent of the actual roll threshold (1.108714ms)
+✔ each relic has a distinct SVG (12.356765ms)
+✔ both melee lines overlap at center while archers hold at 920 (9.190893ms)
+✔ both melee lines overlap at center while archers hold at 1144 (3.36579ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 838.441376

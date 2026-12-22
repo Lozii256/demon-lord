@@ -1,0 +1,7 @@
+2 modes x 5 save keys: 20R grant once, restore twice OK
+pin+palm+wild reload OK
+pin+finger reload OK
+fate reload OK
+swap reload OK
+sell reload OK
+No page errors

@@ -279,3 +279,7 @@ a915c61 기준 [봇 162판 검증](validation/v0.12.25/range-path/README.md). �
 ## 2026-12-22 KST · 출시 전 검사 REQ-05·06·205·206
 
 7887f90 [실행 기록](validation/v0.12.25/release-check/README.md). npm test 199 통과, 전투 표시 두 항목 검증. 18R 승리 11건 모두 귀환 역전. 출시 차단 26건 유지. 다음은 미검증 구현과 PC 안정성 검사.
+
+## 2026-12-22 KST · 구현 재검수와 PC 최종 전투 REQ-207·208
+
+bb50b72 [검사 결과와 재현 명령](validation/v0.12.25/pc-release/README.md). 구현 대기 8건 중 7건 검증, 16 조합 편차 보류. 60R 재접속과 결과 확인. 다음은 PC 연속 조작 및 Windows 패키지 준비. 공개판 유지.
