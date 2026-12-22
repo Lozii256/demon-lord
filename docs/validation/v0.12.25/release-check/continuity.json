@@ -1,0 +1,65 @@
+{
+  "build": "9b84fe697ff140b767f063334e0fc7e3dc5a59e658767850d36813659f5daf8a",
+  "browser": "156.0.8078.129",
+  "seed": 1,
+  "mode": "normal",
+  "r": 5,
+  "errors": [],
+  "steps": [
+    {
+      "stage": "waiting",
+      "r": 5,
+      "hand": 100,
+      "at": 22,
+      "history": 0,
+      "practice": 15,
+      "deferredStudies": [
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "stage": "restored",
+      "r": 5,
+      "hand": 100,
+      "at": 22,
+      "history": 0,
+      "practice": 15,
+      "deferredStudies": [
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "stage": "settled",
+      "r": 5,
+      "hand": 100,
+      "history": 1,
+      "practice": 15.715,
+      "deferredStudies": [
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "stage": "next",
+      "r": 6,
+      "hand": 100,
+      "history": 1,
+      "practice": 15.715,
+      "deferredStudies": [
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "reminderRestored": true
+}

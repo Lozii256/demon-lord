@@ -10,8 +10,8 @@
 | REQ-20261222-02 | VERIFIED | 이전 개발 대화 지시 복원 및 미완료 항목 개별 등록. 확인 불가 원문은 지어내지 않음 | docs/TASKS.md | 과거 사용자 요청 및 AI 결과 요약 검색, 현재 코드/문서/CI 대조 후 행별 이관. 확인 범위 외 원문은 REQ-20261222-21로 BLOCKED 처리; 미확인 요구 창작 없음 |
 | REQ-20261222-03 | VERIFIED | 발견된 Development guard 실패 2건 분석·해결. 이전 검증 의도를 유지하고 최신 승인 명칭·종류 수에 맞는 검증으로 정정 | king/run.test.mjs, docs/TEST_PLAN.md | 원본 Actions 50836133697 191/193. ROSTER_01219/roster.mjs 기준 stale assertion 두 건만 고쳐 branch/origin 검증 강화. Node 24.24.0: 독립 타깃 2/2, npm test 193/193, 최신 별도 10/10, 빌드 성공. 별도 검수 에이전트 PASS |
 | REQ-20261222-04 | IMPLEMENTED | 중앙에서 양측 근접 병사가 겹쳐 교전, 궁수 위치 유지. 실제 화면에서 두 진영·원거리 동작 확인 | king/motion.mjs, king/presentation.test.mjs | frontline/presentation 단위 검사 PASS(920/1144); 공개 v0.12.22 쉬움 1R 3.5초 중앙 근접 교전·후열 위치 고정 관찰, 승리 및 2R 진입. 모바일/다양한 편성 미검증 |
-| REQ-20261222-05 | IMPLEMENTED | 전투의 스킬명 표시 제거; 전투 수치/판정은 보존 | king/ui.mjs, king/combat-view.mjs, king/style.css | combat-view.mjs 피해·회복 숫자만 처리 및 style.css 전투 actorLabel 숨김 독립 검수. 공개 1R 0.0/3.5초 화면에서 전장 스킬·병사명 자막 미노출 확인. 다른 기술·모바일 미검증 |
-| REQ-20261222-06 | IMPLEMENTED | 전투의 타격횟수 표시 제거; 피해 수치와 판정은 변경하지 않음 | king/combat-view.mjs, king/ui.mjs, king/style.css | combat-view.mjs 피해/회복 숫자와 피해 기여량만 처리; 공개 1R 3.5초 숫자 피해 유지, 타격횟수 표시 없음. 다른 기술 및 모바일 미검증 |
+| REQ-20261222-05 | VERIFIED | 전투의 스킬명 표시 제거; 전투 수치/판정은 보존 | king/ui.mjs, king/combat-view.mjs, king/style.css | combat-view.mjs 피해·회복 숫자만 처리 및 style.css 전투 actorLabel 숨김 독립 검수. 공개 1R 0.0/3.5초 화면에서 전장 스킬·병사명 자막 미노출 확인. 개발판 31R 3화면 독립 [검증](validation/v0.12.25/release-check/README.md). 실기기는 REQ-23 |
+| REQ-20261222-06 | VERIFIED | 전투의 타격횟수 표시 제거; 피해 수치와 판정은 변경하지 않음 | king/combat-view.mjs, king/ui.mjs, king/style.css | combat-view.mjs 피해/회복 숫자와 피해 기여량만 처리; 공개 1R 3.5초 숫자 피해 유지, 타격횟수 표시 없음. 개발판 31R 3화면 독립 [검증](validation/v0.12.25/release-check/README.md). 실기기는 REQ-23 |
 | REQ-20261222-07 | BLOCKED | 전투/보스 준비 좌표와 불필요한 안내 문구 제거; UI 원문 정확한 목록은 확인 필요 | king/index.html, king/ui.mjs, king/style.css | 공개 1R 준비/전투 화면 확인: 전투 중 좌표·하단 설명 미노출. 보스 준비 경고의 정확한 원문·다른 라운드·모바일 미확인 |
 | REQ-20261222-08 | VERIFIED | 주사위 UI에는 현재 행동력과 소환 확률 상승분만 표시. 기본 40% 병사, 6% 유물, 14% 골드, 40% 꽝 및 꽝마다 +10%p(최대 +40%p) 유지 | king/dice.mjs, king/ui.mjs, king/presentation.test.mjs | 공개 1R 행동력 5/상승 0% → 첫 확정 꽝 후 4/+10%, 손 +5%; 2R 진입 후 7/+10% 유지. dice.test.mjs 5단계×10,000 시드 및 46,656 족보, presentation 보정 PASS. 모바일 확인 별도 23 |
 | REQ-20261222-09 | BLOCKED | 도감 위치 변경: PC/모바일 조작 가능한 위치에 접근 버튼 유지. 원문상 정확한 위치 세부 지시 회수 필요 | king/index.html, king/ui.mjs | 공개 PC 헤더 도감 버튼 클릭 및 모달 확인, 모바일 준비 상태에서 버튼 생성 코드 확인. 정확한 사용자 위치 원문 및 모바일 터치 미확인 |
@@ -210,6 +210,8 @@
 | REQ-20261222-202 | VERIFIED | 독립 검수와 결과 기록 | [검증](validation/v0.12.25/range-path/README.md) | 공개판 유지 |
 | REQ-20261222-203 | VERIFIED | 전열 우선과 잔여 집중 비교 | [검증](validation/v0.12.25/front-path/README.md) | 게임 유지 |
 | REQ-20261222-204 | VERIFIED | 새 시드 구간별 진입 및 특화 검산 | [검증](validation/v0.12.25/front-path/README.md) | 독립 검수 |
+| REQ-20261222-205 | VERIFIED | 18R 승패 동일 시드 대조 | [검증](validation/v0.12.25/release-check/README.md) | 수치 유지 |
+| REQ-20261222-206 | VERIFIED | 출시 전 회귀 검사 및 차단 사유 분류 | [검증](validation/v0.12.25/release-check/README.md) | 공개판 유지 |
 <!-- ACTIVE_TASKS_END -->
 
 복원 항목은 새 기능 지시가 아니다. IMPLEMENTED는 기존 코드/보고에서 구현 정황이 있는 **재검증 대기** 항목이며 미구현으로 단정하지 않는다. BLOCKED는 상세 원문 또는 현재 버전의 검증 증거가 부족하다. 12-21 UTC의 과거 기록 요약을 근거로 이관하며 확인되지 않은 세부 요구는 추가하지 않는다.
