@@ -30,6 +30,7 @@ const externalHits = new Set([
   '눈보라','계승',...artifactAttacks.map(row=>row[5]),
 ])
 export const damageFactor = (a,kind) => a.offensiveDamage && !externalHits.has(kind) ? priestDamageFactor(a,kind) : 1
+const crowdAllowance = 0.12
 const D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
 const nearby = (list, p, r) => list.filter((x) => D(x, p) <= r + 0.001)
 const closest = (a, list, weight = 0) => {
@@ -1089,10 +1090,23 @@ export function fight(s, record = false) {
         if(front.length && b.range<2 && (a.side?b.x<5.1:b.x>4.9)){
           const tx=a.side?5.34:4.66
           const step=a.speed*(a.slow>t ? .9 : 1)/20
-          const dx=tx-a.x,dy=b.y-a.y
-          if(a.root<=t && D(a,b)>a.range+.001){
-            const dest={x:tx,y:Math.abs(dy)>.36?b.y:a.y}
-            moves.push([a,dest,Math.min(step,D(a,dest))])
+          const dist=D(a,b)
+          if(a.root<=t && dist>a.range+.001){
+            // A long-reach boss can stop outside both normal and crowded
+            // reach. Keep ordinary formation combat and crowding unchanged.
+            const atLine=Math.abs(a.x-tx)<=.001
+            const blocked=dist>a.range+(s.portal ? crowdAllowance : .001)
+            const aligned=Math.abs(b.y-a.y)<=.36
+            // Only continue a step begun on this line, never a leap behind it.
+            const closeGap=(atLine && blocked) || (a.gapTick===t-1 && a.gapTarget===b)
+            if(b.champion && aligned && closeGap && lines[a.side].some(ally=>D(b,ally)<=b.range+.001)){
+              a.gapTick=t
+              a.gapTarget=b
+              moves.push([a,{x:b.x,y:b.y},Math.min(step,dist-a.range)])
+            }else{
+              const dest={x:tx,y:aligned?a.y:b.y}
+              moves.push([a,dest,Math.min(step,D(a,dest))])
+            }
           }
           continue
         }
@@ -1320,7 +1334,7 @@ export function fight(s, record = false) {
       // Count repeated blocked approaches only. Root and stun never grant reach.
       if (s.portal && b && a.range < 2) {
         a.crowded =
-          a.contact === b && a.root <= t && D(a, b) > a.range + 0.001 && D(a, b) <= a.range + 0.12
+          a.contact === b && a.root <= t && D(a, b) > a.range + 0.001 && D(a, b) <= a.range + crowdAllowance
             ? (a.crowded || 0) + 1
             : 0
         a.contact = b
@@ -2030,6 +2044,11 @@ export function fight(s, record = false) {
       win = true
       break
     }
+  }
+  // A non-damaging break is a known zero, unlike a legacy unrecorded hit.
+  if (s.handDecision?.key === 'break' && !initial.some(u => u.log.handDamage != null)) {
+    const ally = initial.find(u => !u.side)
+    if (ally) ally.log.handDamage = 0
   }
   return {
     r: s.r,

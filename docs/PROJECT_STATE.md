@@ -1,6 +1,6 @@
 # 현재 개발 기준 (AI 인수인계 첫 페이지)
 
-갱신일 2026-12-22 KST · v0.12.25 P13 개발판 쉬움 PC UI 30R 완주. 20·30R 근접 공격 정체와 결과·복귀 표시 문제 확인. 게임 수치와 공개판 v0.12.22 유지.
+갱신일 2026-12-22 KST · v0.12.25 P13 개발판 보스전 근접 공격·피해 표시·복귀 안내·사제 카드 개선 및 자동 밸런스 재검증. 공개판 v0.12.22 유지.
 
 | 구분 | 확인한 상태 |
 |---|---|
@@ -8,17 +8,24 @@
 | 기본 브랜치 | main — v0.8.9 역사적 소스, 최신 개발 기준 아님 |
 | 현재 작업 기준 | `codex/demon-lord-v0.12.25` — 최신 v0.12.24의 10ea2e0에서 분기한 개발 후보, 공개판 아님 |
 | 분기 원본 HEAD | `codex/demon-lord-v0.12.24` / `10ea2e0d4ada509bc0928299b25fe256c48f9034` |
-| 실제 게임 소스 기준 | `b2d0d9e` → [P13 적용 c13fc62](https://github.com/Lozii256/demon-lord/commit/c13fc62bfd0afcea707d7df6b725fdb1e573f21b) |
-| 현재 HEAD 조회 | `git fetch --prune origin` 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 이번 PC 검증은 `063ceb1` 기준. 보고 커밋은 `git log -1 --format=%H -- docs/validation/v0.12.25/pc30/README.md`로 확인 |
+| 실제 게임 소스 기준 | P13 적용 c13fc62 → PC 검증 a413d65 → 보스전 접근 및 UI 수정 REQ-116~120 |
+| 현재 HEAD 조회 | 원격 동기화 후 `git rev-parse origin/codex/demon-lord-v0.12.25`. 이번 수정 결과 SHA는 `git log -1 --format=%H -- docs/validation/v0.12.25/pc-fixes/README.md`로 확인 |
 | 공개 저장소 / 커밋 | Lozii256/last-shelter-play/gh-pages / `60be834f220c49876d2782f1cd49a3c4195de3b4` (2026-12-22 재조회) |
 | 공개 빌드 경로 | demon-lord/v0.12.22/index.html / blob `7125a1a248acbab3cfaf32d31803733f81dccb33` |
 | 공개 주소 | https://lozii256.github.io/last-shelter-play/demon-lord/v0.12.22/ (데스크톱 실제 1R 승리 및 2R 진입 관찰; 전체 플레이/모바일 미검증) |
 | 개발용 진입점 | king/index.html → king/ui.mjs |
-| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,512,760 bytes, SHA256 d6e04cab9b6ddc48214bda24084669c7d4b0b2fdca3088c5f84e78d72ee7dcee) |
+| 로컬 단일 파일 | `node build.mjs` → dist/Demon-Lord-v0.12.25.html (7,520,196 bytes, SHA256 9677f6f16e9e7e9825017c8ba20c00d16cf34df81e7910d90e3c9f5cd14ab47e) |
 | 과거 v0.12.22 공개/로컬 비교 | 공통 importmap 64개 모듈 바이트 일치, UI 도달 63개 모두 동일. 로컬에만 감사/테스트용 모듈 39개 포함; 이를 제거한 importmap으로 정규화하면 공개 HTML과 정확히 일치. 원본 해시는 다름(빌드 구성 차이); 배포 변경 없음 |
 | 이전 문서/메타 불일치 | README.md 일부 v0.12.18/초기 기획, docs/VALIDATION.md v0.8.9 및 DEV_PROGRESS.md 과거 dev 지시. 최신 기준으로 사용하지 말 것(REQ-20261222-24) |
-| 검수 상태 | 개발 검사 50902589995, P13 일치 검사 50902590140, 원정 50902590032 통과. 개발판 PC UI 1회 완주·30전 독립 검산 일치. 사람 플레이 미검증, 출시 검사 차단 |
+| 검수 상태 | 기본 199·추가 26·탐색 9·브라우저 26 통과. 400쌍 재검증. 사람 PC 난이도 평가 미완료, 출시 검사 차단 |
 
+
+## 보스전 접근과 UI 개선 · REQ-116~120 · 2026-12-22 KST
+
+- [적용 범위·검수·원본](validation/v0.12.25/pc-fixes/README.md). 기준 a413d65, 20·30R 100조건에서 전열 평타 0회 포함 88건→0건. 나머지 28전 전체 프레임·이벤트·통계 보존. 피해 순위에서 파멸 분리, 권능 복귀 안내, 사제 2·3성 안내 적용.
+- 일반 적에게까지 적용한 중간안은 전직 후 17·19R 384쌍 중 14쌍이 패배로 바뀌어 제외했다. 최종은 보스 상대만 개선해 전직 1,280전 결과가 기준과 일치한다. 보스와 유닛 수치·P13·보상·저장 키는 유지했다.
+- 실제 엔진 400쌍에서 쉬움 단순 31.5→78.5%, 보통 일반 10→47.5%, 보통 숙련 67.5→85%. 기존 목표 상한을 넘었다. 활성 120건 중 검증 93, 미완료 27. 다음은 REQ-90·43 연계로 사람 플레이와 별도 시드에서 정책별 편차와 권능 선택을 확인한다. 수치 추가 조정 및 배포는 미승인이다. REQ-96 보류 유지.
+- 재개 시 원격 HEAD·관리 문서와 `node tools/check-handoff.mjs` 확인 후 위 검수 보고서의 재현 절차를 사용한다. 아래 각 차수 수치와 미완료 기록은 당시 기준이다.
 
 ## 쉬움 30R PC 플레이 · REQ-111~115 · 2026-12-22 KST
 

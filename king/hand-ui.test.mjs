@@ -3,7 +3,9 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import * as R from './run.mjs'
 import * as D from './dice.mjs'
-const key='demon-lord-098-dice-v2',html=readFileSync(new URL('play.html',import.meta.url),'utf8')
+import {SAVE_KEY as key} from './save-store.mjs'
+const version=JSON.parse(readFileSync(new URL('../package.json',import.meta.url))).version
+const html=readFileSync(new URL('../dist/Demon-Lord-v'+version+'.html',import.meta.url),'utf8')
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox']})
 try{
 const p=await b.newPage({viewport:{width:1280,height:720}}),errors=[]
@@ -37,9 +39,15 @@ await go(6)
 await wait()
 const before=await p.innerText('#handDialog')
 assert.match(before,/방어력/);assert.match(before,/귀환/)
+assert.equal(await p.locator('.handResume').count(),0)
+const waiting=await read()
 await shot('hand6')
 await p.reload();await wait()
-assert.equal(await p.innerText('#handDialog'),before)
+const notice=await p.innerText('#handDialog .handResume')
+assert.equal(notice,'전투를 불러왔어요. 마왕의 손을 선택해 주세요.')
+assert.equal((await p.innerText('#handDialog')).replace(notice+'\n',''),before)
+assert.doesNotMatch(await p.innerText('#toast'),/결과를 확정/)
+assert.deepEqual(await read(),waiting)
 await click('[data-power=hold]')
 let result=await read()
 assert.equal(result.phase,'result');assert.equal(result.hand,100);assert.equal(result.history.at(-1).win,false)
@@ -58,6 +66,7 @@ await click('[data-power=break]')
 assert.equal((await read()).handDecision.key,'break')
 await p.reload()
 assert.equal(await p.locator('#handDialog').count(),0)
+assert.match(await p.innerText('#toast'),/결과를 확정/)
 result=await read();assert.equal(result.hand,0);assert.equal(result.history.length,1)
 assert.equal(result.history[0].openingReport.damage,0)
 console.log('boss interrupted, reload committed')
@@ -86,7 +95,8 @@ for(let n=1;n<=4;n++){
  await click('.gate')
  await p.keyboard.press('Space')
  await p.waitForFunction(([k,n])=>JSON.parse(localStorage.getItem(k)).s.hand===5*n,[key,n])
- await p.waitForFunction(n=>document.querySelector("#gateCost").innerText.includes((40+10*n)+"%"),n)
+ await p.waitForFunction(n=>document.querySelector("#gateCost .rollBonus b").innerText==='+'+10*n+'%',n)
+ assert.equal(D.summonChance(await read()),40+10*n)
 }
 console.log('misses',s.seed,(await read()).hand,errors)
 assert.deepEqual(errors,[])

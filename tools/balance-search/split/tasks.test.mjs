@@ -13,21 +13,26 @@ if(process.argv[2]==='--trace'){
   const {trace}=await import('./easy.mjs')
   const {run}=await import('../../bot-audit-zero.mjs')
   const rows={}
-  for(const seed of name==='current'?[44021,44002]:[44021,44002,52014]){
+  // The repaired front line changes whether the bot needs a hand at all.
+  // Keep the original seeds and cover each outcome on the current engine.
+  for(const seed of name==='current'?[44021,44002,52001]:[44021,44002,52014,52001,52098]){
     const r=rows[seed]=trace(seed),control=run(seed,'easy','simple')
     for(const k of ['seed','win','r','life','losses','heartLosses','handActions','reversals','composition'])
       assert.deepEqual(r[k],control[k])
-    if(seed===44002){
-      assert.ok(r.r<30)
+    if(seed===52098 || (seed===44002 && name==='current')){
+      assert.equal(r.r,seed===52098?20:28)
+      assert.equal(r.win,false)
       assert.equal(r.final,null)
       assert.equal(r.arranged,null)
       assert.equal(r.alternatives,null)
     }else{
-      assert.equal(r.final.beforeWin,false)
-      assert.equal(r.final.hand,'break')
-      const reversed=name==='current'||seed===52014
-      assert.equal(r.final.win,reversed)
+      const unassisted=seed===44021 || seed===52014
+      const reversed=seed===52001 && name!=='current'
+      assert.equal(r.final.beforeWin,unassisted)
+      assert.equal(r.final.hand,unassisted?null:'break')
+      assert.equal(r.final.win,unassisted||reversed)
       assert.equal(r.reversals.includes(30),reversed)
+      if(!unassisted)assert.ok(r.final.handDamage>0)
       assert.ok(r.arranged && r.alternatives)
     }
   }
@@ -49,11 +54,14 @@ if(process.argv[2]==='--trace'){
     assert.throws(()=>independentGuards([33001,33001]).next())
   })
 
-  test('쉬움 30R 계측은 동일 원정을 보존하고 개발판은 P13의 44021 패배·44002 미도달·52014 역전과 일치한다',async()=>{
+  test('쉬움 30R 계측과 P13 원정 일치, 보스 접근 수정 후 개입 없는 승리·파멸 역전·패배·미도달',async()=>{
     const probe=async name=>JSON.parse((await promisify(execFile)(process.execPath,
       [fileURLToPath(import.meta.url),'--trace',name])).stdout)
     const [base,reference,live]=await Promise.all(['current','p13','live'].map(probe))
     assert.equal(base[44021].win,true)
+    assert.equal(base[52001].win,false)
+    assert.equal(live[52001].win,true)
+    assert.equal(live[44002].win,false)
     assert.deepEqual(live,reference)
   })
 }

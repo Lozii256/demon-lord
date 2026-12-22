@@ -25,7 +25,8 @@ import { capacityOf, marks, slots as markSlots, planMarks, sockets, levelOf, eff
 import portraits from './art/portraits.mjs'
 import { choreograph } from './choreo.mjs'
 import { sprite, animateIdle, skin, pixel } from './pixels.mjs'
-import { boardSize, lane, project, road, colors as gradeColors, map as enemyMap, report } from './field.mjs'
+import { boardSize, lane, project, road, colors as gradeColors, map as enemyMap, report, handLine } from './field.mjs'
+import { contributions, personalFeats } from './highlights.mjs'
 import { limits, kinship } from './gate.mjs'
 import { bosses, sealRule, sealIds, sealSummary, sealAdvice, sealPower } from './raids.mjs'
 import { soundtrack } from './music.mjs'
@@ -1286,7 +1287,8 @@ function showGrowth(before, unit, kind, from) {
 function criticalEvents(b) {
   if (!b.moments?.length) return ''
   const available = b.stats === lastFight?.stats
-  return `<aside class="moments"><h3>${ico('duel', 29)} 전투 전환점</h3>${b.moments.map((m) => `<button data-act="replayBattle:${m.t}" ${available ? '' : 'disabled'}><time>${(m.t / 20).toFixed(1)}초</time><span><b>${m.name}</b><small>${m.detail}</small></span>${available ? '▶' : ''}</button>`).join('')}${available ? '<footer>선택한 장면 직전부터 다시보기</footer>' : ''}</aside>`
+  const detail = m => m.detail.endsWith(' · 마왕의 파멸') ? '마왕의 손 · 파멸' : m.detail
+  return `<aside class="moments"><h3>${ico('duel', 29)} 전투 전환점</h3>${b.moments.map((m) => `<button data-act="replayBattle:${m.t}" ${available ? '' : 'disabled'}><time>${(m.t / 20).toFixed(1)}초</time><span><b>${m.name}</b><small>${detail(m)}</small></span>${available ? '▶' : ''}</button>`).join('')}${available ? '<footer>선택한 장면 직전부터 다시보기</footer>' : ''}</aside>`
 }
 
 function afterPick(u, text, repeatId) {
@@ -2207,6 +2209,22 @@ function promotionSkills(a,u) {
   return lines.join('<br>')
 }
 function priestPath(a, u) {
+  if (a.lv === 2) {
+    const [primary] = guide(stats(u))
+    const focus = {
+      3: '단일 마무리 · 저주와 방어 감소',
+      4: '범위 공격 · 중독과 방어 감소',
+      5: '집중 치유 · 위급한 아군 보호',
+      6: '전체 치유 · 상태 이상 해제',
+    }[u.job]
+    const extra = activeCount(u) > activeCount(a) ? skillText(u)[activeCount(u) - 1] : ''
+    return `<p class="priestPath">
+      <b class="priestFocus ${u.job >= 5 ? 'heal' : 'curse'}">${focus}</b>
+      <b>${skillText(a)[0]} → ${primary.name}</b>
+      <span>${primary.effect}</span>
+      ${extra ? '<span>해금 · ' + extra + '</span>' : ''}
+    </p>`
+  }
   const [primary, secondary] = guide(u)
   const healing = u.job === 2
   return `<p class="priestPath">
@@ -2219,15 +2237,17 @@ function priestPath(a, u) {
 function evolution() {
   const a = get(s.pending)
   if (a.lv === 3) return studyMenu(a.id)
-  const priest = a.origin === 2 && a.g !== 4 && a.lv === 1
-  const count = priest ? s.army.filter(u => u.origin === 2 && u.g !== 4 && [2,5,6].includes(u.job)).length : 0
+  const priest = a.origin === 2 && a.g !== 4
+  const first = priest && a.lv === 1
+  const healers = first ? s.army.filter(u => u.origin === 2 && u.g !== 4 && [0,2,5,6].includes(u.job)) : []
+  const count = healers.filter(u => u.job !== 0).length
   const cards = branches(a)
     .map((u, j) =>
       panelCard(
         u,
         (priest ? priestPath(a, u) : '<p>' + role(u) + '<br><b>' + promotionSkills(a,u) + '</b></p>') +
           '<div class="gain">' +
-          delta(a, u, s.army, priest) +
+          delta(a, u, s.army, first) +
           '</div>' +
           row(btn('evolve:' + j, priest ? u.title + ' 선택' : u.g === 4 ? '성급 상승' : '이 방향으로 진화', 'hot')),
       ),
@@ -2235,7 +2255,7 @@ function evolution() {
     .join('')
   modal(
     '진화　' + a.title + ' · ' + level(a) +
-      (priest ? `<span class="priestCount">${ico('heart', 20)}치유 전직 사제 ${count}명</span>` : ''),
+      (first ? `<span class="priestCount">${ico('heart', 20)}현재 치유 가능 ${healers.length}명 · 치유 전직 사제 ${count}명</span>` : ''),
     (a.lv === 2 && a.lastElement != null
       ? '<div class="runeGift">3성 룬 · ' +
         C.elements[a.lastElement] +
@@ -2790,7 +2810,7 @@ function drawFrame(n) {
 function availableCrisis(){
  return !clip.replay&&!s.handDecision&&s.hand===100&&clip.crisis
 }
-function intervene(skip){
+function intervene(skip,restored=false){
  const c=availableCrisis()
  if(!c||document.querySelector('#handDialog'))return
  if(!paused)pause()
@@ -2825,7 +2845,7 @@ function intervene(skip){
    }
    else sound('bossImpact-quake')
   }
- })
+ },restored)
 }
 function loop(now) {
   if (!played || paused) return
@@ -2914,7 +2934,8 @@ function resultName(u) {
 }
 function recap() {
   const b = s.history.at(-1)
-  const allies = b.stats.filter((x) => !x.side)
+  const { allies, handDamage, unsplit } = contributions(b)
+  const dealt = allies.reduce((sum, x) => sum + x.damage, 0)
   const first = allies.filter((x) => x.down != null).sort((a, b) => a.down - b.down)[0]
   const tally = (table, lookup = {}) =>
     Object.entries(table || {})
@@ -2928,6 +2949,7 @@ function recap() {
     ['heal', '회복'],
   ]
     .map(([key, name]) => {
+      if (unsplit && key === 'damage') return ''
       const x = leader(key)
       return x[key] ? '<span>' + name + '　' + named(get(x.id)) + '</span>' : ''
     })
@@ -2943,6 +2965,7 @@ function recap() {
   modal(
     '전투 상세　·　' + b.r + ' 웨이브',
     `<div class="recap"><div class="honors">${honors}</div><p>${first ? '첫 전사　' + named(get(first.id)) + ' · ' + first.down + '초' : '전사자 없음'}　 |　 유물　${tally(b.relics, artifacts)}</p>
+ ${handDamage ? `<div class="damageTotal">병사 피해 ${dealt.toLocaleString('ko-KR')}${handLine(handDamage)}<b>총 피해 ${(dealt + handDamage).toLocaleString('ko-KR')}</b></div>` : handLine(0, unsplit)}
  <table><thead><tr><th>병사</th><th>피해</th><th>받음</th><th>경감</th><th>보호막</th><th>대신 받음</th><th>회복</th></tr></thead><tbody>${rows}</tbody></table>
  <small>경감은 방어와 무효화로 막은 추정량입니다. 보호막은 흡수량, 회복은 실제 회복량입니다. 각인은 조건부 발동만 집계합니다.</small></div>`,
   )
@@ -2952,14 +2975,13 @@ function results(tab) {
   for (const e of $$('.gate,.library,#settings,#shop,.bagGrid button')) e.disabled = true
   const b = s.history.at(-1)
   const key = ['damage', 'taken', 'heal'][tab] || 'damage'
-  const winners = b.stats
-    .filter((x) => !x.side)
+  const { allies, handDamage, unsplit } = contributions(b)
+  const winners = allies.slice()
     .sort((a, b) => b[key] - a[key])
     .slice(0, 3)
   summons.hidden = false
   const h = b.highlights
-  const mvp = b.stats
-    .filter((x) => !x.side)
+  const mvp = allies
     .flatMap((x) =>
       [
         ['공격', x.damage],
@@ -2969,7 +2991,7 @@ function results(tab) {
     )
     .sort((a, b) => b.score - a.score)[0]
   const detail = tab === 3 && h
-  const note = mvp ? '<div class="heroLine">'+mvp.role+' MVP　'+named(get(mvp.id))+'</div>' : ''
+  const note = !unsplit && mvp?.score > 0 ? '<div class="heroLine">'+mvp.role+' MVP　'+named(get(mvp.id))+'</div>' : ''
   // Each EXP award is at most 100. A remainder below the award crossed a level.
   const leveled = s.army.filter((u) => u.lv < 3 && u.xp < b.xp)
   const wave =
@@ -2985,7 +3007,8 @@ function results(tab) {
     ? h.rows
         .map((x) => {
           const u = get(x.id)
-          return `<div class="contribution">${face(u)}<div>${named(u)} ${stars(u)}<small class="featMarks">${markNames(u)}</small><small>${x.feats.join(' · ')}</small>${x.synergies.length ? '<small>' + x.synergies.join(' · ') + '</small>' : ''}</div></div>`
+          const feats = personalFeats(x, allies.find(stat => stat.id === x.id), unsplit)
+          return `<div class="contribution">${face(u)}<div>${named(u)} ${stars(u)}<small class="featMarks">${markNames(u)}</small><small>${feats.join(' · ')}</small>${x.synergies.length ? '<small>' + x.synergies.join(' · ') + '</small>' : ''}</div></div>`
         })
         .join('')
     : ''
@@ -2999,6 +3022,7 @@ function results(tab) {
  ${!b.win && b.raidReport ? '<div class="sealSummary" role="status">'+raidSummary(b.raidReport)+'</div>':''}
  ${!b.win && b.sealReport ? '<div class="sealSummary" role="status">' + ('낙인 '+b.sealReport.targets+'명 · 피해 '+b.sealReport.damage) + '</div>' : ''}
  ${!detail ? note : ''}
+ ${handLine(handDamage, unsplit)}
  ${row(...['가한 피해', '받은 피해', '회복량', ...(h ? ['활약상'] : [])].map((x, i) => btn('results:' + i, x, i === tab ? 'hot' : '')), btn('recap', '전투 상세', 'tool'))}
  ${detail ? '<div class="breakdown">' + breakdown + '</div>' : winners.map((x, i) => '<div class="unit">' + (i + 1) + face(get(x.id)) + resultName(get(x.id)) + '<b>' + x[key].toLocaleString() + '</b></div>').join('')}
  ${btn('next', b.draft ? '유물 선택　›' : b.story ? '마계 소식　›' : s.phase === 'end' ? '원정 결과' : R.stageEnd(s) ? '다음 지역으로　›' : '다음 라운드　›', 'action go')}</div>${detail?criticalEvents(b):''}`
@@ -3553,7 +3577,7 @@ save()
 if(s.legacySale){toast('기존 유물 초과분 '+s.legacySale+'개 판매');delete s.legacySale;save()}
 if(restoreHand){
  playClip(lastFight,true,false,lastFight.crisis.at)
- intervene(s.handWindow?.skip??true)
+ intervene(s.handWindow?.skip??true,true)
 }
 else if(s.incoming)chooseSlot()
 else if (s.phase === 'end' || s.phase === 'result') results(0)
@@ -3561,7 +3585,7 @@ else if(s.dice)diceChoice()
 else if (!s.pending) promptPractice()
 else if (s.pending) get(s.pending).g === 4 && get(s.pending).lv < 3 ? actions.evolve(0) : evolution()
 
-if (interrupted) toast('중단된 전투를 같은 편성으로 계산해 결과를 확정했습니다.')
+if (interrupted && !restoreHand) toast('중단된 전투를 같은 편성으로 계산해 결과를 확정했습니다.')
 
 mountHover(()=>s,()=>!!(phoneMode()||carrying||drag?.active||veil.className||document.querySelector('dialog[open]')))
 

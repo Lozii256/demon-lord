@@ -1,0 +1,67 @@
+{
+  "base": "a413d65e280eac139a213fdf13a36118d72822a3",
+  "node": "24.24.0",
+  "old_with_new_frontline_tests": {
+    "tests": 8,
+    "pass": 3,
+    "fail": 5,
+    "cancelled": 0,
+    "skipped": 0,
+    "logSHA256": "af8e072c2e27aea67d48601630e68ef81ca696208226faea8cbd9c350cb0f060"
+  },
+  "old_search": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "logSHA256": "868009f8a1b72912fb59856441d94efd43bb0cc74882978e47ff58ff72ecadbf"
+  },
+  "basic": {
+    "tests": 199,
+    "pass": 199,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "logSHA256": "f74948268536c27b20c3e982498cdd43d3353d33bcd8a39d0305f6f3de8d7a95"
+  },
+  "extra": {
+    "tests": 26,
+    "pass": 26,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "logSHA256": "89faabd312ed2405ddc706d1961ab484f797eacc8a2c58ca1df5f553b95d5163"
+  },
+  "frontline_and_hand_and_search": {
+    "tests": 21,
+    "pass": 21,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "logSHA256": "055a0775a13a50d98317b37b708ab529233026126e30fab227796b3243bec61c"
+  },
+  "hand_ui": [
+    "winning boss skip",
+    "reload + hold",
+    "revive reversed loss",
+    "boss interrupted, reload committed",
+    "guard + reskip",
+    "live hold and rage",
+    "misses 334 20 []"
+  ],
+  "snapshot": {
+    "battle.mjs": "6fb55dbac60f45634e372bc06717d80ee93dbf8c9d67c8d7d3f3a37067dcc032",
+    "king/ui.mjs": "677c856779bc95fe15aea42bff99b7b3b15710b81402de7a769e2041fa8816ca",
+    "king/hand-view.mjs": "da0cf8f4f5c9a73e36a288794daf638ae174542878e2a9f07ca61291a92a4ace",
+    "king/field.mjs": "38b967059b66fe8383e49b6df1ad01fe13bd6a1a17d03b371d63263a2d752ec0",
+    "king/highlights.mjs": "7806e0afe439051245d2cffb7cf67d548b766824203833b6c39dea9c6a3d453b",
+    "king/style.css": "b351b0aa931bb911488b84fdc4cf27c948125a45cab49fb7d01b65f6774e66e5",
+    "king/hand-ui.test.mjs": "2cc3fb9944e62f041537a59cd037e979d91863b4c71bdd1ff470fc5612c2cfda",
+    "king/hand.test.mjs": "fee64964718c127fcd10e9e603e99e86b1ad7c13202945343371eccb8d17cb5a",
+    "king/frontline.test.mjs": "7d6650d8b2209c05afd391ef12f00acd3162aa99892e5dbc5f18d3cdb0e7c0c4",
+    "tools/balance-search/split/tasks.test.mjs": "eee9ba9843acbf8a3da8427f49eb4203b96fcc361b9776279cc5e08cca494e13",
+    "tools/pc-improvements-playwright.mjs": "9133c51d77d18c65ea1893d2b6ad59e6d8e3294879fb52103497c43f4544e2d5",
+    "dist/Demon-Lord-v0.12.25.html": "9677f6f16e9e7e9825017c8ba20c00d16cf34df81e7910d90e3c9f5cd14ab47e"
+  }
+}

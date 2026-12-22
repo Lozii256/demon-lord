@@ -9,6 +9,7 @@ export function boardSize(field) {
 import { rng } from '../game.mjs'
 import { sprite } from './pixels.mjs'
 import { tiers } from '../campaign.mjs'
+import { contributions } from './highlights.mjs'
 export const colors = ['#cdd7e4', '#51edab', '#cf94ff', '#ffca54', '#ff797e']
 // Deployment and combat share the same road, actor anchors and projection.
 export const combatLane = y => Math.min(80, Math.max(58, 59 + y * 5))
@@ -176,15 +177,20 @@ export function map(enemy) {
     '</div>'
   )
 }
+export function handLine(amount, unsplit) {
+  if (unsplit) return '<div class="handUnsplit">파멸 피해 별도 기록 없음 · 원본 피해 표시</div>'
+  return amount ? `<div class="handDamage">마왕의 손 · 파멸 피해 ${amount.toLocaleString('ko-KR')}</div>` : ''
+}
 export function report(b) {
   if (!b) return '<p>첫 전투가 끝나면 기록됩니다.</p>'
-  const list = b.stats.filter((u) => !u.side).sort((a, b) => b.damage - a.damage)
+  const { allies, handDamage, unsplit } = contributions(b)
+  const list = allies.sort((a, b) => b.damage - a.damage)
   return (
     '<p>' +
     b.r +
     'R · ' +
     (b.win ? '승리' : '패배') +
-    '</p>' +
+    '</p>' + handLine(handDamage, unsplit) +
     list
       .map(
         (x) =>

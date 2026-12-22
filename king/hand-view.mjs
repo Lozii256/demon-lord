@@ -47,13 +47,21 @@ export function gauge(s){
  meter.classList.toggle('full',amount===100)
  meter.innerHTML=eye+'<span class="powerTrack"><i><b>'+amount+'%</b></i></span>'
 }
-export function promptHand(c,commit){
+export function promptHand(c,commit,restored=false){
  const d=document.createElement('dialog')
  d.id='handDialog'
  d.setAttribute('aria-label','마왕의 손')
  const powers=choices(c)
  if(!c.casting)powers.unshift(powers.splice(1,1)[0])
  d.innerHTML='<div class="eye">'+eye+'</div><h2>마왕의 손 · '+c.reason+'</h2><p>아군 생존 '+c.alive+' / '+c.total+'　·　남은 적 체력 '+Math.ceil(c.hp).toLocaleString('ko-KR')+'</p><div class="powers">'+powers.map(([key,name,detail])=>'<button data-power="'+key+'"><strong>'+name+'</strong>'+detail+'</button>').join('')+'</div>'
+ if(restored){
+  const notice=document.createElement('div')
+  notice.className='handResume'
+  notice.id='handResume'
+  notice.textContent='전투를 불러왔어요. 마왕의 손을 선택해 주세요.'
+  d.setAttribute('aria-describedby',notice.id)
+  d.querySelector('h2').after(notice)
+ }
  d.oncancel=e=>e.preventDefault()
  d.onkeydown=e=>e.stopPropagation()
  d.onclick=e=>{

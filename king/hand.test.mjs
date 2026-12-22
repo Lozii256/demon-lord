@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import * as R from './run.mjs'
 import * as D from './dice.mjs'
 import {choose,choices,gateCharge} from './hand.mjs'
+import {contributions} from './highlights.mjs'
 function setup(r){
  const s=Object.assign(R.fresh(1),{diceMode:true,hand:100,r:r-1,phase:'result'})
  assert.ok(R.next(s))
@@ -42,6 +43,16 @@ for(const r of [5,6,10])test('hand choices keep the same prefix and are durable 
   assert.equal(x.hand,key==='hold'?100:0)
   if(key==='hold')assert.deepEqual(after.stats,b.stats)
   if(key==='break'&&c.casting)assert.equal(after.openingReport.damage,0)
+  if(key==='break'){
+   const {handDamage,allies,unsplit}=contributions({...after,hand:key})
+   const hits=after.events.filter(e=>e.kind==='피해'&&e.source==='마왕의 파멸')
+   assert.equal(unsplit,false)
+   assert.equal(handDamage,hits.reduce((n,e)=>n+e.value,0))
+   assert.equal(handDamage>0,c.casting)
+   assert.equal(allies.reduce((n,u)=>n+u.damage,0)+handDamage,
+     after.stats.filter(u=>!u.side).reduce((n,u)=>n+u.damage,0))
+   assert.deepEqual(R.resumeBattle(structuredClone(x),false).stats,after.stats)
+  }
   if(key==='raise')assert.equal(after.events.filter(e=>e.kind==='귀환').length,2)
   assert.ok(R.settle(x,after));assert.equal(x.army.length,4)
   assert.equal(new Set(x.army.map(u=>u.id)).size,4)

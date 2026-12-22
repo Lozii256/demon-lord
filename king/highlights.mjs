@@ -1,6 +1,37 @@
 import { kinship } from './gate.mjs'
 import { elements, tier } from '../campaign.mjs'
 
+// The first ally carries the hand hit in the combat log. Keep the saved log
+// intact so replays, rewards and analysis continue to see the original total.
+export function contributions(battle) {
+  let handDamage = 0
+  let recorded = false
+  const own = battle.stats.filter(x => !x.side)
+  // v0.12.24 may only retain the exact hit in the soldier's highlight.
+  // A hand choice alone cannot distinguish a cast interruption from a stun.
+  const legacy = own.every(x => x.handDamage == null) && battle.highlights?.rows
+  const allies = own.map(x => {
+    let amount = x.handDamage
+    if (legacy) {
+      const feats = legacy.find(row => row.id === x.id)?.feats || []
+      const hit = feats.find(text => /^마왕의 파멸 \d+ 피해$/.test(text))
+      if (hit) amount = Number(hit.split(' ')[2])
+    }
+    if (!Number.isSafeInteger(amount) || amount < 0 || amount > x.damage) return x
+    recorded = true
+    handDamage += amount
+    return { ...x, damage: x.damage - amount }
+  })
+  return { allies, handDamage, unsplit: battle.hand === 'break' && !recorded }
+}
+const fallback = (taken, damage) => taken > damage ? `받은 피해 ${taken}` : `가한 피해 ${damage}`
+
+// Older saves may already contain a hand hit as a soldier's top feat.
+export function personalFeats(row, stat, unsplit) {
+  const feats = row.feats.filter(text => !text.startsWith('마왕의 파멸 '))
+  return feats.length ? feats : [unsplit ? `받은 피해 ${stat.taken}` : fallback(stat.taken, stat.damage)]
+}
+
 // Derive compact, replay-independent results from resolved events. No estimates from spell radii.
 export function highlights(army, enemy, battle) {
   const live = battle.frames.at(-1)?.units || []
@@ -29,7 +60,7 @@ export function highlights(army, enemy, battle) {
         if (e.mastery) mastery.set(e.kind, (mastery.get(e.kind) || 0) + 1)
         if (e.source === '재생' && e.kind === '회복') regen += e.value
         if (e.source === '흡혈' && e.kind === '흡수') markDrain += e.value
-        if (e.kind === '피해') totals[e.source] = (totals[e.source] || 0) + e.value
+        if (e.kind === '피해' && e.source !== '마왕의 파멸') totals[e.source] = (totals[e.source] || 0) + e.value
         if (e.kind === '회복' && e.b !== u.id) {
           recipients.set(e.b, (recipients.get(e.b) || 0) + e.value)
           if (e.critical) saves++
@@ -64,8 +95,7 @@ export function highlights(army, enemy, battle) {
       .sort((a, b) => b[0] - a[0])
     const feats = candidates.map(([, text]) => text)
     const score = candidates[0]?.[0] || 0
-    if (!feats.length)
-      feats.push(stat.taken > stat.damage ? `받은 피해 ${stat.taken}` : `가한 피해 ${stat.damage}`)
+    if (!feats.length) feats.push(fallback(stat.taken, stat.damage - (stat.handDamage || 0)))
     if (mastery.size) feats.unshift('특화 발동　' + [...mastery].map(([k, n]) => k + ' ×' + n).join(' · '))
     const bond = kinship(army.filter((x) => x.origin === u.origin).length)
     const affinity = tier(army.filter((x) => x.el === u.el).length)
