@@ -2514,6 +2514,9 @@ function updateBoss(b) {
     (b.shield ? '　◆ ' + Math.round(b.shield) : '') +
     '</span></div>'
 }
+function crownEffects() {
+  return opt.fx && !matchMedia('(prefers-reduced-motion: reduce)').matches
+}
 let talk
 function intro(boss) {
   const [, name, , threat, reply] = bosses[boss.champion]
@@ -2537,10 +2540,18 @@ function intro(boss) {
   $('#screen').classList.add('talking')
 
   updateBoss(boss)
+  const accent = crownEffects()
+  $('#boss').classList.toggle('crownArrival', accent)
   for (const e of formation(s).filter((a) => a.side)) {
     const el = addActor(e)
     place(el, ...coords(e.pos))
-    el.animate([{ translate: '500px 0' }, { translate: '0px 0' }], 550)
+    if (accent && e.champion) {
+      el.animate([
+        {translate:'190px -14px',opacity:0},
+        {translate:'-5px 0',opacity:1,offset:.72},
+        {translate:'0px 0'},
+      ], {duration:550,easing:'ease-out'})
+    } else if (accent) el.animate([{ translate: '500px 0' }, { translate: '0px 0' }], 550)
   }
   for (const el of $$('header > :not(#stoneBank),footer,.side,#right,#field > :not(#line)')) el.inert = true
   line.hidden = false
@@ -2568,6 +2579,7 @@ function finishTalk() {
   if (!talk) return
   opt.seen = [...new Set([...(opt.seen || []), talk.boss.champion])]
   talk = null
+  $('#boss').classList.remove('crownArrival')
   $('#line').hidden = true
   $('#line').replaceChildren()
   $('#screen').classList.remove('talking')
@@ -3005,6 +3017,9 @@ function endBattle() {
     }
   }
   results(0)
+  // Only a newly settled win qualifies. Replays, tabs and reloads rebuild plain results.
+  if (!clip.replay && record?.win && clip.initial.some(u=>u.champion) && crownEffects())
+    $('#results').classList.add('crownVictory')
   if (!clip.replay && s.history.at(-1).artifact) sound('prize')
 }
 function resultName(u) {

@@ -7321,3 +7321,50 @@ kbd{font:700 14px sans-serif;border:1px solid #ffffff6e;background:#081d3980;bor
   background:#ffe9ab;
   box-shadow:-12px -6px #ff9b53, 10px -11px #ffe9ab, 15px 3px #ff7953, -7px 7px #ffd080;
 }
+
+/* The existing boss bar and result heading own these cues, never a blocking layer. */
+@media (prefers-reduced-motion:no-preference) {
+  #boss.crownArrival b {
+    animation:crownName 760ms ease-out both;
+  }
+  #boss.crownArrival:after,
+  #results.crownVictory .resultHeading:after {
+    content:'';
+    position:absolute;
+    inset:auto 0 -4px;
+    height:3px;
+    pointer-events:none;
+    background:linear-gradient(90deg,transparent,#ff934e 22%,#fffbd1 50%,#ff934e 78%,transparent);
+    box-shadow:0 2px 9px #ff974477;
+    animation:crownLine 850ms ease-out both;
+  }
+  #results.crownVictory .resultHeading { position:relative }
+  #results.crownVictory .resultHeading:before {
+    content:'';
+    pointer-events:none;
+    position:absolute;
+    left:calc(50% - 17px);
+    top:-34px;
+    width:34px;
+    height:21px;
+    background:linear-gradient(#fff9c4,#ffbf49 80%,#ffdf89);
+    clip-path:polygon(0 14%,29% 46%,50% 0,71% 46%,100% 14%,87% 83%,13% 83%,13% 90%,87% 90%,87% 100%,13% 100%);
+    animation:crownRise 1050ms ease-out both;
+  }
+  #results.crownVictory h2 {animation:crownName 850ms ease-out both}
+}
+@keyframes crownName {
+  0% {text-shadow:0 0 0 transparent}
+  36% {color:#fffbe0;text-shadow:0 0 7px #ffce71,0 0 15px #ff7928}
+  100% {text-shadow:0 1px 3px #5a2816}
+}
+@keyframes crownLine {
+  0% {transform:scaleX(.05);opacity:0}
+  35% {opacity:1}
+  100% {transform:scaleX(1);opacity:0}
+}
+@keyframes crownRise {
+  0% {transform:translateY(8px) scale(.4);opacity:0}
+  32% {transform:translateY(-2px) scale(1.12);opacity:1}
+  55%,100% {transform:translateY(0) scale(1);opacity:1}
+}

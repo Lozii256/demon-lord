@@ -1,0 +1,26 @@
+✔ six caster schools have different silhouettes even without color (2.803658ms)
+✔ foes, bosses, summons and incomplete units keep their previous cue (0.211746ms)
+✔ hybrid jobs signal the skill being cast, independent of training school (0.209914ms)
+✔ all four recruitment grades of each family have native-size plates (3.337234ms)
+✔ a stationary or teleported unit does not step, a moving one does (0.807536ms)
+✔ one release clock covers wind-up, impact, recovery, pause and seeking (0.750651ms)
+✔ mobile recruitment, results and replay use the same board (0.280809ms)
+✔ do not displace isolated bars or change their coordinates (1.375544ms)
+✔ overlapping allies and enemies fit on screen even at either boundary (0.737241ms)
+✔ damage total clears both moving bars and an earlier number (0.168642ms)
+✔ shield-only contact does not signal health loss; same tick healing coexists (3.844222ms)
+✔ pause, repeated damage and disposal follow the clock (1.412469ms)
+✔ disabled effects and zero values do not flash (0.958442ms)
+✔ 3x playback keeps brief contact visible and expires after skipped frames (0.880535ms)
+✔ rescue healing, absorbed and zero damage never trigger critical damage feedback (0.830571ms)
+✔ critical accent expires independently of ordinary hits and respects FX settings (1.450256ms)
+✔ enemy defeat follows playback ticks and clears after skip or disposal (0.385456ms)
+✔ disabled feedback never produces defeat particles (0.164385ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 311.186481

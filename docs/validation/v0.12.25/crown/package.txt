@@ -1,0 +1,2 @@
+v0.12.25 game.html cc5f419ee741e454b47ce3952c2415c3a81273528beb106bfa08489b292a7e26
+DemonLord-v0.12.25-Windows-R7.zip 5052817 bcf580271a4df84f3befba13abfddaebc2fd6a881e6fbde91eea94abbf21a2de
