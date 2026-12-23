@@ -1,0 +1,161 @@
+--- a/dist/app.js
++++ b/dist/app.js
+@@ -792,5 +792,80 @@
+  return '<div class="reward-relic rare">'+relicIcon(key)+'<div><strong>'+title+' · '+r.name+'</strong><p>'+r.desc+'</p></div></div>';
+ }
+-function closeModal(){$('modal').hidden=true;$('modalBox').innerHTML=''}
++// Only the completed expedition can borrow the renderer. Its engine state is never simulated.
++const fieldFX={arena:$('arena'),world:$('world'),canvas:$('fx-canvas'),overlay:$('fx-overlay')};
++let showcaseOwner=null;
++function stopShowcase(){
++ if(!showcaseOwner)return;
++ showcaseOwner=null;
++ CombatFX.init(fieldFX);
++}
++function showcaseImpact(demo,hit){
++ const unit=hit.unit;
++ const before={...demo,evolution:null};
++ if(unit==='S'){
++  // The engine exposes vulnerability on its front-seat tooltip. Its formula
++  // depends only on the eye and gear, identical in this gear-free rehearsal.
++  const tooltip=r=>E.preview({...r,order:[unit,...r.order.slice(0,3)],dice:[r.dice[3],...r.dice.slice(0,3)]},0).bonus;
++  return tooltip(before)+' → '+tooltip(demo);
++ }
++ if(unit==='V'){
++  const prior=E.calculate(before).events.find(e=>e.slot===3&&e.beat===1);
++  return '연계 배율 '+mult(prior.mult)+' → '+mult(hit.mult);
++ }
++ const bonus=hit.bonuses.find(b=>b.text===(unit==='D'?'동시 화살':'피의 도살자 · 충격파'));
++ return bonus?(unit==='D'?'동시 화살':'충격파')+' 피해 +'+fmt(bonus.damage):hit.text;
++}
++function showcaseCard(unit){
++ const idle=UnitArt.hero(unit,1),boss={boss:true};
++ return '<section class="showcase" aria-label="최종 전직 공격 시연">'+
++  '<div id="showArena"><div id="showWorld">'+
++  '<img id="showActor" alt="" src="'+idle+'" data-idle="'+idle+'">'+
++  '<img id="showTarget" alt="훈련 상대 카인" src="'+UnitArt.enemy(boss,'cain','idle')+'" data-hit="'+UnitArt.enemy(boss,'cain','hit')+'">'+
++  '</div><canvas id="showCanvas"></canvas><div id="showOverlay"></div><strong id="showImpact" hidden></strong></div>'+
++  '<div class="show-controls"><span id="showStatus" role="status">4번 자리 · 눈 2 · 전투 결과에 영향 없음</span>'+
++  '<button type="button" id="showPlay">▶ 공격 시연 · '+settings.speed+'배속</button></div></section>';
++}
++async function playShowcase(){
++ const button=$('showPlay'),status=$('showStatus'),actor=$('showActor');
++ if(run.phase!=='complete'||!button||button.disabled)return;
++ button.disabled=true;
++ button.textContent='시연 중…';
++ showcaseOwner=button;
++ try{
++  const unit=run.evolution.unit;
++  // A fixed seed keeps Cain alive for the full impact, including grouped bonuses.
++  const demo=E.createRun(123);
++  demo.stage=10;
++  demo.order=demo.order.filter(k=>k!==unit).concat(unit);
++  demo.evolution={unit};
++  E.roll(demo);
++  demo.dice.forEach((die,i)=>die.value=[1,3,5,2][i]);
++  const hit=E.calculate(demo).events.find(e=>e.slot===3&&e.unit===unit&&e.beat===1);
++  if(!hit)throw Error('전직 공격 이벤트 없음');
++  const badge=$('showImpact');
++  badge.hidden=true;
++  badge.textContent=showcaseImpact(demo,hit);
++  const [pose]=UnitArt.plans([hit]);
++  CombatFX.init({arena:$('showArena'),world:$('showWorld'),canvas:$('showCanvas'),overlay:$('showOverlay')});
++  CombatFX.unlock(settings.muted);
++  status.textContent=E.units[unit].evolution+' · '+hit.text;
++  await CombatFX.play(hit,{actor,targets:[$('showTarget')],pose,speed:settings.speed,muted:settings.muted,
++    onImpact(){
++     if(showcaseOwner!==button)return;
++     badge.hidden=false;
++     status.textContent=hit.text+' · '+E.units[unit].evoDesc.replace('전직 특성 · ','');
++    }});
++ }catch(error){
++  console.error('전직 시연 오류',error);
++  status.textContent='시연을 불러오지 못했어요. 다시 시도해 주세요.';
++ }finally{
++  if(showcaseOwner===button){
++   actor.setAttribute('src',actor.dataset.idle);
++   button.textContent='↻ 다시보기 · '+settings.speed+'배속';
++   button.disabled=false;
++  }
++ }
++}
++function closeModal(){stopShowcase();$('modal').hidden=true;$('modalBox').innerHTML=''}
+ function carryLine(r){
+  if(!r.win||!['reward','complete'].includes(run.phase))return '';
+@@ -994,4 +1069,5 @@
+ }
+ function renderModal(){
++ stopShowcase();
+  const phase=run.phase,result=run.lastResult;
+  if(phase==='prep'){closeModal();return}
+@@ -1010,9 +1086,10 @@
+   html='<h2 class="modal-title" id="modalTitle" style="color:#f0a0a0">돌격 실패</h2><p class="modal-sub">하트 1개 소모 · 남은 하트 '+run.hearts+'개 · 같은 웨이브 재도전</p>'+stats(result)+modalMerit(result)+honors(result)+'<p class="modal-sub">주사위 면과 각인, 유물을 유지하며 마왕 게이지에 복수 보정이 적용됩니다.</p><button id="retry" class="wide-action">'+run.stage+'웨이브 재도전</button>';
+  }else if(phase==='complete'){
+-  const ev=run.evolution,u=E.units[ev.unit];html='<h2 class="modal-title" id="modalTitle">스테이지 1 클리어</h2><p class="modal-sub">10웨이브를 모두 돌파했습니다.</p>'+stats(result)+honors(result)+'<h3 class="modal-section">누적 공적 1위 · 전직</h3><div class="evolution-card"><img src="'+art(u.art)+'" alt="'+u.name+'"><div><div style="color:#c5b5d8;font-size:13px">'+u.name+' · '+(run.promotion?.unit===ev.unit?'전직 유지':'최종 전직')+'</div><h3>'+escape(ev.name)+'</h3><p>'+escape(ev.desc)+'</p><p>누적 유효 공적 '+fmt(ev.merit)+'</p></div></div><p class="modal-sub">남은 하트 '+run.hearts+'개 · 이번 원정이 끝났습니다.</p><button class="wide-action" id="newRun">새 원정 시작</button><button class="secondary-action" id="inspect">최종 전장 및 공적 보기</button>';
++  const ev=run.evolution,u=E.units[ev.unit];html='<h2 class="modal-title" id="modalTitle">스테이지 1 클리어</h2><p class="modal-sub">10웨이브를 모두 돌파했습니다.</p>'+stats(result)+honors(result)+'<h3 class="modal-section">누적 공적 1위 · 전직</h3><div class="evolution-card"><img src="'+art(u.art)+'" alt="'+u.name+'"><div><div style="color:#c5b5d8;font-size:13px">'+u.name+' · '+(run.promotion?.unit===ev.unit?'전직 유지':'최종 전직')+'</div><h3>'+escape(ev.name)+'</h3><p>'+escape(ev.desc)+'</p><p>누적 유효 공적 '+fmt(ev.merit)+'</p></div></div>'+showcaseCard(ev.unit)+'<p class="modal-sub">남은 하트 '+run.hearts+'개 · 이번 원정이 끝났습니다.</p><button class="wide-action" id="newRun">새 원정 시작</button><button class="secondary-action" id="inspect">최종 전장 및 공적 보기</button>';
+  }else if(phase==='defeat'){
+   html='<h2 class="modal-title" id="modalTitle" style="color:#f0a0a0">마왕의 원정 종료</h2><p class="modal-sub">하트를 모두 잃었습니다 · '+run.stage+'웨이브 도달</p>'+stats(result)+modalMerit(result)+honors(result)+'<button class="wide-action" id="newRun">새 원정 시작</button><button class="secondary-action" id="inspect">최종 전장 보기</button>';
+  }
+  $('modalBox').innerHTML=html;$('modal').hidden=false;
++ if($('showPlay'))$('showPlay').onclick=playShowcase;
+  if(offer)bindOfferPanel();
+  if($('advance'))$('advance').onclick=()=>{if(E.advance(run)){closeModal();clearPicks();save();renderAll()}};
+@@ -1140,5 +1217,5 @@
+ $('volume').oninput=()=>{volume(Number($('volume').value)/100);save()};
+ volume(settings.volume);
+-CombatFX.init({arena:$('arena'),world:$('world'),canvas:$('fx-canvas'),overlay:$('fx-overlay')});
++CombatFX.init(fieldFX);
+ renderAll();save();
+ if(!phasePrep()){
+--- a/dist/index.html
++++ b/dist/index.html
+@@ -5,5 +5,5 @@
+ <meta name="color-scheme" content="dark"><title>나쁜 용사, 착한 마왕 · 왕좌의 역습</title>
+ <link rel="preload" as="image" href="art48/meadow.webp">
+-<link rel="stylesheet" href="style.css?v=021B80-red"><link rel="stylesheet" href="troops.css?v=021B79"><link rel="stylesheet" href="fx.css?v=020"><link rel="stylesheet" href="stage-light.css">
++<link rel="stylesheet" href="style.css?v=021B81"><link rel="stylesheet" href="troops.css?v=021B79"><link rel="stylesheet" href="fx.css?v=020"><link rel="stylesheet" href="stage-light.css">
+ <link rel="stylesheet" href="cutin.css?v=021B78"></head>
+ <body>
+@@ -15,5 +15,5 @@
+  <div id="procZone" aria-live="polite"></div><canvas id="fx-canvas"></canvas><div id="fx-overlay"></div>
+  <header class="stage">
+-  <div class="chapter-line"><span id="chapter"></span><small>v0.21 · B80</small></div><h1 id="stageName"></h1>
++  <div class="chapter-line"><span id="chapter"></span><small>v0.21 · B81</small></div><h1 id="stageName"></h1>
+   <div id="effects">
+    <div class="effect-buttons" role="group" aria-label="현재 효과">
+@@ -135,4 +135,4 @@
+ </div>
+ <div id="toast" aria-live="polite"></div>
+-<script src="engine.js?v=021B62"></script><script src="effect-data.js?v=021B62"></script><script src="sprites.js?v=021B79"></script><script src="cain.js?v=021B80"></script><script src="troops.js?v=021B79"></script><script src="dl-sfx-engine.js?v=021B76"></script><script src="sound.js?v=021B79"></script><script src="stage-light.js?v=021B76"></script><script src="fx.js?v=021B78"></script><script src="cutin.js?v=021B78"></script><script src="app.js?v=021B80"></script>
++<script src="engine.js?v=021B62"></script><script src="effect-data.js?v=021B62"></script><script src="sprites.js?v=021B79"></script><script src="cain.js?v=021B80"></script><script src="troops.js?v=021B79"></script><script src="dl-sfx-engine.js?v=021B76"></script><script src="sound.js?v=021B79"></script><script src="stage-light.js?v=021B81"></script><script src="fx.js?v=021B78"></script><script src="cutin.js?v=021B78"></script><script src="app.js?v=021B81"></script>
+ </body></html>
+--- a/dist/stage-light.js
++++ b/dist/stage-light.js
+@@ -28,5 +28,5 @@
+     clear();
+     shade?.remove();moon?.remove();field?.remove();
+-    world=arena.querySelector('#world');
++    world=arena.querySelector('#world')||arena.querySelector('#showWorld');
+     if(!world)return;
+     shade=layer(world,'tier-shade');
+--- a/dist/style.css
++++ b/dist/style.css
+@@ -644,2 +644,18 @@
+ .retry-tip strong{color:#ffd391}
+ .retry-tip div{color:#eee5fa;font-size:clamp(13px,1.04vw,15px);margin-top:3px}
++
++/* B81 · completed expedition rehearsal */
++.showcase{margin-top:8px;border:1px solid #926ba5;border-radius:8px;overflow:hidden;background:#171228}
++#showArena{position:relative;height:clamp(142px,21vh,220px);overflow:hidden;container-type:inline-size}
++#showWorld{position:absolute;inset:0;background:linear-gradient(90deg,#23162c88,transparent 40%,#23162c55),url(art48/meadow.webp) center 78%/cover}
++#showWorld img{position:absolute;top:52%;width:auto;transform-origin:center bottom;translate:-50% -50%;filter:drop-shadow(0 4px 5px #130c21b0)}
++#showActor{left:21%;height:min(102%,39cqw)}
++#showTarget{left:77%;height:min(87%,34cqw)}
++#showCanvas,#showOverlay,#showArena #tier-strike{clip-path:none}
++.show-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 12px;color:#e4cfef;font-size:14px;word-break:keep-all}
++#showPlay{padding:7px 16px;color:#ffdea1;background:#422845;border:1px solid #ce975c;border-radius:5px;font-weight:700}
++#showPlay:is(:hover,:focus-visible){background:#653857;outline:2px solid #ffecab}
++#showPlay:disabled{opacity:.75}
++#showArena #tier-shade{bottom:0}
++#showWorld img{z-index:2}
++#showImpact{position:absolute;top:5%;left:50%;translate:-50% 0;z-index:41;padding:4px 12px;background:#150e21ef;color:#ffe2a6;border:1px solid #c09c66;border-radius:6px;font-size:clamp(13px,2.6cqw,17px);white-space:nowrap}
