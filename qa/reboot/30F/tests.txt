@@ -1,0 +1,20 @@
+Node 24.24.0 / exit code
+node test-b86.cjs    0
+node test-b85.cjs    0
+node test-b84.cjs    0
+node test-repair83.cjs    0
+node test-b83.cjs    0
+node test-b82.cjs    0
+node test-b81.cjs    0
+node test-b80.cjs    0
+node test-app.cjs    0
+node test-engine.cjs    0
+node test-cain.cjs    0
+node test-fx.cjs    0
+node test-live-hit.cjs    0
+node test-sound.cjs    0
+node test-troops.cjs    0
+node test-expectation-current.cjs    0
+node test-stage30.cjs    0
+node test-enemy-art.cjs    0
+node test-single-rank.cjs    0
