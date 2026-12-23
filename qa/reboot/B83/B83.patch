@@ -1,0 +1,293 @@
+--- a/dist/app.js
++++ b/dist/app.js
+@@ -5,5 +5,24 @@
+ const clone=o=>JSON.parse(JSON.stringify(o)),escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function newSeed(){try{return crypto.getRandomValues(new Uint32Array(1))[0]}catch{return Date.now()>>>0}}
+-let run,settings={speed:1,muted:false};try{run=E.restore(localStorage.getItem(SAVE));settings={...settings,...JSON.parse(localStorage.getItem(PREF)||'{}')}}catch{}
++const BACKUP=SAVE+'-backup',ORIGINAL=SAVE+'-original';
++let raw=null,spare=null,offline=false,conflict=false,recovery=false,protect=false;
++let settings={speed:1,muted:false};
++try{
++ raw=localStorage.getItem(SAVE);
++ spare=localStorage.getItem(BACKUP);
++}catch{offline=true}
++try{
++ const pref=JSON.parse(localStorage.getItem(PREF)||'{}');
++ if(pref&&typeof pref==='object'&&!Array.isArray(pref))settings={...settings,...pref};
++}catch{}
++if(typeof settings.muted!=='boolean')settings.muted=false;
++function repairedAward(text,state){
++ if(state?.phase!=='complete')return false;
++ const old=JSON.parse(text).evolution;
++ return Object.keys(state.evolution).some(k=>old?.[k]!==state.evolution[k]);
++}
++let run=E.restore(raw);
++protect=repairedAward(raw,run);
++recovery=!run&&(raw!==null||spare!==null);
+ if(!Number.isFinite(settings.volume)||settings.volume<0||settings.volume>1)settings.volume=.28;
+ if(!run)run=E.createRun(newSeed());if(![1,2,4].includes(settings.speed))settings.speed=1;
+@@ -12,5 +31,5 @@
+ let record=0;
+ try{const n=Number(localStorage.getItem(RECORD));if(Number.isFinite(n)&&n>0)record=n}catch{}
+-record=Math.max(record,...run.history.map(h=>Number(h.peak)||0));
++
+ const isPromoted=k=>run.stage>5&&E.promoted(run)===k;
+ const nameOf=k=>isPromoted(k)?E.units[k].evolution:E.units[k].name;
+@@ -18,5 +37,71 @@
+ let guideSeen=false;
+ try{guideSeen=localStorage.getItem(GUIDE_KEY)==='1'}catch{}
+-const save=()=>{try{localStorage.setItem(SAVE,E.serialize(run));localStorage.setItem(PREF,JSON.stringify(settings));if(record)localStorage.setItem(RECORD,String(record))}catch(e){toast('저장 공간을 사용할 수 없어 이번 원정은 새로고침 시 유실될 수 있습니다.')}};
++// Never promote unreadable data to the last-good slot. Each original must be
++// readable back byte-for-byte before replacing a damaged primary or backup.
++function put(key,value){
++ if(localStorage.getItem(key)===value)return;
++ localStorage.setItem(key,value);
++ if(localStorage.getItem(key)!==value)throw Error('save verification failed');
++}
++function preserve(value){
++ if(value===null)return;
++ for(let i=1;i<=32;i++){
++  const key=i===1?ORIGINAL:ORIGINAL+'-'+i;
++  const found=localStorage.getItem(key);
++  if(found===value)return;
++  if(found===null){put(key,value);return}
++ }
++ throw Error('original archive full');
++}
++function saveWarning(message,retry=false){
++ $('saveNotice').hidden=false;
++ $('saveMessage').textContent=message;
++ $('saveRetry').hidden=!retry;
++}
++function unchanged(){
++ if(localStorage.getItem(SAVE)===raw&&localStorage.getItem(BACKUP)===spare)return true;
++ conflict=true;
++ saveWarning('다른 탭에서 기록이 바뀌어 저장을 멈췄어요. 새로고침하면 그 기록을 불러와요.');
++ return false;
++}
++function writeRun(state,rescue=false){
++ const next=E.serialize(state);
++ if(!E.restore(next))throw Error('invalid snapshot');
++ if(!unchanged())return false;
++ if(rescue||protect)preserve(raw);
++ // A fresh launch also gets a safety copy. A settings-only save never
++ // rotates a healthy backup. Rescue retains the selected checkpoint.
++ const previous=E.restore(spare);
++ if(!rescue&&(!previous||(!protect&&raw!==null&&raw!==next))){
++  if(spare!==null&&(!previous||repairedAward(spare,previous)))preserve(spare);
++  const prior=protect||raw===null?next:raw;
++  put(BACKUP,prior);
++  spare=prior;
++ }
++ if(!unchanged())return false;
++ put(SAVE,next);
++ raw=next;protect=false;
++ return true;
++}
++function save(){
++ if(recovery||conflict)return false;
++ if(offline){saveWarning('저장 안 됨 · 이 탭에서 진행한 내용은 새로고침하면 사라져요.');return false}
++ try{
++  if(!writeRun(run))return false;
++  put(PREF,JSON.stringify(settings));
++  if(record)put(RECORD,String(Math.max(record,Number(localStorage.getItem(RECORD))||0)));
++  $('saveNotice').hidden=true;
++  return true;
++ }catch{
++  saveWarning('저장을 마치지 못했어요. 탭을 닫지 말고 저장 공간과 권한을 확인해 주세요.',true);
++  return false;
++ }
++}
++$('saveRetry').onclick=()=>{if(save())toast('현재 원정을 저장했어요.')};
++globalThis.addEventListener?.('storage',e=>{
++ if((e.key===SAVE||e.key===BACKUP||e.key===null)&&!offline){
++  try{unchanged()}catch{saveWarning('저장 공간에 접근할 수 없어요.',true)}
++ }
++});
+ const rolled=()=>run.dice.every(d=>d.value!==null);
+ const phasePrep=()=>run.phase==='prep';
+@@ -24,5 +109,5 @@
+ function dismissForecast(){if(forecastMessage){$('toast').classList.remove('visible');forecastMessage=false}}
+ function toast(s,ms=2400){forecastMessage=false;$('toast').textContent=s;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),ms)}
+-function canChange(){return !busy&&phasePrep()}
++function canChange(){return !recovery&&!busy&&phasePrep()}
+ let gearPick=null;
+ function clearPicks(){slotPick=dicePick=-1;gearPick=null}
+@@ -1163,5 +1248,5 @@
+  $('guide').hidden=false;$('arena').inert=true;$('guideDone').focus();
+  guideSeen=true;
+- try{localStorage.setItem(GUIDE_KEY,'1')}catch{}
++ try{if(!offline)localStorage.setItem(GUIDE_KEY,'1')}catch{}
+ }
+ function closeGuide(){
+@@ -1275,8 +1360,62 @@
+ volume(settings.volume);
+ CombatFX.init(fieldFX);
+-renderAll();save();
+-if(!phasePrep()){
+- const r=run.lastResult;
+- if(r){setMult(r.peak);$('log').innerHTML='';for(const ev of r.events||[])addLog(ev);updateHP({hp:r.hp,shields:r.shields,armor:r.events?.at(-1)?.armor,finale:r.win},r.win,true)}
+- renderModal()
++function launchRun(){
++ record=run.history.reduce((best,h)=>Math.max(best,h.peak),record);
++ renderAll();
++ if(!phasePrep()){
++  const r=run.lastResult;
++  if(r){setMult(r.peak);$('log').innerHTML='';for(const ev of r.events||[])addLog(ev);updateHP({hp:r.hp,shields:r.shields,armor:r.events?.at(-1)?.armor,finale:r.win},r.win,true)}
++  renderModal();
++ }
++}
++function recoveryPanel(){
++ recovery=true;
++ const backup=E.restore(spare);
++ const phase={prep:'전투 준비',reward:'승리 보상',retry:'재도전',complete:'클리어',defeat:'원정 종료'};
++ $('modal').hidden=false;
++ $('arena').inert=true;
++ const title=raw===null?'이전 원정이 남아 있어요':'저장 기록을 읽지 못했어요';
++ $('modalBox').innerHTML='<h2 class="modal-title" id="modalTitle">'+title+'</h2>'+
++  '<p class="modal-sub" id="recoveryText" role="status">'+(raw===null?'백업을 확인한 후 선택해 주세요.':'기존 기록은 그대로예요. 선택하면 원본을 따로 보관한 뒤 진행해요.')+'</p>'+
++  (backup?'<div class="recovery-info"><strong>이전 백업 · '+backup.stage+'웨이브</strong><span>'+phase[backup.phase]+' · 하트 '+backup.hearts+'개</span></div>'+
++   '<button class="wide-action" id="recoverBackup">백업으로 이어하기</button>':'<p class="modal-sub">불러올 수 있는 백업이 없어요.</p>')+
++  '<button class="wide-action secondary" id="recoverNew">새 원정 시작</button>'+
++  '<div class="book-buttons">'+(raw!==null?'<button id="saveOriginal">원본 파일 받기</button>':'')+
++  '<button id="recoverGuest">저장 없이 플레이</button></div>';
++ function choose(candidate,guest=false){
++  if(!recovery)return;
++  if(!guest){
++   try{
++    if(conflict||offline||!writeRun(candidate,true)){
++     $('recoveryText').textContent='기록을 안전하게 교체할 수 없어요. 새로고침해 다시 확인해 주세요.';
++     return;
++    }
++   }catch{
++    $('recoveryText').textContent='복구를 마치지 못했어요. 저장 공간을 확인하거나 저장 없이 플레이하세요.';
++    return;
++   }
++  }else{offline=true;conflict=false}
++  run=candidate;recovery=false;
++  $('arena').inert=false;
++  closeModal();launchRun();
++  if(guest)save();
++  else toast(candidate===backup?'이전 백업을 불러왔어요.':'새 원정을 시작했어요.');
++ }
++ if(backup)$('recoverBackup').onclick=()=>choose(backup);
++ $('recoverNew').onclick=()=>choose(E.createRun(newSeed()));
++ $('recoverGuest').onclick=()=>choose(E.createRun(newSeed()),true);
++ if($('saveOriginal'))$('saveOriginal').onclick=()=>{
++  const a=document.createElement('a');
++  const url=URL.createObjectURL(new Blob([raw],{type:'application/octet-stream'}));
++  a.download='DemonLord-original.json';a.href=url;a.click();
++  setTimeout(()=>URL.revokeObjectURL(url),30000);
++ };
++ $('modalTitle').setAttribute('tabindex','-1');
++ $('modalTitle').focus();
++}
++if(recovery)recoveryPanel();
++else{
++ const repaired=protect;
++ launchRun();
++ if(save()&&repaired)toast('완료 기록과 누적 공적으로 전직을 복구했어요. 원본도 따로 보관했어요.',5200);
+ }
+--- a/dist/engine.js
++++ b/dist/engine.js
+@@ -1210,8 +1210,47 @@
+ }
+ function serialize(run){return JSON.stringify(run)}
++// Loaded records are displayed immediately. Validate them without replaying a
++// fight or deriving rewards from the current balance of a historical encounter.
++const savedUnit=k=>typeof k==='string'&&Object.hasOwn(units,k);
++const savedAmount=n=>Number.isFinite(n)&&n>=0;
++const savedMerit=m=>m&&Object.keys(m).length===4&&Object.keys(units).every(k=>savedAmount(m[k]));
++function validSavedResult(r){
++ const a=r.lastResult;
++ if(r.phase==='prep')return a==null;
++ const victory=r.phase==='complete'||r.phase==='reward';
++ if(!a||a.win!==victory||a.stage!==r.stage||!savedMerit(a.merit)||!savedAmount(a.peak))return false;
++ if(!Array.isArray(a.hp)||!a.hp.length||!a.hp.every(savedAmount)||a.hp.every(n=>!n)!==victory)return false;
++ if(a.shields!=null&&(!Array.isArray(a.shields)||!a.shields.every(savedAmount)))return false;
++ const details=arr=>arr==null||Array.isArray(arr)&&arr.every(x=>x&&typeof x.text==='string');
++ return Array.isArray(a.events)&&a.events.length>0&&a.events.every(e=>
++  e&&(e.kind==='lord'||savedUnit(e.unit))&&details(e.bonuses)&&details(e.spentImprints));
++}
++function restoreAward(r){
++ if(r.phase!=='complete')return r.evolution==null;
++ const last=r.history.at(-1),result=r.lastResult;
++ if(r.stage!==10||!last?.win||last.stage!==10||!savedMerit(last.merit))return false;
++ const keys=Object.keys(units);
++ if(keys.some(k=>last.merit[k]!==result.merit[k]||r.merit[k]<last.merit[k]))return false;
++ const earned=award(r.merit),ev=r.evolution;
++ if(!(earned.merit>0)||savedUnit(ev?.unit)&&ev.unit!==earned.unit)return false;
++ // Preserve the original descriptions on intact v0.14–0.19 cards.
++ const oldDesc={D:'전직 특성 · 기본 연발 +1발',F:'전직 특성 · 심연 일격 후 55% 피해 충격파'};
++ if(ev?.unit===earned.unit&&ev.name===earned.name&&ev.merit===earned.merit&&
++    (ev.desc===earned.desc||typeof ev.desc==='string'&&ev.desc===oldDesc[earned.unit]))return true;
++ // Full campaigns have a second independent copy of every winning score.
++ // Ignore retries just as resolve() does. A short checkpoint may start mid-run.
++ const wins=r.history.filter(h=>h.win);
++ if(wins.length>10||wins.some((h,i)=>h.stage!==11-wins.length+i||!savedMerit(h.merit)))return false;
++ for(const k of keys){
++  const known=wins.reduce((sum,h)=>sum+h.merit[k],0);
++  if(wins.length===10?known!==r.merit[k]:known>r.merit[k])return false;
++ }
++ r.evolution=earned;
++ return true;
++}
+ function restore(str){
+  try{
+   const r=typeof str==='string'?JSON.parse(str):clone(str);
+-  if(!r||r.version!==VERSION||!Number.isInteger(r.stage)||r.stage<1||r.stage>10||!['prep','reward','retry','complete','defeat'].includes(r.phase)||!Number.isInteger(r.hearts)||r.hearts<0||r.hearts>3||!Number.isInteger(r.seed)||!Array.isArray(r.order)||r.order.length!==4||new Set(r.order).size!==4||r.order.some(k=>!units[k])||!Array.isArray(r.dice)||r.dice.length!==4||new Set(r.dice.map(d=>d.id)).size!==4||r.dice.some(d=>!canIndex(d.id)||!Array.isArray(d.faces)||d.faces.length!==6||d.faces.some(n=>!Number.isInteger(n)||n<1||n>6)||(d.value!==null&&(!Number.isInteger(d.value)||d.value<1||d.value>6)))||!Array.isArray(r.relics)||r.relics.some(k=>!relics[k])||!Array.isArray(r.history)||!r.merit||!Array.isArray(r.rewards)||!Number.isFinite(r.gauge)||r.gauge<0||r.gauge>100)return null;
++  if(!r||r.version!==VERSION||!Number.isInteger(r.stage)||r.stage<1||r.stage>10||!['prep','reward','retry','complete','defeat'].includes(r.phase)||!Number.isInteger(r.hearts)||r.hearts<0||r.hearts>3||!Number.isInteger(r.seed)||!Array.isArray(r.order)||r.order.length!==4||new Set(r.order).size!==4||!r.order.every(savedUnit)||!Array.isArray(r.dice)||r.dice.length!==4||new Set(r.dice.map(d=>d.id)).size!==4||r.dice.some(d=>!canIndex(d.id)||!Array.isArray(d.faces)||d.faces.length!==6||d.faces.some(n=>!Number.isInteger(n)||n<1||n>6)||(d.value!==null&&(!Number.isInteger(d.value)||d.value<1||d.value>6)))||!Array.isArray(r.relics)||r.relics.some(k=>typeof k!=='string'||!Object.hasOwn(relics,k))||!Array.isArray(r.history)||!r.merit||!Array.isArray(r.rewards)||!Number.isFinite(r.gauge)||r.gauge<0||r.gauge>100)return null;
+   if(!('gear' in r)){
+   r.gear=emptyGear();r.offers=[];r.echo=null;
+@@ -1232,5 +1271,14 @@
+  // Keep an earned mid-run promotion from older saves. History alone never grants one.
+  if(!('promotion' in r))r.promotion=null;
+- if(r.promotion&&!Object.hasOwn(units,r.promotion.unit))return null;
++ if(r.promotion!=null&&!savedUnit(r.promotion.unit))return null;
++ if(![r.attempt,r.rollCounter,r.rerolls].every(n=>Number.isInteger(n)&&n>=0&&n<=2)||typeof r.useGauge!=='boolean')return null;
++ // A throw assigns all four eyes together. No intermediate animation is saved.
++ if(r.dice.some(d=>d.value===null)&&(r.phase!=='prep'||r.dice.some(d=>d.value!==null)))return null;
++ if(!savedMerit(r.merit)||r.history.some(h=>!h||typeof h.win!=='boolean'||!savedAmount(h.peak)))return null;
++ if((r.hearts===0)!==(r.phase==='defeat')||r.phase==='reward'&&r.stage===10)return null;
++ if(r.rewards.length&&(r.phase!=='reward'||r.rewards.some(x=>!x||!canIndex(x.dieId)||
++    !Number.isInteger(x.faceIndex)||x.faceIndex<0||x.faceIndex>5||!Number.isInteger(x.to)||x.to<1||x.to>6||
++    r.dice.find(d=>d.id===x.dieId).faces[x.faceIndex]!==x.from)))return null;
++ if(!validSavedResult(r)||!restoreAward(r))return null;
+  return r;
+  }catch(e){return null;}
+--- a/dist/index.html
++++ b/dist/index.html
+@@ -5,5 +5,5 @@
+ <meta name="color-scheme" content="dark"><title>나쁜 용사, 착한 마왕 · 왕좌의 역습</title>
+ <link rel="preload" as="image" href="art48/meadow.webp">
+-<link rel="stylesheet" href="style.css?v=021B82"><link rel="stylesheet" href="troops.css?v=021B79"><link rel="stylesheet" href="fx.css?v=020"><link rel="stylesheet" href="stage-light.css">
++<link rel="stylesheet" href="style.css?v=021B83"><link rel="stylesheet" href="troops.css?v=021B79"><link rel="stylesheet" href="fx.css?v=020"><link rel="stylesheet" href="stage-light.css">
+ <link rel="stylesheet" href="cutin.css?v=021B78"></head>
+ <body>
+@@ -15,5 +15,5 @@
+  <div id="procZone" aria-live="polite"></div><canvas id="fx-canvas"></canvas><div id="fx-overlay"></div>
+  <header class="stage">
+-  <div class="chapter-line"><span id="chapter"></span><small>v0.21 · B82</small></div><h1 id="stageName"></h1>
++  <div class="chapter-line"><span id="chapter"></span><small>v0.21 · B83</small></div><h1 id="stageName"></h1>
+   <div id="effects">
+    <div class="effect-buttons" role="group" aria-label="현재 효과">
+@@ -134,5 +134,6 @@
+  </div>
+ </div>
++<div id="saveNotice" role="alert" hidden><span id="saveMessage"></span><button type="button" id="saveRetry" hidden>다시 저장</button></div>
+ <div id="toast" aria-live="polite"></div>
+-<script src="engine.js?v=021B62"></script><script src="effect-data.js?v=021B62"></script><script src="sprites.js?v=021B79"></script><script src="cain.js?v=021B80"></script><script src="troops.js?v=021B79"></script><script src="dl-sfx-engine.js?v=021B76"></script><script src="sound.js?v=021B79"></script><script src="stage-light.js?v=021B81"></script><script src="fx.js?v=021B78"></script><script src="cutin.js?v=021B78"></script><script src="app.js?v=021B82"></script>
++<script src="engine.js?v=021B83"></script><script src="effect-data.js?v=021B62"></script><script src="sprites.js?v=021B79"></script><script src="cain.js?v=021B80"></script><script src="troops.js?v=021B79"></script><script src="dl-sfx-engine.js?v=021B76"></script><script src="sound.js?v=021B79"></script><script src="stage-light.js?v=021B81"></script><script src="fx.js?v=021B78"></script><script src="cutin.js?v=021B78"></script><script src="app.js?v=021B83"></script>
+ </body></html>
+--- a/dist/style.css
++++ b/dist/style.css
+@@ -667,2 +667,9 @@
+ #showStatus{flex:1 1 230px;line-height:1.35}
+ .show-buttons button{min-height:36px}
++/* Storage notices stay visible if a combat toast replaces the last message. */
++#saveNotice:not([hidden]){position:fixed;top:6px;left:50%;translate:-50% 0;z-index:170;display:flex;align-items:center;gap:10px;width:max-content;max-width:94vw;border:1px solid #e1aa64;border-radius:7px;background:#221629;color:#ffe1b1;font-size:14px;line-height:1.4;padding:7px 14px;box-shadow:0 4px 14px #090614aa}
++#saveRetry{flex:none;font-weight:700;color:white;text-decoration:underline;text-underline-offset:3px}
++.recovery-info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px;margin:16px 0 6px;background:#171328;border:1px solid #705a87;border-radius:8px;color:#e1d5ef}
++.recovery-info strong{color:#ffda98}
++#recoverNew{background:#302841;color:#f6e4ff;border:1px solid #8d77aa}
++#modalBox:has(#recoverNew) .book-buttons{flex-wrap:wrap}

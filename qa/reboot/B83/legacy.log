@@ -1,0 +1,6 @@
+B82 / B83 restore parity, historical campaigns, seeds 1001–1012
+PASS v0.14 7cb7d154ff13c70139b844bcb6b678e69936f04d 369 matching restores
+PASS v0.16 0885a5055adc92bf2624b4dcc8505bb977d1ad32 399 matching restores
+PASS v0.19 ad3f65bc2a21b3436dec45304aca3ea0150c544e 363 matching restores
+PASS v0.21 b9b2e8dc8e56c3027c37f9a5ace06f3f2d355d62 414 matching restores
+PASS 1545 matching restores across 48 historical campaigns
