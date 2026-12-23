@@ -9,3 +9,8 @@ qa/reboot/B86/UI-HIT-PROPOSAL.md와 이후 승인·시안부터 확인한다. �
 시안·레이아웃·격리된 UI 프로토타입. 05와 콜아웃 위치를 조율한다. 승인 전 실제 아트·화면 교체 금지.
 
 결과·검증·수신·인계 없음. [운영 규칙](../README.md)에 따라 시작 시 기록 추가.
+
+## R86-04-001 · 진행 중 · 2026-12-24 KST
+- 팀 브랜치: codex/reboot-team-04-art. B86 ZIP 검증 및 기존 제안 재사용, 3 PC 해상도 격리 평가. 공용 소스/아트/밸런스/공개판 변경 없음.
+- 00 작업 배정 수신. 05에는 기존 콜아웃과 HUD 상단 영역 충돌 후보, 타격 시각 보존 조건을 검사 후 인계 예정. 승인되지 않은 UI 적용은 보류.
+- [팀 요구 추적](https://github.com/Lozii256/demon-lord/blob/codex/reboot-team-04-art/qa/reboot/teams/04-art/TASKS.md).
