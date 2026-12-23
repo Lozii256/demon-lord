@@ -1,0 +1,4 @@
+PASS: all four winning seats, opening HP and field tip, live casualties and silent result restore.
+Guide persistence, minimal stage intel, seat attacks and current-hand UI passed.
+{ winSeed: 1001, lossSeed: 1047, lossStage: 10 }
+PASS: Space blocked on focused result actions, opening HUD, real x300/x500 final blows, all 10 stages through real app handlers, 22 attempts across campaigns; 100 engraving combinations + 20 legacy entries, duplicate options, 5 complete sets, corrected dice, carry, legacy draft, swap, reload, roll/pips, order and dice swap, reroll, gauge, upgrade, modal, retry, defeat, final, reset and save/reload; 159 unique static IDs, 46 verified local asset paths. DOM/FX mocked; not browser visual or sound testing.

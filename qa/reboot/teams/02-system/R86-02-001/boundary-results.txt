@@ -1,0 +1,17 @@
+[{"seed":1000,"stage":20,"phase":"complete","hearts":3,"priorPromotion":"F","finalAward":"V","sha256":"05f4826d87944714df26df4f3a395dafd6020f22500e6ed072058133163c8ce0","gateSha256":"0b033605574b7b2a3f1d99641ddf173feacaebc2dfb240abe28311d1fcd4e2a0"},{"seed":1002,"stage":20,"phase":"defeat","hearts":0,"priorPromotion":"S","finalAward":null,"sha256":"13b1f21b3b25f0497284fbc10ef51bcf4e91840d3932edceb3ded5711868812e","gateSha256":"1950ea93a55c958fb0697bab590b1e9a038220637f8069a1fbc32352426bc44b"},{"seed":1003,"stage":20,"phase":"complete","hearts":1,"priorPromotion":"S","finalAward":"S","sha256":"deb95c4f32b64f098b41f2082051db1af38545eaf5333014ff2593d15b6d37c6","gateSha256":"362bae15d1b0bf74af9bd04af68f079feb0f2786644b0677972806ed723b3e18"}]
+✔ 20F real clear/defeat terminal states reject progression; exact snapshot unchanged (39.356803ms)
+✔ 21F and later injected saves are rejected on both object and string paths (81.292408ms)
+✔ 21F fake history, 20F reward bypass and forged promotion cannot restore (12.528152ms)
+✔ inherited 10F promotion, 20F award and four-unit resources survive repeated restore (5.419998ms)
+✔ 20F result UI does not offer stage 3; inspect and start do not change save (337.109712ms)
+✔ future incompatible save is preserved byte-for-byte on explicit 20F backup recovery (82.407641ms)
+✔ invalid future primary and backup: guest expedition never overwrites either (85.722312ms)
+✔ diagnostic: merely relaxing save cap would route forged 21F to Adel and break tactics (1.33574ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1287.001435
