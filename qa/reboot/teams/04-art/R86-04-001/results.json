@@ -1,0 +1,801 @@
+{
+  "scope": "single impact geometry model; no browser/real timed overlay; no player test",
+  "fights": 343,
+  "events": 3067,
+  "outcomeChecks": 343,
+  "eventChecks": 3067,
+  "metrics": [
+    {
+      "aggregate": {
+        "width": 1280,
+        "height": 720,
+        "events": 3067,
+        "oldWithinEventOverlap": 0,
+        "newWithinEventOverlap": 0,
+        "newOutOfSafe": 0,
+        "newRailOverflow": 0,
+        "newFieldOverlap": 0,
+        "newOutOfBounds": 0,
+        "valuePreservationChecks": 3067
+      },
+      "entries": [
+        {
+          "id": "four-target",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 935,
+            "fieldSizes": [
+              13,
+              64,
+              16
+            ],
+            "popupMin": 19
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 490,
+            "fieldSizes": [
+              40,
+              43,
+              48
+            ],
+            "popupMin": 35
+          }
+        },
+        {
+          "id": "boss",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 935,
+            "fieldSizes": [
+              13,
+              60,
+              16
+            ],
+            "popupMin": 35
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 490,
+            "fieldSizes": [
+              40,
+              43,
+              48
+            ],
+            "popupMin": 39
+          }
+        },
+        {
+          "id": "adel",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 935,
+            "fieldSizes": [
+              13,
+              64,
+              16
+            ],
+            "popupMin": 35
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 490,
+            "fieldSizes": [
+              40,
+              43,
+              48
+            ],
+            "popupMin": 39
+          }
+        },
+        {
+          "id": "critical",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 935,
+            "fieldSizes": [
+              13,
+              38,
+              16
+            ],
+            "popupMin": 25
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 490,
+            "fieldSizes": [
+              40,
+              43,
+              48
+            ],
+            "popupMin": 34
+          }
+        },
+        {
+          "id": "real-finish",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 935,
+            "fieldSizes": [
+              13,
+              64,
+              16
+            ],
+            "popupMin": 35
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 490,
+            "fieldSizes": [
+              40,
+              43,
+              48
+            ],
+            "popupMin": 39
+          }
+        },
+        {
+          "id": "stress-4digits",
+          "before": {
+            "overlaps": 6,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 935,
+            "fieldSizes": [
+              13,
+              60,
+              16
+            ],
+            "popupMin": 19
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 490,
+            "fieldSizes": [
+              40,
+              43,
+              48
+            ],
+            "popupMin": 35
+          }
+        },
+        {
+          "id": "stress-8digits",
+          "before": {
+            "overlaps": 6,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 935,
+            "fieldSizes": [
+              13,
+              60,
+              16
+            ],
+            "popupMin": 19
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 490,
+            "fieldSizes": [
+              40,
+              43,
+              48
+            ],
+            "popupMin": 35
+          }
+        },
+        {
+          "id": "stress-10digits",
+          "before": {
+            "overlaps": 6,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 935,
+            "fieldSizes": [
+              13,
+              60,
+              16
+            ],
+            "popupMin": 19
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 490,
+            "fieldSizes": [
+              40,
+              43,
+              48
+            ],
+            "popupMin": 31
+          }
+        }
+      ]
+    },
+    {
+      "aggregate": {
+        "width": 1600,
+        "height": 900,
+        "events": 3067,
+        "oldWithinEventOverlap": 0,
+        "newWithinEventOverlap": 0,
+        "newOutOfSafe": 0,
+        "newRailOverflow": 0,
+        "newFieldOverlap": 0,
+        "newOutOfBounds": 0,
+        "valuePreservationChecks": 3067
+      },
+      "entries": [
+        {
+          "id": "four-target",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1168,
+            "fieldSizes": [
+              17,
+              80,
+              20
+            ],
+            "popupMin": 24
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 612,
+            "fieldSizes": [
+              50,
+              54,
+              60
+            ],
+            "popupMin": 44
+          }
+        },
+        {
+          "id": "boss",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1168,
+            "fieldSizes": [
+              17,
+              75,
+              20
+            ],
+            "popupMin": 44
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 612,
+            "fieldSizes": [
+              50,
+              54,
+              60
+            ],
+            "popupMin": 49
+          }
+        },
+        {
+          "id": "adel",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1168,
+            "fieldSizes": [
+              17,
+              80,
+              20
+            ],
+            "popupMin": 44
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 612,
+            "fieldSizes": [
+              50,
+              54,
+              60
+            ],
+            "popupMin": 49
+          }
+        },
+        {
+          "id": "critical",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1168,
+            "fieldSizes": [
+              17,
+              48,
+              20
+            ],
+            "popupMin": 31
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 612,
+            "fieldSizes": [
+              50,
+              54,
+              60
+            ],
+            "popupMin": 43
+          }
+        },
+        {
+          "id": "real-finish",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1168,
+            "fieldSizes": [
+              17,
+              80,
+              20
+            ],
+            "popupMin": 44
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 612,
+            "fieldSizes": [
+              50,
+              54,
+              60
+            ],
+            "popupMin": 49
+          }
+        },
+        {
+          "id": "stress-4digits",
+          "before": {
+            "overlaps": 6,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1168,
+            "fieldSizes": [
+              17,
+              75,
+              20
+            ],
+            "popupMin": 24
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 612,
+            "fieldSizes": [
+              50,
+              54,
+              60
+            ],
+            "popupMin": 44
+          }
+        },
+        {
+          "id": "stress-8digits",
+          "before": {
+            "overlaps": 6,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1168,
+            "fieldSizes": [
+              17,
+              75,
+              20
+            ],
+            "popupMin": 24
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 612,
+            "fieldSizes": [
+              50,
+              54,
+              60
+            ],
+            "popupMin": 44
+          }
+        },
+        {
+          "id": "stress-10digits",
+          "before": {
+            "overlaps": 6,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1168,
+            "fieldSizes": [
+              17,
+              75,
+              20
+            ],
+            "popupMin": 24
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 612,
+            "fieldSizes": [
+              50,
+              54,
+              60
+            ],
+            "popupMin": 39
+          }
+        }
+      ]
+    },
+    {
+      "aggregate": {
+        "width": 1920,
+        "height": 1080,
+        "events": 3067,
+        "oldWithinEventOverlap": 0,
+        "newWithinEventOverlap": 0,
+        "newOutOfSafe": 0,
+        "newRailOverflow": 0,
+        "newFieldOverlap": 0,
+        "newOutOfBounds": 0,
+        "valuePreservationChecks": 3067
+      },
+      "entries": [
+        {
+          "id": "four-target",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1402,
+            "fieldSizes": [
+              20,
+              96,
+              24
+            ],
+            "popupMin": 28
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 735,
+            "fieldSizes": [
+              60,
+              65,
+              72
+            ],
+            "popupMin": 53
+          }
+        },
+        {
+          "id": "boss",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1402,
+            "fieldSizes": [
+              20,
+              91,
+              24
+            ],
+            "popupMin": 52
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 735,
+            "fieldSizes": [
+              60,
+              65,
+              72
+            ],
+            "popupMin": 59
+          }
+        },
+        {
+          "id": "adel",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1402,
+            "fieldSizes": [
+              20,
+              96,
+              24
+            ],
+            "popupMin": 52
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 735,
+            "fieldSizes": [
+              60,
+              65,
+              72
+            ],
+            "popupMin": 59
+          }
+        },
+        {
+          "id": "critical",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1402,
+            "fieldSizes": [
+              20,
+              58,
+              24
+            ],
+            "popupMin": 37
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 735,
+            "fieldSizes": [
+              60,
+              65,
+              72
+            ],
+            "popupMin": 51
+          }
+        },
+        {
+          "id": "real-finish",
+          "before": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1402,
+            "fieldSizes": [
+              20,
+              96,
+              24
+            ],
+            "popupMin": 52
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 735,
+            "fieldSizes": [
+              60,
+              65,
+              72
+            ],
+            "popupMin": 59
+          }
+        },
+        {
+          "id": "stress-4digits",
+          "before": {
+            "overlaps": 6,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1402,
+            "fieldSizes": [
+              20,
+              91,
+              24
+            ],
+            "popupMin": 28
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 735,
+            "fieldSizes": [
+              60,
+              65,
+              72
+            ],
+            "popupMin": 53
+          }
+        },
+        {
+          "id": "stress-8digits",
+          "before": {
+            "overlaps": 6,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1402,
+            "fieldSizes": [
+              20,
+              91,
+              24
+            ],
+            "popupMin": 28
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 735,
+            "fieldSizes": [
+              60,
+              65,
+              72
+            ],
+            "popupMin": 53
+          }
+        },
+        {
+          "id": "stress-10digits",
+          "before": {
+            "overlaps": 6,
+            "inbounds": true,
+            "zones": false,
+            "rail": false,
+            "fieldOverlap": 0,
+            "gaze": 1402,
+            "fieldSizes": [
+              20,
+              91,
+              24
+            ],
+            "popupMin": 28
+          },
+          "after": {
+            "overlaps": 0,
+            "inbounds": true,
+            "zones": true,
+            "rail": true,
+            "fieldOverlap": 0,
+            "gaze": 735,
+            "fieldSizes": [
+              60,
+              65,
+              72
+            ],
+            "popupMin": 47
+          }
+        }
+      ]
+    }
+  ]
+}

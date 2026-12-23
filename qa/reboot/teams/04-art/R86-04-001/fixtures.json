@@ -1,0 +1,541 @@
+[
+  {
+    "stage": 8,
+    "name": "왕좌의 수비대",
+    "boss": false,
+    "order": [
+      "S",
+      "D",
+      "V",
+      "F"
+    ],
+    "dice": [
+      6,
+      5,
+      5,
+      5
+    ],
+    "enemyNames": [
+      "중갑대장",
+      "정예 기사",
+      "정예 마도사",
+      "정예 병사"
+    ],
+    "art": [
+      "cain",
+      "paladin",
+      "bishop",
+      "cain"
+    ],
+    "maxHp": [
+      37913,
+      41912,
+      39913,
+      37913
+    ],
+    "hp": [
+      18744,
+      22595,
+      21960,
+      20309
+    ],
+    "seed": 1000,
+    "attempt": 0,
+    "index": 10,
+    "hits": 10,
+    "raw": 74043,
+    "eff": 74043,
+    "mult": 26.7,
+    "finale": false,
+    "action": "마력 폭발",
+    "proc": "",
+    "targets": 4,
+    "shift": false,
+    "big": true,
+    "pops": [
+      {
+        "id": 0,
+        "anchor": 0.599,
+        "value": 12877,
+        "tag": ""
+      },
+      {
+        "id": 1,
+        "anchor": 0.717,
+        "value": 12877,
+        "tag": ""
+      },
+      {
+        "id": 2,
+        "anchor": 0.835,
+        "value": 12877,
+        "tag": ""
+      },
+      {
+        "id": 3,
+        "anchor": 0.94,
+        "value": 12767,
+        "tag": ""
+      }
+    ],
+    "id": "four-target"
+  },
+  {
+    "stage": 10,
+    "name": "왕국의 용사 카인",
+    "boss": true,
+    "order": [
+      "S",
+      "D",
+      "V",
+      "F"
+    ],
+    "dice": [
+      2,
+      1,
+      5,
+      5
+    ],
+    "enemyNames": [
+      "왕국의 용사 카인"
+    ],
+    "art": [
+      "cain"
+    ],
+    "maxHp": [
+      73440
+    ],
+    "hp": [
+      0
+    ],
+    "seed": 1000,
+    "attempt": 0,
+    "index": 6,
+    "hits": 7,
+    "raw": 94827,
+    "eff": 73440,
+    "mult": 103.67,
+    "finale": true,
+    "action": "심연 폭발",
+    "proc": "검은 태양 ×35",
+    "targets": 1,
+    "shift": false,
+    "big": true,
+    "pops": [
+      {
+        "id": 0,
+        "anchor": 0.8125,
+        "value": 45912,
+        "tag": ""
+      }
+    ],
+    "id": "boss"
+  },
+  {
+    "stage": 20,
+    "name": "성채의 수호자 아델",
+    "boss": true,
+    "order": [
+      "S",
+      "D",
+      "V",
+      "F"
+    ],
+    "dice": [
+      6,
+      3,
+      5,
+      6
+    ],
+    "enemyNames": [
+      "성채의 수호자 아델"
+    ],
+    "art": [
+      "adel"
+    ],
+    "maxHp": [
+      92000
+    ],
+    "hp": [
+      0
+    ],
+    "seed": 1000,
+    "attempt": 0,
+    "index": 8,
+    "hits": 9,
+    "raw": 102449,
+    "eff": 92000,
+    "mult": 99.2,
+    "finale": true,
+    "action": "금지 마법",
+    "proc": "검은 태양 ×35",
+    "targets": 1,
+    "shift": false,
+    "big": true,
+    "pops": [
+      {
+        "id": 0,
+        "anchor": 0.8125,
+        "value": 40128,
+        "tag": ""
+      }
+    ],
+    "id": "adel"
+  },
+  {
+    "stage": 5,
+    "name": "기사의 방어선",
+    "boss": false,
+    "order": [
+      "S",
+      "D",
+      "V",
+      "F"
+    ],
+    "dice": [
+      5,
+      4,
+      3,
+      4
+    ],
+    "enemyNames": [
+      "왕국 기사대"
+    ],
+    "art": [
+      "knight"
+    ],
+    "maxHp": [
+      26000
+    ],
+    "hp": [
+      25954
+    ],
+    "seed": 1001,
+    "attempt": 0,
+    "index": 0,
+    "hits": 1,
+    "raw": 46,
+    "eff": 46,
+    "mult": 3.18,
+    "finale": false,
+    "action": "방어 파괴 1/4",
+    "proc": "도깨비 가면",
+    "targets": 1,
+    "shift": true,
+    "big": false,
+    "pops": [
+      {
+        "id": 0,
+        "anchor": 0.8125,
+        "value": 24,
+        "tag": "치명타"
+      }
+    ],
+    "id": "critical"
+  },
+  {
+    "stage": 1,
+    "name": "외곽 성문",
+    "boss": false,
+    "guard": true,
+    "order": [
+      "S",
+      "D",
+      "V",
+      "F"
+    ],
+    "dice": [
+      1,
+      6,
+      5,
+      3
+    ],
+    "enemyNames": [
+      "왕국 경비병",
+      "왕국 경비병"
+    ],
+    "art": [
+      "cain",
+      "cain"
+    ],
+    "maxHp": [
+      1800,
+      1800
+    ],
+    "hp": [
+      0,
+      0
+    ],
+    "seed": 1003,
+    "attempt": 0,
+    "index": 8,
+    "hits": 9,
+    "raw": 19451,
+    "eff": 3600,
+    "mult": 24.28,
+    "finale": true,
+    "action": "대검 강타",
+    "proc": "",
+    "targets": 2,
+    "shift": false,
+    "big": true,
+    "pops": [
+      {
+        "id": 0,
+        "anchor": 0.686,
+        "value": 8434,
+        "tag": ""
+      },
+      {
+        "id": 1,
+        "anchor": 0.88,
+        "value": 8434,
+        "tag": ""
+      }
+    ],
+    "id": "real-finish"
+  },
+  {
+    "stage": 8,
+    "name": "왕좌의 수비대",
+    "boss": false,
+    "order": [
+      "S",
+      "D",
+      "V",
+      "F"
+    ],
+    "dice": [
+      6,
+      5,
+      5,
+      5
+    ],
+    "enemyNames": [
+      "중갑대장",
+      "정예 기사",
+      "정예 마도사",
+      "정예 병사"
+    ],
+    "art": [
+      "cain",
+      "paladin",
+      "bishop",
+      "cain"
+    ],
+    "maxHp": [
+      37913,
+      41912,
+      39913,
+      37913
+    ],
+    "hp": [
+      18744,
+      22595,
+      21960,
+      20309
+    ],
+    "seed": 1000,
+    "attempt": 0,
+    "index": 10,
+    "hits": 123,
+    "raw": 99999,
+    "eff": 74043,
+    "mult": 999.99,
+    "finale": false,
+    "action": "마력 폭발",
+    "proc": "",
+    "targets": 4,
+    "shift": false,
+    "big": true,
+    "pops": [
+      {
+        "id": 0,
+        "anchor": 0.82,
+        "value": 9999,
+        "tag": "치명타"
+      },
+      {
+        "id": 1,
+        "anchor": 0.824,
+        "value": 9876,
+        "tag": "치명타"
+      },
+      {
+        "id": 2,
+        "anchor": 0.828,
+        "value": 9753,
+        "tag": "치명타"
+      },
+      {
+        "id": 3,
+        "anchor": 0.832,
+        "value": 9630,
+        "tag": "치명타"
+      }
+    ],
+    "id": "stress-4digits"
+  },
+  {
+    "stage": 8,
+    "name": "왕좌의 수비대",
+    "boss": false,
+    "order": [
+      "S",
+      "D",
+      "V",
+      "F"
+    ],
+    "dice": [
+      6,
+      5,
+      5,
+      5
+    ],
+    "enemyNames": [
+      "중갑대장",
+      "정예 기사",
+      "정예 마도사",
+      "정예 병사"
+    ],
+    "art": [
+      "cain",
+      "paladin",
+      "bishop",
+      "cain"
+    ],
+    "maxHp": [
+      37913,
+      41912,
+      39913,
+      37913
+    ],
+    "hp": [
+      18744,
+      22595,
+      21960,
+      20309
+    ],
+    "seed": 1000,
+    "attempt": 0,
+    "index": 10,
+    "hits": 123,
+    "raw": 999999999,
+    "eff": 74043,
+    "mult": 999.99,
+    "finale": false,
+    "action": "마력 폭발",
+    "proc": "",
+    "targets": 4,
+    "shift": false,
+    "big": true,
+    "pops": [
+      {
+        "id": 0,
+        "anchor": 0.82,
+        "value": 99999999,
+        "tag": "치명타"
+      },
+      {
+        "id": 1,
+        "anchor": 0.824,
+        "value": 99999876,
+        "tag": "치명타"
+      },
+      {
+        "id": 2,
+        "anchor": 0.828,
+        "value": 99999753,
+        "tag": "치명타"
+      },
+      {
+        "id": 3,
+        "anchor": 0.832,
+        "value": 99999630,
+        "tag": "치명타"
+      }
+    ],
+    "id": "stress-8digits"
+  },
+  {
+    "stage": 8,
+    "name": "왕좌의 수비대",
+    "boss": false,
+    "order": [
+      "S",
+      "D",
+      "V",
+      "F"
+    ],
+    "dice": [
+      6,
+      5,
+      5,
+      5
+    ],
+    "enemyNames": [
+      "중갑대장",
+      "정예 기사",
+      "정예 마도사",
+      "정예 병사"
+    ],
+    "art": [
+      "cain",
+      "paladin",
+      "bishop",
+      "cain"
+    ],
+    "maxHp": [
+      37913,
+      41912,
+      39913,
+      37913
+    ],
+    "hp": [
+      18744,
+      22595,
+      21960,
+      20309
+    ],
+    "seed": 1000,
+    "attempt": 0,
+    "index": 10,
+    "hits": 123,
+    "raw": 99999999999,
+    "eff": 74043,
+    "mult": 999.99,
+    "finale": false,
+    "action": "마력 폭발",
+    "proc": "",
+    "targets": 4,
+    "shift": false,
+    "big": true,
+    "pops": [
+      {
+        "id": 0,
+        "anchor": 0.82,
+        "value": 9999999999,
+        "tag": "치명타"
+      },
+      {
+        "id": 1,
+        "anchor": 0.824,
+        "value": 9999999876,
+        "tag": "치명타"
+      },
+      {
+        "id": 2,
+        "anchor": 0.828,
+        "value": 9999999753,
+        "tag": "치명타"
+      },
+      {
+        "id": 3,
+        "anchor": 0.832,
+        "value": 9999999630,
+        "tag": "치명타"
+      }
+    ],
+    "id": "stress-10digits"
+  }
+]

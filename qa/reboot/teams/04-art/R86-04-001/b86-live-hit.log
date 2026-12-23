@@ -1,0 +1,17 @@
+Live hits vs 0efba78de9483c5daa9f052354a4f3080a4c474e {
+  fights: 1432,
+  wins: 1405,
+  losses: 27,
+  truncated: 240,
+  discarded: 7726,
+  validContacts: 11195,
+  actualLord: 1,
+  skippedLord: 10,
+  noCredit: 1660,
+  openings: 9210,
+  awards: 10000,
+  oldDraws: 100000,
+  early: [ 237, 227, 495, 446 ]
+}
+
+Exit: 0
