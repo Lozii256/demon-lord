@@ -1,0 +1,136 @@
+--- a/dist/fx.js
++++ b/dist/fx.js
+@@ -1138,4 +1138,18 @@
+           if(ms<hitMs)drawHit(.06+.94*ms/hitMs);
+           if(ms<sweepMs)sweepFront(ms,pal,event.sweepCount);
++          // One continuous sweep across the formation, inside the existing tail.
++          if(cue?.greatsword&&finisher&&!reduced()){
++            const t=ms/Math.min(tailMs,205*speed);
++            if(t<1){
++              const a=(1-t*t)*(finale?.92:.62), span=Math.min(W*.29,H*.62);
++              const edge=span*(.42+.58*ease(Math.min(1,t*3)));
++              const x=to.x+dir*edge,y=to.y+edge*.29;
++              const left=to.x-dir*span*.38,top=to.y-span*.19;
++              line(left,top,x,y,pal.secondary,13-8*t,a*.37);
++              line(left,top,x,y,'#ffb443',5-3*t,a);
++              line(left,top,x,y,'#fff6d8',2,a);
++              crescent(to,dir===1?.48:Math.PI+.48,span*(.33+.18*t),pal.secondary,a*.72);
++            }
++          }
+           if(lingerMs&&!reduced()){
+             const fade=1-f;
+--- a/dist/sound.js
++++ b/dist/sound.js
+@@ -131,8 +131,28 @@
+     if(!short&&c.tier===5)play('rift',.26,.9,.016);
+   }
++  // Compress the wind-up only. Copy contact and decay sample-for-sample.
++  const shortSwings=new WeakMap();
++  function shortSwing(source,lead){
++    if(shortSwings.has(source))return shortSwings.get(source);
++    const cut=Math.round(lead*48000), n=230*48;
++    const out=audio.createBuffer(2,source.length-cut+n,48000);
++    for(let ch=0;ch<2;ch++){
++      const a=source.getChannelData(ch),b=out.getChannelData(ch);
++      for(let i=0;i<n;i++){
++        const x=i*cut/n,k=Math.floor(x);
++        b[i]=a[k]+(a[k+1]-a[k])*(x-k);
++      }
++      b.set(a.subarray(cut),n);
++    }
++    shortSwings.set(source,out);
++    return out;
++  }
+   function greatsword(cue,at,boomAt,pitch){
+-    const index=bladeIndex(cue),lead=bladePCM[index][0]/1000;
++    const index=bladeIndex(cue);let lead=bladePCM[index][0]/1000;
+     const voice=audio.createBufferSource(),level=audio.createGain();
+-    voice.buffer=bladeClip(index);
++    const original=bladeClip(index);
++    const compact=!cue.build&&cue.speed>=4&&lead>.230&&boomAt-audio.currentTime<lead;
++    voice.buffer=compact?shortSwing(original,lead):original;
++    if(compact)lead=.230;
+     // A late booking may trim the swing, never postpone the damage beat.
+     const start=Math.max(audio.currentTime,boomAt-lead);
+@@ -159,5 +179,5 @@
+     level.connect(bus());
+     voice.start(start,skip);accent(cue,boomAt,true);
+-    return {at,boomAt,tier:cue.tier,pitch,blade:index+1};
++    return {at,boomAt,tier:cue.tier,pitch,blade:index+1,lead,skip};
+   }
+ 
+--- a/dist/index.html
++++ b/dist/index.html
+@@ -5,6 +5,6 @@
+ <meta name="color-scheme" content="dark"><title>나쁜 용사, 착한 마왕 · 왕좌의 역습</title>
+ <link rel="preload" as="image" href="art48/meadow.webp">
+-<link rel="stylesheet" href="style.css?v=021B77"><link rel="stylesheet" href="troops.css?v=020"><link rel="stylesheet" href="fx.css?v=020"><link rel="stylesheet" href="stage-light.css">
+-<link rel="stylesheet" href="cutin.css?v=021B77"></head>
++<link rel="stylesheet" href="style.css?v=021B78"><link rel="stylesheet" href="troops.css?v=020"><link rel="stylesheet" href="fx.css?v=020"><link rel="stylesheet" href="stage-light.css">
++<link rel="stylesheet" href="cutin.css?v=021B78"></head>
+ <body>
+ <main id="arena" class="combat-arena" aria-label="왕좌의 역습">
+@@ -15,5 +15,5 @@
+  <div id="procZone" aria-live="polite"></div><canvas id="fx-canvas"></canvas><div id="fx-overlay"></div>
+  <header class="stage">
+-  <div class="chapter-line"><span id="chapter"></span><small>v0.21 · B77</small></div><h1 id="stageName"></h1>
++  <div class="chapter-line"><span id="chapter"></span><small>v0.21 · B78</small></div><h1 id="stageName"></h1>
+   <div id="effects">
+    <div class="effect-buttons" role="group" aria-label="현재 효과">
+@@ -135,4 +135,4 @@
+ </div>
+ <div id="toast" aria-live="polite"></div>
+-<script src="engine.js?v=021B62"></script><script src="effect-data.js?v=021B62"></script><script src="sprites.js?v=020"></script><script src="troops.js?v=021c"></script><script src="dl-sfx-engine.js?v=021B76"></script><script src="sound.js?v=021B77"></script><script src="stage-light.js?v=021B76"></script><script src="fx.js?v=021B77"></script><script src="cutin.js?v=021B77"></script><script src="app.js?v=021B77"></script>
++<script src="engine.js?v=021B62"></script><script src="effect-data.js?v=021B62"></script><script src="sprites.js?v=020"></script><script src="troops.js?v=021c"></script><script src="dl-sfx-engine.js?v=021B76"></script><script src="sound.js?v=021B78"></script><script src="stage-light.js?v=021B76"></script><script src="fx.js?v=021B78"></script><script src="cutin.js?v=021B78"></script><script src="app.js?v=021B78"></script>
+ </body></html>
+--- a/test-fx.cjs
++++ b/test-fx.cjs
+@@ -54,8 +54,10 @@
+   release(cue){calls.release.push({cue,at:clock})}
+ };
++const traces=[];
+ const grad = { addColorStop() {} };
+ const ctx = new Proxy({}, {
+   get(obj, key) {
+     if (key === 'createLinearGradient' || key === 'createRadialGradient') return () => grad;
++    if(key==='stroke'&&obj.strokeStyle==='#fff6d8'&&obj.lineWidth===2)return ()=>traces.push(clock);
+     if(key==='drawImage')return im=>{draws.drawImage=(draws.drawImage||0)+1;painted.push(im.src)};
+     if (key in obj) return obj[key];
+@@ -99,4 +101,13 @@
+ 
+ (async () => {
++  for(const speed of [1,2,4]){
++    fx.clear();fx.unlock(false);traces.length=0;
++    let hits=0;
++    await fx.play({unit:'F',slot:3,damage:12008,effective:100,mult:21.16,kind:'burst',finisher:true,finale:true,sweepCount:12},
++      {actor,targets:[targetA,targetB],speed,muted:false,onImpact(){hits++}});
++    const span=traces.at(-1)-traces[0];
++    console.log('B78 sweep',speed,traces.length,span,hits);
++    assert.equal(hits,1);assert(span>=140);
++  }
+   assert.equal(calls.arena,arena);
+   fx.setVolume(.37);assert.equal(calls.volume.at(-1),.37);
+--- a/test-sound.cjs
++++ b/test-sound.cjs
+@@ -232,4 +232,14 @@
+ sandbox.atob=atob;
+ let checks=0;
++let reference;
++for(const [speed,ms] of [[1,877],[2,464.5],[4,258.25]]){
++  const r=B.schedule({unit:'F',tier:2,speed,slot:3,build:false,greatsword:true,decisive:true,hold:0},ms);
++  const src=c.sources.at(-1);
++  assert.equal(r.skip,0);
++  eq(src.at+r.lead,r.boomAt);
++  const body=[0,1].map(i=>src.buffer.getChannelData(i).slice(Math.round(r.lead*48000)));
++  if(reference)assert.deepEqual(body,reference);else reference=body;
++  console.log('B78 blade',speed,r.lead,r.skip,body[0].length);
++}
+ for(const [unit,kind] of Object.entries({S:'slash',D:'arrow',V:'magic',F:'burst'}))
+ for(const speed of [1,2,4])for(const slot of [2,3])for(const mult of [1,60,500])
+@@ -253,5 +263,5 @@
+     assert.equal(pcm.length,1);
+     assert.equal(r.blade,finale?7:slot===2?5:6);
+-    eq(pcm[0].at-pcm[0].offset+(r.blade===5?.183:.382),r.boomAt);
++    eq(pcm[0].at-pcm[0].offset+(speed>=4&&lead===.005&&r.blade!==5?.230:r.blade===5?.183:.382),r.boomAt);
+   }else{
+     assert.equal(r.ultimate,unit);
