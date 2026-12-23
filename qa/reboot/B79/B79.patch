@@ -1,0 +1,188 @@
+--- a/dist/app.js
++++ b/dist/app.js
+@@ -74,5 +74,5 @@
+ function updateHP(ev,win=false,instant=false){
+   const before=Troops.count();
+-  const count=Troops.update(ev,{speed:settings.speed,instant,finale:!!ev.finale,win});
++  const count=Troops.update(ev,{speed:settings.speed,muted:settings.muted,instant,finale:!!ev.finale,win});
+   // One count for the whole contact, including all companies, excluding officers.
+   if(!instant&&ev.damage>0&&count>=CombatFX.flybyThreshold)CombatFX.flyby({count,muted:settings.muted,speed:settings.speed});
+@@ -748,4 +748,5 @@
+   }
+   $('actor-'+cur).classList.remove('selected');$('slot-'+cur).classList.remove('acting');
++  if(stage.boss&&outcome.win)await globalThis.CainFX?.settle();
+   CombatFX.end?.();
+   if(four&&outcome.win&&!outcome.events.some(e=>e.kind==='lord'))await playLordCutin('finish');
+--- /dev/null
++++ b/dist/cain.js
+@@ -0,0 +1,81 @@
++// Cain's last stand. Local 480 x 480 space, anchored to the existing boss slot.
++(function(root){
++  'use strict';
++  const clamp=x=>Math.max(0,Math.min(1,x));
++  const ease=x=>1-(1-clamp(x))**3;
++  const duration=s=>s>=4?500:s>=2?660:940;
++  function paint(g,hit,down,t){
++    g.clearRect(0,0,480,480);
++    const fall=clamp((t-.12)/.44),land=fall*fall;
++    const x=240+27*ease(t/.38), y=240-29*Math.sin(Math.PI*fall)-5*land;
++    const fade=1-clamp((t-.69)/.29),fracture=ease((t-.08)/.67);
++    g.save();
++    g.globalAlpha=fade;
++    g.fillStyle='#160e29a8';g.beginPath();g.ellipse(258,350,80+22*land,10,0,0,Math.PI*2);g.fill();
++    const light=g.createRadialGradient(x,y,3,x,y,159);
++    light.addColorStop(0,'#fff4bf');light.addColorStop(.37,'#ffbc42a0');light.addColorStop(1,'#ff731200');
++    g.fillStyle=light;g.globalAlpha=fade*(1-.7*fall);g.fillRect(0,0,480,480);
++    // The broken crest opens out behind the original sprite.
++    g.save();g.translate(240,243);g.globalAlpha=fade*(1-t);
++    for(let i=0;i<12;i++){
++      g.rotate(Math.PI/6);g.save();g.translate(0,-fracture*(22+i%3*12));g.rotate((i%2?1:-1)*fracture*.23);
++      g.strokeStyle=i%2?'#ffcd66':'#fff8cf';g.lineWidth=2.4;
++      g.beginPath();g.arc(0,0,105,-1.8,-1.35);g.stroke();
++      g.fillStyle=g.strokeStyle;g.beginPath();g.moveTo(-6,-110);g.lineTo(0,i%3?-122:-140);g.lineTo(6,-110);g.fill();g.restore();
++    }
++    g.restore();
++    g.save();g.globalAlpha=fade;g.translate(x,y);g.rotate(.14*Math.sin(fall*Math.PI));
++    g.drawImage(t<.17?hit:down,-132,-124,264,264);g.restore();
++    if(t>.56){
++      const u=(t-.56)/.44;
++      g.globalAlpha=(1-u)**2;g.strokeStyle='#ffe0a0';g.lineWidth=3;
++      g.beginPath();g.ellipse(x,349,30+145*ease(u),6+14*ease(u),0,0,Math.PI*2);g.stroke();
++    }
++    for(let i=0;i<36;i++){
++      const u=clamp((t-.12-(i%7)*.034)/.64);
++      if(!u||u===1)continue;
++      const a=i*2.39996,r=(48+92*((i*19)%37)/37)*ease(u);
++      g.globalAlpha=Math.sin(Math.PI*u);g.fillStyle=['#fff4ce','#e7a54b','#a9ebff'][i%3];
++      g.save();g.translate(x+Math.cos(a)*r,235+Math.sin(a)*r*.68+125*u*u-58*u);
++      g.rotate(a+u*5);g.fillRect(-2,-4,3+i%3,5+i%6);g.restore();
++    }
++    g.restore();
++  }
++  let active=null;
++  function stop(){active?.finish()}
++  function play(soldier,img,speed,muted){
++    if(!root.requestAnimationFrame||!root.Image)return false;
++    const layer=document.createElement('canvas'),g=layer.getContext?.('2d');
++    if(!g)return false;
++    const art=root.UnitArt;
++    const hit=art?.cached?.(img.dataset.hit),down=art?.cached?.(img.dataset.down);
++    if(!hit?.naturalWidth||!down?.naturalWidth)return false;
++    stop();
++    layer.width=layer.height=480;layer.setAttribute('aria-hidden','true');
++    layer.style.cssText='position:absolute;left:-50%;top:-50%;width:200%;height:200%;pointer-events:none';
++    const ms=duration(speed),start=root.performance.now();
++    let resolve,raf,timeout;
++    const token={done:new Promise(r=>resolve=r),finish(){
++      if(active!==token)return;
++      root.cancelAnimationFrame(raf);root.clearTimeout(timeout);
++      layer.remove();soldier.hidden=true;active=null;resolve();
++    }};
++    active=token;
++    soldier.classList.add('troop-fallen');soldier.classList.add('cain-fallen');
++    soldier.appendChild(layer);
++    function tick(now){
++      if(active!==token)return;
++      const t=clamp((now-start)/ms);
++      if(t>=1||!soldier.isConnected)return token.finish();
++      if(hit.naturalWidth&&down.naturalWidth){
++        paint(g,hit,down,t);img.style.visibility='hidden';
++      }
++      raf=root.requestAnimationFrame(tick);
++    }
++    timeout=root.setTimeout(token.finish,ms+90);
++    tick(start);
++    root.BattleSound?.cainFall?.(ms,muted,start);
++    return true;
++  }
++  root.CainFX={play,stop,paint,duration,settle:()=>active?.done};
++})(typeof window==='undefined'?globalThis:window);
+--- a/dist/index.html
++++ b/dist/index.html
+@@ -5,5 +5,5 @@
+ <meta name="color-scheme" content="dark"><title>나쁜 용사, 착한 마왕 · 왕좌의 역습</title>
+ <link rel="preload" as="image" href="art48/meadow.webp">
+-<link rel="stylesheet" href="style.css?v=021B78-red"><link rel="stylesheet" href="troops.css?v=020"><link rel="stylesheet" href="fx.css?v=020"><link rel="stylesheet" href="stage-light.css">
++<link rel="stylesheet" href="style.css?v=021B78-red"><link rel="stylesheet" href="troops.css?v=021B79"><link rel="stylesheet" href="fx.css?v=020"><link rel="stylesheet" href="stage-light.css">
+ <link rel="stylesheet" href="cutin.css?v=021B78"></head>
+ <body>
+@@ -15,5 +15,5 @@
+  <div id="procZone" aria-live="polite"></div><canvas id="fx-canvas"></canvas><div id="fx-overlay"></div>
+  <header class="stage">
+-  <div class="chapter-line"><span id="chapter"></span><small>v0.21 · B78</small></div><h1 id="stageName"></h1>
++  <div class="chapter-line"><span id="chapter"></span><small>v0.21 · B79</small></div><h1 id="stageName"></h1>
+   <div id="effects">
+    <div class="effect-buttons" role="group" aria-label="현재 효과">
+@@ -135,4 +135,4 @@
+ </div>
+ <div id="toast" aria-live="polite"></div>
+-<script src="engine.js?v=021B62"></script><script src="effect-data.js?v=021B62"></script><script src="sprites.js?v=020"></script><script src="troops.js?v=021c"></script><script src="dl-sfx-engine.js?v=021B76"></script><script src="sound.js?v=021B78"></script><script src="stage-light.js?v=021B76"></script><script src="fx.js?v=021B78"></script><script src="cutin.js?v=021B78"></script><script src="app.js?v=021B78"></script>
++<script src="engine.js?v=021B62"></script><script src="effect-data.js?v=021B62"></script><script src="sprites.js?v=021B79"></script><script src="cain.js?v=021B79"></script><script src="troops.js?v=021B79"></script><script src="dl-sfx-engine.js?v=021B76"></script><script src="sound.js?v=021B79"></script><script src="stage-light.js?v=021B76"></script><script src="fx.js?v=021B78"></script><script src="cutin.js?v=021B78"></script><script src="app.js?v=021B79"></script>
+ </body></html>
+--- a/dist/sound.js
++++ b/dist/sound.js
+@@ -468,4 +468,16 @@
+     [330,440,523,660].forEach((v,i)=>tone(v,v,t+i*.07,.24,.10));
+   }
+-  global.BattleSound={flybyThreshold,unlock,setVolume,clear,roll,lordCutin,reward,schedule,flyby,presentationTime};
++  function cainFall(ms,muted,start){
++    if(muted||silenced||!unlock())return;
++    const t=audio.currentTime,d=ms/1000;
++    const outputTime=presentationTime(t);
++    const lag=Number.isFinite(outputTime)&&Number.isFinite(start)?Math.max(0,(outputTime-start)/1000):0;
++    const beat=f=>t+Math.max(0,d*f-lag);
++    // Leave the main hit intact. Broken gold rings, then armour settles.
++    tone(1174.66,1108.73,beat(.12),d*.53,.072);
++    tone(1760,1661.22,beat(.15),d*.4,.038);
++    tone(126,47,beat(.56),d*.39,.14);
++    noise(beat(.56),.095,.055,1100,.68);
++  }
++  global.BattleSound={cainFall,flybyThreshold,unlock,setVolume,clear,roll,lordCutin,reward,schedule,flyby,presentationTime};
+ })(typeof window==='undefined'?globalThis:window);
+--- a/dist/sprites.js
++++ b/dist/sprites.js
+@@ -107,4 +107,4 @@
+     set(img,plan.id,n);
+   }
+-  root.UnitArt={scenery,heroData,troopHeight,tier,hero,portrait,enemy,breathe,preload,plans,frame};
++  root.UnitArt={cached:src=>cache.get(src),scenery,heroData,troopHeight,tier,hero,portrait,enemy,breathe,preload,plans,frame};
+ })(typeof window==='undefined'?globalThis:window);
+--- a/dist/troops.css
++++ b/dist/troops.css
+@@ -103,2 +103,7 @@
+   100%{opacity:0;transform:translate(var(--kick),0) rotate(var(--spin)) scale(.52)}
+ }
++
++/* Keep the final boss grounded while the crest fractures. */
++.formation.solo .soldier.cain-fallen {animation:none;overflow:visible}
++.formation.solo .cain-fallen .portrait{animation:none}
++.formation.solo .cain-fallen::after{display:none}
+--- a/dist/troops.js
++++ b/dist/troops.js
+@@ -78,4 +78,5 @@
+   function mount(stage, sprite){
+     const field = document.getElementById('enemies');
++    root.CainFX?.stop();
+     field.innerHTML='';
+     companies=stage.enemies.map((target,i)=>{
+@@ -120,5 +121,5 @@
+       const commander=stage.knight?soldiers[0]:null;
+       soldiers.sort((a,b)=>Number(b===commander)-Number(a===commander)||a.rank-b.rank||melee(a)-melee(b)||b.x-a.x);
+-      const group={target,title,node,badge,meter,label,soldiers,commander,alive:soldiers.length,boss:stage.boss,index:i};
++      const group={cain:stage.number===10&&stage.boss&&target.art==='cain',target,title,node,badge,meter,label,soldiers,commander,alive:soldiers.length,boss:stage.boss,index:i};
+       vitals(group,target.hp,target.shield||0,target.armor||0);
+       return group;
+@@ -218,5 +219,5 @@
+     }
+   }
+-  function update(ev,{speed=1,instant=false,finale=false,win=false}={}){
++  function update(ev,{speed=1,muted=false,instant=false,finale=false,win=false}={}){
+     if(!ev || !Array.isArray(ev.hp))return 0;
+     let scattered=0;
+@@ -246,4 +247,6 @@
+         const fallen=group.soldiers[--group.alive];
+         if(!instant&&!group.boss&&fallen!==group.commander)scattered++;
++        if(group.cain&&hp===0&&win&&finale&&!instant&&!reduced()&&
++          root.CainFX?.play(fallen.soldier,fallen.img,speed,muted))continue;
+         scatter(group,fallen,order++,{speed,instant,finale,win,mult});
+       }
