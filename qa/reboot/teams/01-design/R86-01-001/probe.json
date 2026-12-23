@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "policy": "unchanged order, gauge at 100, choice 0, no reroll; coverage only",
+  "clear": {
+    "seed": 1003,
+    "at10": {
+      "promotion": {
+        "unit": "S",
+        "name": "저주의 군주",
+        "desc": "전직 특성 · 취약 부여 효과 2배",
+        "merit": 197935.0833333333
+      },
+      "gear": {
+        "S": 252,
+        "D": 226,
+        "V": 277,
+        "F": 232
+      },
+      "relics": [
+        "mirror"
+      ],
+      "hearts": 3
+    },
+    "terminal": {
+      "stage": 20,
+      "phase": "complete",
+      "hearts": 1,
+      "carriedPromotion": {
+        "unit": "S",
+        "name": "저주의 군주",
+        "desc": "전직 특성 · 취약 부여 효과 2배",
+        "merit": 197935.0833333333
+      },
+      "finalAward": {
+        "unit": "S",
+        "name": "저주의 군주",
+        "desc": "전직 특성 · 취약 부여 효과 2배",
+        "merit": 256411.08333333334
+      },
+      "merit": {
+        "S": 256411.08333333334,
+        "D": 251738.75,
+        "V": 221481.75,
+        "F": 248798.41666666666
+      },
+      "bossMerit": {
+        "S": 25847.833333333336,
+        "D": 34116.33333333333,
+        "V": 32035.833333333336,
+        "F": 0
+      },
+      "promoted": "S"
+    },
+    "attempts": 22,
+    "advance": false,
+    "retry": false,
+    "enterStage2": false,
+    "forgedStage21Restore": false,
+    "forgedStageDefinition": 20
+  },
+  "loss": {
+    "seed": 1002,
+    "at10": {
+      "promotion": {
+        "unit": "S",
+        "name": "저주의 군주",
+        "desc": "전직 특성 · 취약 부여 효과 2배",
+        "merit": 159839.91666666666
+      },
+      "gear": {
+        "S": 210,
+        "D": 295,
+        "V": 209,
+        "F": 226
+      },
+      "relics": [
+        "heart"
+      ],
+      "hearts": 1
+    },
+    "terminal": {
+      "stage": 20,
+      "phase": "defeat",
+      "hearts": 0,
+      "carriedPromotion": {
+        "unit": "S",
+        "name": "저주의 군주",
+        "desc": "전직 특성 · 취약 부여 효과 2배",
+        "merit": 159839.91666666666
+      },
+      "finalAward": null,
+      "merit": {
+        "S": 253510.8333333333,
+        "D": 191561.8333333333,
+        "V": 285270.8333333333,
+        "F": 156446.5
+      },
+      "promoted": "S"
+    },
+    "attempts": 22,
+    "advance": false,
+    "retry": false,
+    "enterStage2": false,
+    "forgedStage21Restore": false,
+    "forgedStageDefinition": 20
+  }
+}
