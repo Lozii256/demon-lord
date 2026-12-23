@@ -1,0 +1,214 @@
+--- a/dist/app.js
++++ b/dist/app.js
+@@ -549,7 +549,8 @@
+  $('reroll').disabled=locked||!ready||run.rerolls===0;
+  $('guardBuff').disabled=locked;
+- $('start').disabled=locked||!ready;$('start').hidden=!ready;
++ const review=run.phase==='complete'&&!busy&&$('modal').hidden;
++ $('start').disabled=!review&&(locked||!ready);$('start').hidden=!ready&&!review;
+  $('power').disabled=locked||run.gauge<100;
+- $('start').textContent=fighting?'연계 공격 중':!phasePrep()?'전투 종료':'연계 공격';
++ $('start').textContent=review?'전직 시연 보기':fighting?'연계 공격 중':!phasePrep()?'전투 종료':'연계 공격';
+  $('rerollCount').textContent=rerollPick?'선택 취소':(dicePick>=0?'선택 재굴림':'재굴림')+'   '+run.rerolls+' / '+E.maxRerolls(run);
+  $('scout').disabled=busy;$('restart').disabled=busy;$('menu').disabled=busy;renderEffects();
+@@ -561,5 +562,5 @@
+    actor.setAttribute('aria-pressed',String(slotPick===i));
+  });
+- $('phaseHint').textContent=busy?'주사위를 굴리는 중…':!phasePrep()?'원정 기록에서 새 원정을 시작할 수 있습니다':rerollPick?'다시 굴릴 주사위 하나를 선택하세요':slotPick>=0?'순서를 바꿀 유닛을 선택하세요':dicePick>=0?'교환할 주사위를 선택하거나 재굴림하세요':'위쪽 ⇄ 순서 교체　　아래쪽 ⇄ 주사위 교환';
++ $('phaseHint').textContent=review?'결과와 전직 시연을 다시 볼 수 있어요':busy?'주사위를 굴리는 중…':!phasePrep()?'원정 기록에서 새 원정을 시작할 수 있습니다':rerollPick?'다시 굴릴 주사위 하나를 선택하세요':slotPick>=0?'순서를 바꿀 유닛을 선택하세요':dicePick>=0?'교환할 주사위를 선택하거나 재굴림하세요':'위쪽 ⇄ 순서 교체　　아래쪽 ⇄ 주사위 교환';
+  if(gearPick)$('phaseHint').textContent=nameOf(gearPick)+' · 교환할 각인 배지를 고르세요';
+  const hint=$('phaseHint');
+@@ -806,5 +807,6 @@
+   // The engine exposes vulnerability on its front-seat tooltip. Its formula
+   // depends only on the eye and gear, identical in this gear-free rehearsal.
+-  const tooltip=r=>E.preview({...r,order:[unit,...r.order.slice(0,3)],dice:[r.dice[3],...r.dice.slice(0,3)]},0).bonus;
++  const front=items=>[items[hit.slot],...items.filter((_,i)=>i!==hit.slot)];
++  const tooltip=r=>E.preview({...r,order:front(r.order),dice:front(r.dice)},0).bonus;
+   return tooltip(before)+' → '+tooltip(demo);
+  }
+@@ -824,44 +826,84 @@
+   '</div><canvas id="showCanvas"></canvas><div id="showOverlay"></div><strong id="showImpact" hidden></strong></div>'+
+   '<div class="show-controls"><span id="showStatus" role="status">4번 자리 · 눈 2 · 전투 결과에 영향 없음</span>'+
+-  '<button type="button" id="showPlay">▶ 공격 시연 · '+settings.speed+'배속</button></div></section>';
++  '<div class="show-buttons"><button type="button" id="showPlay">▶ 공격 시연 · '+settings.speed+'배속</button>'+
++  '<button type="button" id="showCompare">전직 전후 비교</button></div></div></section>';
+ }
+-async function playShowcase(){
+- const button=$('showPlay'),status=$('showStatus'),actor=$('showActor');
+- if(run.phase!=='complete'||!button||button.disabled)return;
+- button.disabled=true;
+- button.textContent='시연 중…';
+- showcaseOwner=button;
++// Use identical rolls and positions in both passes. Vulnerability is only
++// observable on the next hit, so compare the same follow-up greatsword strike.
++function showcaseSample(unit,evolved,follow){
++ const demo=E.createRun(123);
++ demo.stage=10;
++ demo.order=demo.order.filter(k=>k!==unit);
++ demo.order.splice(follow?2:3,0,unit);
++ demo.evolution=evolved?{unit}:null;
++ E.roll(demo);
++ const eyes=follow?[1,3,2,5]:[1,3,5,2];
++ demo.dice.forEach((die,i)=>die.value=eyes[i]);
++ const hits=E.calculate(demo).events.filter(e=>e.slot>=(follow?2:3)&&e.beat===1&&e.damage>0);
++ if(hits[0]?.unit!==unit||hits.length!==(follow?2:1)||(follow&&hits[1].unit!=='F'))throw Error('전직 공격 이벤트 없음');
++ return {demo,hits,evolved,damage:hits.at(-1).damage};
++}
++async function playShowcase(compare=false){
++ const button=$('showPlay'),pair=$('showCompare'),status=$('showStatus'),actor=$('showActor');
++ if(run.phase!=='complete'||!button||button.disabled||pair.disabled)return;
++ const active=compare?pair:button,original=active.textContent,unit=run.evolution.unit;
++ const idle=UnitArt.hero(unit,1),follow=compare&&unit==='S',badge=$('showImpact');
++ const owner={};
++ showcaseOwner=owner;
++ const current=()=>showcaseOwner===owner;
++ const hadFocus=document.activeElement===active;
++ button.disabled=pair.disabled=true;
++ active.textContent='시연 중…';
++ badge.hidden=true;
+  try{
+-  const unit=run.evolution.unit;
+-  // A fixed seed keeps Cain alive for the full impact, including grouped bonuses.
+-  const demo=E.createRun(123);
+-  demo.stage=10;
+-  demo.order=demo.order.filter(k=>k!==unit).concat(unit);
+-  demo.evolution={unit};
+-  E.roll(demo);
+-  demo.dice.forEach((die,i)=>die.value=[1,3,5,2][i]);
+-  const hit=E.calculate(demo).events.find(e=>e.slot===3&&e.unit===unit&&e.beat===1);
+-  if(!hit)throw Error('전직 공격 이벤트 없음');
+-  const badge=$('showImpact');
+-  badge.hidden=true;
+-  badge.textContent=showcaseImpact(demo,hit);
+-  const [pose]=UnitArt.plans([hit]);
+-  CombatFX.init({arena:$('showArena'),world:$('showWorld'),canvas:$('showCanvas'),overlay:$('showOverlay')});
+   CombatFX.unlock(settings.muted);
+-  status.textContent=E.units[unit].evolution+' · '+hit.text;
+-  await CombatFX.play(hit,{actor,targets:[$('showTarget')],pose,speed:settings.speed,muted:settings.muted,
+-    onImpact(){
+-     if(showcaseOwner!==button)return;
+-     badge.hidden=false;
+-     status.textContent=hit.text+' · '+E.units[unit].evoDesc.replace('전직 특성 · ','');
+-    }});
++  const after=showcaseSample(unit,true,follow);
++  const before=compare?showcaseSample(unit,false,follow):null;
++  const detail=showcaseImpact(after.demo,after.hits[0]);
++  const label=follow?'후속 대검 피해':'타격 피해';
++  const delta=compare?after.damage-before.damage:0;
++  CombatFX.init({arena:$('showArena'),world:$('showWorld'),canvas:$('showCanvas'),overlay:$('showOverlay')});
++  for(const sample of compare?[before,after]:[after]){
++   const phase=sample.evolved?'전직 후':'전직 전';
++   const poses=UnitArt.plans(sample.hits);
++   for(const [i,hit] of sample.hits.entries()){
++    if(!current())return;
++    const img=UnitArt.hero(hit.unit,1);
++    actor.dataset.idle=img;
++    actor.setAttribute('src',img);
++    const name=sample.evolved&&!i?E.units[unit].evolution:E.units[hit.unit].name;
++    status.textContent=(compare?phase+' · ':'')+name+' · '+hit.text;
++    badge.hidden=true;
++    await CombatFX.play(hit,{actor,targets:[$('showTarget')],pose:poses[i],speed:settings.speed,muted:settings.muted,
++      onImpact(){
++       if(!current())return;
++       if(!compare){
++        badge.textContent=detail;
++        status.textContent=hit.text+' · '+E.units[unit].evoDesc.replace('전직 특성 · ','');
++       }else if(follow&&!i){
++        badge.textContent=phase+' · '+detail.split(' → ')[Number(sample.evolved)];
++       }else{
++        badge.textContent=label+' '+fmt(before.damage)+(sample.evolved?' → '+fmt(after.damage)+' (+'+fmt(delta)+')':'');
++        if(sample.evolved)status.textContent=(follow?'3번 취약 → 4번 대검':'4번 · 눈 2')+' · '+detail;
++       }
++       badge.hidden=false;
++      }});
++   }
++   if(!current())return;
++   if(sample===before)await new Promise(resolve=>setTimeout(resolve,480));
++  }
++  active.textContent=compare?'↻ 다시 비교':'↻ 다시보기 · '+settings.speed+'배속';
+  }catch(error){
++  if(!current())return;
+   console.error('전직 시연 오류',error);
++  badge.hidden=true;
++  active.textContent=original;
+   status.textContent='시연을 불러오지 못했어요. 다시 시도해 주세요.';
+  }finally{
+-  if(showcaseOwner===button){
+-   actor.setAttribute('src',actor.dataset.idle);
+-   button.textContent='↻ 다시보기 · '+settings.speed+'배속';
+-   button.disabled=false;
++  if(current()){
++   actor.dataset.idle=idle;
++   actor.setAttribute('src',idle);
++   button.disabled=pair.disabled=false;
++   if(hadFocus&&document.activeElement===document.body)active.focus({preventScroll:true});
+   }
+  }
+@@ -1091,9 +1133,19 @@
+  }
+  $('modalBox').innerHTML=html;$('modal').hidden=false;
+- if($('showPlay'))$('showPlay').onclick=playShowcase;
++ if($('showPlay')){
++  $('start').disabled=true;
++  $('showPlay').onclick=()=>playShowcase();
++  $('showCompare').onclick=()=>playShowcase(true);
++ }
+  if(offer)bindOfferPanel();
+  if($('advance'))$('advance').onclick=()=>{if(E.advance(run)){closeModal();clearPicks();save();renderAll()}};
+  document.querySelectorAll('[data-reward]').forEach(btn=>btn.onclick=()=>{if(E.claimReward(run,+btn.dataset.reward)){closeModal();clearPicks();save();renderAll();toast('개조 완료 · 이번 원정 끝까지 유지')}});if($('retry'))$('retry').onclick=()=>{if(E.retry(run)){closeModal();clearPicks();save();renderAll()}};
+- if($('newRun'))$('newRun').onclick=()=>newRun();if($('inspect'))$('inspect').onclick=()=>{closeModal();$('actionTitle').textContent=phase==='complete'?'스테이지 1 완료':'원정 종료';toast('오른쪽 위 메뉴에서 새 원정을 시작할 수 있어요.')};
++ if($('newRun'))$('newRun').onclick=()=>newRun();
++ if($('inspect'))$('inspect').onclick=()=>{
++  closeModal();
++  if(phase==='complete'){
++   sync();$('start').focus();
++  }
++  $('actionTitle').textContent=phase==='complete'?'스테이지 1 완료':'원정 종료';toast('오른쪽 위 메뉴에서 새 원정을 시작할 수 있어요.')};
+  // No default commitment. Tab selects a choice, then Enter or click confirms it.
+  const title=$('modalTitle');
+@@ -1142,5 +1194,10 @@
+  slotPick=-1;gearPick=null;hideTip();rerollPick=!rerollPick;renderSlots();sync()
+ };
+-$('start').onclick=startBattle;
++$('start').onclick=()=>{
++ if(run.phase!=='complete')return startBattle();
++ if(!busy&&$('modal').hidden&&$('drawer').hidden&&$('intel').hidden){
++  hideTip();closeEffect();renderModal();
++ }
++};
+ $('power').onclick=()=>{if(canChange()&&E.toggleGauge(run)){CombatFX.unlock(settings.muted);save();renderSide();sync();toast(run.useGauge?'권능 피해 +'+E.gaugeBonus(run)+'% · 일찍 처치하면 실전 배율은 낮아질 수 있어요.':'권능 예약을 취소했습니다.')}};
+ $('speed').onclick=()=>{settings.speed=settings.speed===1?2:settings.speed===2?4:1;save();renderHeader()};
+--- a/dist/index.html
++++ b/dist/index.html
+@@ -5,5 +5,5 @@
+ <meta name="color-scheme" content="dark"><title>나쁜 용사, 착한 마왕 · 왕좌의 역습</title>
+ <link rel="preload" as="image" href="art48/meadow.webp">
+-<link rel="stylesheet" href="style.css?v=021B81"><link rel="stylesheet" href="troops.css?v=021B79"><link rel="stylesheet" href="fx.css?v=020"><link rel="stylesheet" href="stage-light.css">
++<link rel="stylesheet" href="style.css?v=021B82"><link rel="stylesheet" href="troops.css?v=021B79"><link rel="stylesheet" href="fx.css?v=020"><link rel="stylesheet" href="stage-light.css">
+ <link rel="stylesheet" href="cutin.css?v=021B78"></head>
+ <body>
+@@ -15,5 +15,5 @@
+  <div id="procZone" aria-live="polite"></div><canvas id="fx-canvas"></canvas><div id="fx-overlay"></div>
+  <header class="stage">
+-  <div class="chapter-line"><span id="chapter"></span><small>v0.21 · B81</small></div><h1 id="stageName"></h1>
++  <div class="chapter-line"><span id="chapter"></span><small>v0.21 · B82</small></div><h1 id="stageName"></h1>
+   <div id="effects">
+    <div class="effect-buttons" role="group" aria-label="현재 효과">
+@@ -135,4 +135,4 @@
+ </div>
+ <div id="toast" aria-live="polite"></div>
+-<script src="engine.js?v=021B62"></script><script src="effect-data.js?v=021B62"></script><script src="sprites.js?v=021B79"></script><script src="cain.js?v=021B80"></script><script src="troops.js?v=021B79"></script><script src="dl-sfx-engine.js?v=021B76"></script><script src="sound.js?v=021B79"></script><script src="stage-light.js?v=021B81"></script><script src="fx.js?v=021B78"></script><script src="cutin.js?v=021B78"></script><script src="app.js?v=021B81"></script>
++<script src="engine.js?v=021B62"></script><script src="effect-data.js?v=021B62"></script><script src="sprites.js?v=021B79"></script><script src="cain.js?v=021B80"></script><script src="troops.js?v=021B79"></script><script src="dl-sfx-engine.js?v=021B76"></script><script src="sound.js?v=021B79"></script><script src="stage-light.js?v=021B81"></script><script src="fx.js?v=021B78"></script><script src="cutin.js?v=021B78"></script><script src="app.js?v=021B82"></script>
+ </body></html>
+--- a/dist/style.css
++++ b/dist/style.css
+@@ -660,2 +660,9 @@
+ #showWorld img{z-index:2}
+ #showImpact{position:absolute;top:5%;left:50%;translate:-50% 0;z-index:41;padding:4px 12px;background:#150e21ef;color:#ffe2a6;border:1px solid #c09c66;border-radius:6px;font-size:clamp(13px,2.6cqw,17px);white-space:nowrap}
++.show-buttons{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
++#showCompare{padding:7px 12px;color:#eedcff;background:#332747;border:1px solid #ab86cc;border-radius:5px;font-weight:700}
++#showCompare:is(:hover,:focus-visible){background:#503963;outline:2px solid #e4c7ff}
++#showCompare:disabled{opacity:.75}
++#showImpact{max-width:96%;white-space:normal;text-align:center;word-break:keep-all;font-variant-numeric:tabular-nums;width:max-content}
++#showStatus{flex:1 1 230px;line-height:1.35}
++.show-buttons button{min-height:36px}
