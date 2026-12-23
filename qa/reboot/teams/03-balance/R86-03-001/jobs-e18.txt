@@ -1,0 +1,8 @@
+E18 6400001 6400001 50 research/results/raw
+E18 6400001 6400051 50 research/results/raw
+E18 6500001 6500001 50 research/results/raw
+E18 6500001 6500051 50 research/results/raw
+E18 6600001 6600001 50 research/results/raw
+E18 6600001 6600051 50 research/results/raw
+E18 6700001 6700001 50 research/results/raw
+E18 6700001 6700051 50 research/results/raw

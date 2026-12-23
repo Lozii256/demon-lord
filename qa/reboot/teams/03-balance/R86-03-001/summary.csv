@@ -1,0 +1,13 @@
+group,case,policy,runs,fights,pass80,pass90,pass100,no_stage_restart100,first_fight_win100,median_best,median_restarts_win100,ci95_low_pct,ci95_high_pct
+original,L,all,800,586940,31,19,13,0,2,69.0,75,0.952,2.76
+original,L,default,400,290735,0,0,0,0,0,67.0,,0.0,0.951
+original,L,sorted,400,296205,31,19,13,0,2,74.5,75,1.909,5.48
+holdout,D,all,800,590435,26,0,0,0,0,69.0,,0.0,0.478
+holdout,D,default,400,294826,2,0,0,0,0,66.0,,0.0,0.951
+holdout,D,sorted,400,295609,24,0,0,0,0,74.0,,0.0,0.951
+holdout,E18,all,800,584612,24,0,0,0,0,69.0,,0.0,0.478
+holdout,E18,default,400,291097,2,0,0,0,0,67.0,,0.0,0.951
+holdout,E18,sorted,400,293515,22,0,0,0,0,74.0,,0.0,0.951
+holdout,L,all,800,585128,24,16,8,0,2,69.0,54.0,0.508,1.961
+holdout,L,default,400,291397,2,1,0,0,0,67.0,,0.0,0.951
+holdout,L,sorted,400,293731,22,15,8,0,2,74.0,54.0,1.017,3.896
