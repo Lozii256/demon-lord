@@ -1,0 +1,748 @@
+diff --git a/dist/app.js b/dist/app.js
+index 0b32692..63336a4 100644
+--- a/dist/app.js
++++ b/dist/app.js
+@@ -116,8 +116,11 @@ const colors={S:'#8ecaff',D:'#7ceabc',V:'#d3a1ff',F:'#ff936c'},traits={S:'배율
+ const relicArt={heart:['♥','#ff7783'],seal:['✵','#6cdbff'],crown:['♛','#d495ff'],mirror:['◈','#91e8e4'],hourglass:['⌛︎','#ffd88a'],disorder:['☀','#fba663'],chalice:['♜','#fec881'],turtle:['⬢','#8af2ac'],covenant:['✧','#e09bee']};
+ let rerollPick=false,fighting=false,lastFocus=null;
+ function renderHeader(){
++  const offset=run.stage>10?10:0;
++  $('growthNote').textContent=offset?run.promotion.name+' 전직 유지 · 11~20웨이브 공적 1위가 전직합니다.':'10웨이브를 깨면 누적 공적 1위가 전직합니다.';
++  $('route').setAttribute('aria-label','스테이지 '+(offset?2:1)+' 웨이브 진행도');
+   $('route').innerHTML=Array.from({length:10},(_,i)=>{
+-    const n=i+1,complete=run.history.some(h=>h.stage===n&&h.win);
++    const n=i+1+offset,complete=run.history.some(h=>h.stage===n&&h.win);
+     return '<div class="route-node '+(complete?'cleared ':run.stage===n?'current ':'')+(E.encounter(n)==='named'?'boss':E.encounter(n)==='knight'?'knight':'')+'">'+(complete?'✓':n)+'</div>';
+   }).join('');
+   $('hearts').innerHTML=Array.from({length:3},(_,i)=>'<i class="'+(i<run.hearts?'':'lost')+'"></i>').join('');
+@@ -126,7 +129,7 @@ function renderHeader(){
+ }
+ function stageInfo(){
+   stage=E.getStage(run);
+-  $('chapter').textContent='STAGE 01　·　WAVE '+String(run.stage).padStart(2,'0')+' / 10';
++  $('chapter').textContent=(run.stage>10?'STAGE 02':'STAGE 01')+'　·　WAVE '+String(run.stage).padStart(2,'0')+(run.stage>10?' / 20':' / 10');
+   $('stageName').textContent=stage.boss?stage.chapter:stage.name;
+   $('stageDesc').textContent=stage.name+' · '+(stage.boss?'보스전':stage.knight?'기사와 호위대':stage.enemies.length+'개 중대')+' · 총 체력 '+fmt(stage.enemies.reduce((sum,e)=>sum+e.hp,0));
+   $('ruleDesc').hidden=stage.rule.id==='steady';
+@@ -177,7 +180,7 @@ function updateHP(ev,win=false,instant=false){
+     $('hpText').textContent=now===0&&n?'격파 확정 · 마무리':fmt(now)+' / '+fmt(total);
+   }
+   $('hpGhost').style.width=ratio;$('hpFill').style.width=ratio;
+-  $('targetName').textContent=stage.boss?stage.name:(stage.knight?'왕국 기사대':stage.number<5?'왕국 수비대':stage.number<9?'왕실 근위대':'성전 기사단')+'  ·  '+n+'명';
++  $('targetName').textContent=stage.boss?stage.name:(stage.number>10?(stage.knight?'도개교 기사대':'중급 수비대'):stage.knight?'왕국 기사대':stage.number<5?'왕국 수비대':stage.number<9?'왕실 근위대':'성전 기사단')+'  ·  '+n+'명';
+   if(instant)for(const id of ['hpGhost','hpFill']){$(id).style.transition='none';requestAnimationFrame(()=>$(id).style.transition='')}
+ }
+ function hideTip(){$('tooltip').hidden=true}
+@@ -542,7 +545,7 @@ function computeMean(){
+  if(!disableWorker&&typeof Worker==='function'&&globalThis.location?.protocol!=='file:'){
+   try{
+    if(!expectedWorker){
+-    expectedWorker=new Worker('expectation-worker.js?v=021B62');
++    expectedWorker=new Worker('expectation-worker.js?v=021B86');
+     expectedWorker.onmessage=({data})=>{
+      // A cached legacy worker knows only the real peak. Recompute both
+      // values together instead of caching a partial reply for this hand.
+@@ -852,7 +855,7 @@ async function startBattle(){
+     if(partner)partner.classList.remove('linked');
+   }
+   $('actor-'+cur).classList.remove('selected');$('slot-'+cur).classList.remove('acting');
+-  if(stage.boss&&outcome.win)await globalThis.CainFX?.settle();
++  if(stage.number===10&&outcome.win)await globalThis.CainFX?.settle();
+   CombatFX.end?.();
+   if(four&&outcome.win&&!outcome.events.some(e=>e.kind==='lord'))await playLordCutin('finish');
+   $('actionTitle').textContent=outcome.win?'전장 제압':'돌격 실패';setMult(outcome.peak);
+@@ -938,6 +941,7 @@ async function playShowcase(compare=false){
+  const current=()=>showcaseOwner===owner;
+  const hadFocus=document.activeElement===active;
+  button.disabled=pair.disabled=true;
++ if($('stageTwo'))$('stageTwo').disabled=true;
+  active.textContent='시연 중…';
+  badge.hidden=true;
+  try{
+@@ -989,6 +993,7 @@ async function playShowcase(compare=false){
+    actor.dataset.idle=idle;
+    actor.setAttribute('src',idle);
+    button.disabled=pair.disabled=false;
++   if($('stageTwo'))$('stageTwo').disabled=false;
+    if(hadFocus&&document.activeElement===document.body)active.focus({preventScroll:true});
+   }
+  }
+@@ -1004,7 +1009,7 @@ function carryLine(r){
+  const item=third?E.engravings[run.gear[strike.unit]]:null;
+  const phoenix=E.imprintBuild(run).counts.phoenix;
+  const note=phoenix?(inherited?'불멸의 계승 · 다음 시작 배율 +'+amount.toFixed(2):stage.boss?'보스전 · 이월 없음':'이월할 초과 피해 없음'):inherited?'불씨의 계승 · 다음 시작 배율 +'+amount.toFixed(2):
+-   run.phase==='complete'?'마지막 웨이브 · 이월 없음':
++   run.phase==='complete'?'구간 보스전 · 이월 없음':
+    item?.option===20?'불씨의 계승 · 이월할 초과 피해 부족':'3번에 불씨의 계승 없음 · 이월 없음';
+  const why=phoenix?'전멸 시 초과 피해를 다음 웨이브의 시작 배율로 전환해요. 보스전은 ④ 직전 방출만 적용해요.':'결정타를 낸 유닛의 전설 각인 ‘불씨의 계승’이 초과 피해를 다음 웨이브 시작 배율로 바꿔요. 4번의 미사용 배율은 넘어가지 않아요.';
+  return '<div class="carry-line'+(inherited?' inherited':'')+'" title="'+why+'">'+
+@@ -1031,7 +1036,7 @@ function lossReport(r){
+    advice='쓰러진 적에게 피해가 남았어요. 앞쪽 연타를 늘려 보세요.';
+  }else{
+    const front=(r.events||[]).filter(e=>e.slot<2&&e.damage>0).length;
+-   fact=run.stage===10?'카인의 첫 피해 90% 감소':front?'1·2번 공격 '+front+'회':'생존 적 '+r.hp.filter(n=>n>0).length+'개 부대';
++   fact=run.stage===10?'카인의 첫 피해 90% 감소':run.stage===20?(r.armor?.[0]>0?'아델의 남은 방어력 '+fmt(r.armor[0]):'아델의 중갑 파괴'):front?'1·2번 공격 '+front+'회':'생존 적 '+r.hp.filter(n=>n>0).length+'개 부대';
+    advice=front&&front<7?'앞 두 자리에 5·6눈을 놓아 연타와 배율을 늘려 보세요.':
+      '공격 전에 주사위를 바꿔 4인 연계 위력을 비교해 보세요.';
+  }
+@@ -1208,15 +1213,27 @@ function renderModal(){
+   html=clearSummary(result,subtitle)+honors(result)+relicReward(result);
+   if(run.rewards.length)html+='<h3 class="modal-section">주사위 개조 · 하나를 선택</h3><p class="forge-note">선택한 면은 <strong>이번 원정이 끝날 때까지</strong> 유지돼요. 새 원정을 시작하면 초기화돼요.</p><div class="reward-grid">'+run.rewards.map((r,i)=>'<button class="reward-option" data-reward="'+i+'"><span class="face-preview">'+r.from+' <span style="color:#bc9b77">→</span> '+r.to+'</span><b>'+escape(r.name)+'</b><span>'+escape(r.desc)+'</span></button>').join('')+'</div>';
+   else if(offer)html+=offerPanel();
+-  else html+='<button class="wide-action onward" id="advance">다음 웨이브<span>'+(run.stage+1)+' / 10</span></button>';
++  else html+='<button class="wide-action onward" id="advance">다음 웨이브<span>'+(run.stage+1)+(run.stage>10?' / 20':' / 10')+'</span></button>';
+  }else if(phase==='retry'){
+   html='<h2 class="modal-title" id="modalTitle" style="color:#f0a0a0">돌격 실패</h2><p class="modal-sub">하트 1개 소모 · 남은 하트 '+run.hearts+'개 · 같은 웨이브 재도전</p>'+stats(result)+modalMerit(result)+honors(result)+'<p class="modal-sub">주사위 면과 각인, 유물을 유지하며 마왕 게이지에 복수 보정이 적용됩니다.</p><button id="retry" class="wide-action">'+run.stage+'웨이브 재도전</button>';
+  }else if(phase==='complete'){
+-  const ev=run.evolution,u=E.units[ev.unit];html='<h2 class="modal-title" id="modalTitle">스테이지 1 클리어</h2><p class="modal-sub">10웨이브를 모두 돌파했습니다.</p>'+stats(result)+honors(result)+'<h3 class="modal-section">누적 공적 1위 · 전직</h3><div class="evolution-card"><img src="'+art(u.art)+'" alt="'+u.name+'"><div><div style="color:#c5b5d8;font-size:13px">'+u.name+' · '+(run.promotion?.unit===ev.unit?'전직 유지':'최종 전직')+'</div><h3>'+escape(ev.name)+'</h3><p>'+escape(ev.desc)+'</p><p>누적 유효 공적 '+fmt(ev.merit)+'</p></div></div>'+showcaseCard(ev.unit)+'<p class="modal-sub">남은 하트 '+run.hearts+'개 · 이번 원정이 끝났습니다.</p><button class="wide-action" id="newRun">새 원정 시작</button><button class="secondary-action" id="inspect">최종 전장 및 공적 보기</button>';
++  const ev=run.evolution,u=E.units[ev.unit],gate=run.stage===10;
++  const summary=gate?'용사 카인 격파 · 10웨이브 돌파':'성채의 수호자 아델 격파 · 20웨이브 돌파';
++  html='<h2 class="modal-title" id="modalTitle">스테이지 '+(gate?1:2)+' 클리어</h2><p class="modal-sub">'+summary+'</p>'+stats(result)+honors(result)+
++   '<h3 class="modal-section">'+(gate?'':'11~20웨이브 ')+'누적 공적 1위 · 전직</h3>'+
++   '<div class="evolution-card"><img src="'+art(u.art)+'" alt="'+u.name+'"><div><div style="color:#c5b5d8;font-size:13px">'+u.name+' · '+(run.promotion?.unit===ev.unit?'전직 유지':'최종 전직')+'</div><h3>'+escape(ev.name)+'</h3><p>'+escape(ev.desc)+'</p><p>누적 유효 공적 '+fmt(ev.merit)+'</p></div></div>'+showcaseCard(ev.unit);
++  if(gate){
++   html+='<button id="stageTwo" class="chapter-path"><strong>스테이지 2 진입 <span>성 외곽 · 11웨이브</span></strong>'+
++    '<small>하트 '+run.hearts+'개와 전직, 주사위, 각인, 유물 유지 · 공적은 새로 집계</small></button><p id="stageTwoError" role="alert" hidden></p>';
++  }else{
++   html+='<p class="modal-sub">1구간 전직 '+escape(run.promotion.name)+' · 남은 하트 '+run.hearts+'개 · 원정 완료</p>';
++  }
++  html+='<div class="chapter-actions"><button class="'+(gate?'secondary-action':'wide-action')+'" id="newRun">새 원정 시작</button><button class="secondary-action" id="inspect">최종 전장 및 공적 보기</button></div>';
+  }else if(phase==='defeat'){
+   html='<h2 class="modal-title" id="modalTitle" style="color:#f0a0a0">마왕의 원정 종료</h2><p class="modal-sub">하트를 모두 잃었습니다 · '+run.stage+'웨이브 도달</p>'+stats(result)+modalMerit(result)+honors(result)+'<button class="wide-action" id="newRun">새 원정 시작</button><button class="secondary-action" id="inspect">최종 전장 보기</button>';
+  }
+- $('modalBox').innerHTML=html;$('modal').hidden=false;
++ $('modalBox').innerHTML=html;$('modalBox').scrollTop=0;$('modal').hidden=false;
++ if($('stageTwo'))$('stageTwo').onclick=continueOutskirts;
+  if($('showPlay')){
+   $('start').disabled=true;
+   $('showPlay').onclick=()=>playShowcase();
+@@ -1231,13 +1248,35 @@ function renderModal(){
+   if(phase==='complete'){
+    sync();$('start').focus();
+   }
+-  $('actionTitle').textContent=phase==='complete'?'스테이지 1 완료':'원정 종료';toast('오른쪽 위 메뉴에서 새 원정을 시작할 수 있어요.')};
++  $('actionTitle').textContent=phase==='complete'?'스테이지 '+(run.stage===10?1:2)+' 완료':'원정 종료';toast('오른쪽 위 메뉴에서 새 원정을 시작할 수 있어요.')};
+  // No default commitment. Tab selects a choice, then Enter or click confirms it.
+  const title=$('modalTitle');
+  title.setAttribute('tabindex','-1');
+  requestAnimationFrame(()=>{if(!$('modal').hidden&&title===$('modalTitle'))title.focus()});
+ }
+-function newRun(){if(busy)return;run=E.createRun(newSeed());clearPicks();CombatFX.clear?.();closeModal();save();renderAll();toast('새로운 원정이 시작되었습니다.')}
++function continueOutskirts(){
++ const button=$('stageTwo'),msg=$('stageTwoError');
++ if(!button||button.disabled||busy||recovery||run.stage!==10||run.phase!=='complete')return;
++ const fail=text=>{msg.textContent=text;msg.hidden=false};
++ const next=clone(run);
++ if(!E.enterStage2(next))return fail('10웨이브 기록을 확인할 수 없어요. 원정을 다시 불러와 주세요.');
++ if(!offline){
++  try{
++   // Persist a cleared checkpoint first if the last post-battle save failed.
++   if(conflict||(raw!==E.serialize(run)&&!writeRun(run))||!writeRun(next))
++    return fail('다른 탭에서 원정 기록이 바뀌었어요. 새로고침해 주세요.');
++  }catch{return fail('저장에 실패해 10웨이브에 머물렀어요. 저장 공간을 확인하고 다시 시도해 주세요.')}
++ }
++ run=next;closeModal();clearPicks();CombatFX.clear?.();renderAll();
++ if(offline)saveWarning('임시 원정입니다. 탭을 닫으면 기록이 사라져요.');
++ else $('saveNotice').hidden=true;
++ $('roll').focus();toast('성 외곽 진입 · '+run.promotion.name+' 전직 유지');
++}
++function newRun(){
++ if(busy)return;
++ if(run.phase==='complete'&&run.stage===10&&!confirm('성 외곽으로 이어갈 수 있는 카인 클리어 기록을 새 원정으로 교체할까요?'))return;
++ run=E.createRun(newSeed());clearPicks();CombatFX.clear?.();closeModal();save();renderAll();toast('새로운 원정이 시작되었습니다.');
++}
+ function book(){
+  if(busy||!$('modal').hidden)return;hideTip();lastFocus=document.activeElement;renderSide();
+  $('drawer').hidden=false;$('closeBook').focus();
+diff --git a/dist/effect-data.js b/dist/effect-data.js
+index 9979873..7a07380 100644
+--- a/dist/effect-data.js
++++ b/dist/effect-data.js
+@@ -148,7 +148,7 @@
+          case 10:active=v===3||v===4;detail='주사위가 3이나 4면 피해, 배율 증가량, 취약 효과와 특수 스킬·추가타·치명타 확률 +25%';break;
+          case 17:active=raw===1||raw===2;detail=active?'주사위 '+raw+' → 6':'이 유닛의 주사위가 1이나 2면 6으로 바뀌어요.';break;
+          case 19:active=i===3;detail='4번에 배치하면 최종 피해 ×1.5 · 치명타 확정';break;
+-         case 20:active=run.stage<10;detail=active?item.desc:'마지막 웨이브에서는 배율을 이월할 수 없어요.';break;
++         case 20:active=run.stage%10!==0;detail=active?item.desc:'구간 보스전에서는 배율을 이월할 수 없어요.';break;
+        }
+      }
+      if(item.option===16||item.id===18){
+diff --git a/dist/engine.js b/dist/engine.js
+index fc7c94e..750e220 100644
+--- a/dist/engine.js
++++ b/dist/engine.js
+@@ -41,6 +41,48 @@ const stageTemplates=[
+  {name:'대성당의 마지막 문',chapter:'대성당',description:'대성당 수호병의 보호막을 파괴하고 마지막 용사에게 닿아라.',boss:false,enemies:[enemy('성전 기사','paladin',7800,140,2),enemy('대성당 마도사','bishop',6600,75,2),enemy('성전 병사','cain',6600,70)]},
+  {name:'왕국의 용사 카인',chapter:'대성당',description:'첫 타격 피해 90% 감소 · 보호막 4겹. 누적 연계로 용사를 쓰러뜨려라.',boss:true,enemies:[{...enemy('왕국의 용사 카인','cain',46500,110,4),firstGuard:true}]}
+ ];
++// Stage 2, castle outskirts. Each row counts soldiers per company, back to front.
++// Materialize a fresh formation per call: combat and forecast must never share HP.
++function outerStage(run,n,rule){
++ const line=(name,ranks,...enemies)=>({name,ranks,enemies});
++ const guard=(hp,armor,shield)=>enemy('중급 방패병','shield',hp,armor,shield);
++ const heavy=(hp,armor,shield=0)=>enemy('중급 중갑병','heavy',hp,armor,shield);
++ const bow=hp=>enemy('중급 궁병','archer',hp,35);
++ const mage=(hp,shield)=>enemy('중급 마도사','mage',hp,20,shield);
++ const stage={number:n,chapter:'성 외곽',rule,boss:false};
++ let wave;
++ switch(n){
++  case 11: wave=line('성 밖의 추격대',[4,4,5],guard(28200,65,2),bow(26400),bow(26400));break;
++  case 12: wave=line('갈림길의 철갑대',[6,6,6],heavy(33100,180),mage(30200,3));break;
++  case 13: wave=line('가시 울타리',[3,3,4],guard(31200,80,3),heavy(32500,175),bow(29000),bow(29000));break;
++  case 14: wave=line('마력의 해자',[5,5,5],mage(32600,3),guard(35200,95,2),mage(32600,3));break;
++  case 15: return {...stage,name:'도개교의 기사대',knight:true,
++   description:'기사와 호위병 20명이 체력과 보호막 5겹을 공유합니다.',
++   enemies:[enemy('도개교 기사대','knight',70000,160,5)]};
++  case 16: wave=line('북문 사격선',[5,5,5],heavy(37000,210,1),bow(32100),mage(32600,3));break;
++  case 17: wave=line('쌍탑의 결계',[6,7,7],mage(37500,4),mage(37500,4));break;
++  case 18: wave=line('돌격대의 역습',[4,3,4],guard(36900,115,3),heavy(37500,230),heavy(37500,230),bow(33900));break;
++  case 19: wave=line('외성 최후의 방벽',[5,5,6],guard(40200,135,4),heavy(39200,240,1),mage(37300,3));break;
++  case 20: return {...stage,name:'성채의 수호자 아델',boss:true,
++   description:'보호막 6겹이 깨지면 중갑도 함께 무너집니다. 연타 뒤에 강한 일격을 배치하세요.',
++   enemies:[enemy('성채의 수호자 아델','adel',92000,260,6)]};
++  default: throw new RangeError('Invalid castle outskirts wave');
++ }
++ const formation=formationFor(run,n);
++ const first=wave.enemies[0],second=wave.enemies[1],rear=wave.enemies.at(-1);
++ if(formation==='wall'){
++  first.name='외성 방패대장';first.art='shield';first.shield=Math.max(first.shield,4);
++ }else if(formation==='ward'){
++  second.name='외성 결계술사';second.art='mage';second.shield=Math.max(second.shield,3);
++ }else if(formation==='volley'){
++  rear.name='외성 명사수';rear.art='archer';rear.hp=Math.round(rear.hp*1.16/10)*10;
++ }else if(formation==='armor'){
++  first.name='외성 중갑대장';first.art='heavy';
++  for(const group of wave.enemies)group.armor=Math.max(150,group.armor);
++ }
++ return {...stage,...wave,formation,description:fronts[formation].detail};
++}
++
+ const rulePool=['hits','odd','even','position','fortune','distinct','pair'];
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ function random(seed,key){let x=(Number(seed)>>>0)^Math.imul((Number(key)>>>0)+11,0x9e3779b1);x^=x>>>16;x=Math.imul(x,0x7feb352d);x^=x>>>15;x=Math.imul(x,0x846ca68b);return ((x^x>>>16)>>>0)/4294967296}
+@@ -323,7 +365,7 @@ const gaugeBonus=run=>20+10*bookCount(run);
+ const gaugeFactor=run=>run.useGauge&&run.gauge>=100?1+gaugeBonus(run)/100:1;
+ const strikes=d=>d<=2?2:d<=4?3:d===5?4:5;
+ const squadIds=['wall','volley','ward','armor'];
+-const formations={3:0,4:1,6:2,7:3,8:4,9:5};
++const formations={3:0,4:1,6:2,7:3,8:4,9:5,11:6,12:7,13:8,14:9,16:10,17:11,18:12,19:13};
+ const hpScale={3:3.4,4:2.05,6:2.05,7:1.85,8:2.15,9:1.28};
+ function formationFor(run,n){
+  if(!(n in formations))return null;
+@@ -343,18 +385,23 @@ function tactics(run){
+  const n=run.stage,id=formationFor(run,n);
+  if(id)return {...fronts[id],id,active:exploits(id,eyes(run))};
+  const kind=encounter(n);
++ if(n===15||n===20){
++  const gate=getStage(run),layers=gate.enemies[0].shield;
++  return {id:null,name:gate.boss?'아델 공략':'기사대 공략',clue:'연타로 보호막 '+layers+'겹 제거',detail:gate.description,icon:gate.boss?'adel':'knight',active:false};
++ }
+  const clue=n===1?'앞에서 배율을 모아 뒤에서 강타':n===2?'연타로 보호막 2겹 제거':n===5?'연타로 보호막 4겹 제거':'첫 피해 −90% · 보호막 4겹';
+  return {id:null,name:kind==='named'?'보스 공략':kind==='knight'?'기사대 공략':'전투 요령',clue,detail:stageTemplates[n-1].description,icon:kind==='named'?'king':kind==='knight'?'knight':n===1?'heavy':'shield',active:false};
+ }
+ function getStage(run){
+  const stage=buildStage(run);
+- if(stage.number>=8&&!run.legacy17)for(const enemy of stage.enemies)enemy.hp=Math.round(enemy.hp*1.02);
++ if(stage.number>=8&&stage.number<=10&&!run.legacy17)for(const enemy of stage.enemies)enemy.hp=Math.round(enemy.hp*1.02);
+  return stage;
+ }
+ function buildStage(run){
+- const n=Math.max(1,Math.min(10,run.stage));
++ const n=Math.max(1,Math.min(20,run.stage));
+  let rule=n===1?clone(rules.steady):clone(rules[rulePool[Math.floor(random(run.seed,n*97+29)*rulePool.length)]]);
+  if(rule.id==='position'){rule.slot=Math.floor(random(run.seed,n*97+30)*4);rule.name=(rule.slot+1)+'번 자리의 축복';rule.desc=(rule.slot+1)+'번 유닛이 추가 공격 1회. 자리 변경으로 활용하세요.'}
++ if(n>10)return outerStage(run,n,rule);
+  const st={...clone(stageTemplates[n-1]),number:n,rule};
+  // Only a fresh gate encounter gets the lesson. Keep already-earned results,
+  // retries and transferred equipment runs on their original rules.
+@@ -872,12 +919,12 @@ function resolveChain(run,mask,baseOnly,probe=null){
+       if(phoenix&&!stage.boss&&!options.imprint&&!options.lightning){
+         const excess=Math.max(0,val-eff);
+         if(remaining)transfer+=Math.round(excess*(phoenix===2?.55:.35));
+-        else if(run.stage<10)carryNext=Math.min(phoenix===2?2.5:1.5,Math.round(excess/t.maxHp*(phoenix===2?50:30))/100);
++        else if(run.stage%10!==0)carryNext=Math.min(phoenix===2?2.5:1.5,Math.round(excess/t.maxHp*(phoenix===2?50:30))/100);
+       }
+     }
+     if(!remaining){
+      if(id===116)overkill=Math.min(25,Math.round(25*(val-eff)/t.maxHp));
+-     if(id===20&&run.stage<10)carryNext=Math.max(carryNext,Math.min(1.5,Math.round(20*(val-eff)/t.maxHp)/100));
++     if(id===20&&run.stage%10!==0)carryNext=Math.max(carryNext,Math.min(1.5,Math.round(20*(val-eff)/t.maxHp)/100));
+     }
+    }
+    previousTargets=selections;
+@@ -1145,7 +1192,8 @@ const relicRates=Object.freeze({2:.005,4:.005,5:.03,6:.005,8:.005,9:.005});
+ // Dice forging is retired. Keep saved faces and any already offered choices.
+ const forgeStages=Object.freeze([]);
+ function chooseRelic(run){
+- const rate=run.stage===5&&!run.relics.length?1:relicRates[run.stage];
++ const local=run.stage>10?run.stage-10:run.stage;
++ const rate=local===5&&!run.relics.length?1:relicRates[local];
+  if(!rate||run.relics.length>=4||random(run.seed,run.stage*313+12)>=rate)return null;
+  const pool=Object.keys(relics).filter(k=>!run.relics.includes(k));if(!pool.length)return null;
+  return pool[Math.floor(random(run.seed,run.stage*313+13)*pool.length)];
+@@ -1177,7 +1225,7 @@ function resolve(run,outcome){
+  if(!outcome.win){run.hearts--;run.gauge=Math.min(100,run.gauge+30);run.phase=run.hearts>0?'retry':'defeat';run.useGauge=false;return run;}
+  for(const k of Object.keys(units))run.merit[k]+=outcome.merit[k];
+  // run.stage stores the wave number. Only clearing the last wave grants growth.
+- if(run.stage===10){
++ if(run.stage===10||run.stage===20){
+   run.evolution=award(run.merit);
+   run.phase='complete';run.useGauge=false;return run;
+  }
+@@ -1193,8 +1241,22 @@ function nextStage(run){
+  return resetStage(run);
+ }
+ // Preserve already offered v0.14 choices regardless of the stage that granted them.
++function enterStage2(run){
++ // Crossing the gate is explicit. Loading a completed B85 game never starts another fight.
++ if(run?.stage!==10||run.phase!=='complete'||run.stageOne)return false;
++ const next=restore(run);
++ if(!next||next.hearts<1||next.offers.length||next.rewards.length)return false;
++ next.stageOne={merit:next.merit,hearts:next.hearts,previous:next.promotion};
++ next.promotion=next.evolution;
++ next.evolution=null;
++ next.merit={S:0,D:0,V:0,F:0};
++ nextStage(next);
++ if(!restore(next))return false;
++ delete run.lordAfter;Object.assign(run,next);
++ return run;
++}
+ function advance(run){
+- if(run.phase!=='reward'||run.stage>=10||run.rewards.length||run.offers.length||!run.lastResult?.win)return false;
++ if(run.phase!=='reward'||run.stage===10||run.stage>=20||run.rewards.length||run.offers.length||!run.lastResult?.win)return false;
+  return nextStage(run);
+ }
+ function claimReward(run,index){
+@@ -1227,8 +1289,9 @@ function validSavedResult(r){
+ }
+ function restoreAward(r){
+  if(r.phase!=='complete')return r.evolution==null;
++ const end=r.stage>10?20:10;
+  const last=r.history.at(-1),result=r.lastResult;
+- if(r.stage!==10||!last?.win||last.stage!==10||!savedMerit(last.merit))return false;
++ if(r.stage!==end||!last?.win||last.stage!==end||!savedMerit(last.merit))return false;
+  const keys=Object.keys(units);
+  if(keys.some(k=>last.merit[k]!==result.merit[k]||r.merit[k]<last.merit[k]))return false;
+  const earned=award(r.merit),ev=r.evolution;
+@@ -1239,8 +1302,8 @@ function restoreAward(r){
+     (ev.desc===earned.desc||typeof ev.desc==='string'&&ev.desc===oldDesc[earned.unit]))return true;
+  // Full campaigns have a second independent copy of every winning score.
+  // Ignore retries just as resolve() does. A short checkpoint may start mid-run.
+- const wins=r.history.filter(h=>h.win);
+- if(wins.length>10||wins.some((h,i)=>h.stage!==11-wins.length+i||!savedMerit(h.merit)))return false;
++ const wins=r.history.filter(h=>h.win&&(end===10||h.stage>10));
++ if(wins.length>10||wins.some((h,i)=>h.stage!==end+1-wins.length+i||!savedMerit(h.merit)))return false;
+  for(const k of keys){
+   const known=wins.reduce((sum,h)=>sum+h.merit[k],0);
+   if(wins.length===10?known!==r.merit[k]:known>r.merit[k])return false;
+@@ -1248,10 +1311,40 @@ function restoreAward(r){
+  r.evolution=earned;
+  return true;
+ }
++// Keep the earlier checkpoint as evidence. Only stage-two victories count for its award.
++// Rebuild the stage/attempt cursor from recorded results, never from a rerun of combat.
++function validOutskirts(r){
++ if(r.stage<=10)return !r.stageOne;
++ const prior=r.stageOne,job=r.promotion;
++ if(!prior||!savedMerit(prior.merit)||!Number.isInteger(prior.hearts)||prior.hearts<1||prior.hearts>3||
++    !savedUnit(job?.unit)||r.rewards.length||r.offers.length)return false;
++ const earned=award(prior.merit);
++ if(job.unit!==earned.unit||job.merit!==earned.merit||job.name!==earned.name||!(earned.merit>0))return false;
++ const gate=r.history.findIndex(h=>h.stage===10&&h.win);
++ if(gate<0||!savedMerit(r.history[gate].merit)||r.history.slice(0,gate).some(h=>h.stage>10))return false;
++ const keys=Object.keys(units);
++ if(keys.some(k=>prior.merit[k]<r.history[gate].merit[k]))return false;
++ let wave=11,hp=prior.hearts,attempt=0;
++ const scores={S:0,D:0,V:0,F:0};
++ for(let i=gate+1;i<r.history.length;i++){
++  const h=r.history[i];
++  if(!hp||wave>20||h.stage!==wave||h.attempt!==attempt||!savedMerit(h.merit))return false;
++  if(h.win){
++   for(const k of keys)scores[k]+=h.merit[k];
++   wave++;attempt=0;
++  }else{hp--;attempt++}
++ }
++ if(hp!==r.hearts||keys.some(k=>scores[k]!==r.merit[k]))return false;
++ if(r.phase==='prep')return r.stage===wave&&r.attempt===attempt;
++ const last=r.history.at(-1);
++ if(last.stage!==r.stage||last.attempt!==r.attempt||last.win!==r.lastResult.win||
++    keys.some(k=>last.merit[k]!==r.lastResult.merit[k]))return false;
++ return r.phase===(last.win?(r.stage===20?'complete':'reward'):(hp?'retry':'defeat'));
++}
+ function restore(str){
+  try{
+   const r=typeof str==='string'?JSON.parse(str):clone(str);
+-  if(!r||r.version!==VERSION||!Number.isInteger(r.stage)||r.stage<1||r.stage>10||!['prep','reward','retry','complete','defeat'].includes(r.phase)||!Number.isInteger(r.hearts)||r.hearts<0||r.hearts>3||!Number.isInteger(r.seed)||!Array.isArray(r.order)||r.order.length!==4||new Set(r.order).size!==4||!r.order.every(savedUnit)||!Array.isArray(r.dice)||r.dice.length!==4||new Set(r.dice.map(d=>d.id)).size!==4||r.dice.some(d=>!canIndex(d.id)||!Array.isArray(d.faces)||d.faces.length!==6||d.faces.some(n=>!Number.isInteger(n)||n<1||n>6)||(d.value!==null&&(!Number.isInteger(d.value)||d.value<1||d.value>6)))||!Array.isArray(r.relics)||r.relics.some(k=>typeof k!=='string'||!Object.hasOwn(relics,k))||!Array.isArray(r.history)||!r.merit||!Array.isArray(r.rewards)||!Number.isFinite(r.gauge)||r.gauge<0||r.gauge>100)return null;
++  if(!r||r.version!==VERSION||!Number.isInteger(r.stage)||r.stage<1||r.stage>20||!['prep','reward','retry','complete','defeat'].includes(r.phase)||!Number.isInteger(r.hearts)||r.hearts<0||r.hearts>3||!Number.isInteger(r.seed)||!Array.isArray(r.order)||r.order.length!==4||new Set(r.order).size!==4||!r.order.every(savedUnit)||!Array.isArray(r.dice)||r.dice.length!==4||new Set(r.dice.map(d=>d.id)).size!==4||r.dice.some(d=>!canIndex(d.id)||!Array.isArray(d.faces)||d.faces.length!==6||d.faces.some(n=>!Number.isInteger(n)||n<1||n>6)||(d.value!==null&&(!Number.isInteger(d.value)||d.value<1||d.value>6)))||!Array.isArray(r.relics)||r.relics.some(k=>typeof k!=='string'||!Object.hasOwn(relics,k))||!Array.isArray(r.history)||!r.merit||!Array.isArray(r.rewards)||!Number.isFinite(r.gauge)||r.gauge<0||r.gauge>100)return null;
+   if(!('gear' in r)){
+   r.gear=emptyGear();r.offers=[];r.echo=null;
+   // A run that has already passed a draft must not fight a full-build difficulty curve.
+@@ -1279,10 +1372,10 @@ function restore(str){
+  if(r.rewards.length&&(r.phase!=='reward'||r.rewards.some(x=>!x||!canIndex(x.dieId)||
+     !Number.isInteger(x.faceIndex)||x.faceIndex<0||x.faceIndex>5||!Number.isInteger(x.to)||x.to<1||x.to>6||
+     r.dice.find(d=>d.id===x.dieId).faces[x.faceIndex]!==x.from)))return null;
+- if(!validSavedResult(r)||!restoreAward(r))return null;
++ if(!validSavedResult(r)||!validOutskirts(r)||!restoreAward(r))return null;
+  return r;
+  }catch(e){return null;}
+ }
+-const api={VERSION,flipsLeft,flipDie,chooseLord,encounter,promoted,sets,engravings,imprintBuild,imprintCatalog,gearInfo,optionOwnership,gearOffers,eyes,maxRerolls,claimEngraving,swapEngraving,units,relics,rules,chainPlan,grades,gradeFor,displayedPeak,tactics,getStage,createRun,startingMultiplier,baseForecast,forecast,gaugeBonus,gaugeFactor,expectedMultiplier,expectation,preview,dicePattern,roll,swapOrder,swapDice,toggleGauge,fight,resolve,advance,claimReward,retry,serialize,restore,random,calculate};
++const api={VERSION,enterStage2,flipsLeft,flipDie,chooseLord,encounter,promoted,sets,engravings,imprintBuild,imprintCatalog,gearInfo,optionOwnership,gearOffers,eyes,maxRerolls,claimEngraving,swapEngraving,units,relics,rules,chainPlan,grades,gradeFor,displayedPeak,tactics,getStage,createRun,startingMultiplier,baseForecast,forecast,gaugeBonus,gaugeFactor,expectedMultiplier,expectation,preview,dicePattern,roll,swapOrder,swapDice,toggleGauge,fight,resolve,advance,claimReward,retry,serialize,restore,random,calculate};
+ if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.RebootEngine=api;
+ })(typeof window!=='undefined'?window:globalThis);
+diff --git a/dist/expectation-worker.js b/dist/expectation-worker.js
+index d88f2ff..1bfd742 100644
+--- a/dist/expectation-worker.js
++++ b/dist/expectation-worker.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ // Evaluate only the current setup. Don't share or advance the live battle state.
+-importScripts('engine.js?v=021B62');
++importScripts('engine.js?v=021B86');
+ self.onmessage=({data:{key,hand}})=>{
+  const estimate=self.RebootEngine.forecast(hand);
+  self.postMessage({key,estimate});
+diff --git a/dist/index.html b/dist/index.html
+index f1c09ad..20f0182 100644
+--- a/dist/index.html
++++ b/dist/index.html
+@@ -5,7 +5,7 @@
+ <meta name="color-scheme" content="dark"><title>나쁜 용사, 착한 마왕 · 왕좌의 역습</title>
+ <link rel="preload" as="image" href="title-ii.png">
+ <link rel="stylesheet" href="title.css?v=021B85"><link rel="stylesheet" href="codex.css?v=021B85">
+-<link rel="stylesheet" href="style.css?v=021B83"><link rel="stylesheet" href="troops.css?v=021B79"><link rel="stylesheet" href="fx.css?v=020"><link rel="stylesheet" href="stage-light.css">
++<link rel="stylesheet" href="style.css?v=021B86"><link rel="stylesheet" href="troops.css?v=021B79"><link rel="stylesheet" href="fx.css?v=020"><link rel="stylesheet" href="stage-light.css">
+ <link rel="stylesheet" href="cutin.css?v=021B78"></head>
+ <body>
+ <section id="titleScreen" aria-label="메인 화면">
+@@ -22,13 +22,13 @@
+    <button id="titleNodes" class="home-action"><svg viewBox="0 0 24 24"><path d="M12 1l3 4-3 4-3-4zM3 14l3 4-3 4-3-4zM21 14l3 4-3 4-3-4zM12 9v4M3 14V9l6-4m6 0 6 4v5M6 18h12"/><circle cx="12" cy="15" r="2"/></svg><span>노드</span></button>
+    <button id="titleExit" class="home-action"><svg viewBox="0 0 24 24"><path d="M12 5V3H4v18h8v-2M9 12h13m-5-5 5 5-5 5"/></svg><span lang="en">Exit</span></button>
+   </nav>
+-  <span class="title-version">DEMO <i></i> v0.21 · B85</span>
++  <span class="title-version">DEMO <i></i> v0.21 · B86</span>
+  </div>
+  <div id="titlePanel" role="dialog" aria-modal="true" aria-labelledby="titleHeading" hidden>
+   <div class="title-window">
+    <h2 id="titleHeading"></h2>
+    <div id="titleRules" hidden>
+-    <p>네 명의 부하와 함께 10웨이브를 돌파하고 용사 카인을 쓰러뜨리세요.</p>
++    <p>네 명의 부하와 함께 10웨이브에서 카인을 쓰러뜨리고, 성 외곽으로 진격해 20웨이브의 아델에게 도전하세요.</p>
+     <div class="rule-row"><strong>배치</strong><span>주사위를 굴린 후 유닛 둘이나 주사위 둘을 골라 자리를 바꾸세요.</span></div>
+     <div class="rule-row"><strong>1 · 2번</strong><span>여러 번 공격해 배율을 쌓아요. 큰 눈을 앞에 놓으면 연타가 늘어요.</span></div>
+     <div class="rule-row"><strong>3 · 4번</strong><span>쌓인 배율로 한 번씩 강하게 공격해요. 적이 남으면 하트 하나를 잃어요.</span></div>
+@@ -81,7 +81,7 @@
+  </div>
+  <div id="procZone" aria-live="polite"></div><canvas id="fx-canvas"></canvas><div id="fx-overlay"></div>
+  <header class="stage">
+-  <div class="chapter-line"><span id="chapter"></span><small>v0.21 · B85</small></div><h1 id="stageName"></h1>
++  <div class="chapter-line"><span id="chapter"></span><small>v0.21 · B86</small></div><h1 id="stageName"></h1>
+   <div id="effects">
+    <div class="effect-buttons" role="group" aria-label="현재 효과">
+     <button id="effect-field" data-effect="field" aria-label="전장 효과" aria-controls="effectPanel" aria-expanded="false" style="--ink:#ffb86a"><svg aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#b17553" d="M4 2h2v19H4zM2 20h7v2H2z"/><path fill="#fbd895" d="M3 1h4v4H3zm1 4h1v14H4zM2 19h6v1H2z"/>
+@@ -171,7 +171,7 @@
+  <div class="modal-box book">
+   <button id="closeBook" aria-label="닫기">×</button><h2 id="sheetTitle">원정 기록</h2>
+   <nav id="route" aria-label="스테이지 1 웨이브 진행도"></nav>
+-  <p class="growth-note">10웨이브를 깨면 누적 공적 1위가 전직합니다.</p>
++  <p id="growthNote" class="growth-note">10웨이브를 깨면 누적 공적 1위가 전직합니다.</p>
+   <p id="oldDifficulty" hidden>구형 원정은 종전 적 체력으로 이어집니다.</p>
+   <div id="stageDesc"></div>
+   <div id="meritList"></div>
+@@ -202,5 +202,5 @@
+ </div>
+ <div id="saveNotice" role="alert" hidden><span id="saveMessage"></span><button type="button" id="saveRetry" hidden>다시 저장</button></div>
+ <div id="toast" aria-live="polite"></div>
+-<script src="engine.js?v=021B83"></script><script src="effect-data.js?v=021B62"></script><script src="sprites.js?v=021B79"></script><script src="cain.js?v=021B80"></script><script src="troops.js?v=021B79"></script><script src="dl-sfx-engine.js?v=021B76"></script><script src="sound.js?v=021B79"></script><script src="stage-light.js?v=021B81"></script><script src="fx.js?v=021B78"></script><script src="cutin.js?v=021B78"></script><script src="codex.js?v=021B85"></script><script src="title.js?v=021B85"></script><script src="app.js?v=021B85"></script>
++<script src="engine.js?v=021B86"></script><script src="effect-data.js?v=021B86"></script><script src="sprites.js?v=021B79"></script><script src="cain.js?v=021B80"></script><script src="troops.js?v=021B79"></script><script src="dl-sfx-engine.js?v=021B76"></script><script src="sound.js?v=021B79"></script><script src="stage-light.js?v=021B81"></script><script src="fx.js?v=021B78"></script><script src="cutin.js?v=021B78"></script><script src="codex.js?v=021B85"></script><script src="title.js?v=021B85"></script><script src="app.js?v=021B86"></script>
+ </body></html>
+diff --git a/dist/style.css b/dist/style.css
+index 56bff07..2b7369a 100644
+--- a/dist/style.css
++++ b/dist/style.css
+@@ -673,3 +673,23 @@ footer{padding:9px 2px 0;color:#74839a;font-size:11px;display:flex;justify-conte
+ .recovery-info strong{color:#ffda98}
+ #recoverNew{background:#302841;color:#f6e4ff;border:1px solid #8d77aa}
+ #modalBox:has(#recoverNew) .book-buttons{flex-wrap:wrap}
++
++/* B86 · chapter transition */
++#modalBox:has(.chapter-actions){padding:clamp(12px,2vh,22px) clamp(14px,2vw,28px)}
++.chapter-actions{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
++.chapter-actions button{flex:1 0 165px;margin:9px 0 0;min-height:35px;padding:7px 8px;font-size:14px}
++.chapter-path{width:100%;margin-top:12px;padding:11px 18px;color:#ffe9b3;border:1px solid #e9bd75;border-radius:8px;text-align:left;background:linear-gradient(93deg,#1a1226 1%,#251a2aeb 43%,#37182d55),url("art48/outskirts.webp") center 53%/cover;box-shadow:inset 0 0 16px #ffbc6021;text-shadow:0 2px 4px #110a1e}
++.chapter-path strong{font-size:20px;letter-spacing:.02em}
++.chapter-path span{font-size:15px;margin-left:8px;color:#f7d491;white-space:nowrap}
++.chapter-path small{display:block;font-size:14px;line-height:1.4;color:#f1e7fc;margin-top:4px;word-break:keep-all}
++.chapter-path::after{content:'›';position:absolute;right:16px;top:50%;translate:0 -54%;font:34px Georgia;color:#fff3c5}
++.chapter-path{position:relative;padding-right:40px}
++.chapter-path:is(:hover,:focus-visible){outline:2px solid #ffde98;filter:brightness(1.13)}
++.chapter-path:disabled{opacity:.7;cursor:wait}
++#stageTwoError{color:#ffbeb3;margin:10px 0 0;font-size:15px}
++@media(max-height:850px){
++ #modalBox:has(.chapter-actions) :is(.modal-stats,.modal-section,.modal-sub){margin:6px 0}
++ #modalBox:has(.chapter-actions) .modal-stats div{padding:6px}
++ #modalBox:has(.chapter-actions) .evolution-card{padding:6px 10px}
++ #modalBox:has(.chapter-actions) #showArena{height:clamp(110px,17vh,146px)}
++}
+diff --git a/test-b86.cjs b/test-b86.cjs
+new file mode 100644
+index 0000000..bd1e55f
+--- /dev/null
++++ b/test-b86.cjs
+@@ -0,0 +1,256 @@
++'use strict';
++// B86 independent checks. Real game code with test-app's DOM, timer, storage and audio doubles.
++const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
++const {boot,E,SAVE,PREF,GUIDE}=new Function('require','__dirname',
++ fs.readFileSync(__dirname+'/test-app.cjs','utf8').split('(async()=>{')[0]+'\nreturn {boot,E,SAVE,PREF,GUIDE}')(require,__dirname);
++const tests=[],test=(name,fn)=>tests.push([name,fn]);
++const copy=v=>JSON.parse(JSON.stringify(v));
++const store=(r,speed=4)=>new Map([[SAVE,E.serialize(r)],[PREF,JSON.stringify({speed,volume:.41,piano:.16,muted:false})],[GUIDE,'1']]);
++function reload(r){
++ const s=E.serialize(r),z=E.restore(s);
++ assert(z,'failed to restore '+r.stage+'/'+r.phase);
++ assert.equal(E.serialize(z),s,'non-idempotent reload '+r.stage+'/'+r.phase);
++ return z;
++}
++function denied(r,mutate){
++ const x=copy(r);mutate(x);const s=E.serialize(x);
++ assert(!E.restore(s),'invalid state accepted: '+String(mutate));
++ assert(!E.restore(x),'invalid object accepted: '+String(mutate));
++ assert.equal(E.serialize(x),s);
++}
++// Measured independently with B85 8fabe45, unchanged order, gauge at 100, choice 0, no reroll.
++const original={
++ 1000:'0b033605574b7b2a3f1d99641ddf173feacaebc2dfb240abe28311d1fcd4e2a0',
++ 1001:'5b0e7499a0b90a34b8141d6a699560be1795a4159b9a4d92633291c6bf05b533',
++ 1002:'1950ea93a55c958fb0697bab590b1e9a038220637f8069a1fbc32352426bc44b',
++ 1005:'9db6b1d1c0bc0f6d32a255c3670b474f8aad145e087833197465b9bd81fdc0c9',
++ 1010:'224b461a3b8d797c087da96d42b95ab4e07d125a6afeae327cb6c3a134a61482'
++};
++function first(seed){
++ const r=E.createRun(seed);
++ for(let i=0;i<13&&r.phase==='prep';i++){
++  assert(E.roll(r));if(r.gauge===100)assert(E.toggleGauge(r));assert(E.resolve(r,E.fight(r)));
++  if(r.phase==='reward'){
++   if(r.offers.length)assert(E.claimEngraving(r,0,r.order.find(k=>!r.gear[k])));
++   else assert(E.advance(r));
++  }else if(r.phase==='retry')assert(E.retry(r));
++ }
++ assert(['complete','defeat'].includes(r.phase));return r;
++}
++const prior=Object.fromEntries(Object.keys(original).map(s=>[s,copy(first(+s))]));
++const open=(seed=1000)=>{const r=copy(prior[seed]);assert.equal(E.enterStage2(r),r);return r};
++test('B85 first-campaign saves match five reference digests including all promotions and defeat',()=>{
++ const seen=new Set();
++ for(const [seed,r] of Object.entries(prior)){
++  assert.equal(crypto.createHash('sha256').update(E.serialize(r)).digest('hex'),original[seed],seed);
++  if(r.phase==='complete')seen.add(r.evolution.unit);
++  reload(r);
++ }
++ assert.equal(seen.size,4);
++});
++test('only a completed Cain encounter can open the second campaign once',()=>{
++ for(const r of [E.createRun(1),copy(prior[1005]),open()]){
++  const snap=E.serialize(r);assert.equal(E.enterStage2(r),false);assert.equal(E.serialize(r),snap);
++ }
++ for(const seed of [1000,1001,1002,1010]){
++  const r=open(seed),old=prior[seed];
++  assert.equal(r.stage,11);assert.equal(r.phase,'prep');assert(!r.lastResult);assert(!r.evolution);
++  assert.equal(E.promoted(r),old.evolution.unit);
++  assert.deepEqual(r.promotion,old.evolution);
++  assert.deepEqual(r.stageOne.merit,old.merit);assert.equal(r.stageOne.hearts,old.hearts);
++  for(const k of ['seed','gear','relics','order','hearts'])assert.deepEqual(r[k],old[k],k);
++  assert.equal(r.gauge,Math.min(100,old.gauge+10*Object.values(r.gear).filter(k=>E.engravings[k]?.imprint==='gauge').length));
++  assert.equal(r.attempt,0);assert.equal(r.rollCounter,0);assert(!r.useGauge);
++  assert.deepEqual(r.merit,{S:0,D:0,V:0,F:0});
++  assert.deepEqual(r.dice.map(d=>[d.id,d.faces]),old.dice.map(d=>[d.id,d.faces]));assert(r.dice.every(d=>d.value===null&&!d.flipUsed));
++  assert(!E.advance(r)&&!E.claimReward(r,0)&&!E.retry(r));reload(r);
++ }
++});
++test('all four inherited jobs affect real stage two attacks under identical rolled eyes',()=>{
++ for(const seed of [1000,1001,1002,1010]){
++  const r=open(seed),key=r.promotion.unit;
++  r.order=[key,...r.order.filter(k=>k!==key)];r.dice.forEach((d,i)=>d.value=[2,1,3,4][i]);
++  const base=copy(r);base.promotion=null; // comparison hand only, never saved
++  const a=E.fight(reload(r)),b=E.fight(base);assert.notEqual(a.raw,b.raw,key);
++  const hits=o=>o.events.filter(e=>e.unit===key).flatMap(e=>e.bonuses||[]);
++  if(key==='F'){
++   assert(hits(a).some(x=>x.text==='피의 도살자 · 충격파'&&x.damage>0));
++   assert(!hits(b).some(x=>x.text==='피의 도살자 · 충격파'));
++  }else if(key==='D'){
++   const arrows=o=>hits(o).find(x=>x.text==='동시 화살').damage;assert(arrows(a)>arrows(b));
++  }else if(key==='S'){
++   assert.match(E.preview(r,0).bonus,/36%/);assert.match(E.preview(base,0).bonus,/18%/);
++  }else{
++   assert.match(E.preview(r,0).bonus,/1\.40/);assert.match(E.preview(base,0).bonus,/1\.22/);
++  }
++ }
++});
++test('carry old nonstandard die faces but clear the previous four-of-a-kind summon position',()=>{
++ const r=E.createRun(235);r.stage=10;r.dice[2].faces=[1,1,3,4,6,6];assert(E.roll(r));
++ assert(E.chooseLord(r,3));assert(E.resolve(r,E.fight(r)));assert.equal(r.phase,'complete');
++ assert.equal(r.lordAfter,3);assert(E.enterStage2(r));assert.equal(r.lordAfter,undefined);
++ assert.deepEqual(reload(r).dice[2].faces,[1,1,3,4,6,6]);
++});
++test('missing promotion or forged chapter skip is refused',()=>{
++ const r=open();
++ for(const mutate of [s=>s.stage=21,s=>s.stage=20,s=>s.promotion=null,s=>s.promotion.unit='Z',s=>s.promotion.unit='S',s=>s.stageOne=null,s=>s.stageOne.hearts=1,s=>s.merit.D=1,s=>s.attempt=1,s=>s.history.pop(),s=>s.evolution=prior[1000].evolution])denied(r,mutate);
++ denied(E.createRun(1000),s=>s.stage=11);
++ denied(prior[1000],s=>s.stage=20);
++});
++const stages=new Map();
++test('ten waves from real B85 completions, reward/retry/defeat/complete reload and contribution',()=>{
++ // Use a deterministic group of runs for coverage, not for balance measurement.
++ const outcomes=new Set(),names=new Set();
++ for(let seed=1000;seed<1120;seed++){
++  let r=first(seed);if(r.phase!=='complete')continue;
++  E.enterStage2(r);
++  const total={S:0,D:0,V:0,F:0};
++  for(let it=0;it<13&&r.phase==='prep';it++){
++   const n=r.stage;assert(n>=11&&n<=20);const st=E.getStage(r);
++   assert.equal(st.number,n);assert.equal(!!st.boss,n===20);assert.equal(!!st.knight,n===15);
++   assert(st.enemies.every(e=>e.hp>0));assert(E.tactics(r).clue);names.add(st.name);
++   if(n===20){assert.equal(st.enemies.length,1);assert.equal(st.enemies[0].art,'adel')}
++   if(!stages.has(n))stages.set(n,copy(r));
++   r=reload(r);assert(E.roll(r));if(r.gauge===100)assert(E.toggleGauge(r));
++   const outcome=E.fight(r);r=reload(r);assert.deepEqual(E.fight(r),outcome);
++   assert(E.resolve(r,outcome));assert(!E.resolve(r,outcome));
++   if(outcome.win)for(const k in total)total[k]+=outcome.merit[k];
++   assert.deepEqual(r.merit,total);
++   outcomes.add(r.phase);r=reload(r);
++   if(r.phase==='reward'){
++    assert(n<20);assert(!r.rewards.length&&!r.offers.length);
++    assert(E.advance(r));assert.equal(r.stage,n+1);
++    assert(!E.advance(r));assert.equal(r.stage,n+1);
++   }else if(r.phase==='retry'){
++    const h=r.hearts;assert(E.retry(r));assert.equal(r.hearts,h);assert.equal(r.stage,n);
++    assert.deepEqual(E.getStage(r),st);assert(!E.retry(r));
++   }else if(r.phase==='complete'){
++    assert.equal(n,20);assert.equal(r.evolution.merit,Math.max(...Object.values(total)));
++    assert.equal(total[r.evolution.unit],r.evolution.merit);
++    assert(!E.enterStage2(r)&&!E.advance(r)&&!E.retry(r));
++    stages.set('clear',r);denied(r,s=>s.history.pop());
++   }else {assert.equal(r.phase,'defeat');assert.equal(r.hearts,0);assert(!E.retry(r));stages.set('loss',r)}
++  }
++  if(stages.has('clear')&&outcomes.size===4)break;
++ }
++ assert.equal(names.size,10);assert.equal(outcomes.size,4);
++ console.log('coverage seeds for final clear and defeat',stages.get('clear').seed,stages.get('loss').seed);
++});
++for(const speed of [1,2,4])test('UI '+speed+'x: title, compare, enter, restore, actual event list',async()=>{
++ const old=prior[1000],m=store(old,speed),u=boot(m);
++ assert.equal(u.el('modalTitle').textContent,'스테이지 1 클리어');
++ await u.click('#showCompare');assert.deepEqual(u.state(),old);assert.equal(m.get(SAVE),E.serialize(old));
++ const proceed=u.el('stageTwo');await u.click('#stageTwo');
++ assert.deepEqual(u.state(),open());assert.equal(m.get(SAVE+'-backup'),E.serialize(old));
++ const snap=E.serialize(u.state());proceed.onclick();assert.equal(E.serialize(u.state()),snap);
++ assert.equal(u.el('arena').dataset.scenery,'outskirts');
++ assert.match(u.el('chapter').textContent,/STAGE\s*0?2.*11/);
++ assert.equal(u.el('route').querySelectorAll('.route-node').length,10);
++ assert(u.el('route').textContent.includes('20'));
++ assert.equal(u.d.querySelector('.ascended').textContent,old.evolution.name);
++ await u.click('#roll');const rolled=u.state();
++ const q=boot(m);assert.deepEqual(q.state(),rolled);assert.equal(q.el('speed').textContent,speed+'×');
++ const originalPlay=q.ctx.CombatFX.play;
++ q.ctx.CombatFX.play=(ev,opt)=>{assert.equal(opt.speed,speed);return originalPlay(ev,opt)};
++ const result=E.fight(rolled);
++ await q.click('#start');
++ assert.equal(q.events.length,result.events.length);
++ assert.equal(q.state().lastResult.raw,result.raw);assert.deepEqual(boot(m).state(),q.state());
++});
++test('UI campaign with real battles from stage 10 to Adel, including all victory and retry handlers',async()=>{
++ const m=store(first(stages.get('clear').seed));
++ const u=boot(m);await u.click('#stageTwo');
++ const visited=new Set();
++ for(let i=0;i<13;i++){
++  const r=u.state();visited.add(r.stage);
++  assert.equal(r.phase,'prep');assert.equal(u.el('route').querySelector('.current').textContent,String(r.stage));
++  assert.equal(u.el('arena').dataset.scenery,'outskirts');
++  assert.equal(u.d.querySelector('.ascended').textContent,r.promotion.name);
++  await u.click('#roll');if(r.gauge===100)await u.click('#power');
++  const hand=u.state(),want=E.fight(hand),before=u.events.length;
++  await u.click('#start');assert.equal(u.events.length-before,want.events.length);
++  assert.equal(u.state().lastResult.raw,want.raw);
++  assert.deepEqual(boot(m).state(),u.state());
++  if(u.state().phase==='complete')break;
++  if(want.win)await u.click('#advance');else await u.click('#retry');
++ }
++ assert.equal(visited.size,10);assert.equal(u.state().phase,'complete');assert.equal(u.state().stage,20);
++ assert.deepEqual(u.state().evolution,stages.get('clear').evolution);
++});
++test('UI soldier art, 15th knight, 20th Adel and no 21st wave',async()=>{
++ for(let n=11;n<=20;n++){
++  const u=boot(store(stages.get(n)));
++  const sprites=u.el('enemies').querySelectorAll('img');
++  assert(sprites.length);
++  if(n===20){assert.equal(sprites.length,1);assert(sprites[0].src.includes('adel'));assert.match(u.el('targetName').textContent,/아델/)}
++  else {
++   const knights=sprites.filter(img=>img.src.includes('knight'));
++   assert.equal(knights.length,Number(n===15));
++   if(n===15)assert.equal(sprites.length,21);
++   assert(sprites.every(img=>img.src.includes('11-20/')||img.src.includes('knight')));
++  }
++  for(const img of sprites)for(const pose of ['idle','hit','down'])assert(fs.existsSync(__dirname+'/dist/'+img.dataset[pose]),img.dataset[pose]);
++ }
++ const completed=stages.get('clear'),ui=boot(store(completed));
++ assert.equal(ui.el('modalTitle').textContent,'스테이지 2 클리어');
++ assert(!ui.d.getElementById('stageTwo'));assert(!ui.d.getElementById('advance'));
++ await ui.click('#showCompare');assert.deepEqual(ui.state(),completed);
++ await ui.click('#inspect');await ui.click('#start');assert.deepEqual(ui.state(),completed);
++ await ui.click('#newRun');assert.equal(ui.state().stage,1);assert(!ui.state().promotion&&!ui.state().evolution);
++});
++test('cancelling the new expedition at Cain leaves the stage gate available',async()=>{
++ const m=store(prior[1000]),a=boot(m),snapshot=[...m];let prompted=false;
++ a.ctx.confirm=()=>{prompted=true;return false};await a.click('#newRun');assert(prompted);
++ assert.deepEqual(a.state(),prior[1000]);assert.deepEqual([...m],snapshot);
++ await a.click('#stageTwo');assert.deepEqual(a.state(),open());
++});
++test('stage two title progress and node previews preserve the checkpoint',async()=>{
++ const m=store(open()),before=[...m],u=boot(m,1001,{title:true});
++ assert.match(u.el('titleProgress').textContent,/11웨이브/);await u.click('#titleNodes');
++ for(const id of ['nodeUnit','nodeJob','nodeField','nodeDice']){
++  await u.click('#'+id);assert.equal(u.el('nodeName').textContent,u.el(id).textContent);
++  assert.deepEqual([...m],before);
++ }
++});
++test('route accessibility label follows campaign and resets on new run',async()=>{
++ const a=boot(store(prior[1000])),label=()=>a.el('route').getAttribute('aria-label');
++ assert.match(label(),/스테이지\s*1/);await a.click('#stageTwo');assert.match(label(),/스테이지\s*2/);
++ await a.click('#restart');assert.match(label(),/스테이지\s*1/);
++});
++test('Adel defeat advice does not show an unbroken 260 armor after it was shattered',()=>{
++ const r=stages.get('loss');
++ assert.equal(r.stage,20);assert.equal(r.lastResult.armor[0],0);assert.equal(r.lastResult.shields[0],0);
++ const tip=boot(store(r)).d.querySelector('.retry-tip');
++ assert(tip);assert.doesNotMatch(tip.textContent,/방어력\s*260/);
++});
++test('stage two defeat reopens with no advance, bonus promotion or retry',async()=>{
++ const r=stages.get('loss'),m=store(r),u=boot(m);
++ assert.equal(u.state().phase,'defeat');assert.equal(u.state().hearts,0);assert(!u.state().evolution);
++ for(const id of ['stageTwo','advance','showCompare','retry'])assert(!u.d.getElementById(id),id);
++ await u.click('#newRun');assert.equal(u.state().stage,1);assert.equal(u.state().hearts,3);
++});
++test('failed save at the chapter gate leaves the cleared run playable and retryable',async()=>{
++ const m=store(prior[1000]),ui=boot(m),save=m.get(SAVE),write=m.set.bind(m);
++ m.set=(k,v)=>{if(k===SAVE)throw Error('quota');return write(k,v)};
++ await ui.click('#stageTwo');assert.deepEqual(ui.state(),prior[1000]);assert.equal(m.get(SAVE),save);
++ m.set=write;await ui.click('#stageTwo');assert.deepEqual(ui.state(),open());assert.deepEqual(boot(m).state(),open());
++});
++test('a newer tab cannot be overwritten by the stage button',async()=>{
++ const m=store(prior[1001]),u=boot(m);
++ m.set(SAVE,E.serialize(prior[1000]));const now=[...m];
++ await u.click('#stageTwo');assert.deepEqual([...m],now);
++});
++test('corrupt stage 2 with healthy stage 1 backup reaches the original recovery path',async()=>{
++ const m=store({...open(),stage:21});m.set(SAVE+'-backup',E.serialize(prior[1000]));
++ const before=[...m],ui=boot(m);assert.deepEqual([...m],before);
++ await ui.click('#recoverBackup');assert.deepEqual(ui.state(),prior[1000]);await ui.click('#stageTwo');assert.deepEqual(ui.state(),open());
++});
++(async()=>{
++ let failed=0;
++ for(const [name,fn] of tests){
++  try{await fn();console.log('PASS',name)}
++  catch(e){failed++;console.error('FAIL',name,String(e.stack).slice(0,430))}
++ }
++ console.log('B86',tests.length-failed+'/'+tests.length,'checks using real handlers, mock DOM, storage and audio');
++ if(failed)process.exitCode=1;
++})();
