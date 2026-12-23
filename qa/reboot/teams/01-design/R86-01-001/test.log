@@ -1,0 +1,35 @@
+PASS: all four winning seats, opening HP and field tip, live casualties and silent result restore.
+Guide persistence, minimal stage intel, seat attacks and current-hand UI passed.
+{ winSeed: 1001, lossSeed: 1047, lossStage: 10 }
+PASS: Space blocked on focused result actions, opening HUD, real x300/x500 final blows, all 10 stages through real app handlers, 22 attempts across campaigns; 100 engraving combinations + 20 legacy entries, duplicate options, 5 complete sets, corrected dice, carry, legacy draft, swap, reload, roll/pips, order and dice swap, reroll, gauge, upgrade, modal, retry, defeat, final, reset and save/reload; 159 unique static IDs, 46 verified local asset paths. DOM/FX mocked; not browser visual or sound testing.
+✔ test-app.cjs (9397.664873ms)
+PASS B85 first-campaign saves match five reference digests including all promotions and defeat
+PASS only a completed Cain encounter can open the second campaign once
+PASS all four inherited jobs affect real stage two attacks under identical rolled eyes
+PASS carry old nonstandard die faces but clear the previous four-of-a-kind summon position
+PASS missing promotion or forged chapter skip is refused
+coverage seeds for final clear and defeat 1003 1002
+PASS ten waves from real B85 completions, reward/retry/defeat/complete reload and contribution
+PASS UI 1x: title, compare, enter, restore, actual event list
+PASS UI 2x: title, compare, enter, restore, actual event list
+PASS UI 4x: title, compare, enter, restore, actual event list
+PASS UI campaign with real battles from stage 10 to Adel, including all victory and retry handlers
+PASS UI soldier art, 15th knight, 20th Adel and no 21st wave
+PASS cancelling the new expedition at Cain leaves the stage gate available
+PASS stage two title progress and node previews preserve the checkpoint
+PASS route accessibility label follows campaign and resets on new run
+PASS Adel defeat advice does not show an unbroken 260 armor after it was shattered
+PASS stage two defeat reopens with no advance, bonus promotion or retry
+PASS failed save at the chapter gate leaves the cleared run playable and retryable
+PASS a newer tab cannot be overwritten by the stage button
+PASS corrupt stage 2 with healthy stage 1 backup reaches the original recovery path
+B86 19/19 checks using real handlers, mock DOM, storage and audio
+✔ test-b86.cjs (4471.866435ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9411.029588
