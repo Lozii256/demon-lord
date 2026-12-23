@@ -1,0 +1,450 @@
+# R86-06-001 실제 실행 로그
+Node 24.24.0 / Linux x64 / @napi-rs/canvas 0.1.100
+== ZIP SHA256 ==
+765b16865cea1c2779e358ddb682ff9fe7a7ef3faaae12b779dedbc5dc99c944  B85.zip
+444176775a24b76bfa1d55b21f8e2cb5c0c9dc9a52fe00a1f072092c7e4da22e  B86.zip
+== manifest before/after ==
+216
+216
+== standalone SHA256 ==
+2e5220e5f7f7b34a8acead96c309115c31d80b997ba8df0fd49d5d1ffd3f3e93  B86/dist/play86.html
+== 현행 회귀 종료 코드 ==
+b86	0
+b85	0
+b84	0
+repair83	0
+b83	0
+b82	0
+b81	0
+b80	0
+app	0
+engine	0
+cain	0
+fx	0
+live-hit	0
+sound	0
+troops	0
+expectation-current	0
+== evidence/b86-app.log ==
+PASS: all four winning seats, opening HP and field tip, live casualties and silent result restore.
+Guide persistence, minimal stage intel, seat attacks and current-hand UI passed.
+{ winSeed: 1001, lossSeed: 1047, lossStage: 10 }
+PASS: Space blocked on focused result actions, opening HUD, real x300/x500 final blows, all 10 stages through real app handlers, 22 attempts across campaigns; 100 engraving combinations + 20 legacy entries, duplicate options, 5 complete sets, corrected dice, carry, legacy draft, swap, reload, roll/pips, order and dice swap, reroll, gauge, upgrade, modal, retry, defeat, final, reset and save/reload; 159 unique static IDs, 46 verified local asset paths. DOM/FX mocked; not browser visual or sound testing.
+== evidence/b86-b80.log ==
+PASS B80 {
+  cases: 7,
+  formations: [ 'ward', 'wall', 'armor', 'volley' ],
+  losses: 18,
+  wins: 2,
+  reload: true,
+  gauge: true
+}
+== evidence/b86-b81.log ==
+PASS B81 12 CombatFX plays on mock canvas with intercepted sound cues
+PASS B81 48 mocked playbacks, four classes, three speeds, mute, replay, saves, inspection, interrupted restart
+== evidence/b86-b82.log ==
+PASS B82 24 comparisons, 60 comparison impacts, 24 single plays, 8 interruption cases, phase gates and save restoration (mock DOM/graphics/audio)
+== evidence/b86-b83.log ==
+PASS normal saves: previous valid snapshot survives settings and reload
+PASS damaged completed evolution null recovers once
+PASS damaged completed evolution {"unit":"Z"} recovers once
+PASS damaged completed evolution undefined recovers once
+PASS second damaged original is archived without overwriting the first
+PASS manual fallback prep
+PASS manual fallback retry
+PASS manual fallback reward
+PASS manual fallback complete
+PASS manual fallback defeat
+PASS manual fresh run only after broken original is kept 21
+PASS manual fresh run only after broken original is kept 0
+PASS manual fresh run only after broken original is kept 519
+PASS quota denial while archiving leaves original and known-good backup intact 21
+PASS quota denial while archiving leaves original and known-good backup intact 7255
+PASS quota denial on primary save preserves previous progress
+PASS stale tab cannot replace a newer save or its rollback point
+PASS another tab saved after recovery opened
+PASS loading failure cannot misidentify an existing save as a first visit
+PASS damaged preferences do not hide valid progress
+PASS denied primary write during fallback keeps the recovery source
+PASS guest run cannot mutate saves, preferences or record
+PASS missing primary with healthy spare requires explicit selection
+PASS manual save retry after transient quota failure writes current roll
+PASS out-of-date recovery candidate is not applied over a changed backup
+PASS transient backup write failure does not advance the primary
+PASS rotating an auto-repairable backup archives its original bytes first
+PASS blocked damaged-spare archive cannot rotate or advance saves
+PASS repair from a damaged backup protects both originals across a restart
+B83 29/29 handler checks (mock DOM and storage)
+== evidence/b86-b84.log ==
+PASS fresh title stays read-only, guide and first play start once
+PASS titleHelp open, back and Escape do not change game data
+PASS titleSettings open, back and Escape do not change game data
+PASS mute changes only preferences, no free run or initial guide
+PASS continue prep without settlement, reward or roll duplication
+PASS continue reward without settlement, reward or roll duplication
+PASS continue retry without settlement, reward or roll duplication
+PASS continue complete without settlement, reward or roll duplication
+PASS continue defeat without settlement, reward or roll duplication
+PASS new run cancellation and Escape preserve the original and backup
+PASS new expedition replaces progress only after confirmation, retaining prior save
+PASS in-game menu return twice, keyboard does not roll or spend a prepared hand
+PASS automatic evolution repair deferred until Continue
+PASS recovery path with bad primary and healthy backup
+PASS recovery path with missing primary and healthy backup
+PASS newer save from another tab survives title replacement confirmation
+PASS guest entry never overwrites broken or backup data
+PASS keyboard selection wraps over visible actions, dialogs keep and restore focus
+PASS title sliders, speed and sound persist independently of the pending run
+PASS storage rejection during replacement preserves a playable prior run
+PASS damaged save remains untouched by title audio settings
+B84 21/21 title checks using real handlers and mock DOM/storage/audio
+== evidence/b86-b85.log ==
+PASS six actions, empty Load disabled, start leads to first-use guide
+PASS Load resumes stage 6, including pending rolls, and Start protects previous run
+PASS six enabled actions navigate by row, column and wrap
+PASS vertical navigation bypasses unavailable Load and unavailable Start
+PASS compact landscape switches navigation to three columns, skips empty Load
+PASS dialog keyboard traps include new content and exclude hidden sections
+PASS titleSettings opens, Escape restores focus and consumes no combat
+PASS titleCodexButton opens, Escape restores focus and consumes no combat
+PASS titleNodes opens, Escape restores focus and consumes no combat
+PASS titleExit opens, Escape restores focus and consumes no combat
+PASS codex lists the four engine heroes and their promotions
+PASS codex texts match all 9 relics, 5 two/four-piece bonuses and 20 imprints
+PASS nested help and back return to the codex, then title
+PASS four node branches show unique details and cannot alter progression
+PASS Exit defaults to cancel. Confirm suspends audio even across visibility or key events
+PASS browsing and quitting never rewrite a corrupt or backup slot before recovery
+PASS newer save from another tab survives Exit, resume and attempted Load
+PASS temporary run can return from Exit without losing its hand or writing over unreadable data
+PASS muted options remain muted across Exit, repeated resume, re-open and Load
+B85 19/19 title checks, mock DOM/audio/storage, real game handlers
+== evidence/b86-b86.log ==
+PASS B85 first-campaign saves match five reference digests including all promotions and defeat
+PASS only a completed Cain encounter can open the second campaign once
+PASS all four inherited jobs affect real stage two attacks under identical rolled eyes
+PASS carry old nonstandard die faces but clear the previous four-of-a-kind summon position
+PASS missing promotion or forged chapter skip is refused
+coverage seeds for final clear and defeat 1003 1002
+PASS ten waves from real B85 completions, reward/retry/defeat/complete reload and contribution
+PASS UI 1x: title, compare, enter, restore, actual event list
+PASS UI 2x: title, compare, enter, restore, actual event list
+PASS UI 4x: title, compare, enter, restore, actual event list
+PASS UI campaign with real battles from stage 10 to Adel, including all victory and retry handlers
+PASS UI soldier art, 15th knight, 20th Adel and no 21st wave
+PASS cancelling the new expedition at Cain leaves the stage gate available
+PASS stage two title progress and node previews preserve the checkpoint
+PASS route accessibility label follows campaign and resets on new run
+PASS Adel defeat advice does not show an unbroken 260 armor after it was shattered
+PASS stage two defeat reopens with no advance, bonus promotion or retry
+PASS failed save at the chapter gate leaves the cleared run playable and retryable
+PASS a newer tab cannot be overwritten by the stage button
+PASS corrupt stage 2 with healthy stage 1 backup reaches the original recovery path
+B86 19/19 checks using real handlers, mock DOM, storage and audio
+== evidence/b86-cain.log ==
+{ speed: 1, muted: true, frames: 57, raw: 76101, ms: 940 }
+{ speed: 1, muted: false, frames: 57, raw: 76101, ms: 940 }
+{ speed: 2, muted: true, frames: 40, raw: 76101, ms: 660 }
+{ speed: 2, muted: false, frames: 40, raw: 76101, ms: 660 }
+{ speed: 4, muted: true, frames: 30, raw: 76101, ms: 500 }
+{ speed: 4, muted: false, frames: 30, raw: 76101, ms: 500 }
+PASS fallback, loss, reduced motion, restore, remount, other boss and army
+stalled RAF 1 landing 526.4000000000001 ms, single ring, cleanup OK
+stalled RAF 2 landing 369.6 ms, single ring, cleanup OK
+stalled RAF 4 landing 280 ms, single ring, cleanup OK
+== evidence/b86-engine.log ==
+default policy: 170/300 completed; 565 failed encounters; seeds 1001..1300
+sorted policy: 221/300 completed; 422 failed encounters; seeds 1001..1300
+[informational] reroll-min policy: 218/300 completed; 409 failed encounters; seeds 1001..1300
+PASS: 10774 validated deterministic/full campaign encounters; all 9 relic effects, reward, reroll, retry, evolution, save and stale commit checks.
+PASS: v0.20 preview, defenses and finisher, single award, legacy reward restoration.
+== evidence/b86-expectation-current.log ==
+{
+  ref: 'B80 9a3523b',
+  states: 23,
+  leaves: 8938,
+  worst: 1.2221335055073723e-12
+}
+{
+  wave: 8,
+  seed: 35,
+  value: 41.52485940085852,
+  exact: false,
+  samples: 12000,
+  mean: 41.43859688278355,
+  sd: 19.778100535027683,
+  errorPct: 0.2081694955043394
+}
+{
+  wave: 8,
+  seed: 12,
+  value: 96.46531370347401,
+  exact: false,
+  samples: 12000,
+  mean: 96.7927682295535,
+  sd: 49.79604282130478,
+  errorPct: 0.33830474328712445
+}
+{
+  wave: 9,
+  seed: 120,
+  value: 110.95411537490503,
+  exact: false,
+  samples: 12000,
+  mean: 110.9279983143594,
+  sd: 46.65971430029327,
+  errorPct: 0.023544155616706204
+}
+{
+  wave: 6,
+  seed: 53,
+  value: 30.406328879148006,
+  exact: false,
+  samples: 12000,
+  mean: 30.474672885416208,
+  sd: 15.222097404574804,
+  errorPct: 0.22426493805256897
+}
+== evidence/b86-fx.log ==
+B78 sweep 1 12 183.33333333333343 1
+B78 sweep 2 12 183.33333333333417 1
+B78 sweep 4 12 183.33333333333394 1
+Decisive impacts · same ×94 contact duration (seat 3 kill / 4 kill / 4 ongoing) 600.0000000001746 600.0000000001746 383.3333333334449 ms at RAF granularity · gold curve [ '0.000', '0.191', '0.383', '0.654', '0.884', '1.000' ]
+Virtual clock only, [speed, muted, maximum buildup interval in ms] [
+  [ 1, false, '72.00' ],
+  [ 2, false, '50.91' ],
+  [ 4, true, '44.00' ],
+  [ 4, false, '44.00' ]
+]
+PASS: engine-driven pair, two pair, triple and straight cues, five milestone colors, two peak effects, illustrated lord summon and separate impact, single-hit callback, boss and sweep, mute and interruption.
+PASS: 96 class/slot/tier combinations, 2× canvas, 1307 sprite animations, restoration, armor split and exposed-target bonus, world-only shake, sweep/solo isolation, mute, cancellation, roll/land/reward routing, reduced motion.
+== evidence/b86-live-hit.log ==
+Live hits vs 0efba78de9483c5daa9f052354a4f3080a4c474e {
+  fights: 1432,
+  wins: 1405,
+  losses: 27,
+  truncated: 240,
+  discarded: 7726,
+  validContacts: 11195,
+  actualLord: 1,
+  skippedLord: 10,
+  noCredit: 1660,
+  openings: 9210,
+  awards: 10000,
+  oldDraws: 100000,
+  early: [ 237, 227, 495, 446 ]
+}
+== evidence/b86-repair83.log ==
+PASS B83 save repair { fixed: 50, rejected: 46, unchanged: 93, attempts: 12 }
+== evidence/b86-sound.log ==
+PASS: 128 integrated audio cues. Short releases <150 ms, sustained sub >600 ms, stereo reflections, 3rd KO inherits full 4th profile.
+B78 blade 1 0.382 0 62880
+B78 blade 2 0.382 0 62880
+B78 blade 4 0.23 0 62880
+PASS: 288 PCM contact offsets, including late scheduling and 1x/2x/4x.
+PASS: normalized B75 engine SHA-256, 5 tiers x 4 classes, 72 ms queue, pitch cap, 80/180 ms waits, kill accents on 4 seats, continuous gold bass/tail, one quiet flyby on 2-7, three on 8+ simultaneous casualties at 1/2/4x, mute, cancellation, UI sounds and limiter. Web Audio node doubles only.
+== evidence/b86-troops.log ==
+Formation sampling {
+  firstMin: 0.9,
+  reserveMin: 0.4444444444444444,
+  reserveMean: 0.6335340681030337
+}
+Troops mock DOM PASS:  {
+  slots: [
+    20, 24, 27, 30, 21,
+    33, 36, 40, 42,  1
+  ],
+  win: 303,
+  loss: 97,
+  early: 111,
+  hits: 3151,
+  yields: 2630,
+  singleChecks: 727
+}
+== 구판 비교 종료 코드 ==
+B85	expectation	1
+B85	compat20	1
+B86	expectation	1
+B86	compat20	1
+== evidence/B85-legacy-compat20.log ==
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+node:child_process:1049
+    throw err;
+    ^
+
+Error: Command failed: git show ad3f65bc2a21b3436dec45304aca3ea0150c544e:dist/engine.js
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:1010:11)
+    at execFileSync (node:child_process:1046:15)
+    at prior (/workspace/scratch/c39dc71c5f3f/qa-run/B85/test-compat20.cjs:12:23)
+    at Object.<anonymous> (/workspace/scratch/c39dc71c5f3f/qa-run/B85/test-compat20.cjs:22:24)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12) {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    '',
+    'fatal: not a git repository (or any parent up to mount point /)\n' +
+      'Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n'
+  ],
+  pid: 197,
+  stdout: '',
+  stderr: 'fatal: not a git repository (or any parent up to mount point /)\n' +
+    'Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n'
+}
+
+Node.js v24.24.0
+== evidence/B85-legacy-expectation.log ==
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+node:child_process:1049
+    throw err;
+    ^
+
+Error: Command failed: git show 3bf06ff6c4d7c9bd2308ca853acd46b9e27d78f8:dist/engine.js
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:1010:11)
+    at execFileSync (node:child_process:1046:15)
+    at Object.<anonymous> (/workspace/scratch/c39dc71c5f3f/qa-run/B85/test-expectation.cjs:8:14)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    '',
+    'fatal: not a git repository (or any parent up to mount point /)\n' +
+      'Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n'
+  ],
+  pid: 186,
+  stdout: '',
+  stderr: 'fatal: not a git repository (or any parent up to mount point /)\n' +
+    'Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n'
+}
+
+Node.js v24.24.0
+== evidence/B86-legacy-compat20.log ==
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+node:child_process:1049
+    throw err;
+    ^
+
+Error: Command failed: git show ad3f65bc2a21b3436dec45304aca3ea0150c544e:dist/engine.js
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:1010:11)
+    at execFileSync (node:child_process:1046:15)
+    at prior (/workspace/scratch/c39dc71c5f3f/qa-run/B86/test-compat20.cjs:12:23)
+    at Object.<anonymous> (/workspace/scratch/c39dc71c5f3f/qa-run/B86/test-compat20.cjs:22:24)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12) {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    '',
+    'fatal: not a git repository (or any parent up to mount point /)\n' +
+      'Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n'
+  ],
+  pid: 219,
+  stdout: '',
+  stderr: 'fatal: not a git repository (or any parent up to mount point /)\n' +
+    'Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n'
+}
+
+Node.js v24.24.0
+== evidence/B86-legacy-expectation.log ==
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+node:child_process:1049
+    throw err;
+    ^
+
+Error: Command failed: git show 3bf06ff6c4d7c9bd2308ca853acd46b9e27d78f8:dist/engine.js
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:1010:11)
+    at execFileSync (node:child_process:1046:15)
+    at Object.<anonymous> (/workspace/scratch/c39dc71c5f3f/qa-run/B86/test-expectation.cjs:8:14)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    '',
+    'fatal: not a git repository (or any parent up to mount point /)\n' +
+      'Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n'
+  ],
+  pid: 208,
+  stdout: '',
+  stderr: 'fatal: not a git repository (or any parent up to mount point /)\n' +
+    'Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n'
+}
+
+Node.js v24.24.0
+== independent audit ==
+{
+  "runs": 100,
+  "firstBattles": 1108,
+  "secondBattles": 576,
+  "reloads": 7911,
+  "gate": 67,
+  "legacyGateRejected": 67,
+  "carryHearts": {
+    "1": 28,
+    "2": 21,
+    "3": 18
+  },
+  "promotions": {
+    "S": 3,
+    "V": 42,
+    "F": 16,
+    "D": 6
+  },
+  "visited": {
+    "11": 69,
+    "12": 66,
+    "13": 64,
+    "14": 67,
+    "15": 78,
+    "16": 46,
+    "17": 48,
+    "18": 45,
+    "19": 44,
+    "20": 49
+  },
+  "retries": 40,
+  "reward": 469,
+  "clear": 27,
+  "defeat": 40,
+  "stage1Defeat": 33,
+  "failures": []
+}
