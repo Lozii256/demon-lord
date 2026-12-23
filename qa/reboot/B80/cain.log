@@ -1,0 +1,10 @@
+{ speed: 1, muted: true, frames: 57, raw: 76101, ms: 940 }
+{ speed: 1, muted: false, frames: 57, raw: 76101, ms: 940 }
+{ speed: 2, muted: true, frames: 40, raw: 76101, ms: 660 }
+{ speed: 2, muted: false, frames: 40, raw: 76101, ms: 660 }
+{ speed: 4, muted: true, frames: 30, raw: 76101, ms: 500 }
+{ speed: 4, muted: false, frames: 30, raw: 76101, ms: 500 }
+PASS fallback, loss, reduced motion, restore, remount, other boss and army
+stalled RAF 1 landing 526.4000000000001 ms, single ring, cleanup OK
+stalled RAF 2 landing 369.6 ms, single ring, cleanup OK
+stalled RAF 4 landing 280 ms, single ring, cleanup OK

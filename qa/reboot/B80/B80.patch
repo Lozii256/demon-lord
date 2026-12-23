@@ -1,0 +1,206 @@
+--- a/dist/app.js
++++ b/dist/app.js
+@@ -21,5 +21,7 @@
+ const rolled=()=>run.dice.every(d=>d.value!==null);
+ const phasePrep=()=>run.phase==='prep';
+-function toast(s){$('toast').textContent=s;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2400)}
++let forecastMessage=false;
++function dismissForecast(){if(forecastMessage){$('toast').classList.remove('visible');forecastMessage=false}}
++function toast(s,ms=2400){forecastMessage=false;$('toast').textContent=s;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),ms)}
+ function canChange(){return !busy&&phasePrep()}
+ let gearPick=null;
+@@ -397,4 +399,18 @@
+ let expectedWorker=null,estimating=false,latestHand=null,disableWorker=false;
+ const expectedCache=new Map();
++// Explain only information available before battle. Never sample a fight.
++function meanDetails(result){
++ const patterns=E.dicePattern(run);
++ const hand=patterns.map(p=>p.name+' '+(p.add?'+'+p.add:'×'+p.mul)).join(' · ');
++ const plan=E.chainPlan(run);
++ const note=plan.step?'연계 타격 기본 보너스 +'+plan.step:
++   plan.lord?'적이 남으면 마왕 강림 시 ×2':
++   plan.links.length?plan.links.map(l=>l.triple?(l.at+1)+'번 공격 스킬 한 번 더':(l.mate+1)+'·'+(l.at+1)+'번 협공 위력 '+Math.round(l.power*100)+'%').join(' / '):'앞 두 유닛의 연타로 배율을 쌓아요.';
++ const early=result.comparison.chain>result.value+.005;
++ return '실전 기대 배율은 현재 배치로 도달할 최고 배율의 평균이에요.'+
++   (result.exact?'':' ≈는 근삿값이에요.')+'\n'+
++   '주사위 효과 · '+hand+'\n'+note+'\n'+
++   (early?'일찍 이기면 남은 공격을 생략해 배율이 낮아질 수 있어요.':'추가타와 특수 스킬은 발동 확률을 반영해요.');
++}
+ function presentMean(result){
+  const c=result.comparison;
+@@ -406,7 +422,8 @@
+  show('expectedValue',result.value,result.exact);
+  show('compareValue',c.power,c.exact);
+- $('expectedInfo').title='적이 전멸할 때까지 쌓는 최고 배율의 평균이에요. 일찍 끝나면 뒤의 공격과 배율 상승도 생략돼요.'+
+-   (result.exact?'':' ≈는 근삿값이에요.');
+- $('peakHint').textContent=E.displayedPeak(result.value)<E.displayedPeak(E.baseForecast(run))?'조기 처치 시 뒷타 생략':c.chain>result.value+.005?'조기 격파 시 감소':'전멸 시점 반영';
++ $('expectedInfo').title=meanDetails(result);
++ const delta=E.displayedPeak(result.value)-E.displayedPeak(latestHand.base);
++ $('peakHint').textContent=Math.abs(delta)<.005?'기본 예상과 같음':
++   '기본 대비 '+(delta<0?'−':'+')+Math.abs(delta).toFixed(2);
+  const gauge=c.gauge>1,breach=c.breach>1;
+  const source=gauge&&breach?'권능·돌파':gauge?'권능 피해':breach?'돌파 피해':'피해 보정';
+@@ -424,5 +441,5 @@
+  if(!latestHand)return;
+  if(latestHand.key!==key){computeMean();return}
+- if(estimate)presentMean(estimate);
++ if(estimate){dismissForecast();presentMean(estimate)}
+  else $('compareValue').textContent=$('expectedValue').textContent='—';
+ }
+@@ -463,18 +480,20 @@
+  setMult(E.startingMultiplier(run));
+  const base=$('forecastValue');
+- base.textContent=mult(E.baseForecast(run));
++ const basePeak=E.baseForecast(run);
++ base.textContent=mult(basePeak);
+  base.style.setProperty('--digits',Math.min(2.72,19/base.textContent.length)+'cqw');
+  const hand=clone({...run,history:run.history.length?[{}]:[],lastResult:null});
+  const key=JSON.stringify(hand);
+  if(latestHand?.key===key)return;
+- latestHand={key,hand};
++ dismissForecast();
++ latestHand={key,hand,base:basePeak};
+  const cached=expectedCache.get(key);
+  if(cached){presentMean(cached);return}
+  $('expectedValue').textContent=$('compareValue').textContent='…';
+- $('peakHint').textContent='전멸 시점 반영';$('damageHint').textContent='계산 중';
++ $('peakHint').textContent='계산 중';$('damageHint').textContent='계산 중';
+  $('expectedInfo').title=$('compareInfo').title='현재 배치로 계산하고 있어요.';
+  computeMean();
+ }
+-for(const id of ['baseInfo','expectedInfo','compareInfo'])$(id).onclick=()=>toast($(id).title);
++for(const id of ['baseInfo','expectedInfo','compareInfo'])$(id).onclick=()=>{toast($(id).title,5600);forecastMessage=true};
+ function notice(text,carried=false){
+  const el=$('carryNotice');
+@@ -523,5 +542,5 @@
+    notice(run.carry>0?'불씨 이월 +'+run.carry.toFixed(2)+' 반영':'',true);
+  }else{
+-   latestHand=null;
++   dismissForecast();latestHand=null;
+    $('forecastValue').textContent=$('expectedValue').textContent=$('compareValue').textContent='';
+    notice('');
+@@ -790,4 +809,33 @@
+    (third?'<span>3번 결정타 · 4번 공격 생략</span>':'')+'<b>'+note+'</b></div>';
+ }
++// Read the resolved encounter only. Lost damage cannot predict the next roll.
++function lossReport(r){
++ if(!Array.isArray(r.hp))return '';
++ const sum=values=>values.reduce((total,hp)=>total+Math.max(0,hp),0);
++ const missing=sum(r.hp);
++ if(!missing)return '';
++ const t=E.tactics(run),shield=sum(r.shields||[]);
++ const wasted=Math.max(0,(r.raw||0)-(r.effective??r.raw??0));
++ const available=run.phase==='retry'&&run.gauge===100;
++ let fact,advice;
++ if(t.id&&r.breach===false){
++   fact=t.name+' 미돌파';
++   advice=EffectData.formationClue(t)+'이면 돌파로 피해가 55% 늘어요.';
++ }else if(shield){
++   fact='보호막 '+fmt(shield)+'겹 남음';
++   advice='1·2번에 큰 눈을 배치해 강타 전에 보호막을 벗겨 보세요.';
++ }else if(wasted>0){
++   fact='초과 피해 '+fmt(wasted);
++   advice='쓰러진 적에게 피해가 남았어요. 앞쪽 연타를 늘려 보세요.';
++ }else{
++   const front=(r.events||[]).filter(e=>e.slot<2&&e.damage>0).length;
++   fact=run.stage===10?'카인의 첫 피해 90% 감소':front?'1·2번 공격 '+front+'회':'생존 적 '+r.hp.filter(n=>n>0).length+'개 부대';
++   advice=front&&front<7?'앞 두 자리에 5·6눈을 놓아 연타와 배율을 늘려 보세요.':
++     '공격 전에 주사위를 바꿔 4인 연계 위력을 비교해 보세요.';
++ }
++ if(available)advice+=' 권능 사용 가능 · 피해 +'+E.gaugeBonus(run)+'%';
++ return '<div class="retry-tip"><strong>유효 피해 '+fmt(missing)+' 부족</strong> · '+escape(fact)+
++   '<div>'+escape(advice)+'</div></div>';
++}
+ function honors(r){
+  if(!r)return '';
+@@ -806,8 +854,5 @@
+   result+='<section class="evolution-card mid"><img src="'+art(u.art)+'" alt=""><div><b>이전 원정에서 획득한 전직 · 6웨이브부터 적용</b><h3>'+u.name+' 전직 · '+u.evolution+'</h3><p>'+u.evoDesc+'</p></div></section>';
+  }
+- if(run.phase==='retry'){
+-  const t=E.tactics(run);
+-  result+='<p class="retry-tip">남은 체력 '+fmt(r.hp.reduce((a,b)=>a+b,0))+'　·　'+(t.active?'다른 눈 배정과 재굴림을 시도해 보세요':EffectData.formationClue(t))+'</p>';
+- }
++ if(run.phase==='retry'||run.phase==='defeat')result+=lossReport(r);
+  return result;
+ }
+--- a/dist/cain.js
++++ b/dist/cain.js
+@@ -55,8 +55,8 @@
+     layer.style.cssText='position:absolute;left:-50%;top:-50%;width:200%;height:200%;pointer-events:none';
+     const ms=duration(speed),start=root.performance.now();
+-    let resolve,raf,timeout;
++    let resolve,raf,timeout,landing,landed=false,last=0;
+     const token={done:new Promise(r=>resolve=r),finish(){
+       if(active!==token)return;
+-      root.cancelAnimationFrame(raf);root.clearTimeout(timeout);
++      root.cancelAnimationFrame(raf);root.clearTimeout(timeout);root.clearTimeout(landing);
+       layer.remove();soldier.hidden=true;active=null;resolve();
+     }};
+@@ -64,10 +64,24 @@
+     soldier.classList.add('troop-fallen');soldier.classList.add('cain-fallen');
+     soldier.appendChild(layer);
++    // A throttled RAF can skip the whole ring. Keep one independent landing
++    // deadline. Neither path retriggers the hit, audio, or victory.
++    function draw(t){
++      if(t<last)return;
++      if(t>=.56&&!landed){
++        landed=true;
++        t=Math.min(.62,Math.max(.565,t));
++      }
++      last=t;
++      paint(g,hit,down,t);img.style.visibility='hidden';
++    }
++    landing=root.setTimeout(()=>{
++      if(active===token&&!landed&&soldier.isConnected)draw(.565);
++    },ms*.56);
+     function tick(now){
+       if(active!==token)return;
+       const t=clamp((now-start)/ms);
+-      if(t>=1||!soldier.isConnected)return token.finish();
++      if(!soldier.isConnected||(t>=1&&landed))return token.finish();
+       if(hit.naturalWidth&&down.naturalWidth){
+-        paint(g,hit,down,t);img.style.visibility='hidden';
++        draw(t);
+       }
+       raf=root.requestAnimationFrame(tick);
+--- a/dist/index.html
++++ b/dist/index.html
+@@ -5,5 +5,5 @@
+ <meta name="color-scheme" content="dark"><title>나쁜 용사, 착한 마왕 · 왕좌의 역습</title>
+ <link rel="preload" as="image" href="art48/meadow.webp">
+-<link rel="stylesheet" href="style.css?v=021B78-red"><link rel="stylesheet" href="troops.css?v=021B79"><link rel="stylesheet" href="fx.css?v=020"><link rel="stylesheet" href="stage-light.css">
++<link rel="stylesheet" href="style.css?v=021B80-red"><link rel="stylesheet" href="troops.css?v=021B79"><link rel="stylesheet" href="fx.css?v=020"><link rel="stylesheet" href="stage-light.css">
+ <link rel="stylesheet" href="cutin.css?v=021B78"></head>
+ <body>
+@@ -15,5 +15,5 @@
+  <div id="procZone" aria-live="polite"></div><canvas id="fx-canvas"></canvas><div id="fx-overlay"></div>
+  <header class="stage">
+-  <div class="chapter-line"><span id="chapter"></span><small>v0.21 · B79</small></div><h1 id="stageName"></h1>
++  <div class="chapter-line"><span id="chapter"></span><small>v0.21 · B80</small></div><h1 id="stageName"></h1>
+   <div id="effects">
+    <div class="effect-buttons" role="group" aria-label="현재 효과">
+@@ -46,5 +46,5 @@
+   <button id="baseInfo" type="button" hidden title="기본 공격만으로 얻는 최고 배율이에요. 특수 스킬, 추가타, 치명타, 마왕 강림은 제외해요."><span>기본 예상</span><strong id="forecastValue"></strong></button>
+   <div id="forecast" hidden aria-live="polite" aria-atomic="true">
+-   <button id="expectedInfo" type="button"><span>실전 기대 배율</span><strong id="expectedValue"></strong><small id="peakHint">전멸 시점 반영</small></button>
++   <button id="expectedInfo" type="button"><span>실전 기대 배율</span><strong id="expectedValue"></strong><small id="peakHint">계산 중</small></button>
+    <button id="compareInfo" type="button"><span>4인 연계 위력</span><strong id="compareValue"></strong><small id="damageHint"></small></button>
+   </div>
+@@ -135,4 +135,4 @@
+ </div>
+ <div id="toast" aria-live="polite"></div>
+-<script src="engine.js?v=021B62"></script><script src="effect-data.js?v=021B62"></script><script src="sprites.js?v=021B79"></script><script src="cain.js?v=021B79"></script><script src="troops.js?v=021B79"></script><script src="dl-sfx-engine.js?v=021B76"></script><script src="sound.js?v=021B79"></script><script src="stage-light.js?v=021B76"></script><script src="fx.js?v=021B78"></script><script src="cutin.js?v=021B78"></script><script src="app.js?v=021B79"></script>
++<script src="engine.js?v=021B62"></script><script src="effect-data.js?v=021B62"></script><script src="sprites.js?v=021B79"></script><script src="cain.js?v=021B80"></script><script src="troops.js?v=021B79"></script><script src="dl-sfx-engine.js?v=021B76"></script><script src="sound.js?v=021B79"></script><script src="stage-light.js?v=021B76"></script><script src="fx.js?v=021B78"></script><script src="cutin.js?v=021B78"></script><script src="app.js?v=021B80"></script>
+ </body></html>
+--- a/dist/style.css
++++ b/dist/style.css
+@@ -637,2 +637,9 @@
+ @media(prefers-reduced-motion:reduce){.eclipse-burst,.turned .die-area{animation:none}}
+ 
++
++/* B80 · retain the original forecast grid and result dialog. */
++#forecast #peakHint{font-variant-numeric:tabular-nums;white-space:nowrap}
++#forecast button:focus-visible{outline:2px solid #ffe5a0;outline-offset:3px}
++.modal-box .retry-tip{margin:10px auto;line-height:1.45;word-break:keep-all}
++.retry-tip strong{color:#ffd391}
++.retry-tip div{color:#eee5fa;font-size:clamp(13px,1.04vw,15px);margin-top:3px}

@@ -1,0 +1,8 @@
+PASS B80 {
+  cases: 7,
+  formations: [ 'ward', 'wall', 'armor', 'volley' ],
+  losses: 18,
+  wins: 2,
+  reload: true,
+  gauge: true
+}
